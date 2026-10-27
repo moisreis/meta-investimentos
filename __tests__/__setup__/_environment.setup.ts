@@ -1,7 +1,6 @@
 import { vi } from "vitest"
-import "dotenv/config"
 
-// Load test env first
+// Load test env first (must come before any other env reads)
 import "./_load-test-env.setup"
 
 // Global test config

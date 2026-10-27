@@ -12,13 +12,14 @@ const result = config({
 })
 
 console.log("[TEST SETUP] Dotenv result:", result)
-console.log(
-  "[TEST SETUP] DATABASE_URL from .env.test:",
-  process.env.DATABASE_URL
-)
 
-// Map DATABASE_URL from .env.test to TEST_DATABASE_URL for test safety
-if (process.env.DATABASE_URL && !process.env.TEST_DATABASE_URL) {
+// Prefer TEST_DATABASE_URL if set directly
+if (process.env.TEST_DATABASE_URL) {
+  console.log(
+    "[TEST SETUP] Using TEST_DATABASE_URL from .env.test"
+  )
+} else if (process.env.DATABASE_URL) {
+  // Map DATABASE_URL from .env.test to TEST_DATABASE_URL for test safety
   process.env.TEST_DATABASE_URL = process.env.DATABASE_URL
   console.log(
     "[TEST SETUP] Set TEST_DATABASE_URL from DATABASE_URL"
