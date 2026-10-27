@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PositionPerformanceContainer } from "@/presentation/composition/position-performance.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertPositionPerformanceAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -57,6 +58,10 @@ export async function bulkDeletePositionPerformancesAction(
   }
 
   try {
+    for (const ID of PARSED.data.performanceIds) {
+      await AssertPositionPerformanceAccess(USER, ID)
+    }
+
     const { bulkDelete: BULK_DELETE_PERFORMANCES } =
       PositionPerformanceContainer()
 

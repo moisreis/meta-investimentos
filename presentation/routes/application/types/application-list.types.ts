@@ -1,5 +1,3 @@
-import type { DateRange } from "react-day-picker"
-
 import type { EntitySelectFilterOption } from "@/presentation/parts/filters/entity-select-filter"
 
 /**
@@ -32,13 +30,6 @@ export interface ApplicationLookups {
   rows: Record<string, ApplicationRowLookup>
   portfolioOptions: EntitySelectFilterOption[]
   fundOptions: EntitySelectFilterOption[]
-}
-
-// Filters owned by the application list.
-export interface ApplicationFilters {
-  portfolioId: string | undefined
-  fundId: string | undefined
-  dateRange: DateRange | undefined
 }
 
 // Options consumed by the application forms.

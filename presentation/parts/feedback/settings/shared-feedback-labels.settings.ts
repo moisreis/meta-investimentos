@@ -17,15 +17,6 @@
 export const SHARED_FEEDBACK_HOME_HREF = "/portfolio"
 
 /**
- * Copy of the pending state of a screen that has not
- * resolved its data yet.
- */
-export const SHARED_PENDING = {
-  // Accessible label of the region that is loading.
-  LABEL: "Carregando",
-} as const
-
-/**
  * Copy of the route error boundary, shown when a screen
  * inside the signed-in shell throws.
  */

@@ -1,9 +1,9 @@
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
-import { PortfolioContainer } from "@/presentation/composition/portfolio.container"
 import { StatementContainer } from "@/presentation/composition/statement.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertPortfolioAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -65,18 +65,7 @@ export async function generateStatementAction(
     const { portfolioId: PORTFOLIO_ID, month: MONTH } =
       PARSED.data
 
-    const { list: LIST_PORTFOLIOS } = PortfolioContainer()
-    const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
-      userId: USER.id,
-    })
-
-    const OWNS_PORTFOLIO = PORTFOLIOS.some(
-      (portfolio) => portfolio.id === PORTFOLIO_ID
-    )
-
-    if (!OWNS_PORTFOLIO) {
-      return ActionFailure("Selecione uma carteira válida.")
-    }
+    await AssertPortfolioAccess(USER, PORTFOLIO_ID)
 
     const PERIOD = BuildStatementPeriod(MONTH)
     const FILE_URL = BuildStatementFileUrl({

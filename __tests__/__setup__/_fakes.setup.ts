@@ -1,5 +1,3 @@
-import { Buffer } from "buffer"
-
 import type { IAccount } from "@domain/account/interfaces/account.interface"
 import type {
   IApplication,
@@ -35,7 +33,6 @@ import type {
   UpsertQuota,
   UpsertQuotaResult,
 } from "@domain/quota/interfaces/quota.interface"
-import type { ICvmClient } from "@domain/quota/interfaces/cvm-client.interface"
 import type { ISession } from "@domain/session/interfaces/session.interface"
 import type { IStatement } from "@domain/statement/interfaces/statement.interface"
 import type { ITransactionAllocation } from "@domain/transaction-allocation/interfaces/transaction-allocation.interface"
@@ -76,8 +73,6 @@ import type { CNPJ } from "@/value-objects/cnpj.vo"
 import type { CPF } from "@/value-objects/cpf.vo"
 import { PositiveMoney as PositiveMoneyVo } from "@/value-objects/positive-money.vo"
 import { QuotaQuantity as QuotaQuantityVo } from "@/value-objects/quota-quantity.vo"
-
-import type { CvmCsvRow } from "@services/quota/parsers/cvm-csv.parser"
 
 // -------------------------------------------------------------------
 // GENERIC IN-MEMORY STORE
@@ -1792,92 +1787,6 @@ export function createFakeStatementRepository(): IStatement {
   }
 }
 
-// -------------------------------------------------------------------
-// CVM CLIENT FAKE
-// -------------------------------------------------------------------
-
-/**
- * In-memory `ICvmClient` used by the quota import service tests.
- */
-export interface FakeCvmClient extends ICvmClient {
-  /** Registers the raw monthly payload returned for a period. */
-  __setMonthlyFile(
-    year: number,
-    month: number,
-    buffer: Buffer | null
-  ): void
-  /** Registers a CSV payload built from typed rows. */
-  __setMonthlyCsv(
-    year: number,
-    month: number,
-    rows: CvmCsvRow[]
-  ): void
-  /** Forgets every registered payload. */
-  __clear(): void
-}
-
-/**
- * Builds the `"YYYY-MM"` key used to store monthly payloads.
- *
- * @param year - Calendar year.
- * @param month - Calendar month.
- * @returns Zero-padded period key.
- */
-function periodKey(year: number, month: number): string {
-  return `${year}-${month.toString().padStart(2, "0")}`
-}
-
-/**
- * Creates an in-memory `ICvmClient`.
- *
- * @remarks
- * No network access: payloads are registered up front and returned verbatim.
- *
- * @returns Fake client with `__setMonthlyFile` test helpers.
- */
-export function createFakeCvmClient(): FakeCvmClient {
-  const MONTHLY = new Map<string, Buffer | null>()
-
-  return {
-    async fetchMonthlyFile(
-      year: number,
-      month: number
-    ): Promise<Buffer | null> {
-      return MONTHLY.get(periodKey(year, month)) ?? null
-    },
-    __setMonthlyFile(
-      year: number,
-      month: number,
-      buffer: Buffer | null
-    ): void {
-      MONTHLY.set(periodKey(year, month), buffer)
-    },
-    __setMonthlyCsv(
-      year: number,
-      month: number,
-      rows: CvmCsvRow[]
-    ): void {
-      const LINES = [
-        "CNPJ_FUNDO;DT_COMPTC;VL_QUOTA",
-        ...rows.map(
-          (row) =>
-            `${row.cnpj};${row.date
-              .toISOString()
-              .slice(0, 10)};${row.price.replace(".", ",")}`
-        ),
-      ]
-
-      MONTHLY.set(
-        periodKey(year, month),
-        Buffer.from(LINES.join("\n"), "latin1")
-      )
-    },
-    __clear(): void {
-      MONTHLY.clear()
-    },
-  }
-}
-
 /**
  * Builds one fake repository per aggregate.
  *
@@ -1885,7 +1794,7 @@ export function createFakeCvmClient(): FakeCvmClient {
  * Each call returns a fresh, isolated set so no test can observe another
  * test's rows.
  *
- * @returns Fresh fakes for every repository plus the CVM client.
+ * @returns Fresh fakes for every repository.
  */
 export function createAllFakes() {
   return {
@@ -1915,6 +1824,5 @@ export function createAllFakes() {
     user: createFakeUserRepository(),
     verification: createFakeVerificationRepository(),
     withdrawal: createFakeWithdrawalRepository(),
-    cvmClient: createFakeCvmClient(),
   }
 }

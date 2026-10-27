@@ -11,6 +11,44 @@ import { db } from "@/clients/database.client"
 
 /**
  * @summary
+ * Reads the secret that signs every **Better-Auth** session.
+ *
+ * @remarks
+ * Better Auth falls back to a development default when the
+ * secret is missing, which would make production cookies
+ * forgeable. The instance refuses to start instead, so a
+ * misconfigured deploy fails loudly on the first request
+ * rather than serving insecure sessions.
+ *
+ * @explanation
+ * Generate the value once with `openssl rand -hex 32`, set it
+ * in the deploy environment and keep it stable: rotating it
+ * signs every user out. The lookup runs at construction time,
+ * not at import time, so the production build never needs it.
+ *
+ * @returns The configured signing secret.
+ *
+ * @throws Error when `BETTER_AUTH_SECRET` is not set.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-10-26
+ */
+function ResolveAuthSecret(): string {
+  const SECRET = process.env.BETTER_AUTH_SECRET
+
+  if (!SECRET) {
+    throw new Error(
+      "BETTER_AUTH_SECRET is not set. Generate one with " +
+        "`openssl rand -hex 32` and add it to the environment."
+    )
+  }
+
+  return SECRET
+}
+
+/**
+ * @summary
  * Builds the **Better-Auth** instance configured for the application.
  *
  * @remarks
@@ -32,6 +70,7 @@ import { db } from "@/clients/database.client"
  */
 function createAuth() {
   return betterAuth({
+    secret: ResolveAuthSecret(),
     database: drizzleAdapter(db, {
       provider: "pg",
       schema: { user, session, account, verification },

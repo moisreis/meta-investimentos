@@ -15,7 +15,6 @@ import { EMPTY_QUOTA_FUND_LOOKUPS } from "../helpers/build-quota-fund-lookups.he
 import { useQuotaDatatable } from "../hooks/use-quota-datatable.hook"
 import { useQuotaDatatableFilters } from "../hooks/use-quota-datatable-filters.hook"
 import { useQuotaKpis } from "../hooks/use-quota-kpis.hook"
-import { useSharedCommandOpen } from "@/presentation/parts/hooks/use-shared-command-open.hook"
 import { QUOTA_EMPTY } from "../settings/labels.settings"
 export interface QuotaListProps {
   data: QuotaRow[] | null
@@ -27,7 +26,8 @@ export interface QuotaListProps {
  * Renders the quota list page.
  *
  * @remarks
- * Composes KPI group, toolbar, filters, empty and read-only table.
+ * Composes the KPI group, the toolbar, the filters, the
+ * empty state and the read-only table.
  *
  * @param props - Props of the quota list page.
  * @param props.data - The quota rows, or `null` while
@@ -55,8 +55,6 @@ function QuotaList({
     lookups
   )
   const KPIS = useQuotaKpis({ quotas: QUOTAS })
-
-  useSharedCommandOpen("import-quotas", () => {})
 
   return (
     <>

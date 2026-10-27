@@ -3,6 +3,7 @@ import { StatementRepository } from "@/infrastructure/statement/repositories/sta
 import { BulkDeleteStatementsUseCase } from "@/services/statement/use-cases/bulk-delete-statements.use-case"
 import { DeleteStatementUseCase } from "@/services/statement/use-cases/delete-statement.use-case"
 import { GenerateStatementUseCase } from "@/services/statement/use-cases/generate-statement.use-case"
+import { GetStatementUseCase } from "@/services/statement/use-cases/get-statement.use-case"
 import { ListStatementsByPortfoliosUseCase } from "@/services/statement/use-cases/list-statements-by-portfolios.use-case"
 import { NormalizeAcronym } from "@/lib/benchmark/normalize-acronym"
 import { BenchmarkContainer } from "@/presentation/composition/benchmark.container"
@@ -14,6 +15,7 @@ import { calculateBenchmarkMonthlyRates } from "@/domain/benchmark/calculators/b
 interface StatementUseCases {
   bulkDelete: BulkDeleteStatementsUseCase
   generate: GenerateStatementUseCase
+  get: GetStatementUseCase
   listByPortfolios: ListStatementsByPortfoliosUseCase
   remove: DeleteStatementUseCase
   resolveIpcaAvailability: (month: string) => Promise<boolean>
@@ -86,6 +88,7 @@ function StatementContainer(): StatementUseCases {
   return {
     bulkDelete: new BulkDeleteStatementsUseCase(REPOSITORY),
     generate: new GenerateStatementUseCase(REPOSITORY),
+    get: new GetStatementUseCase(REPOSITORY),
     listByPortfolios: new ListStatementsByPortfoliosUseCase(
       REPOSITORY
     ),

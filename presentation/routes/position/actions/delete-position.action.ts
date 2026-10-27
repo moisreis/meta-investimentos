@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PositionContainer } from "@/presentation/composition/position.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertPositionAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -56,6 +57,8 @@ export async function deletePositionAction(
   }
 
   try {
+    await AssertPositionAccess(USER, PARSED.data.positionId)
+
     const { delete: DELETE_POSITION } = PositionContainer()
 
     await DELETE_POSITION.execute(PARSED.data)

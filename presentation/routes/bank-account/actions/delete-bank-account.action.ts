@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { BankAccountContainer } from "@/presentation/composition/bank-account.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertBankAccountAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -56,6 +57,11 @@ export async function deleteBankAccountAction(
   }
 
   try {
+    await AssertBankAccountAccess(
+      USER,
+      PARSED.data.bankAccountId
+    )
+
     const { remove: REMOVE_BANK_ACCOUNT } =
       BankAccountContainer()
 

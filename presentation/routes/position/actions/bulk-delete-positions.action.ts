@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PositionContainer } from "@/presentation/composition/position.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertPositionAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -56,6 +57,10 @@ export async function bulkDeletePositionsAction(
   }
 
   try {
+    for (const ID of PARSED.data.positionIds) {
+      await AssertPositionAccess(USER, ID)
+    }
+
     const { bulkDelete: BULK_DELETE_POSITIONS } =
       PositionContainer()
 

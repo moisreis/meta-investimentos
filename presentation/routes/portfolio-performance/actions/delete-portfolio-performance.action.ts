@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PortfolioPerformanceContainer } from "@/presentation/composition/portfolio-performance.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertPortfolioPerformanceAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -57,6 +58,11 @@ export async function deletePortfolioPerformanceAction(
   }
 
   try {
+    await AssertPortfolioPerformanceAccess(
+      USER,
+      PARSED.data.performanceId
+    )
+
     const { delete: DELETE_PORTFOLIO_PERFORMANCE } =
       PortfolioPerformanceContainer()
 

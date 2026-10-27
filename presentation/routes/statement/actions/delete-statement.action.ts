@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { StatementContainer } from "@/presentation/composition/statement.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertStatementAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -56,6 +57,8 @@ export async function deleteStatementAction(
   }
 
   try {
+    await AssertStatementAccess(USER, PARSED.data.statementId)
+
     const { remove: REMOVE_STATEMENT } = StatementContainer()
 
     await REMOVE_STATEMENT.execute(PARSED.data)

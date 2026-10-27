@@ -8,6 +8,7 @@ import { AddApplicationUseCase } from "@/services/application/use-cases/add-appl
 import { BulkDeleteApplicationsUseCase } from "@/services/application/use-cases/bulk-delete-applications.use-case"
 import { CreateApplicationUseCase } from "@/services/application/use-cases/create-application.use-case"
 import { DeleteApplicationUseCase } from "@/services/application/use-cases/delete-application.use-case"
+import { GetApplicationUseCase } from "@/services/application/use-cases/get-application.use-case"
 import { ListAllApplicationsUseCase } from "@/services/application/use-cases/list-all-applications.use-case"
 import { ReverseApplicationUseCase } from "@/services/application/use-cases/reverse-application.use-case"
 import { ListFundsUseCase } from "@/services/fund/use-cases/list-funds.use-case"
@@ -22,6 +23,7 @@ interface ApplicationUseCases {
   add: AddApplicationUseCase
   bulkDelete: BulkDeleteApplicationsUseCase
   delete: DeleteApplicationUseCase
+  get: GetApplicationUseCase
   reverse: ReverseApplicationUseCase
   listAllApplications: ListAllApplicationsUseCase
   listAllPositions: ListAllPositionsUseCase
@@ -83,6 +85,7 @@ function ApplicationContainer(): ApplicationUseCases {
       APPLICATION_REPOSITORY
     ),
     delete: new DeleteApplicationUseCase(APPLICATION_REPOSITORY),
+    get: new GetApplicationUseCase(APPLICATION_REPOSITORY),
     reverse: new ReverseApplicationUseCase(
       APPLICATION_REPOSITORY
     ),

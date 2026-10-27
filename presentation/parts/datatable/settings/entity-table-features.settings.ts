@@ -20,7 +20,6 @@ import type {
   ColumnDef,
   Header,
   ReactTable,
-  Row,
   RowData,
 } from "@tanstack/react-table"
 
@@ -98,10 +97,4 @@ export type EntityHeader<TData extends RowData> = Header<
   EntityTableFeatures,
   TData,
   unknown
->
-
-// Row instance bound to the entity table features.
-export type EntityRow<TData extends RowData> = Row<
-  EntityTableFeatures,
-  TData
 >

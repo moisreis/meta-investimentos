@@ -15,7 +15,7 @@ import { QUOTA_KPI } from "../settings/labels.settings"
  * Builds the data-driven KPI cards of the quota list.
  *
  * @remarks
- * Tallies the imported quotas, the distinct funds linked
+ * Tallies the stored quotas, the distinct funds linked
  * to them and the most recent quota date. Counts are
  * formatted through the count presenter and the latest
  * date through the date presenter.

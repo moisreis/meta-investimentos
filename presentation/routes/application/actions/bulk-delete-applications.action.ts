@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { ApplicationContainer } from "@/presentation/composition/application.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertApplicationAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -56,6 +57,10 @@ export async function bulkDeleteApplicationsAction(
   }
 
   try {
+    for (const ID of PARSED.data.applicationIds) {
+      await AssertApplicationAccess(USER, ID)
+    }
+
     const { bulkDelete: BULK_DELETE_APPLICATIONS } =
       ApplicationContainer()
 

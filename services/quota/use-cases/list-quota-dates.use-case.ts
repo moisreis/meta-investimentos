@@ -23,10 +23,6 @@ import { EntityId } from "@/value-objects"
  *
  * @date 2026-09-27
  */
-export interface ListQuotaDatesInput {
-  fundId: string
-}
-
 export class ListQuotaDatesUseCase {
   constructor(private quotaRepository: IQuota) {}
 

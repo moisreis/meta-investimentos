@@ -48,9 +48,6 @@ export const ENTITY_TABLE_DEFAULT_PAGE_SIZE = 20
 export const ENTITY_TABLE_SELECT_ALL_LABEL = "Selecionar todos"
 export const ENTITY_TABLE_SELECT_ROW_LABEL = "Selecionar linha"
 
-// Copy for the per-row actions menu.
-export const ENTITY_TABLE_ROW_ACTIONS_LABEL = "Ações"
-
 // Pagination copy.
 export const ENTITY_TABLE_PAGE_PREFIX_LABEL = "Página"
 export const ENTITY_TABLE_PREVIOUS_PAGE_LABEL = "Anterior"

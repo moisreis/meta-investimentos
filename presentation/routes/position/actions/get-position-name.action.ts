@@ -4,6 +4,7 @@ import { RequireSessionUser } from "@/lib/auth/require-session"
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
 import { FundContainer } from "@/presentation/composition/fund.container"
 import { PositionContainer } from "@/presentation/composition/position.container"
+import { AssertPositionAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   ActionSuccess,
@@ -56,6 +57,8 @@ export async function getPositionNameAction(
   }
 
   try {
+    await AssertPositionAccess(USER, PARSED.data)
+
     const { get: GET_POSITION } = PositionContainer()
     const POSITION = await GET_POSITION.execute({
       positionId: PARSED.data,

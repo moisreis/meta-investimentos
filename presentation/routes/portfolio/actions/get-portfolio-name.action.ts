@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
 import { PortfolioContainer } from "@/presentation/composition/portfolio.container"
+import { AssertPortfolioAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   ActionSuccess,
@@ -53,6 +54,8 @@ export async function getPortfolioNameAction(
   }
 
   try {
+    await AssertPortfolioAccess(USER, PARSED.data)
+
     const { get: GET_PORTFOLIO } = PortfolioContainer()
     const PORTFOLIO = await GET_PORTFOLIO.execute({
       portfolioId: PARSED.data,

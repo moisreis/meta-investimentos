@@ -30,7 +30,7 @@ export const EMPTY_QUOTA_FUND_LOOKUPS: QuotaFundLookups = {
  * records consumed by the quota datatable columns and
  * filters.
  *
- * @param quotas - The imported quotas.
+ * @param quotas - The stored quotas.
  * @param funds - The registered funds.
  *
  * @returns The fund lookups.

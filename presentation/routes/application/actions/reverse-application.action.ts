@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { ApplicationContainer } from "@/presentation/composition/application.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertApplicationAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -58,6 +59,11 @@ export async function reverseApplicationAction(
   }
 
   try {
+    await AssertApplicationAccess(
+      USER,
+      PARSED.data.applicationId
+    )
+
     const { reverse: REVERSE_APPLICATION } =
       ApplicationContainer()
 

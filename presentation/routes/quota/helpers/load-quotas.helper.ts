@@ -14,7 +14,7 @@ export interface LoadedQuotaList {
 /**
  * @summary
  * Resolves the session user, the registered funds and
- * the quotas imported across those funds.
+ * the quotas stored across those funds.
  *
  * @remarks
  * Derives the acting user from the session, lists all funds

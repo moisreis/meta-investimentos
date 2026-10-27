@@ -7,6 +7,7 @@ import { ListBanksUseCase } from "@/services/bank/use-cases/list-banks.use-case"
 import { BulkDeleteBankAccountsUseCase } from "@/services/bank-account/use-cases/bulk-delete-bank-accounts.use-case"
 import { CreateBankAccountUseCase } from "@/services/bank-account/use-cases/create-bank-account.use-case"
 import { DeleteBankAccountUseCase } from "@/services/bank-account/use-cases/delete-bank-account.use-case"
+import { GetBankAccountUseCase } from "@/services/bank-account/use-cases/get-bank-account.use-case"
 import { ListBankAccountsUseCase } from "@/services/bank-account/use-cases/list-bank-accounts.use-case"
 import { ListBankRowSummariesUseCase } from "@/services/bank/use-cases/list-bank-row-summaries.use-case"
 import { UpdateBankAccountUseCase } from "@/services/bank-account/use-cases/update-bank-account.use-case"
@@ -19,6 +20,7 @@ import { ListPortfoliosUseCase } from "@/services/portfolio/use-cases/list-portf
 interface BankAccountUseCases {
   bulkDelete: BulkDeleteBankAccountsUseCase
   create: CreateBankAccountUseCase
+  get: GetBankAccountUseCase
   list: ListBankAccountsUseCase
   listBanks: ListBanksUseCase
   listBankRowSummaries: ListBankRowSummariesUseCase
@@ -65,6 +67,7 @@ function BankAccountContainer(): BankAccountUseCases {
   return {
     bulkDelete: new BulkDeleteBankAccountsUseCase(REPOSITORY),
     create: new CreateBankAccountUseCase(REPOSITORY),
+    get: new GetBankAccountUseCase(REPOSITORY),
     list: new ListBankAccountsUseCase(REPOSITORY),
     listBanks: new ListBanksUseCase(BANK_REPOSITORY),
     listBankRowSummaries: new ListBankRowSummariesUseCase(

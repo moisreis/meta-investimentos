@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PortfolioPerformanceContainer } from "@/presentation/composition/portfolio-performance.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertPortfolioPerformanceAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -57,6 +58,10 @@ export async function bulkDeletePortfolioPerformancesAction(
   }
 
   try {
+    for (const ID of PARSED.data.performanceIds) {
+      await AssertPortfolioPerformanceAccess(USER, ID)
+    }
+
     const { bulkDelete: BULK_DELETE_PERFORMANCES } =
       PortfolioPerformanceContainer()
 

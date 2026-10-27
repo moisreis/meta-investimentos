@@ -45,8 +45,8 @@ export interface EntityDatatableGhostButtonProps {
  *
  * @example
  * <EntityDatatableGhostButton
- *   icon={IconDownload}
- *   label={QUOTA_DATATABLE.IMPORT_BUTTON_LABEL}
+ *   icon={IconFileText}
+ *   label={STATEMENT_DATATABLE.GENERATE_REPORT_LABEL}
  *   onClick={openDialog}
  * />
  *

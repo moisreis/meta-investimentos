@@ -92,8 +92,6 @@ const MIRRORED_ROOTS = [
 // accepts their second suite.
 const INTEGRATION_FLOWS: string[] = [
   "services/application/use-cases/add-application.use-case",
-  "services/portfolio-performance/use-cases/calculate-portfolio-performance.use-case",
-  "services/quota/use-cases/import-fund-valuations.use-case",
   "services/withdrawal/use-cases/add-withdrawal.use-case",
 ]
 
@@ -106,7 +104,6 @@ const SKIPPED_DIRECTORIES = [".git", ".next", "node_modules"]
 const NO_TEST_NEEDED = new Set([
   "lib/auth/user-role.ts",
   "lib/money/money.validation.ts",
-  "lib/quota/cvm-import-window.ts",
   "lib/utils.ts",
 ])
 

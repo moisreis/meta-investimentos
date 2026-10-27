@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { WithdrawalContainer } from "@/presentation/composition/withdrawal.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertWithdrawalAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -56,6 +57,10 @@ export async function bulkDeleteWithdrawalsAction(
   }
 
   try {
+    for (const ID of PARSED.data.withdrawalIds) {
+      await AssertWithdrawalAccess(USER, ID)
+    }
+
     const { bulkDelete: BULK_DELETE_WITHDRAWALS } =
       WithdrawalContainer()
 

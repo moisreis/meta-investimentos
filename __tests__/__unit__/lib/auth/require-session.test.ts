@@ -76,6 +76,7 @@ describe("lib/auth/require-session", () => {
 
       expect(result).toEqual({
         id: userId,
+        role: "USER",
       } satisfies SessionUser)
     })
 
@@ -91,6 +92,23 @@ describe("lib/auth/require-session", () => {
 
       expect(result).toEqual({
         id: userId,
+        role: "USER",
+      } satisfies SessionUser)
+    })
+
+    it("should carry the manager role from the session", async () => {
+      const userId = "manager-789"
+      vi.mocked(auth.api.getSession).mockResolvedValue({
+        session: MINIMAL_SESSION,
+        user: { id: userId, role: "MANAGER" },
+      } as unknown as SessionResponse)
+      vi.mocked(headers).mockResolvedValue(new Headers())
+
+      const result = await RequireSessionUser()
+
+      expect(result).toEqual({
+        id: userId,
+        role: "MANAGER",
       } satisfies SessionUser)
     })
   })

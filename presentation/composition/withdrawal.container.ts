@@ -11,6 +11,7 @@ import { AddWithdrawalUseCase } from "@/services/withdrawal/use-cases/add-withdr
 import { BulkDeleteWithdrawalsUseCase } from "@/services/withdrawal/use-cases/bulk-delete-withdrawals.use-case"
 import { CreateWithdrawalUseCase } from "@/services/withdrawal/use-cases/create-withdrawal.use-case"
 import { DeleteWithdrawalUseCase } from "@/services/withdrawal/use-cases/delete-withdrawal.use-case"
+import { GetWithdrawalUseCase } from "@/services/withdrawal/use-cases/get-withdrawal.use-case"
 import { ListAllWithdrawalsUseCase } from "@/services/withdrawal/use-cases/list-all-withdrawals.use-case"
 import { ReverseWithdrawalUseCase } from "@/services/withdrawal/use-cases/reverse-withdrawal.use-case"
 
@@ -20,6 +21,7 @@ interface WithdrawalUseCases {
   add: AddWithdrawalUseCase
   bulkDelete: BulkDeleteWithdrawalsUseCase
   delete: DeleteWithdrawalUseCase
+  get: GetWithdrawalUseCase
   reverse: ReverseWithdrawalUseCase
   listAllPositions: ListAllPositionsUseCase
   listAllWithdrawals: ListAllWithdrawalsUseCase
@@ -76,6 +78,7 @@ function WithdrawalContainer(): WithdrawalUseCases {
       WITHDRAWAL_REPOSITORY
     ),
     delete: new DeleteWithdrawalUseCase(WITHDRAWAL_REPOSITORY),
+    get: new GetWithdrawalUseCase(WITHDRAWAL_REPOSITORY),
     reverse: new ReverseWithdrawalUseCase(WITHDRAWAL_REPOSITORY),
     listAllPositions: new ListAllPositionsUseCase(
       POSITION_REPOSITORY

@@ -20,7 +20,7 @@ const UNAUTHORIZED_MESSAGE = "Não autorizado."
  * opened inline.
  *
  * @explanation
- * Use this endpoint as the demo entry of the statement
+ * Use this endpoint as the entry point of the statement
  * PDF pipeline: it renders the report on demand from
  * the persisted data. The `fileUrl` stored by the
  * generate flow points at this endpoint, so opening a

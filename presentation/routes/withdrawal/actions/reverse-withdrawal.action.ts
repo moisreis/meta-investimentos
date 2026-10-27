@@ -9,6 +9,7 @@ import {
 } from "@/presentation/presenters/action-result.presenter"
 import { WithdrawalContainer } from "@/presentation/composition/withdrawal.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertWithdrawalAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 
 import { REVERSE_WITHDRAWAL_SCHEMA } from "../validations/withdrawal-actions.validation"
 
@@ -58,6 +59,8 @@ export async function reverseWithdrawalAction(
   }
 
   try {
+    await AssertWithdrawalAccess(USER, PARSED.data.withdrawalId)
+
     const { reverse: REVERSE_WITHDRAWAL } = WithdrawalContainer()
 
     await REVERSE_WITHDRAWAL.execute({

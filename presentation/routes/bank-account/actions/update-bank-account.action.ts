@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { BankAccountContainer } from "@/presentation/composition/bank-account.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertBankAccountAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -60,6 +61,11 @@ export async function updateBankAccountAction(
   }
 
   try {
+    await AssertBankAccountAccess(
+      USER,
+      PARSED.data.bankAccountId
+    )
+
     const { update: UPDATE_BANK_ACCOUNT } =
       BankAccountContainer()
     const BANK_ACCOUNT = await UPDATE_BANK_ACCOUNT.execute(

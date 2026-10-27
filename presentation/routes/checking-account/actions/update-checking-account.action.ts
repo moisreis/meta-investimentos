@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { CheckingAccountContainer } from "@/presentation/composition/checking-account.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertCheckingAccountAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -58,6 +59,11 @@ export async function updateCheckingAccountAction(
   }
 
   try {
+    await AssertCheckingAccountAccess(
+      USER,
+      PARSED.data.checkingAccountId
+    )
+
     const { update: UPDATE_CHECKING_ACCOUNT } =
       CheckingAccountContainer()
     const ENTRY = await UPDATE_CHECKING_ACCOUNT.execute(

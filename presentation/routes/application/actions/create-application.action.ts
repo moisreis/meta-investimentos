@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { ApplicationContainer } from "@/presentation/composition/application.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertPortfolioAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -65,6 +66,8 @@ export async function createApplicationAction(
   }
 
   try {
+    await AssertPortfolioAccess(USER, PARSED.data.portfolioId)
+
     const { add: ADD_APPLICATION } = ApplicationContainer()
     const APPLICATION = await ADD_APPLICATION.execute(
       PARSED.data

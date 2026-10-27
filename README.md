@@ -38,8 +38,8 @@ the code comments and this document are written in English.
 
 An asset manager holds several portfolios. Each portfolio owns one
 position per fund, and every position moves through applications
-(subscriptions) and withdrawals (redemptions). Fund quotas arrive
-from the CVM open data portal. The app computes the value of each
+(subscriptions) and withdrawals (redemptions). Fund quotas are
+stored per day. The app computes the value of each
 position day by day, compares the result against a benchmark
 (including an inflation-adjusted benchmark), and produces a
 monthly statement PDF for the client.
@@ -60,7 +60,7 @@ of its daily factors.
 | Benchmarks   | Benchmark registry and a dated rate history used to compare a period against its reference.           |
 | Norms        | Regulatory norms that constrain allocation, attached to a portfolio and to a fund category.           |
 | Funds        | Credenced funds with their category, linked to the regulatory norm that governs them.                 |
-| Quotas       | Daily fund quota prices, imported in bulk from the CVM `INF_DIARIO` monthly files.                    |
+| Quotas       | Daily fund quota prices used to value positions.                                                      |
 | Banks        | Banks, bank accounts and checking accounts that back a portfolio.                                     |
 | Statements   | Monthly PDF report per portfolio, rendered on demand from the persisted data.                         |
 | Audit log    | Every mutation is recorded with the entity, the action, the changes and the acting user.              |
@@ -77,8 +77,7 @@ of its daily factors.
 - **decimal.js** for every monetary and ratio value
 - **@react-pdf/renderer** for the statement report
 - **Recharts** and **TanStack Table** for charts and datatables
-- **Vitest 2** for the unit and integration suites
-- **Inngest** for background work (installed, wiring pending)
+- **Vitest 5** for the unit and integration suites
 
 ## Architecture
 
@@ -114,7 +113,7 @@ so a screen stays testable without a database.
 | Infrastructure | `infrastructure/` | Drizzle repository implementations and row-to-entity mappers. The only layer that knows SQL exists.                           |
 | Presentation   | `presentation/`   | Route modules, shared parts, presenters, masks, settings and the composition root.                                            |
 | Delivery       | `app/`            | App Router routes. A route file decides the title and loads props; it never renders markup itself.                            |
-| Jobs           | `jobs/`           | Long-running tasks: quota import, portfolio and position performance, statement generation.                                   |
+| Jobs           | `jobs/`           | Long-running tasks: statement generation.                                                                                     |
 
 ### Directory map
 
@@ -123,7 +122,7 @@ so a screen stays testable without a database.
 │   ├── (auth)/             Sign in and sign up
 │   ├── (main)/             The authenticated shell
 │   └── api/                Auth handler and the statement PDF endpoint
-├── clients/                External clients: database, auth, CVM, Inngest
+├── clients/                External clients: database, auth
 ├── constants/              Shared constants: rounding and benchmark inflation
 ├── database/               Drizzle schemas and relations
 ├── domain/                 Entities, events, calculators, interfaces
@@ -201,8 +200,10 @@ NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
 # Server-side origin, used by Better Auth for callbacks.
 BETTER_AUTH_URL=http://localhost:3000
 
-# Event key for Inngest. Optional until the functions are served.
-INNGEST_EVENT_KEY=
+# Signing secret for Better Auth. Generate once with
+# `openssl rand -hex 32` and keep it stable across deploys;
+# changing it signs every user out.
+BETTER_AUTH_SECRET=
 ```
 
 For the integration suite, create a `.env.test` file with a
@@ -248,12 +249,6 @@ The application opens on `http://localhost:3000`. The root path
 redirects to `/portfolio`. A signed-out visitor is redirected to
 `/sign-in` by the middleware in `proxy.ts`.
 
-To run the Inngest development server:
-
-```bash
-npm run inngest:dev
-```
-
 ## Commands
 
 | Command                    | What it does                                              |
@@ -271,7 +266,6 @@ npm run inngest:dev
 | `npm run test:unit`        | Runs the unit suite only.                                 |
 | `npm run test:integration` | Runs the integration suite only.                          |
 | `npm run test:coverage`    | Runs both suites with coverage.                           |
-| `npm run inngest:dev`      | Starts the Inngest development server.                    |
 
 `npm run verify` is what CI runs. Run it before opening a pull
 request.
@@ -337,30 +331,19 @@ It installs the dependencies, runs `npm run verify`, and then runs
 never connects to the database, so the placeholders are enough to
 compile the bundle in a clean runner.
 
-The test job is present but commented out. The repository has no
-test runner yet, and wiring one would report a false green.
+The test job is present but commented out. The unit suite runs
+without a database, but the integration suite needs a provisioned
+`TEST_DATABASE_URL`, so the job stays off until CI has one.
 
 ## Known gaps
 
 These are the limitations of the current state of the repository,
 listed so nobody has to rediscover them:
 
-- **Inngest is not served.** The client and the job functions exist,
-  but there is no `app/api/inngest/route.ts` and no `serve()` call,
-  so `npm run inngest:dev` currently exposes no functions.
 - **The test job is not in CI.** See the section above.
-- **`npm run structure` does not pass on `master` today.** It
-  reports three `composition` violations in the portfolio add and
-  edit dialogs, and one `no-inner-layer-import` in the shared
-  annual-chart helper. The gate has to be green before the next
-  push.
-- **`/checking-account` is not in the protected route list.** The
-  page still requires a session, so an anonymous visitor sees an
-  empty screen instead of a redirect.
-- **Three integration flows are unwritten.** The performance
-  calculation, the quota import and the withdrawal flows have unit
-  suites with faked repositories; their database-backed behaviour is
-  not proven yet.
+- **One integration flow is unwritten.** The withdrawal flow has a
+  unit suite with faked repositories; its database-backed behaviour
+  is not proven yet.
 
 ## License
 

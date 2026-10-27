@@ -34,12 +34,13 @@ jobs:
           DATABASE_URL: postgres://user:pass@localhost:5432/build
           BETTER_AUTH_URL: http://localhost:3000
           NEXT_PUBLIC_BETTER_AUTH_URL: http://localhost:3000
-          INNGEST_EVENT_KEY: build-placeholder
+          BETTER_AUTH_SECRET: build-placeholder
 
-  # Reserved for the test suite. The repository has no runner
-  # yet, so wiring a job here would only report a false green.
-  # Add the job the moment a runner lands, and keep it in this
-  # same workflow so the gate and the tests never diverge.
+  # Reserved for the test suite. The integration suite needs a
+  # provisioned database through TEST_DATABASE_URL, so the job
+  # stays off until CI has one. Add it here once it does, and
+  # keep it in this workflow so the gate and the tests never
+  # diverge.
   # tests:
   #   name: Tests
   #   runs-on: ubuntu-latest

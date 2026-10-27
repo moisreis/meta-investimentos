@@ -1,10 +1,12 @@
 import { headers } from "next/headers"
 
 import { auth } from "@/clients/better-auth.client"
+import type { UserRole } from "@/lib/auth/user-role"
 
 // The authenticated principal of the current request.
 interface SessionUser {
   id: string
+  role: UserRole
 }
 
 /**
@@ -39,7 +41,15 @@ async function RequireSessionUser(): Promise<SessionUser | null> {
 
   if (!SESSION?.user) return null
 
-  return { id: SESSION.user.id }
+  // A session that predates the role field, or a role the
+  // platform does not know, is treated as the least
+  // privileged role. Ownership checks fail closed.
+  const ROLE = SESSION.user.role
+
+  return {
+    id: SESSION.user.id,
+    role: ROLE === "MANAGER" ? "MANAGER" : "USER",
+  }
 }
 
 export { RequireSessionUser, type SessionUser }

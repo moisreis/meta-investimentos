@@ -6,6 +6,7 @@ import { ListBanksUseCase } from "@/services/bank/use-cases/list-banks.use-case"
 import { ListBankAccountsUseCase } from "@/services/bank-account/use-cases/list-bank-accounts.use-case"
 import { BulkDeleteCheckingAccountsUseCase } from "@/services/checking-account/use-cases/bulk-delete-checking-accounts.use-case"
 import { DeleteCheckingAccountUseCase } from "@/services/checking-account/use-cases/delete-checking-account.use-case"
+import { GetCheckingAccountUseCase } from "@/services/checking-account/use-cases/get-checking-account.use-case"
 import { ListCheckingAccountsUseCase } from "@/services/checking-account/use-cases/list-checking-accounts.use-case"
 import { ListCheckingAccountsByBankAccountsUseCase } from "@/services/checking-account/use-cases/list-checking-accounts-by-bank-accounts.use-case"
 import { RecordCheckingAccountUseCase } from "@/services/checking-account/use-cases/record-checking-account.use-case"
@@ -15,6 +16,7 @@ import { UpdateCheckingAccountUseCase } from "@/services/checking-account/use-ca
 // repository.
 interface CheckingAccountUseCases {
   bulkDelete: BulkDeleteCheckingAccountsUseCase
+  get: GetCheckingAccountUseCase
   list: ListCheckingAccountsUseCase
   listBankAccounts: ListBankAccountsUseCase
   listBanks: ListBanksUseCase
@@ -69,6 +71,7 @@ function CheckingAccountContainer(): CheckingAccountUseCases {
     bulkDelete: new BulkDeleteCheckingAccountsUseCase(
       REPOSITORY
     ),
+    get: new GetCheckingAccountUseCase(REPOSITORY),
     list: new ListCheckingAccountsUseCase(REPOSITORY),
     listBankAccounts: new ListBankAccountsUseCase(
       BANK_ACCOUNT_REPOSITORY

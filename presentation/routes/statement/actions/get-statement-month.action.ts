@@ -1,11 +1,8 @@
 "use server"
 
-import { NormalizeAcronym } from "@/lib/benchmark/normalize-acronym"
 import { RequireSessionUser } from "@/lib/auth/require-session"
-import { BenchmarkContainer } from "@/presentation/composition/benchmark.container"
-import { BenchmarkHistoryContainer } from "@/presentation/composition/benchmark-history.container"
-import { PortfolioContainer } from "@/presentation/composition/portfolio.container"
 import { StatementContainer } from "@/presentation/composition/statement.container"
+import { AssertPortfolioAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   ActionSuccess,
@@ -77,18 +74,7 @@ export async function getStatementMonthAction(
     const { portfolioId: PORTFOLIO_ID, month: MONTH } =
       PARSED.data
 
-    const { list: LIST_PORTFOLIOS } = PortfolioContainer()
-    const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
-      userId: USER.id,
-    })
-
-    const OWNS_PORTFOLIO = PORTFOLIOS.some(
-      (portfolio) => portfolio.id === PORTFOLIO_ID
-    )
-
-    if (!OWNS_PORTFOLIO) {
-      return ActionFailure("Selecione uma carteira válida.")
-    }
+    await AssertPortfolioAccess(USER, PORTFOLIO_ID)
 
     const AVAILABLE = await ResolveIpcaAvailability(MONTH)
 
@@ -111,41 +97,5 @@ async function ResolveIpcaAvailability(
 ): Promise<boolean> {
   const { resolveIpcaAvailability } = StatementContainer()
 
-  if (resolveIpcaAvailability) {
-    return resolveIpcaAvailability(month)
-  }
-
-  const { STATEMENT_REPORT_INDEX_ACRONYMS } =
-    await import("@/services/statement/report/statement-report.constants")
-
-  const { calculateBenchmarkMonthlyRates } =
-    await import("@/domain/benchmark/calculators/benchmark-monthly-series.calculator")
-  const TARGET = NormalizeAcronym(
-    STATEMENT_REPORT_INDEX_ACRONYMS.ipca
-  )
-
-  const { list: LIST_BENCHMARKS } = BenchmarkContainer()
-  const BENCHMARKS = await LIST_BENCHMARKS.execute({})
-
-  const IPCA = BENCHMARKS.find(
-    (benchmark) => NormalizeAcronym(benchmark.acronym) === TARGET
-  )
-
-  if (IPCA === undefined) return false
-
-  const { list: LIST_BENCHMARK_HISTORY } =
-    BenchmarkHistoryContainer()
-  const HISTORY = await LIST_BENCHMARK_HISTORY.execute({
-    benchmarkId: IPCA.id,
-  })
-
-  const [READING] = calculateBenchmarkMonthlyRates({
-    entries: HISTORY.map((entry) => ({
-      date: entry.date,
-      rate: entry.rate,
-    })),
-    months: [month],
-  })
-
-  return READING?.rate !== null && READING?.rate !== undefined
+  return resolveIpcaAvailability(month)
 }

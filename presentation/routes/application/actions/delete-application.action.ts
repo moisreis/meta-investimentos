@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { ApplicationContainer } from "@/presentation/composition/application.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertApplicationAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -56,6 +57,11 @@ export async function deleteApplicationAction(
   }
 
   try {
+    await AssertApplicationAccess(
+      USER,
+      PARSED.data.applicationId
+    )
+
     const { delete: DELETE_APPLICATION } = ApplicationContainer()
 
     await DELETE_APPLICATION.execute(PARSED.data)

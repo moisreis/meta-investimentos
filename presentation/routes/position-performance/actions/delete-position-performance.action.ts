@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PositionPerformanceContainer } from "@/presentation/composition/position-performance.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertPositionPerformanceAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -57,6 +58,11 @@ export async function deletePositionPerformanceAction(
   }
 
   try {
+    await AssertPositionPerformanceAccess(
+      USER,
+      PARSED.data.performanceId
+    )
+
     const { delete: DELETE_POSITION_PERFORMANCE } =
       PositionPerformanceContainer()
 

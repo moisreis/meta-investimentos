@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { WithdrawalContainer } from "@/presentation/composition/withdrawal.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertWithdrawalAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -56,6 +57,8 @@ export async function deleteWithdrawalAction(
   }
 
   try {
+    await AssertWithdrawalAccess(USER, PARSED.data.withdrawalId)
+
     const { delete: DELETE_WITHDRAWAL } = WithdrawalContainer()
 
     await DELETE_WITHDRAWAL.execute(PARSED.data)

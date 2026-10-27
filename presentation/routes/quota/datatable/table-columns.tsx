@@ -28,8 +28,7 @@ export interface QuotaTableColumnOptions {
  * name, the date column uses the date presenter and the
  * price column renders the decimal string through the
  * currency presenter aligned to the end. No selection or
- * actions columns, since quotas come from the CVM import
- * only.
+ * actions columns, since the quota list is read-only.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The fund lookup resolver.

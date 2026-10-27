@@ -1,5 +1,3 @@
-import type { DateRange } from "react-day-picker"
-
 import type { EntitySelectFilterOption } from "@/presentation/parts/filters/entity-select-filter"
 
 /**
@@ -32,11 +30,4 @@ export interface WithdrawalLookups {
   rows: Record<string, WithdrawalRowLookup>
   portfolioOptions: EntitySelectFilterOption[]
   fundOptions: EntitySelectFilterOption[]
-}
-
-// Filters owned by the withdrawal list.
-export interface WithdrawalFilters {
-  portfolioId: string | undefined
-  fundId: string | undefined
-  dateRange: DateRange | undefined
 }

@@ -1,6 +1,6 @@
 # Overview
 
-This skill defines the rules for naming files, naming code elements, and organizing source code. Follow all rules to keep the codebase consistent, modular, and easy to maintain. Consistent names make the purpose of every file visible at a glance. A stable structure lets developers find code quickly and change it without surprises. For terms, see the glossary in `INDEX.md`.
+This skill defines the rules for naming files, naming code elements, and organizing source code. Follow all rules to keep the codebase consistent, modular, and easy to maintain. Consistent names make the purpose of every file visible at a glance. A stable structure lets developers find code quickly and change it without surprises.
 
 # Instructions
 

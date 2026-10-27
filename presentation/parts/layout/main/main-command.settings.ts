@@ -26,11 +26,7 @@ export const MAIN_COMMAND_PARAM = "command"
  * @date 2026-10-06
  */
 export type MainCommandId =
-  | "add-application"
-  | "add-withdrawal"
-  | "generate-statement"
-  | "calculate-performance"
-  | "import-quotas"
+  "add-application" | "add-withdrawal" | "generate-statement"
 
 /**
  * @summary
@@ -82,19 +78,5 @@ export const MAIN_COMMANDS: readonly MainCommandSetting[] = [
     shortcutKey: "s",
     shortcutLabel: "Ctrl + S",
     path: "/statement",
-  },
-  {
-    id: "calculate-performance",
-    label: "Recalcular performance",
-    shortcutKey: "p",
-    shortcutLabel: "Ctrl + P",
-    path: "/portfolio-performance",
-  },
-  {
-    id: "import-quotas",
-    label: "Importar cotas",
-    shortcutKey: "q",
-    shortcutLabel: "Ctrl + Q",
-    path: "/quota",
   },
 ]

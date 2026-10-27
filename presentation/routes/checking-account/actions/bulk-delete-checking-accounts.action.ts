@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { CheckingAccountContainer } from "@/presentation/composition/checking-account.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertCheckingAccountAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -57,6 +58,10 @@ export async function bulkDeleteCheckingAccountsAction(
   }
 
   try {
+    for (const ID of PARSED.data.checkingAccountIds) {
+      await AssertCheckingAccountAccess(USER, ID)
+    }
+
     const { bulkDelete: BULK_DELETE_CHECKING_ACCOUNTS } =
       CheckingAccountContainer()
 

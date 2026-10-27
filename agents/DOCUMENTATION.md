@@ -1,6 +1,6 @@
 # Overview
 
-This skill defines the rules for writing **TSDoc** documentation comments for code blocks and variables. Follow all Simplified Technical English (**ASD-STE100**) rules: use short sentences, direct verbs, active voice, and approved words only. For terms, see the glossary in `INDEX.md`.
+This skill defines the rules for writing **TSDoc** documentation comments for code blocks and variables. Follow all Simplified Technical English (**ASD-STE100**) rules: use short sentences, direct verbs, active voice, and approved words only.
 
 # Instructions
 

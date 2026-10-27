@@ -69,11 +69,10 @@ interface PortfolioDetailProps {
  *
  * The toolbar actions host the entry points of the flows that
  * act on this portfolio: the add application and add
- * withdrawal dialogs, the performance calculation and the
- * report generation. The last two default to the portfolio on
- * screen instead of asking for it, so the two dialogs the
- * page borrows only need to know the portfolios of the user
- * to keep their pickers complete.
+ * withdrawal dialogs and the report generation. The report
+ * defaults to the portfolio on screen instead of asking for
+ * it, so the dialog the page borrows only needs to know the
+ * portfolios of the user to keep its picker complete.
  *
  * @param props - Props of the portfolio detail screen.
  * @param props.data - The overview data, or `null` when the

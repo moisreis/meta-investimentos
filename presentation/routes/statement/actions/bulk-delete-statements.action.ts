@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { StatementContainer } from "@/presentation/composition/statement.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertStatementAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -56,6 +57,10 @@ export async function bulkDeleteStatementsAction(
   }
 
   try {
+    for (const ID of PARSED.data.statementIds) {
+      await AssertStatementAccess(USER, ID)
+    }
+
     const { bulkDelete: BULK_DELETE_STATEMENTS } =
       StatementContainer()
 

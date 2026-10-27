@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { BankAccountContainer } from "@/presentation/composition/bank-account.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertPortfolioAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -61,6 +62,8 @@ export async function createBankAccountAction(
   }
 
   try {
+    await AssertPortfolioAccess(USER, PARSED.data.portfolioId)
+
     const { create: CREATE_BANK_ACCOUNT } =
       BankAccountContainer()
     const BANK_ACCOUNT = await CREATE_BANK_ACCOUNT.execute(

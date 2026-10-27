@@ -51,9 +51,9 @@ export interface StatementPdfGenerateInput {
  * not owned by the acting user.
  *
  * @explanation
- * Use this composition root as the **Inngest** worker entry
- * for statement generation, or call it directly from a route
- * handler when the file is produced on demand.
+ * Use this composition root as the statement generation
+ * worker entry, or call it directly from a route handler
+ * when the file is produced on demand.
  *
  * @param input - The target portfolio and month.
  *

@@ -16,8 +16,7 @@ interface QuotaDatatableTableProps {
  *
  * @remarks
  * Composes the shared entity datatable without a bulk
- * delete flow, since quotas are managed through the CVM
- * import only.
+ * delete flow, since the quota list is read-only.
  *
  * @param props - The shared table instance.
  * @param props.table - The shared table instance.

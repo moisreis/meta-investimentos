@@ -17,7 +17,6 @@ import { EMPTY_PORTFOLIO_PERFORMANCE_LOOKUPS } from "../helpers/build-portfolio-
 import { usePortfolioPerformanceDatatable } from "../hooks/use-portfolio-performance-datatable.hook"
 import { usePortfolioPerformanceDatatableFilters } from "../hooks/use-portfolio-performance-datatable-filters.hook"
 import { usePortfolioPerformanceKpis } from "../hooks/use-portfolio-performance-kpis.hook"
-import { useSharedCommandOpen } from "@/presentation/parts/hooks/use-shared-command-open.hook"
 import { PORTFOLIO_PERFORMANCE_EMPTY } from "../settings/labels.settings"
 export interface PortfolioPerformanceListProps {
   data: PortfolioPerformanceRow[] | null
@@ -30,7 +29,8 @@ export interface PortfolioPerformanceListProps {
  * Renders the portfolio performance list page.
  *
  * @remarks
- * Composes KPI group, toolbar, portfolio/period filters, empty and datatable.
+ * Composes the KPI group, the toolbar, the portfolio and
+ * period filters, the empty state and the datatable.
  *
  * @param props - Props of the performance list page.
  * @param props.data - The performance rows, or `null`
@@ -65,8 +65,6 @@ function PortfolioPerformanceList({
   const KPIS = usePortfolioPerformanceKpis({
     performances: PERFORMANCES,
   })
-
-  useSharedCommandOpen("calculate-performance", () => {})
 
   return (
     <>

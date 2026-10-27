@@ -22,7 +22,3 @@ export const CHECKING_ACCOUNT_FORM_SCHEMA = z.object({
 export const CHECKING_ACCOUNT_EDIT_FORM_SCHEMA = z.object({
   value: MONEY_SCHEMA,
 })
-
-export type CheckingAccountFormValues = z.infer<
-  typeof CHECKING_ACCOUNT_FORM_SCHEMA
->

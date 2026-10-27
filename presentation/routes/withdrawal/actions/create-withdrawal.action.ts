@@ -3,6 +3,7 @@
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { WithdrawalContainer } from "@/presentation/composition/withdrawal.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
+import { AssertPositionAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
 import {
   ActionFailure,
   RejectInput,
@@ -61,6 +62,8 @@ export async function createWithdrawalAction(
   }
 
   try {
+    await AssertPositionAccess(USER, PARSED.data.positionId)
+
     const { add: ADD_WITHDRAWAL } = WithdrawalContainer()
     const WITHDRAWAL = await ADD_WITHDRAWAL.execute(PARSED.data)
 

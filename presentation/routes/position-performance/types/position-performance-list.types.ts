@@ -1,5 +1,3 @@
-import type { DateRange } from "react-day-picker"
-
 import type { EntitySelectFilterOption } from "@/presentation/parts/filters/entity-select-filter"
 
 /**
@@ -50,26 +48,4 @@ export interface PositionPerformanceLookups {
   // Options offered by the confirm dialog, covering
   // every position of the user.
   calculationOptions: PositionPerformanceCalculationOption[]
-}
-
-// Filters owned by the position performance list.
-export interface PositionPerformanceFilters {
-  positionId: string | undefined
-  dateRange: DateRange | undefined
-}
-
-// Snapshot of an ongoing position performance
-// calculation job.
-export interface PositionPerformanceCalculationProgress {
-  id: string
-  status: "running" | "success" | "error"
-  positionCount: number
-  daysTotal: number
-  calculated: number
-  // Units dropped because the fund published no quote that
-  // day, such as a weekend or a holiday.
-  skipped: number
-  error: string | null
-  // Set when the job reaches a terminal status.
-  completedAt: number | null
 }
