@@ -69,8 +69,19 @@ function ResolveAuthSecret(): string {
  * @date 2026-09-23
  */
 function createAuth() {
+  const baseURL =
+    process.env.BETTER_AUTH_URL ||
+    process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
+    "http://localhost:3000"
+
   return betterAuth({
     secret: ResolveAuthSecret(),
+    baseURL,
+    trustedOrigins: [
+      baseURL,
+      "http://localhost:3000",
+      "https://localhost:3000",
+    ],
     database: drizzleAdapter(db, {
       provider: "pg",
       schema: { user, session, account, verification },
