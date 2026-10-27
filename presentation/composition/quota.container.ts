@@ -23,6 +23,11 @@ interface QuotaUseCases {
  * layer never reaches into the infrastructure layer and the
  * wiring lives in a single spot.
  *
+ * The CVM import is not wired here on purpose: it is owned
+ * by the fund valuation job, which is its own composition
+ * root and builds the import use case per slice, away from
+ * the request lifecycle.
+ *
  * @explanation
  * Use this container from any server module that needs a
  * quota use case.

@@ -1,3 +1,4 @@
+import type { CvmImportWindow } from "@/lib/quota/cvm-import-window"
 import type { EntitySelectFilterOption } from "@/presentation/parts/filters/entity-select-filter"
 
 /**
@@ -22,4 +23,18 @@ export interface QuotaFundLookups {
   quotas: Record<string, QuotaFundLookup>
   // Distinct funds offered by the toolbar fund filter.
   fundOptions: EntitySelectFilterOption[]
+}
+
+// Snapshot of an ongoing quota import job.
+export interface QuotaImportProgress {
+  id: string
+  window: CvmImportWindow
+  status: "running" | "success" | "error"
+  monthsTotal: number
+  monthsDone: number
+  rowsImported: number
+  skipped: number
+  error: string | null
+  // Set when the job reaches a terminal status.
+  completedAt: number | null
 }
