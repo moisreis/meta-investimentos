@@ -1,6 +1,7 @@
 import { View, Image } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 import { readFileSync } from "node:fs"
+import { join } from "node:path"
 
 import { tw } from "./shared-statement-report-styles.constants"
 
@@ -25,7 +26,10 @@ const WATERMARK_OPACITY = 0.03
  * @returns The faded SVG source as a buffer.
  */
 function LoadWatermarkSource(): Buffer {
-  const SVG = readFileSync("public/logo.svg", "utf8")
+  const SVG = readFileSync(
+    join(process.cwd(), "public/logo.svg"),
+    "utf8"
+  )
   const FADED = SVG.replace(
     /fill="([^"]*)"/g,
     `fill="$1" fill-opacity="${WATERMARK_OPACITY}"`

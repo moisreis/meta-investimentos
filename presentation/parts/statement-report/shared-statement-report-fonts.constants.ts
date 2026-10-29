@@ -1,3 +1,5 @@
+import { join } from "node:path"
+
 import { Font } from "@react-pdf/renderer"
 
 /**
@@ -31,19 +33,31 @@ Font.register({
   family: "Schibsted Grotesk",
   fonts: [
     {
-      src: "public/fonts/SchibstedGrotesk-Regular.ttf",
+      src: join(
+        process.cwd(),
+        "public/fonts/SchibstedGrotesk-Regular.ttf"
+      ),
       fontWeight: 400,
     },
     {
-      src: "public/fonts/SchibstedGrotesk-Medium.ttf",
+      src: join(
+        process.cwd(),
+        "public/fonts/SchibstedGrotesk-Medium.ttf"
+      ),
       fontWeight: 500,
     },
     {
-      src: "public/fonts/SchibstedGrotesk-Bold.ttf",
+      src: join(
+        process.cwd(),
+        "public/fonts/SchibstedGrotesk-Bold.ttf"
+      ),
       fontWeight: 700,
     },
     {
-      src: "public/fonts/SchibstedGrotesk-BoldItalic.ttf",
+      src: join(
+        process.cwd(),
+        "public/fonts/SchibstedGrotesk-BoldItalic.ttf"
+      ),
       fontWeight: 700,
       fontStyle: "italic",
     },

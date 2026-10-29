@@ -80,7 +80,8 @@ export async function GET(
         "Content-Disposition": `inline; filename="${FILE_NAME}"`,
       },
     })
-  } catch {
+  } catch (cause) {
+    console.error("[statement-pdf] failed to render PDF", cause)
     return new Response("Erro ao gerar o PDF.", {
       status: 500,
     })

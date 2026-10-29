@@ -1,6 +1,7 @@
 import { Text, View, Image } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 import { readFileSync } from "node:fs"
+import { join } from "node:path"
 
 import type { StatementReportData } from "@/services/statement/report/statement-report.types"
 
@@ -49,7 +50,9 @@ export function StatementReportCoverSection(props: {
         {/* The logo is a decorative brand mark with no readable text. */}
         {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt prop. */}
         <Image
-          src={readFileSync("public/logo.svg")}
+          src={readFileSync(
+            join(process.cwd(), "public/logo.svg")
+          )}
           style={{ width: 16, height: 16 }}
         />
       </View>
@@ -209,7 +212,9 @@ export function StatementReportCoverSection(props: {
           {/* The illustration is decorative and carries no readable text. */}
           {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt prop. */}
           <Image
-            src={readFileSync("public/flat-8.png")}
+            src={readFileSync(
+              join(process.cwd(), "public/flat-8.png")
+            )}
             style={{
               width: "100%",
               height: "100%",
