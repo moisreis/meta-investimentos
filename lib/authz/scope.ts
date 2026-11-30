@@ -13,6 +13,25 @@ import type { UserRole } from "@/lib/auth/user-role"
 
 /**
  * @summary
+ * Reports whether a role sees every user's data.
+ *
+ * @remarks
+ * This is the single decision behind owner-scoped reads and
+ * writes. A MANAGER sees the whole platform; every other role
+ * stays confined to the resources it owns.
+ *
+ * @param role - The role of the acting user.
+ *
+ * @returns Whether ownership checks are bypassed.
+ */
+export function HasManagerScope(
+  role: UserRole | undefined
+): boolean {
+  return role === "MANAGER"
+}
+
+/**
+ * @summary
  * Asserts the acting user owns the resource or is a manager.
  *
  * @remarks
@@ -35,7 +54,7 @@ export function AssertOwnerOrManager(params: {
   const OWNER = ownerId.toString()
   const USER = userId.toString()
 
-  if (role === "MANAGER") return true
+  if (HasManagerScope(role)) return true
   if (OWNER === USER) return true
 
   throw new NotFoundError("`Resource` not found.")

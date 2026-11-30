@@ -94,6 +94,40 @@ describe("services/portfolio/use-cases/bulk-delete-portfolios.use-case", () => {
       ).not.toBeNull()
     })
 
+    it("should delete another user's portfolio when the actor is a manager", async () => {
+      await portfolioRepository.save(
+        buildPortfolio({
+          id: buildEntityId(FIRST),
+          userId: buildEntityId("user-1"),
+        })
+      )
+      await portfolioRepository.save(
+        buildPortfolio({
+          id: buildEntityId(FOREIGN),
+          acronym: "FII",
+          userId: buildEntityId("user-2"),
+        })
+      )
+      const useCase = new BulkDeletePortfoliosUseCase(
+        portfolioRepository
+      )
+
+      await useCase.execute({
+        portfolioIds: [FIRST, FOREIGN],
+        userId: "user-1",
+        role: "MANAGER",
+      })
+
+      expect(
+        await portfolioRepository.findById(buildEntityId(FIRST))
+      ).toBeNull()
+      expect(
+        await portfolioRepository.findById(
+          buildEntityId(FOREIGN)
+        )
+      ).toBeNull()
+    })
+
     it("should remove portfolios of any owner when no user id is provided", async () => {
       await portfolioRepository.save(
         buildPortfolio({

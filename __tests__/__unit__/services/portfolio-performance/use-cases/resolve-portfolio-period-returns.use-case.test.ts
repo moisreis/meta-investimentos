@@ -291,6 +291,38 @@ describe("services/portfolio-performance/use-cases/resolve-portfolio-period-retu
       ).rejects.toThrow(NotFoundError)
     })
 
+    it("should resolve another user's portfolio when the actor is a manager", async () => {
+      await portfolioRepository.save(
+        buildPortfolio({
+          id: buildEntityId("portfolio-1"),
+          userId: buildEntityId("user-1"),
+        })
+      )
+      await portfolioPerformanceRepository.save(
+        buildPortfolioPerformance({
+          date: new Date("2026-01-20T00:00:00.000Z"),
+          returnDaily: buildSignedPercentage("1"),
+          returnMonthly: buildSignedPercentage("5.5"),
+          returnYearly: buildSignedPercentage("9"),
+        })
+      )
+      const useCase = new ResolvePortfolioPeriodReturnsUseCase(
+        portfolioRepository,
+        portfolioPerformanceRepository
+      )
+
+      const response = await useCase.execute({
+        portfolioId: "portfolio-1",
+        userId: "user-2",
+        role: "MANAGER",
+        from: FROM,
+        to: TO,
+      })
+
+      expect(response.yearReturn).toBe("9")
+      expect(response.monthReturn).toBe("5.5")
+    })
+
     it("should not read any snapshot when the portfolio belongs to another user", async () => {
       await portfolioRepository.save(
         buildPortfolio({

@@ -8,7 +8,10 @@
  */
 
 import type { SessionUser } from "@/lib/auth/require-session"
-import { AssertOwnerOrManager } from "@/lib/authz/scope"
+import {
+  AssertOwnerOrManager,
+  HasManagerScope,
+} from "@/lib/authz/scope"
 import { ApplicationContainer } from "@/presentation/composition/application.container"
 import { BankAccountContainer } from "@/presentation/composition/bank-account.container"
 import { CheckingAccountContainer } from "@/presentation/composition/checking-account.container"
@@ -21,23 +24,23 @@ import { WithdrawalContainer } from "@/presentation/composition/withdrawal.conta
 
 /**
  * @summary
- * Reports whether an actor owns an owner-only resource.
+ * Reports whether an actor may read an owned resource.
  *
  * @remarks
- * Detail loaders deliberately differ from the action policy:
- * they show a owner-scoped view and never grant a manager a
- * bypass. The helper keeps that outcome explicit in one place.
+ * A manager reads every user's resources, matching the action
+ * policy. Any other role only reads the resource it owns. The
+ * helper keeps that decision in one place for detail loaders.
  *
  * @param ownerId - The id of the resource owner.
- * @param actorId - The id of the acting user.
+ * @param actor - The authenticated user of the request.
  *
- * @returns Whether the actor is the owner.
+ * @returns Whether the actor may read the resource.
  */
-export function IsOwnerOnlyAccess(
+export function CanReadOwnedResource(
   ownerId: string,
-  actorId: string
+  actor: SessionUser
 ): boolean {
-  return ownerId === actorId
+  return HasManagerScope(actor.role) || ownerId === actor.id
 }
 
 /**
@@ -63,7 +66,7 @@ async function AssertPortfolioAccess(
   actor: SessionUser,
   portfolioId: string
 ): Promise<void> {
-  if (actor.role === "MANAGER") return
+  if (HasManagerScope(actor.role)) return
 
   const { get: GET_PORTFOLIO } = PortfolioContainer()
   const PORTFOLIO = await GET_PORTFOLIO.execute({
@@ -96,7 +99,7 @@ async function AssertPositionAccess(
   actor: SessionUser,
   positionId: string
 ): Promise<void> {
-  if (actor.role === "MANAGER") return
+  if (HasManagerScope(actor.role)) return
 
   const { get: GET_POSITION } = PositionContainer()
   const POSITION = await GET_POSITION.execute({
@@ -125,7 +128,7 @@ async function AssertApplicationAccess(
   actor: SessionUser,
   applicationId: string
 ): Promise<void> {
-  if (actor.role === "MANAGER") return
+  if (HasManagerScope(actor.role)) return
 
   const { get: GET_APPLICATION } = ApplicationContainer()
   const APPLICATION = await GET_APPLICATION.execute({
@@ -154,7 +157,7 @@ async function AssertWithdrawalAccess(
   actor: SessionUser,
   withdrawalId: string
 ): Promise<void> {
-  if (actor.role === "MANAGER") return
+  if (HasManagerScope(actor.role)) return
 
   const { get: GET_WITHDRAWAL } = WithdrawalContainer()
   const WITHDRAWAL = await GET_WITHDRAWAL.execute({
@@ -183,7 +186,7 @@ async function AssertBankAccountAccess(
   actor: SessionUser,
   bankAccountId: string
 ): Promise<void> {
-  if (actor.role === "MANAGER") return
+  if (HasManagerScope(actor.role)) return
 
   const { get: GET_BANK_ACCOUNT } = BankAccountContainer()
   const ACCOUNT = await GET_BANK_ACCOUNT.execute({
@@ -212,7 +215,7 @@ async function AssertCheckingAccountAccess(
   actor: SessionUser,
   checkingAccountId: string
 ): Promise<void> {
-  if (actor.role === "MANAGER") return
+  if (HasManagerScope(actor.role)) return
 
   const { get: GET_CHECKING_ACCOUNT } =
     CheckingAccountContainer()
@@ -243,7 +246,7 @@ async function AssertStatementAccess(
   actor: SessionUser,
   statementId: string
 ): Promise<void> {
-  if (actor.role === "MANAGER") return
+  if (HasManagerScope(actor.role)) return
 
   const { get: GET_STATEMENT } = StatementContainer()
   const STATEMENT = await GET_STATEMENT.execute({
@@ -283,7 +286,7 @@ async function AssertPortfolioPerformanceAccess(
   actor: SessionUser,
   performanceId: string
 ): Promise<void> {
-  if (actor.role === "MANAGER") return
+  if (HasManagerScope(actor.role)) return
 
   const { get: GET_PERFORMANCE } =
     PortfolioPerformanceContainer()
@@ -314,7 +317,7 @@ async function AssertPositionPerformanceAccess(
   actor: SessionUser,
   performanceId: string
 ): Promise<void> {
-  if (actor.role === "MANAGER") return
+  if (HasManagerScope(actor.role)) return
 
   const { get: GET_PERFORMANCE } = PositionPerformanceContainer()
   const PERFORMANCE = await GET_PERFORMANCE.execute({

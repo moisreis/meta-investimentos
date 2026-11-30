@@ -24,17 +24,18 @@ import { UPDATE_PORTFOLIO_SCHEMA } from "../validations/portfolio-actions.valida
 
 /**
  * @summary
- * Updates an existing portfolio of the signed-in user.
+ * Updates an existing portfolio visible to the signed-in actor.
  *
  * @remarks
  * Resolves the session first, then validates the payload with
- * **Zod**, and only then runs the update use case with the user
- * id taken from the session, never from the payload. The caller
- * sends unmasked decimal percentage strings. Returns a
- * human-readable error when anything fails. A best-effort audit
- * entry is written afterwards, naming the fields that changed
- * and the norms the user bound, so the trail explains the
- * allocation a reviewer later asks about.
+ * **Zod**, and only then runs the update use case with the actor
+ * taken from the session, never from the payload. A manager may
+ * update any portfolio. The caller sends unmasked decimal
+ * percentage strings. Returns a human-readable error when
+ * anything fails. A best-effort audit entry is written
+ * afterwards, naming the fields that changed and the norms the
+ * user bound, so the trail explains the allocation a reviewer
+ * later asks about.
  *
  * @param input - The untrusted portfolio update payload.
  *
@@ -76,6 +77,7 @@ export async function updatePortfolioAction(
     const PORTFOLIO = await UPDATE_PORTFOLIO.execute({
       ...PARSED.data,
       userId: USER.id,
+      role: USER.role,
     })
 
     return ActionAudited(PORTFOLIO, {

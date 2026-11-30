@@ -23,14 +23,14 @@ import { BULK_DELETE_PORTFOLIOS_SCHEMA } from "../validations/portfolio-actions.
 
 /**
  * @summary
- * Deletes multiple portfolios owned by the signed-in user.
+ * Deletes multiple portfolios visible to the signed-in actor.
  *
  * @remarks
  * Resolves the session first, then validates the payload with
  * **Zod**, including a non-empty cap on the selection, and only
- * then runs the bulk delete use case with the user id taken from
- * the session, never from the payload. Rows of another user are
- * silently skipped by the use case.
+ * then runs the bulk delete use case with the actor taken from
+ * the session, never from the payload. A manager may delete any
+ * row; other users have foreign rows skipped by the use case.
  *
  * @param input - The untrusted portfolio ids payload.
  *
@@ -63,6 +63,7 @@ export async function bulkDeletePortfoliosAction(
     await BULK_DELETE_PORTFOLIOS.execute({
       ...PARSED.data,
       userId: USER.id,
+      role: USER.role,
     })
 
     return ActionAudited(undefined, {

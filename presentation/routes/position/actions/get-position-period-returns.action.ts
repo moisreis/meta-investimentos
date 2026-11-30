@@ -38,11 +38,12 @@ const START_OF_DAY = "T00:00:00.000Z"
  * @remarks
  * Resolves the session first, then validates the payload with
  * **Zod**, and only then chains the daily growth factors of a
- * position owned by the acting user through the domain return
+ * position visible to the acting user through the domain return
  * calculator. The position id comes from the payload but the
- * ownership is enforced against the session, so a range of
- * another user is never resolved. The chaining runs here, on the
- * server, so the browser never receives the domain formula.
+ * ownership is enforced against the session, so another user's
+ * range is resolved only for a manager. The chaining runs here,
+ * on the server, so the browser never receives the domain
+ * formula.
  *
  * @param input - The untrusted position id and the
  *   inclusive day boundaries.
@@ -80,6 +81,7 @@ export async function getPositionPeriodReturnsAction(
     const RETURNS = await RESOLVE_PERIOD_RETURNS.execute({
       positionId: PARSED.data.positionId,
       userId: USER.id,
+      role: USER.role,
       from: new Date(`${PARSED.data.from}${START_OF_DAY}`),
       to: new Date(`${PARSED.data.to}${END_OF_DAY}`),
     })

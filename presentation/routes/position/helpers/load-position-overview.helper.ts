@@ -8,7 +8,7 @@
  */
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
-import { IsOwnerOnlyAccess } from "@/presentation/policies/resource-access.policy"
+import { CanReadOwnedResource } from "@/presentation/policies/resource-access.policy"
 import { LogError, LogWarn } from "@/lib/log/logger"
 import { ApplicationContainer } from "@/presentation/composition/application.container"
 import { BankContainer } from "@/presentation/composition/bank.container"
@@ -44,15 +44,15 @@ const EMPTY_POSITION_OVERVIEW_EXTRAS: LoadedPositionOverviewExtras =
  * @remarks
  * Resolves the session through the shared auth helper, loads the
  * position through the container, walks to its portfolio and
- * rejects when that portfolio belongs to another user. The daily
- * snapshots of the position are listed through the container too
+ * rejects when the actor cannot read it. The daily snapshots of
+ * the position are listed through the container too
  * and the distinct UTC day keys are derived from their dates.
  * The fund, the bank and the movements are all loaded in
  * parallel. A failure of the registers degrades to the empty
  * extras, so the summary and the performance charts stay visible
  * while the activity table explains the missing records through
  * its own empty copy. Returns null when there is no session, the
- * position is missing, or the position is not owned by the
+ * position is missing, or the position is not visible to the
  * session user.
  *
  * @param positionId - The position id to resolve.
@@ -78,10 +78,10 @@ export async function LoadPositionOverview(
       portfolioId: POSITION.portfolioId,
     })
 
-    if (!IsOwnerOnlyAccess(PORTFOLIO.userId, USER.id)) {
+    if (!CanReadOwnedResource(PORTFOLIO.userId, USER)) {
       LogWarn(
         "LoadPositionOverview",
-        `position ${positionId} does not belong to the session user.`
+        `position ${positionId} is not visible to the session user.`
       )
       return null
     }

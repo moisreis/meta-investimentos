@@ -8,11 +8,28 @@
  */
 
 import { describe, it, expect } from "vitest"
-import { AssertOwnerOrManager } from "@/lib/authz/scope"
+import {
+  AssertOwnerOrManager,
+  HasManagerScope,
+} from "@/lib/authz/scope"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
 
 describe("lib/authz/scope", () => {
+  describe("HasManagerScope", () => {
+    it("should grant a wide scope to a manager", () => {
+      expect(HasManagerScope("MANAGER")).toBe(true)
+    })
+
+    it("should keep a regular user scoped to owned data", () => {
+      expect(HasManagerScope("USER")).toBe(false)
+    })
+
+    it("should fail closed when the role is unknown", () => {
+      expect(HasManagerScope(undefined)).toBe(false)
+    })
+  })
+
   describe("AssertOwnerOrManager", () => {
     it("should return true when user is manager", () => {
       const ownerId = EntityId.create("owner-1")

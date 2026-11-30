@@ -12,6 +12,8 @@ import { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
 import { INormsPortfolios } from "@domain/norms-portfolio/interfaces/norms-portfolios.interface"
 import { NormsPortfolios } from "@domain/norms-portfolio/entities/norms-portfolios.entity"
 import { NotFoundError } from "@errors/not-found.error"
+import { HasManagerScope } from "@/lib/authz/scope"
+import type { UserRole } from "@/lib/auth/user-role"
 import { toCreateNormsPortfoliosProps } from "@/services/norms-portfolio/mappers/norms-portfolio.mapper"
 import { EntityId, SignedPercentage } from "@/value-objects"
 import type { PortfolioNormAllocationDTO } from "../dto/portfolio-norm-allocation.dto"
@@ -20,8 +22,9 @@ import { toResponseDTO } from "../mappers/portfolio.mapper"
 
 export interface UpdatePortfolioInput {
   portfolioId: string
-  /** Owning user id; when provided, ownership is enforced. */
+  /** Owning user id; checked for non-manager actors. */
   userId?: string
+  role?: UserRole
   acronym?: string
   name?: string
   annualInterestRate?: string
@@ -34,10 +37,11 @@ export interface UpdatePortfolioInput {
  *
  * @remarks
  * Fetches the portfolio, applies `updateAnnualInterestRate` for
- * the provided fields, and persists the updated entity. The
- * norm-portfolio relations are then reconciled against the
- * submitted list: the norms that are gone are detached, the ones
- * that remain are re-bounded and the new ones are attached.
+ * the provided fields, and persists the updated entity. A manager
+ * may update any portfolio. The norm-portfolio relations are then
+ * reconciled against the submitted list: the norms that are gone
+ * are detached, the ones that remain are re-bounded and the new
+ * ones are attached.
  *
  * @example
  * const PORTFOLIO = await UPDATE_PORTFOLIO_USE_CASE.execute({
@@ -104,11 +108,12 @@ export class UpdatePortfolioUseCase {
    *
    * @remarks
    * Ownership is enforced from the session user id rather than
-   * from anything the payload may claim, so a caller cannot edit
+   * from anything the payload may claim. A manager bypasses that
+   * check and may edit any portfolio; other callers cannot edit
    * the portfolio of another user by guessing its id.
    *
-   * @param input - Payload with the target portfolio id and
-   *                the acting user id.
+   * @param input - Payload with the target portfolio id, acting
+   *                user id and role.
    *
    * @returns The resolved portfolio.
    *
@@ -126,7 +131,12 @@ export class UpdatePortfolioUseCase {
       throw new NotFoundError("`Portfolio` not found.")
     }
 
-    if (input.userId && PORTFOLIO.userId !== input.userId) {
+    const FOREIGN =
+      !!input.userId &&
+      !HasManagerScope(input.role) &&
+      PORTFOLIO.userId !== input.userId
+
+    if (FOREIGN) {
       throw new NotFoundError("`Portfolio` not found.")
     }
 

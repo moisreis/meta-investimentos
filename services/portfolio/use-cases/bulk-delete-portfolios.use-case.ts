@@ -8,12 +8,15 @@
  */
 
 import { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
+import { HasManagerScope } from "@/lib/authz/scope"
+import type { UserRole } from "@/lib/auth/user-role"
 import { EntityId } from "@/value-objects"
 
 export interface BulkDeletePortfoliosInput {
   portfolioIds: string[]
-  /** Owning user id; when provided, only owned rows are removed. */
+  /** Owning user id; checked for non-manager actors. */
   userId?: string
+  role?: UserRole
 }
 
 /**
@@ -21,14 +24,15 @@ export interface BulkDeletePortfoliosInput {
  * Deletes multiple `Portfolio` records.
  *
  * @remarks
- * Hydrates the portfolios by their ids and removes only the rows
- * the authenticated user owns. Rows that no longer exist or
- * belong to another user are silently skipped.
+ * Hydrates the portfolios by their ids and removes the rows the
+ * actor may access. A manager may remove any row; other callers
+ * only remove their own. Missing rows are silently skipped.
  *
  * @example
  * await BULK_DELETE_PORTFOLIOS_USE_CASE.execute({
  *   portfolioIds: ["portfolio-1", "portfolio-2"],
  *   userId: "user-1",
+ *   role: "MANAGER",
  * });
  */
 export class BulkDeletePortfoliosUseCase {
@@ -36,14 +40,15 @@ export class BulkDeletePortfoliosUseCase {
 
   /**
    * @summary
-   * Removes the owned portfolios with the provided ids.
+   * Removes the accessible portfolios with the provided ids.
    *
    * @remarks
-   * Hydrates the portfolios by their ids and removes only the rows
-   * the authenticated user owns. Rows that no longer exist or
-   * belong to another user are silently skipped.
+   * Hydrates the portfolios by their ids and removes the rows the
+   * actor may access. A manager bypasses ownership; other callers
+   * only remove their own.
    *
-   * @param input - Payload with the target portfolio ids.
+   * @param input - Payload with the target ids, acting user id
+   *                and role.
    *
    * @returns Resolves when the owned rows are removed.
    *
@@ -66,17 +71,19 @@ export class BulkDeletePortfoliosUseCase {
     const PORTFOLIOS =
       await this.portfolioRepository.findAllByIds(IDS)
 
-    const OWNED_IDS = PORTFOLIOS.filter(
+    const ACCESSIBLE_IDS = PORTFOLIOS.filter(
       (portfolio) =>
-        !input.userId || portfolio.userId === input.userId
+        !input.userId ||
+        HasManagerScope(input.role) ||
+        portfolio.userId === input.userId
     )
       .map((portfolio) => portfolio.id)
       .filter((id): id is EntityId => Boolean(id))
 
-    if (OWNED_IDS.length === 0) {
+    if (ACCESSIBLE_IDS.length === 0) {
       return
     }
 
-    await this.portfolioRepository.deleteByIds(OWNED_IDS)
+    await this.portfolioRepository.deleteByIds(ACCESSIBLE_IDS)
   }
 }

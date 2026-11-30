@@ -24,9 +24,10 @@ export interface LoadSessionPortfoliosOutput {
  *
  * @remarks
  * Resolves the session through the shared auth helper, lists the
- * portfolios of the signed-in user through the container, and
- * returns both the user id and the portfolio rows. Returns null
- * when there is no active session.
+ * portfolios visible to that actor through the container, and
+ * returns both the user id and the portfolio rows. A manager
+ * sees every portfolio; other users see only their own. Returns
+ * null when there is no active session.
  *
  * @returns The user id and portfolios, or `null`.
  *
@@ -41,6 +42,7 @@ export async function LoadSessionPortfolios(): Promise<LoadSessionPortfoliosOutp
   const { list: LIST_PORTFOLIOS } = PortfolioContainer()
   const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
     userId: USER.id,
+    role: USER.role,
   })
 
   return {

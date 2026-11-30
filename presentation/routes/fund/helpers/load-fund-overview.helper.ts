@@ -25,13 +25,14 @@ import type {
  *
  * @remarks
  * Resolves the session through the shared auth helper, loads the
- * fund through the container, then lists the portfolios of the
- * session user, the positions held across them and the
+ * fund through the container, then lists the portfolios visible
+ * to the session actor, the positions held across them and the
  * registries the fund links to. The positions are narrowed to
- * the fund and their portfolio names are resolved from the user
- * portfolios, so the screen never shows a position the session
- * user cannot see. Returns null when there is no session or the
- * fund cannot be resolved.
+ * the fund and their portfolio names are resolved from the
+ * visible portfolios, so the screen never shows a position the
+ * actor cannot see. A manager sees every user's positions.
+ * Returns null when there is no session or the fund cannot be
+ * resolved.
  *
  * @param fundId - The fund id to resolve.
  *
@@ -65,6 +66,7 @@ export async function LoadFundOverview(
 
     const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
       userId: USER.id,
+      role: USER.role,
     })
 
     const PORTFOLIO_IDS = PORTFOLIOS.map(

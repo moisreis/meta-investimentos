@@ -33,10 +33,11 @@ export interface LoadedPositionPerformanceList {
  * performance records calculated across those positions.
  *
  * @remarks
- * Derives the acting user from the session, lists the user
- * portfolios and every fund, delegates the position query to the
- * bulk lookup use case and the performance query to its bulk
- * counterpart. Returns null when there is no active session.
+ * Derives the acting user from the session, lists the portfolios
+ * visible to that actor and every fund, delegates the position
+ * query to the bulk lookup use case and the performance query to
+ * its bulk counterpart. A manager sees every user's snapshots.
+ * Returns null when there is no active session.
  *
  * @returns The loaded position performance list, or
  *          `null`.
@@ -58,6 +59,7 @@ export async function LoadPositionPerformances(): Promise<LoadedPositionPerforma
 
   const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
     userId: USER.id,
+    role: USER.role,
   })
   const FUNDS = await LIST_FUNDS.execute({})
   const POSITIONS = await LIST_POSITIONS.execute({

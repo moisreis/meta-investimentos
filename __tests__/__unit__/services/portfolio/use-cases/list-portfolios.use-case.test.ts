@@ -63,6 +63,36 @@ describe("services/portfolio/use-cases/list-portfolios.use-case", () => {
       ])
     })
 
+    it("should list every user's portfolios when the actor is a manager", async () => {
+      await portfolioRepository.save(
+        buildPortfolio({
+          id: buildEntityId("portfolio-1"),
+          userId: buildEntityId("user-1"),
+        })
+      )
+      await portfolioRepository.save(
+        buildPortfolio({
+          id: buildEntityId("portfolio-2"),
+          acronym: "FII",
+          userId: buildEntityId("user-2"),
+        })
+      )
+      const useCase = new ListPortfoliosUseCase(
+        portfolioRepository
+      )
+
+      const response = await useCase.execute({
+        userId: "user-1",
+        role: "MANAGER",
+      })
+
+      expect(response.length).toBe(2)
+      expect(response.map((row) => row.userId)).toEqual([
+        "user-1",
+        "user-2",
+      ])
+    })
+
     it("should map every listed portfolio when listing portfolios", async () => {
       await portfolioRepository.save(
         buildPortfolio({

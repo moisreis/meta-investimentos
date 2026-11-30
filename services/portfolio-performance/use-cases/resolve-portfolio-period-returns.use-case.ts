@@ -17,12 +17,15 @@ import {
   ChainPeriodReturn,
   ResolvePeriodWindow,
 } from "@/lib/performance/period-window.calculator"
+import { HasManagerScope } from "@/lib/authz/scope"
+import type { UserRole } from "@/lib/auth/user-role"
 import { toResponseDTO } from "../mappers/portfolio-performance.mapper"
 
 export interface ResolvePortfolioPeriodReturnsInput {
   portfolioId: string
-  /** Owning user id; ownership is always enforced. */
+  /** Owning user id; ownership is enforced for non-managers. */
   userId: string
+  role?: UserRole
   from: Date
   to: Date
 }
@@ -49,11 +52,11 @@ export interface PortfolioPeriodReturnsDTO {
  *
  * @remarks
  * Fetches the portfolio, rejects it when it belongs to another
- * user, lists its daily snapshots and chains the daily growth
- * factors of the year, month and selected window horizons
- * through the domain return calculator. The business logic runs
- * here, on the server, so the browser never receives the domain
- * formula.
+ * user unless the actor is a manager, lists its daily snapshots
+ * and chains the daily growth factors of the year, month and
+ * selected window horizons through the domain return calculator.
+ * The business logic runs here, on the server, so the browser
+ * never receives the domain formula.
  *
  * @param input - The portfolio, its owning user and the
  *   inclusive window boundaries.
@@ -80,13 +83,13 @@ export class ResolvePortfolioPeriodReturnsUseCase {
    *
    * @remarks
    * Fetches the portfolio, rejects it when it belongs to another
-   * user, lists its daily snapshots and chains the daily growth
-   * factors of the year and month horizons through the domain
-   * return calculator. The business logic runs here, on the
-   * server, so the browser never receives the domain formula.
+   * user unless the actor is a manager, lists its daily snapshots
+   * and chains the daily growth factors of the year and month
+   * horizons through the domain return calculator. The business
+   * logic runs here, on the server, so the browser never receives
+   * the domain formula.
    *
-   * @param input - The portfolio, its owning user and the
-   *   inclusive window boundaries.
+   * @param input - The portfolio, acting user and window.
    *
    * @returns The chained year, month and window returns.
    *
@@ -105,7 +108,11 @@ export class ResolvePortfolioPeriodReturnsUseCase {
       EntityId.create(input.portfolioId)
     )
 
-    if (!PORTFOLIO || PORTFOLIO.userId !== input.userId) {
+    const FOREIGN =
+      !HasManagerScope(input.role) &&
+      PORTFOLIO?.userId !== input.userId
+
+    if (!PORTFOLIO || FOREIGN) {
       throw new NotFoundError("`Portfolio` not found.")
     }
 

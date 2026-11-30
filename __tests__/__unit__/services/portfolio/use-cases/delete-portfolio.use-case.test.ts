@@ -95,6 +95,28 @@ describe("services/portfolio/use-cases/delete-portfolio.use-case", () => {
       ).rejects.toThrow(NotFoundError)
     })
 
+    it("should delete another user's portfolio when the actor is a manager", async () => {
+      const saved = await portfolioRepository.save(
+        buildPortfolio({
+          id: buildEntityId(ID),
+          userId: buildEntityId("user-1"),
+        })
+      )
+      const useCase = new DeletePortfolioUseCase(
+        portfolioRepository
+      )
+
+      await useCase.execute({
+        portfolioId: saved.id!,
+        userId: "user-2",
+        role: "MANAGER",
+      })
+
+      expect(
+        await portfolioRepository.findById(saved.id!)
+      ).toBeNull()
+    })
+
     it("should keep the row when the portfolio belongs to another user", async () => {
       const saved = await portfolioRepository.save(
         buildPortfolio({

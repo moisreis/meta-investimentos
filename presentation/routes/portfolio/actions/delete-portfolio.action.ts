@@ -23,14 +23,14 @@ import { DELETE_PORTFOLIO_SCHEMA } from "../validations/portfolio-actions.valida
 
 /**
  * @summary
- * Deletes a portfolio owned by the signed-in user.
+ * Deletes a portfolio visible to the signed-in actor.
  *
  * @remarks
  * Resolves the session first, then validates the payload with
- * **Zod**, and only then runs the delete use case with the user
- * id taken from the session, never from the payload. Ownership
- * is enforced by the use case, so a portfolio of another user is
- * reported as missing.
+ * **Zod**, and only then runs the delete use case with the actor
+ * taken from the session, never from the payload. A manager may
+ * delete any portfolio; otherwise ownership is enforced by the
+ * use case, so another user's portfolio is reported as missing.
  *
  * @param input - The untrusted portfolio id payload.
  *
@@ -62,6 +62,7 @@ export async function deletePortfolioAction(
     await REMOVE_PORTFOLIO.execute({
       ...PARSED.data,
       userId: USER.id,
+      role: USER.role,
     })
 
     return ActionAudited(undefined, {

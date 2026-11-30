@@ -36,13 +36,12 @@ const START_OF_DAY = "T00:00:00.000Z"
  *
  * @remarks
  * Resolves the session first, then validates the payload with
- * **Zod**, and only then lists the portfolios of the acting user
- * and the latest `portfolio_performance` snapshot of each one
- * that falls inside `[from, to]`. The boundaries are UTC day
- * keys (`YYYY-MM-DD`) mapped to UTC midnight and to the last
- * millisecond of the day. The range never crosses user
- * boundaries because the ids come from the session, never from
- * the payload.
+ * **Zod**, and only then lists the portfolios visible to the
+ * acting user and the latest `portfolio_performance` snapshot
+ * of each one that falls inside `[from, to]`. The boundaries
+ * are UTC day keys (`YYYY-MM-DD`) mapped to UTC midnight and to
+ * the last millisecond of the day. A manager sees every user's
+ * range; the ids come from the session, never from the payload.
  *
  * @param input - The untrusted inclusive day boundaries.
  *
@@ -79,6 +78,7 @@ export async function listPortfolioPerformancesAction(
 
     const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
       userId: USER.id,
+      role: USER.role,
     })
 
     if (PORTFOLIOS.length === 0) {

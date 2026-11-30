@@ -58,6 +58,7 @@ export async function LoadBankAccounts(): Promise<LoadedBankAccountList | null> 
   const BANK_ACCOUNTS = await LIST_BANK_ACCOUNTS.execute({})
   const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
     userId: USER.id,
+    role: USER.role,
   })
   const BANKS = await LIST_BANKS.execute({})
   const ENTRIES = await LIST_ENTRIES.execute({})

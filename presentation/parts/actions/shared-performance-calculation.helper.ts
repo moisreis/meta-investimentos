@@ -16,7 +16,10 @@
 
 import type { z } from "zod"
 
-import { RequireSessionUser } from "@/lib/auth/require-session"
+import {
+  RequireSessionUser,
+  type SessionUser,
+} from "@/lib/auth/require-session"
 import { LogError } from "@/lib/log/logger"
 import type { AuditEntityName } from "@/presentation/parts/audit/shared-audit-entities.settings"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
@@ -84,7 +87,7 @@ interface StartPerformanceCalculationOptions<
 > extends PerformanceCalculationJobHooks<TUnit> {
   input: unknown
   schema: z.ZodType<TValues>
-  listTargets: (userId: string) => Promise<TTarget[]>
+  listTargets: (actor: SessionUser) => Promise<TTarget[]>
   getTargetId: (values: TValues) => string | null
   notFoundMessage: string
   buildPlan: (
@@ -106,9 +109,10 @@ interface StartPerformanceCalculationOptions<
  * @remarks
  * The session user is resolved before the payload is validated,
  * and the acting user always comes from the session. Targets are
- * listed for that user, narrowed to one id when requested and
- * turned into a target × date plan. The job id is audited as soon
- * as the background loop is launched.
+ * listed for that actor, narrowed to one id when requested and
+ * turned into a target × date plan. A manager sees every user's
+ * targets. The job id is audited as soon as the background loop
+ * is launched.
  *
  * @param options - The route's schema, lookups and job callbacks.
  *
@@ -118,7 +122,8 @@ interface StartPerformanceCalculationOptions<
  * const RESULT = await StartPerformanceCalculation({
  *   input,
  *   schema: START_SCHEMA,
- *   listTargets: (userId) => LIST.execute({ userId }),
+ *   listTargets: (actor) =>
+ *     LIST.execute({ userId: actor.id, role: actor.role }),
  *   getTargetId: (values) => values.portfolioId,
  *   // ...the remaining route callbacks.
  * })
@@ -147,7 +152,7 @@ async function StartPerformanceCalculation<
   }
 
   try {
-    const TARGETS = await options.listTargets(USER.id)
+    const TARGETS = await options.listTargets(USER)
 
     const TARGET_ID = options.getTargetId(PARSED.data)
 

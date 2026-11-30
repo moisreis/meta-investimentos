@@ -33,12 +33,13 @@ import { START_POSITION_PERFORMANCE_CALCULATION_SCHEMA } from "../validations/po
  *
  * @remarks
  * Resolves the session user, validates the target date range
- * with **Zod**, lists the user portfolios and positions and
- * builds the position × date plan. When `positionId` is null,
- * every position of the user is calculated. The actual
- * calculation runs asynchronously in the background, updating
- * the job store while the client polls the progress. The acting
- * user is derived from the session, never from the payload.
+ * with **Zod**, lists the portfolios and positions visible to
+ * that actor and builds the position × date plan. When
+ * `positionId` is null, every visible position is calculated; a
+ * manager sees every user's positions. The actual calculation
+ * runs asynchronously in the background, updating the job store
+ * while the client polls the progress. The acting user is
+ * derived from the session, never from the payload.
  *
  * @param input - The untrusted positions and date range
  *                payload.
@@ -59,14 +60,15 @@ export async function startPositionPerformanceCalculationAction(
   return StartPerformanceCalculation({
     input,
     schema: START_POSITION_PERFORMANCE_CALCULATION_SCHEMA,
-    listTargets: async (userId) => {
+    listTargets: async (actor) => {
       const {
         list: LIST_PORTFOLIOS,
         listPositions: LIST_POSITIONS,
       } = PositionPerformanceContainer()
 
       const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
-        userId,
+        userId: actor.id,
+        role: actor.role,
       })
 
       return LIST_POSITIONS.execute({

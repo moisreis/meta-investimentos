@@ -18,12 +18,15 @@ import {
   ChainPeriodReturn,
   ResolvePeriodWindow,
 } from "@/lib/performance/period-window.calculator"
+import { HasManagerScope } from "@/lib/authz/scope"
+import type { UserRole } from "@/lib/auth/user-role"
 import { toResponseDTO } from "../mappers/position-performance.mapper"
 
 export interface ResolvePositionPeriodReturnsInput {
   positionId: string
-  /** Owning user id; ownership is always enforced. */
+  /** Owning user id; ownership is enforced for non-managers. */
   userId: string
+  role?: UserRole
   from: Date
   to: Date
 }
@@ -50,11 +53,12 @@ export interface PositionPeriodReturnsDTO {
  *
  * @remarks
  * Fetches the position, walks to its portfolio and rejects it
- * when that portfolio belongs to another user, lists the daily
- * snapshots of the position and chains the daily growth factors
- * of the year, month and selected window horizons through the
- * domain return calculator. The business logic runs here, on the
- * server, so the browser never receives the domain formula.
+ * when that portfolio belongs to another user unless the actor is
+ * a manager, lists the daily snapshots of the position and chains
+ * the daily growth factors of the year, month and selected window
+ * horizons through the domain return calculator. The business
+ * logic runs here, on the server, so the browser never receives
+ * the domain formula.
  *
  * @param input - The position, its owning user and the
  *   inclusive window boundaries.
@@ -82,14 +86,14 @@ export class ResolvePositionPeriodReturnsUseCase {
    *
    * @remarks
    * Fetches the position, walks to its portfolio, rejects it when
-   * that portfolio belongs to another user, lists the daily
-   * snapshots of the position and chains the daily growth factors
-   * of the year, month and window horizons through the domain
-   * return calculator. The business logic runs here, on the
-   * server, so the browser never receives the domain formula.
+   * that portfolio belongs to another user unless the actor is a
+   * manager, lists the daily snapshots of the position and chains
+   * the daily growth factors of the year, month and window
+   * horizons through the domain return calculator. The business
+   * logic runs here, on the server, so the browser never receives
+   * the domain formula.
    *
-   * @param input - The position, its owning user and the
-   *   inclusive window boundaries.
+   * @param input - The position, acting user and window.
    *
    * @returns The chained year, month and window returns.
    *
@@ -116,7 +120,11 @@ export class ResolvePositionPeriodReturnsUseCase {
       POSITION.portfolioId
     )
 
-    if (!PORTFOLIO || PORTFOLIO.userId !== input.userId) {
+    const FOREIGN =
+      !HasManagerScope(input.role) &&
+      PORTFOLIO?.userId !== input.userId
+
+    if (!PORTFOLIO || FOREIGN) {
       throw new NotFoundError("`Portfolio` not found.")
     }
 

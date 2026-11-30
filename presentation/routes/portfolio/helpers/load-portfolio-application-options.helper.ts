@@ -22,9 +22,10 @@ import {
  * Resolves the options of the add application flow.
  *
  * @remarks
- * Lists every registered fund and the portfolios of the session
- * user, and derives the display options of the application
- * dialog, ordered by name. The portfolio detail screen
+ * Lists every registered fund and the portfolios visible to the
+ * session actor, and derives the display options of the
+ * application dialog, ordered by name. A manager sees every
+ * portfolio. The portfolio detail screen
  * preselects its own portfolio, but the list stays complete so
  * the user can send the contribution to another portfolio.
  *
@@ -48,7 +49,10 @@ export async function LoadPortfolioApplicationOptions(): Promise<ApplicationAddO
 
   const [FUNDS, PORTFOLIOS] = await Promise.all([
     LIST_FUNDS.execute({}),
-    LIST_PORTFOLIOS.execute({ userId: USER.id }),
+    LIST_PORTFOLIOS.execute({
+      userId: USER.id,
+      role: USER.role,
+    }),
   ])
 
   return {

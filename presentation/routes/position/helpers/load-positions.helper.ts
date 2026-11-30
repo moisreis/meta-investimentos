@@ -29,9 +29,10 @@ export interface LoadedPositionList {
  * funds, and the positions held across those portfolios.
  *
  * @remarks
- * Derives the acting user from the session, lists the user
- * portfolios and every fund, and delegates the position query to
- * the bulk lookup use case. Returns null when there is no active
+ * Derives the acting user from the session, lists the portfolios
+ * visible to that actor and every fund, and delegates the
+ * position query to the bulk lookup use case. A manager sees
+ * every user's positions. Returns null when there is no active
  * session.
  *
  * @returns The loaded position list, or `null`.
@@ -52,6 +53,7 @@ export async function LoadPositions(): Promise<LoadedPositionList | null> {
 
   const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
     userId: USER.id,
+    role: USER.role,
   })
   const FUNDS = await LIST_FUNDS.execute({})
   const POSITIONS = await LIST_POSITIONS.execute({

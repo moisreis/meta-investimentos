@@ -9,12 +9,15 @@
 
 import { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
 import { NotFoundError } from "@errors/not-found.error"
+import { HasManagerScope } from "@/lib/authz/scope"
+import type { UserRole } from "@/lib/auth/user-role"
 import { EntityId } from "@/value-objects"
 
 export interface DeletePortfolioInput {
   portfolioId: string
-  /** Owning user id; when provided, ownership is enforced. */
+  /** Owning user id; checked for non-manager actors. */
   userId?: string
+  role?: UserRole
 }
 
 /**
@@ -22,12 +25,15 @@ export interface DeletePortfolioInput {
  * Deletes an existing `Portfolio`.
  *
  * @remarks
- * Fetches the portfolio and removes it when it exists. Throws
- * **NotFoundError** when no portfolio matches the provided id.
+ * Fetches the portfolio and removes it when it exists. Ownership
+ * is checked for non-manager actors; a manager may remove any
+ * portfolio. Throws **NotFoundError** when no portfolio matches
+ * the provided id or the actor cannot access it.
  *
  * @example
  * await DELETE_PORTFOLIO_USE_CASE.execute({
  *   portfolioId: "portfolio-1",
+ *   role: "MANAGER",
  * });
  */
 export class DeletePortfolioUseCase {
@@ -38,10 +44,11 @@ export class DeletePortfolioUseCase {
    * Deletes the portfolio with the provided id.
    *
    * @remarks
-   * Fetches the portfolio and removes it when it exists. Throws
-   * **NotFoundError** when no portfolio matches the provided id.
+   * Fetches the portfolio and removes it when it exists. A manager
+   * bypasses ownership; other callers may only remove their own.
    *
-   * @param input - Payload with the target portfolio id.
+   * @param input - Payload with the target portfolio id, acting
+   *                user id and role.
    *
    * @returns Resolves when removed.
    *
@@ -56,7 +63,12 @@ export class DeletePortfolioUseCase {
     if (!PORTFOLIO) {
       throw new NotFoundError("`Portfolio` not found.")
     }
-    if (input.userId && PORTFOLIO.userId !== input.userId) {
+    const FOREIGN =
+      !!input.userId &&
+      !HasManagerScope(input.role) &&
+      PORTFOLIO.userId !== input.userId
+
+    if (FOREIGN) {
       throw new NotFoundError("`Portfolio` not found.")
     }
     await this.portfolioRepository.delete(ID)

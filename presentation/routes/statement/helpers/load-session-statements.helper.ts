@@ -28,8 +28,9 @@ export interface LoadSessionStatementsOutput {
  *
  * @remarks
  * Derives the acting user from the session, lists the portfolios
- * through the portfolio use case and lists every statement of
- * those portfolios in a single batched query. Returns null when
+ * visible to that actor through the portfolio use case and lists
+ * every statement of those portfolios in a single batched query.
+ * A manager sees every user's statements. Returns null when
  * there is no active session.
  *
  * @returns The user id, portfolios and statements, or null.
@@ -45,6 +46,7 @@ export async function LoadSessionStatements(): Promise<LoadSessionStatementsOutp
   const { list: LIST_PORTFOLIOS } = PortfolioContainer()
   const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
     userId: USER.id,
+    role: USER.role,
   })
 
   const { listByPortfolios: LIST_STATEMENTS } =

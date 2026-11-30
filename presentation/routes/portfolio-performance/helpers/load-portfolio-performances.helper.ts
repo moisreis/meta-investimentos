@@ -26,9 +26,10 @@ export interface LoadedPortfolioPerformanceList {
  * performance records calculated across those portfolios.
  *
  * @remarks
- * Derives the acting user from the session, lists the user
- * portfolios and delegates the performance query to the bulk
- * lookup use case. Returns null when there is no active session.
+ * Derives the acting user from the session, lists the portfolios
+ * visible to that actor and delegates the performance query to
+ * the bulk lookup use case. A manager sees every user's
+ * snapshots. Returns null when there is no active session.
  *
  * @returns The loaded performance list, or `null`.
  *
@@ -45,6 +46,7 @@ export async function LoadPortfolioPerformances(): Promise<LoadedPortfolioPerfor
 
   const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
     userId: USER.id,
+    role: USER.role,
   })
   const PERFORMANCES = await LIST_PERFORMANCES.execute({
     portfolioIds: PORTFOLIOS.map((portfolio) => portfolio.id),

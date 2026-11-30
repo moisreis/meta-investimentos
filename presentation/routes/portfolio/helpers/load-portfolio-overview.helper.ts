@@ -8,7 +8,7 @@
  */
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
-import { IsOwnerOnlyAccess } from "@/presentation/policies/resource-access.policy"
+import { CanReadOwnedResource } from "@/presentation/policies/resource-access.policy"
 import { LogError, LogWarn } from "@/lib/log/logger"
 import { PortfolioContainer } from "@/presentation/composition/portfolio.container"
 
@@ -26,10 +26,10 @@ import type { PortfolioOverviewData } from "../types/portfolio-overview.types"
  *
  * @remarks
  * Resolves the session through the shared auth helper, loads the
- * portfolio through the container and rejects when it belongs to
- * another user. The daily snapshots of the portfolio are listed
- * through the container too and the distinct UTC day keys are
- * derived from their dates. The add application and add
+ * portfolio through the container and rejects when the actor
+ * cannot read it. The daily snapshots of the portfolio are
+ * listed through the container too; the distinct UTC day keys
+ * are derived from their dates. The add application and add
  * withdrawal option registries, the session portfolios offered
  * by the calculate and report dialogs, the holdings and the
  * activity are all loaded in parallel. A failure of the
@@ -37,7 +37,7 @@ import type { PortfolioOverviewData } from "../types/portfolio-overview.types"
  * performance charts stay visible while the distributions and
  * the activity table explain the missing records through their
  * own empty copy. Returns null when there is no session, the
- * portfolio is missing, or the portfolio is not owned by the
+ * portfolio is missing, or the portfolio is not visible to the
  * session user. The owner of the portfolio joins the same
  * parallel batch, read by the id the portfolio carries, and
  * degrades to a null byline rather than failing the screen.
@@ -66,10 +66,10 @@ export async function LoadPortfolioOverview(
       portfolioId,
     })
 
-    if (!IsOwnerOnlyAccess(PORTFOLIO.userId, USER.id)) {
+    if (!CanReadOwnedResource(PORTFOLIO.userId, USER)) {
       LogWarn(
         "LoadPortfolioOverview",
-        `portfolio ${portfolioId} does not belong to the session user.`
+        `portfolio ${portfolioId} is not visible to the session user.`
       )
       return null
     }

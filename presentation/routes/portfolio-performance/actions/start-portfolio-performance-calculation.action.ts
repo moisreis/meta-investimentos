@@ -33,12 +33,13 @@ import { START_PORTFOLIO_PERFORMANCE_CALCULATION_SCHEMA } from "../validations/p
  *
  * @remarks
  * Resolves the session user, validates the target date range
- * with **Zod**, lists the user portfolios and builds the
- * portfolio × date plan. When `portfolioId` is null, every
- * portfolio of the user is calculated. The actual calculation
- * runs asynchronously in the background, updating the job store
- * while the client polls the progress. The acting user is
- * derived from the session, never from the payload.
+ * with **Zod**, lists the portfolios visible to that actor and
+ * builds the portfolio × date plan. When `portfolioId` is null,
+ * every visible portfolio is calculated; a manager sees every
+ * user's portfolios. The actual calculation runs asynchronously
+ * in the background, updating the job store while the client
+ * polls the progress. The acting user is derived from the
+ * session, never from the payload.
  *
  * @param input - The untrusted portfolios and date range
  *                payload.
@@ -59,11 +60,14 @@ export async function startPortfolioPerformanceCalculationAction(
   return StartPerformanceCalculation({
     input,
     schema: START_PORTFOLIO_PERFORMANCE_CALCULATION_SCHEMA,
-    listTargets: async (userId) => {
+    listTargets: async (actor) => {
       const { list: LIST_PORTFOLIOS } =
         PortfolioPerformanceContainer()
 
-      return LIST_PORTFOLIOS.execute({ userId })
+      return LIST_PORTFOLIOS.execute({
+        userId: actor.id,
+        role: actor.role,
+      })
     },
     getTargetId: (values) => values.portfolioId,
     notFoundMessage: "Carteira não encontrada.",

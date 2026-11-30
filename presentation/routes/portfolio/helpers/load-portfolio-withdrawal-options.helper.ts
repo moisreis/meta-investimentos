@@ -27,8 +27,9 @@ import {
  *
  * @remarks
  * Lists the positions of the portfolio, every registered fund,
- * and the portfolios of the session user, then derives the
- * display options of the dialog. The fund name is resolved
+ * and the portfolios visible to the session actor, then derives
+ * the display options of the dialog. A manager sees every
+ * portfolio. The fund name is resolved
  * through the fund list and the share held by the position is
  * rendered under it, derived from the money invested in the
  * position.
@@ -66,7 +67,10 @@ export async function LoadPortfolioWithdrawalOptions(
     await Promise.all([
       LIST_POSITIONS.execute({ portfolioIds: [portfolioId] }),
       LIST_FUNDS.execute({}),
-      LIST_PORTFOLIOS.execute({ userId: USER.id }),
+      LIST_PORTFOLIOS.execute({
+        userId: USER.id,
+        role: USER.role,
+      }),
       LIST_WEIGHTS.execute({ portfolioIds: [portfolioId] }),
     ])
 

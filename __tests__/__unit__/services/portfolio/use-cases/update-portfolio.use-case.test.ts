@@ -184,6 +184,32 @@ describe("services/portfolio/use-cases/update-portfolio.use-case", () => {
       ).rejects.toThrow(NotFoundError)
     })
 
+    it("should update another user's portfolio when the actor is a manager", async () => {
+      const saved = await portfolioRepository.save(
+        buildPortfolio({
+          id: buildEntityId(ID),
+          userId: buildEntityId("user-1"),
+        })
+      )
+      const useCase = new UpdatePortfolioUseCase(
+        portfolioRepository,
+        normsPortfoliosRepository
+      )
+
+      const response = await useCase.execute({
+        portfolioId: saved.id!,
+        userId: "user-2",
+        role: "MANAGER",
+        name: "Qualquer",
+      })
+
+      expect(response.name).toBe("Qualquer")
+      expect(
+        (await portfolioRepository.findById(buildEntityId(ID)))
+          ?.name
+      ).toBe("Qualquer")
+    })
+
     it("should keep the stored name when the portfolio belongs to another user", async () => {
       const saved = await portfolioRepository.save(
         buildPortfolio({

@@ -40,9 +40,10 @@ export interface LoadedWithdrawalList {
  *
  * @remarks
  * Derives the acting user from the session, lists the portfolios
- * of that user and every fund, resolves the positions of those
- * portfolios, and delegates the withdrawal query to the bulk
- * lookup use case. Every read goes through the container, so the
+ * visible to that actor and every fund, resolves the positions
+ * of those portfolios, and delegates the withdrawal query to
+ * the bulk lookup use case. A manager sees every user's
+ * withdrawals. Every read goes through the container, so the
  * delivery layer never touches a repository. Returns null when
  * there is no active session.
  *
@@ -66,6 +67,7 @@ export async function LoadWithdrawals(): Promise<LoadedWithdrawalList | null> {
 
   const PORTFOLIOS = await LIST_PORTFOLIOS.execute({
     userId: USER.id,
+    role: USER.role,
   })
   const PORTFOLIO_IDS = PORTFOLIOS.map(
     (portfolio) => portfolio.id

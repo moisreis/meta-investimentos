@@ -9,11 +9,14 @@
 
 import { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
 import { EntityId } from "@/value-objects"
+import { HasManagerScope } from "@/lib/authz/scope"
+import type { UserRole } from "@/lib/auth/user-role"
 import type { PortfolioResponseDTO } from "../dto/portfolio-response.dto"
 import { toResponseDTO } from "../mappers/portfolio.mapper"
 
 export interface ListPortfoliosInput {
   userId: string
+  role?: UserRole
 }
 
 /**
@@ -21,11 +24,14 @@ export interface ListPortfoliosInput {
  * Lists all `Portfolio` entries of a user.
  *
  * @remarks
- * Uses the user id to scope the portfolio query.
+ * Uses the user id to scope the portfolio query. A MANAGER actor
+ * bypasses that scope and lists every portfolio; callers without
+ * an actor role, such as background jobs, stay user-scoped.
  *
  * @example
  * const PORTFOLIOS = await LIST_PORTFOLIOS_USE_CASE.execute({
  *   userId: "user-1",
+ *   role: "USER",
  * });
  */
 export class ListPortfoliosUseCase {
@@ -36,23 +42,28 @@ export class ListPortfoliosUseCase {
    * Fetches all portfolios of the provided user.
    *
    * @remarks
-   * Uses the user id to scope the portfolio query.
+   * Uses the user id to scope the portfolio query unless the
+   * acting role is MANAGER, in which case every portfolio is
+   * returned. The role is optional so explicit per-user job
+   * lookups keep their narrower contract.
    *
-   * @param input - Payload with the target user id.
+   * @param input - Payload with the target user id and role.
    *
    * @returns The matching portfolios.
    *
    * @example
    * const PORTFOLIOS = await LIST_PORTFOLIOS_USE_CASE.execute({
    *   userId: "user-1",
+   *   role: "MANAGER",
    * });
    */
   async execute(
     input: ListPortfoliosInput
   ): Promise<PortfolioResponseDTO[]> {
     const USER_ID = EntityId.create(input.userId)
-    const PORTFOLIOS =
-      await this.portfolioRepository.findAllByUserId(USER_ID)
+    const PORTFOLIOS = HasManagerScope(input.role)
+      ? await this.portfolioRepository.findAll()
+      : await this.portfolioRepository.findAllByUserId(USER_ID)
     return PORTFOLIOS.map((entity) => toResponseDTO(entity))
   }
 }

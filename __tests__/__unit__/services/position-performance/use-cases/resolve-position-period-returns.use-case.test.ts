@@ -321,5 +321,45 @@ describe("services/position-performance/use-cases/resolve-position-period-return
         })
       ).rejects.toThrow(NotFoundError)
     })
+    it("should resolve another user's position when the actor is a manager", async () => {
+      const position = await positionRepository.save(
+        buildPosition({
+          id: buildEntityId(POSITION_ID),
+          portfolioId: buildEntityId(PORTFOLIO_ID),
+          fundId: buildEntityId("fund-1"),
+        })
+      )
+      await portfolioRepository.save(
+        buildPortfolio({
+          id: buildEntityId(PORTFOLIO_ID),
+          userId: buildEntityId(OTHER_USER_ID),
+        })
+      )
+      await positionPerformanceRepository.save(
+        buildPositionPerformance({
+          positionId: buildEntityId(POSITION_ID),
+          date: new Date("2026-01-10T00:00:00.000Z"),
+          returnDaily: buildSignedPercentage("1"),
+          returnMonthly: buildSignedPercentage("3.25"),
+          returnYearly: buildSignedPercentage("12.50"),
+        })
+      )
+      const useCase = new ResolvePositionPeriodReturnsUseCase(
+        positionRepository,
+        portfolioRepository,
+        positionPerformanceRepository
+      )
+
+      const response = await useCase.execute({
+        positionId: position.id!,
+        userId: USER_ID,
+        role: "MANAGER",
+        from: FROM,
+        to: TO,
+      })
+
+      expect(response.yearReturn).toBe("12.5")
+      expect(response.monthReturn).toBe("3.25")
+    })
   })
 })
