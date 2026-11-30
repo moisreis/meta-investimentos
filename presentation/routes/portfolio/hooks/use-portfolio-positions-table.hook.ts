@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Portfolio Positions Table hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo } from "react"
@@ -12,7 +21,7 @@ import type {
   EntityTable,
   EntityTableFeatures,
 } from "@/presentation/parts/datatable/settings/entity-table-features.settings"
-import type { PortfolioHolding } from "@/presentation/types/portfolio-holding.types"
+import type { PortfolioHolding } from "@/services/portfolio/dto/portfolio-holding.dto"
 
 import { CreatePortfolioPositionsColumns } from "../components/portfolio-positions-table-columns"
 
@@ -33,24 +42,19 @@ interface UsePortfolioPositionsTableOutput {
 
 /**
  * @summary
- * Coordinates the positions datatable of the portfolio
- * detail screen.
+ * Coordinates the positions datatable of the portfolio detail
+ * screen.
  *
  * @remarks
- * Creates the shared table instance used by the datatable
- * and the pagination over the holdings of the portfolio. The
- * columns are read-only and built once, and the pagination
- * starts at ten rows per page. The rows are never mutated,
- * so the same table instance serves the whole life of the
- * screen.
+ * Creates the shared table instance used by the datatable and
+ * the pagination over the holdings of the portfolio. The columns
+ * are read-only and built once, and the pagination starts at ten
+ * rows per page. The rows are never mutated, so the same table
+ * instance serves the whole life of the screen.
  *
  * @param holdings - The holdings of the portfolio.
  *
  * @returns The table instance and the row gate.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 function usePortfolioPositionsTable(
   holdings: readonly PortfolioHolding[]

@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @summary
  * Form copy for the category add/edit screens.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const CATEGORY_FORM = {
   // Add button content.
@@ -121,14 +121,6 @@ export const CATEGORY_KPI = {
   CATEGORIES_WITHOUT_FUNDS_COMPARISON: "categorias sem fundos",
 } as const
 
-// Formats the delete dialog description with the name.
-function FormatDeleteCategoryDescription(name: string): string {
-  return (
-    `Deseja excluir a categoria "${name}"? ` +
-    "Esta ação não pode ser desfeita."
-  )
-}
-
 // Empty state copy for the category list screen.
 export const CATEGORY_EMPTY = {
   TITLE: "Nenhuma categoria cadastrada",
@@ -136,5 +128,3 @@ export const CATEGORY_EMPTY = {
     "Cadastre a primeira categoria para classificar os fundos das carteiras.",
   PRIMARY_ACTION_LABEL: CATEGORY_FORM.ADD_BUTTON,
 } as const
-
-export { FormatDeleteCategoryDescription }

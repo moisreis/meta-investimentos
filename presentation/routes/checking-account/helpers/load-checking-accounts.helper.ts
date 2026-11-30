@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Checking Accounts helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { CheckingAccountContainer } from "@/presentation/composition/checking-account.container"
 import { ToCheckingAccountRows } from "@/presentation/mappers/checking-account-row.mapper"
@@ -16,31 +25,20 @@ export interface LoadedCheckingAccountList {
 
 /**
  * @summary
- * Resolves the session user, the registered checking
- * account balances, and the bank accounts and banks
- * linked by the rows.
+ * Resolves the session user, the registered checking account
+ * balances, and the bank accounts and banks linked by the rows.
  *
  * @remarks
  * Derives the acting user from the session and lists the
- * balances plus the bank accounts and banks used by the
- * list and the form selects, all through the checking
- * account container. Returns null when there is no active
- * session.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the balance listing stay in a single
- * composition point.
+ * balances plus the bank accounts and banks used by the list and
+ * the form selects, all through the checking account container.
+ * Returns null when there is no active session.
  *
  * @returns The balance rows and the registry options,
  *          or `null`.
  *
  * @example
  * const LOADED = await LoadCheckingAccounts();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadCheckingAccounts(): Promise<LoadedCheckingAccountList | null> {
   const USER = await RequireSessionUser()

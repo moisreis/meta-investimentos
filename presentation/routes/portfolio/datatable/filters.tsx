@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Filters UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { DateRange } from "react-day-picker"
@@ -22,21 +31,12 @@ interface PortfolioDatatableFiltersProps {
  * @remarks
  * Renders the shared date range and search filters on the
  * toolbar. The date range filter disables every day without
- * performance registries and the search filter narrows the
- * table by the portfolio name.
+ * performance registries and the search filter narrows the table
+ * by the portfolio name.
  *
  * @param props - The filter state and handlers.
- * @param props.range - The selected date range.
- * @param props.onRangeChange - Reports the next range.
- * @param props.query - The current name query.
- * @param props.onQueryChange - Reports the next query.
- * @param props.isPerformanceDay - Matches days with registry.
  *
  * @returns The composed portfolio filters.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function PortfolioDatatableFilters({
   range,

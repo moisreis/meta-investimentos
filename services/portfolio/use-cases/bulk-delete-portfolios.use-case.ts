@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Bulk Delete Portfolios use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
 import { EntityId } from "@/value-objects"
 
@@ -13,22 +22,14 @@ export interface BulkDeletePortfoliosInput {
  *
  * @remarks
  * Hydrates the portfolios by their ids and removes only the rows
- * the authenticated user owns. Rows that no longer exist or belong
- * to another user are silently skipped.
- *
- * @explanation
- * Use this use case to remove many portfolios of a user through
- * the service layer.
+ * the authenticated user owns. Rows that no longer exist or
+ * belong to another user are silently skipped.
  *
  * @example
  * await BULK_DELETE_PORTFOLIOS_USE_CASE.execute({
  *   portfolioIds: ["portfolio-1", "portfolio-2"],
  *   userId: "user-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export class BulkDeletePortfoliosUseCase {
   constructor(private portfolioRepository: IPortfolio) {}
@@ -38,12 +39,9 @@ export class BulkDeletePortfoliosUseCase {
    * Removes the owned portfolios with the provided ids.
    *
    * @remarks
-   * Hydrates the portfolios by their ids and removes only the
-   * rows the authenticated user owns. Rows that no longer exist
-   * or belong to another user are silently skipped.
-   *
-   * @explanation
-   * Use this method to delete many portfolios of a user.
+   * Hydrates the portfolios by their ids and removes only the rows
+   * the authenticated user owns. Rows that no longer exist or
+   * belong to another user are silently skipped.
    *
    * @param input - Payload with the target portfolio ids.
    *
@@ -54,10 +52,6 @@ export class BulkDeletePortfoliosUseCase {
    *   portfolioIds: ["portfolio-1", "portfolio-2"],
    *   userId: "user-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-22
    */
   async execute(
     input: BulkDeletePortfoliosInput

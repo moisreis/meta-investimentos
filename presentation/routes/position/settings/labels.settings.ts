@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @summary
  * Datatable copy for the position list screen.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const POSITION_DATATABLE = {
   // Portfolio column header.
@@ -188,13 +188,6 @@ export const POSITION_ACTIVITY = {
     "As aplicações e os resgates da posição aparecem aqui " +
     "assim que houver um lançamento no período selecionado.",
 } as const
-
-// Copy used to describe the row before a single reverse.
-export function FormatReversePositionActivityDescription(
-  movementLabel: string
-): string {
-  return `Deseja reverter a movimentação de ${movementLabel}? O lançamento será marcado como estornado.`
-}
 
 // Section copy of the position detail charts. Each chart
 // carries its own description inside its card, so a section

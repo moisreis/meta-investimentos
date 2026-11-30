@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Handles the Get Position Performance Calculation Progress
+ * server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -19,13 +29,9 @@ import { getPositionPerformanceCalculationJob } from "../jobs/position-performan
  * calculation job.
  *
  * @remarks
- * Resolves the session user and reads the in-memory job
- * by id. A successful result carrying `null` means there
- * is no active session or the job no longer exists.
- *
- * @explanation
- * Use as the polling target of the calculation progress
- * dialog.
+ * Resolves the session user and reads the in-memory job by id. A
+ * successful result carrying `null` means there is no active
+ * session or the job no longer exists.
  *
  * @param input - The untrusted job id payload.
  *
@@ -36,10 +42,6 @@ import { getPositionPerformanceCalculationJob } from "../jobs/position-performan
  *   await getPositionPerformanceCalculationProgressAction({
  *     jobId: "job-1",
  *   });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function getPositionPerformanceCalculationProgressAction(
   input: unknown

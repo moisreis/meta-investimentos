@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Benchmark History values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   BenchmarkHistory,
   type BenchmarkHistoryProps,
@@ -11,12 +20,8 @@ import type { BenchmarkHistoryResponseDTO } from "../dto/benchmark-history-respo
  * Maps a create `BenchmarkHistory` DTO into entity props.
  *
  * @remarks
- * Parses the primitive DTO values into domain value
- * objects required by the entity factory.
- *
- * @explanation
- * Use this function to translate the service payload
- * into valid entity props.
+ * Parses the primitive DTO values into domain value objects
+ * required by the entity factory.
  *
  * @param dto - Transport payload from the service layer.
  *
@@ -24,10 +29,6 @@ import type { BenchmarkHistoryResponseDTO } from "../dto/benchmark-history-respo
  *
  * @example
  * const PROPS = toCreateBenchmarkHistoryProps(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toCreateBenchmarkHistoryProps(
   dto: CreateBenchmarkHistoryDTO
@@ -44,11 +45,8 @@ export function toCreateBenchmarkHistoryProps(
  * Maps a `BenchmarkHistory` entity into a response DTO.
  *
  * @remarks
- * Serializes value objects to decimal strings and dates
- * to ISO 8601 strings.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes value objects to decimal strings and dates to ISO
+ * 8601 strings.
  *
  * @param entity - The benchmark history domain entity.
  *
@@ -56,10 +54,6 @@ export function toCreateBenchmarkHistoryProps(
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(
   entity: BenchmarkHistory

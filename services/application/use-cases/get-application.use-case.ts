@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Get Application use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IApplication } from "@domain/application/interfaces/application.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -13,21 +22,13 @@ export interface GetApplicationInput {
  * Retrieves an existing `Application` by its id.
  *
  * @remarks
- * Throws **NotFoundError** when no application matches
- * the provided id.
- *
- * @explanation
- * Use this use case to fetch a single application
- * through the service layer.
+ * Throws **NotFoundError** when no application matches the
+ * provided id.
  *
  * @example
  * const APPLICATION = await GET_APPLICATION_USE_CASE.execute({
  *   applicationId: "application-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GetApplicationUseCase {
   constructor(private applicationRepository: IApplication) {}
@@ -37,12 +38,8 @@ export class GetApplicationUseCase {
    * Fetches the application with the provided id.
    *
    * @remarks
-   * Throws **NotFoundError** when no application matches
-   * the provided id.
-   *
-   * @explanation
-   * Use this method to fetch a single application
-   * through the service layer.
+   * Throws **NotFoundError** when no application matches the
+   * provided id.
    *
    * @param input - Payload with the target application
    *                id.
@@ -53,10 +50,6 @@ export class GetApplicationUseCase {
    * const APPLICATION = await GET_APPLICATION_USE_CASE.execute({
    *   applicationId: "application-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: GetApplicationInput

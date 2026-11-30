@@ -1,16 +1,20 @@
+/**
+ * @summary
+ * Renders the Confirm Delete UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityConfirmDeleteDialog } from "@/presentation/parts/dialogs/entity-confirm-delete"
 import { EntityDeleteToast } from "@/presentation/parts/toasts/entity-delete-toast"
+import { FormatDeleteBankDescription } from "@/presentation/routes/bank/helpers/format-bank-copy.helper"
 import { useBankRowActions } from "@/presentation/routes/bank/hooks/use-bank-row-actions.hook"
-import {
-  BANK_DATATABLE,
-  FormatDeleteBankDescription,
-} from "@/presentation/routes/bank/settings/labels.settings"
+import { BANK_DATATABLE } from "@/presentation/routes/bank/settings/labels.settings"
 
-/**
- * Props for the bank confirm-delete dialog.
- */
 export interface BankConfirmDeleteDialogProps {
   dialog: ReturnType<typeof useBankRowActions>
 }
@@ -20,18 +24,13 @@ export interface BankConfirmDeleteDialogProps {
  * Renders the bank confirm-delete dialog flow.
  *
  * @remarks
- * Composes the shared confirm-delete dialog with the
- * bank copy and the delete result toast. The title
- * and description come from the datatable settings.
+ * Composes the shared confirm-delete dialog with the bank copy
+ * and the delete result toast. The title and description come
+ * from the datatable settings.
  *
  * @param props - Props of the confirm-delete dialog.
- * @param props.dialog - The row actions flow state.
  *
  * @returns The bank confirm-delete dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function BankConfirmDeleteDialog({
   dialog,

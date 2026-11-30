@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Benchmark.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { BenchmarkRepository } from "@/infrastructure/benchmark/repositories/benchmark.repository"
 import { CreateBenchmarkUseCase } from "@/services/benchmark/use-cases/create-benchmark.use-case"
@@ -18,24 +27,16 @@ interface BenchmarkUseCases {
  * Wires the benchmark use cases to the benchmark repository.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot.
- *
- * @explanation
- * Use this container from any server module that needs a
- * benchmark use case.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot.
  *
  * @returns The wired benchmark use cases.
  *
  * @example
  * const { create: CREATE_BENCHMARK } = BenchmarkContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function BenchmarkContainer(): BenchmarkUseCases {
   const REPOSITORY = new BenchmarkRepository(db)

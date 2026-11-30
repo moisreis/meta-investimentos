@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Portfolio Withdrawal Options helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PortfolioContainer } from "@/presentation/composition/portfolio.container"
 import { PositionContainer } from "@/presentation/composition/position.container"
@@ -17,24 +26,17 @@ import {
  * withdrawal flow.
  *
  * @remarks
- * Lists the positions of the portfolio, every registered
- * fund, and the portfolios of the session user, then
- * derives the display options of the dialog. The fund
- * name is resolved through the fund list and the share
- * held by the position is rendered under it, derived from
- * the money invested in the position.
+ * Lists the positions of the portfolio, every registered fund,
+ * and the portfolios of the session user, then derives the
+ * display options of the dialog. The fund name is resolved
+ * through the fund list and the share held by the position is
+ * rendered under it, derived from the money invested in the
+ * position.
  *
- * The portfolio picker stays complete even though the
- * screen preselects its own portfolio, so the user can
- * redeem from another portfolio. Picking a different
- * portfolio narrows the position options to it.
- *
- * @explanation
- * Use this helper from the portfolio detail loader so
- * the position registry listing stays in a single
- * composition point. A withdrawal always targets an
- * existing position, so an empty portfolio yields no
- * position options.
+ * The portfolio picker stays complete even though the screen
+ * preselects its own portfolio, so the user can redeem from
+ * another portfolio. Picking a different portfolio narrows the
+ * position options to it.
  *
  * @param portfolioId - The portfolio whose positions are
  * offered.
@@ -45,10 +47,6 @@ import {
  * @example
  * const OPTIONS =
  *   await LoadPortfolioWithdrawalOptions("portfolio-1");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadPortfolioWithdrawalOptions(
   portfolioId: string

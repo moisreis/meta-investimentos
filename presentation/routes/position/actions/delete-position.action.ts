@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Delete Position server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PositionContainer } from "@/presentation/composition/position.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertPositionAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertPositionAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -18,15 +27,10 @@ import { DELETE_POSITION_SCHEMA } from "../validations/position-actions.validati
  * Deletes a position.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the delete use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the single-row delete
- * flow of the position datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the delete use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted position id payload.
  *
@@ -36,10 +40,6 @@ import { DELETE_POSITION_SCHEMA } from "../validations/position-actions.validati
  * const RESULT = await deletePositionAction({
  *   positionId: "position-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function deletePositionAction(
   input: unknown

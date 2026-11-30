@@ -1,4 +1,13 @@
-﻿import { EntityId } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Audit Log domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 interface AuditLogProps {
@@ -15,16 +24,8 @@ interface AuditLogProps {
  * Represents an audit log entry.
  *
  * @remarks
- * Must have entity, entityId, action.
- * Instances immutable after creation.
- *
- * @explanation
- * Tracks system changes for compliance and debugging.
- * Stores entity, action, changes, and actor.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have entity, entityId, action. Instances immutable after
+ * creation.
  */
 export class AuditLog {
   private readonly _id?: EntityId
@@ -41,15 +42,7 @@ export class AuditLog {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the identity used by the repository
-   * and by `equals` to compare audit entries.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -62,14 +55,7 @@ export class AuditLog {
    * @remarks
    * Required string.
    *
-   * @explanation
-   * Use to filter logs by entity type.
-   *
    * @returns Entity name string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get entity(): string {
     return this.props.entity
@@ -82,14 +68,7 @@ export class AuditLog {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Use to filter logs by entity instance.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get entityId(): EntityId {
     return this.props.entityId
@@ -102,14 +81,7 @@ export class AuditLog {
    * @remarks
    * Required string (e.g., "CREATED", "UPDATED", "DELETED").
    *
-   * @explanation
-   * Use to filter logs by action type.
-   *
    * @returns Action string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get action(): string {
     return this.props.action
@@ -122,14 +94,7 @@ export class AuditLog {
    * @remarks
    * Nullable record of field changes.
    *
-   * @explanation
-   * Use to inspect what changed.
-   *
    * @returns Changes record or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get changes(): Record<string, unknown> | null {
     return this.props.changes
@@ -142,14 +107,7 @@ export class AuditLog {
    * @remarks
    * Nullable EntityId.
    *
-   * @explanation
-   * Use for accountability tracking.
-   *
    * @returns EntityId or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get userId(): EntityId | null {
     return this.props.userId
@@ -162,14 +120,7 @@ export class AuditLog {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Use for temporal queries.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -186,15 +137,8 @@ export class AuditLog {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use AuditLog.create instead.
-   *
    * @param props - Required audit log properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<AuditLogProps>,
@@ -219,10 +163,6 @@ export class AuditLog {
    * Validates entity, entityId, action. Optional fields default.
    * createdAt defaults to current time.
    *
-   * @explanation
-   * Factory method to construct a valid AuditLog.
-   * Throws ValidationError if validation fails.
-   *
    * @param props - Properties required to create the audit log.
    * @param id - Optional unique identifier.
    *
@@ -236,10 +176,6 @@ export class AuditLog {
    *   ),
    *   action: "CREATED",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: AuditLogProps,
@@ -284,9 +220,6 @@ export class AuditLog {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two audit entries by their persisted identity.
-   *
    * @param object - The AuditLog to compare against.
    *
    * @returns True when both IDs match.
@@ -295,10 +228,6 @@ export class AuditLog {
    * const A = AuditLog.create(PROPS, ID);
    * const B = AuditLog.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: AuditLog | null): boolean {
     if (object == null || object === undefined) {

@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Bulk Delete Positions server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PositionContainer } from "@/presentation/composition/position.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertPositionAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertPositionAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -18,15 +27,11 @@ import { BULK_DELETE_POSITIONS_SCHEMA } from "../validations/position-actions.va
  * Deletes multiple positions.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, including a non-empty cap on the selection,
- * and only then runs the bulk delete use case. The acting
- * user is derived from the session, never from the payload.
- * Returns a human-readable error when anything fails.
- *
- * @explanation
- * Use as the submit target of the bulk delete flow of the
- * position datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, including a non-empty cap on the selection, and only
+ * then runs the bulk delete use case. The acting user is derived
+ * from the session, never from the payload. Returns a
+ * human-readable error when anything fails.
  *
  * @param input - The untrusted position ids payload.
  *
@@ -36,10 +41,6 @@ import { BULK_DELETE_POSITIONS_SCHEMA } from "../validations/position-actions.va
  * const RESULT = await bulkDeletePositionsAction({
  *   positionIds: ["position-1", "position-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export async function bulkDeletePositionsAction(
   input: unknown

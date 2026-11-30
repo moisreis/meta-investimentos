@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates category Allocation.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 export interface CategoryAllocationEntry {
@@ -23,22 +32,14 @@ export interface CategoryAllocationRow {
 
 /**
  * @summary
- * Aggregates invested values into per-category allocation
- * rows.
+ * Aggregates invested values into per-category allocation rows.
  *
  * @remarks
- * Groups the entries by category, sums the invested value
- * of each group and derives the share of the total each
- * group holds. Rows are sorted by invested value, largest
- * first. When the total is zero, every weight is `0.00`,
- * so an empty or fully redeemed portfolio never divides
- * by zero.
- *
- * @explanation
- * Use this calculator to resolve the per-category slice
- * of a portfolio before a table or chart renders it. It
- * only regroups what the caller provides, so the registry
- * lookups stay outside.
+ * Groups the entries by category, sums the invested value of
+ * each group and derives the share of the total each group
+ * holds. Rows are sorted by invested value, largest first. When
+ * the total is zero, every weight is `0.00`, so an empty or
+ * fully redeemed portfolio never divides by zero.
  *
  * @param entries - The invested values to aggregate,
  *   already grouped by nothing. `null` category names
@@ -53,10 +54,6 @@ export interface CategoryAllocationRow {
  *     { categoryName: null, investedValue: "200.00" },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function calculatePortfolioCategoryAllocation(
   entries: readonly CategoryAllocationEntry[]

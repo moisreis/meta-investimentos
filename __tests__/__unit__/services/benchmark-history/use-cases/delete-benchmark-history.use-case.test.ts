@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Delete Benchmark History.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { DeleteBenchmarkHistoryUseCase } from "@/services/benchmark-history/use-cases/delete-benchmark-history.use-case"

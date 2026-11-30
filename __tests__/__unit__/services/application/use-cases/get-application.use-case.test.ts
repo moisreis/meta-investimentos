@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Get Application.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { GetApplicationUseCase } from "@/services/application/use-cases/get-application.use-case"

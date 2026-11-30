@@ -1,16 +1,20 @@
+/**
+ * @summary
+ * Renders the Confirm Delete UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityConfirmDeleteDialog } from "@/presentation/parts/dialogs/entity-confirm-delete"
 import { EntityDeleteToast } from "@/presentation/parts/toasts/entity-delete-toast"
 import { usePortfolioRowActions } from "@/presentation/routes/portfolio/hooks/use-portfolio-row-actions.hook"
-import {
-  PORTFOLIO_DATATABLE,
-  FormatDeletePortfolioDescription,
-} from "@/presentation/routes/portfolio/settings/labels.settings"
+import { FormatDeletePortfolioDescription } from "@/presentation/routes/portfolio/helpers/format-portfolio-copy.helper"
+import { PORTFOLIO_DATATABLE } from "@/presentation/routes/portfolio/settings/labels.settings"
 
-/**
- * Props for the portfolio confirm-delete dialog.
- */
 export interface PortfolioConfirmDeleteDialogProps {
   dialog: ReturnType<typeof usePortfolioRowActions>
 }
@@ -20,18 +24,13 @@ export interface PortfolioConfirmDeleteDialogProps {
  * Renders the portfolio confirm-delete dialog flow.
  *
  * @remarks
- * Composes the shared confirm-delete dialog with the
- * portfolio copy and the delete result toast. The title
- * and description come from the datatable settings.
+ * Composes the shared confirm-delete dialog with the portfolio
+ * copy and the delete result toast. The title and description
+ * come from the datatable settings.
  *
  * @param props - Props of the confirm-delete dialog.
- * @param props.dialog - The row actions flow state.
  *
  * @returns The portfolio confirm-delete dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function PortfolioConfirmDeleteDialog({
   dialog,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shell UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { SharedAuthBackdrop } from "@/presentation/parts/auth/shared-auth-backdrop"
@@ -27,24 +36,15 @@ interface AuthShellProps {
  *
  * @remarks
  * Composes the **AsciiFluid** background, a centered **Card**
- * with title, description and children, plus the secondary
- * link footer and the brand copyright notice.
+ * with title, description and children, plus the secondary link
+ * footer and the brand copyright notice.
  *
  * The frame is a client component because the secondary link
  * reads the pathname to decide which way it points, and the
- * sign-in and sign-up pages are the only two destinations it
- * has to tell apart.
- *
- * @explanation
- * Use this layout for the sign-in and sign-up routes to keep
- * a single visual frame across the authentication screens.
- * Pass the route-specific labels through the props.
+ * sign-in and sign-up pages are the only two destinations it has
+ * to tell apart.
  *
  * @param props - Props of the **AuthShell** component.
- * @param props.children - Content rendered inside the card body.
- * @param props.description - Short description below the
- *                            card title.
- * @param props.title - Title of the authentication screen.
  *
  * @returns The auth screen frame.
  *
@@ -52,10 +52,6 @@ interface AuthShellProps {
  * <AuthShell title="Entrar" description="Acesse sua conta.">
  *   <SignInPage />
  * </AuthShell>
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 function AuthShell({
   children,

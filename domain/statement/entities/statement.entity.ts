@@ -1,4 +1,13 @@
-﻿import { EntityId } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Statement domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 export interface StatementProps {
@@ -15,16 +24,8 @@ export interface StatementProps {
  * Represents an investment portfolio statement.
  *
  * @remarks
- * Must have periodStart, periodEnd, fileUrl.
- * Instances are immutable after creation.
- *
- * @explanation
- * Stores generated portfolio statements with file references.
- * Validates period order.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have periodStart, periodEnd, fileUrl. Instances are
+ * immutable after creation.
  */
 export class Statement {
   private readonly _id?: EntityId
@@ -41,15 +42,7 @@ export class Statement {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare statements.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -62,14 +55,7 @@ export class Statement {
    * @remarks
    * Nullable EntityId.
    *
-   * @explanation
-   * Identifies the portfolio the statement reports on.
-   *
    * @returns EntityId or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get portfolioId(): EntityId | null {
     return this.props.portfolioId
@@ -82,14 +68,7 @@ export class Statement {
    * @remarks
    * Required Date.
    *
-   * @explanation
-   * Earliest date of the reported period.
-   *
    * @returns Period start Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get periodStart(): Date {
     return new Date(this.props.periodStart)
@@ -102,14 +81,7 @@ export class Statement {
    * @remarks
    * Required Date.
    *
-   * @explanation
-   * Latest date of the reported period.
-   *
    * @returns Period end Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get periodEnd(): Date {
     return new Date(this.props.periodEnd)
@@ -122,14 +94,7 @@ export class Statement {
    * @remarks
    * Required string URL.
    *
-   * @explanation
-   * Location of the generated statement document.
-   *
    * @returns File URL string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get fileUrl(): string {
     return this.props.fileUrl
@@ -142,14 +107,7 @@ export class Statement {
    * @remarks
    * Nullable EntityId.
    *
-   * @explanation
-   * Tracks who requested the statement.
-   *
    * @returns EntityId or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get generatedByUserId(): EntityId | null {
     return this.props.generatedByUserId
@@ -162,14 +120,7 @@ export class Statement {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -186,15 +137,8 @@ export class Statement {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Statement.create instead.
-   *
    * @param props - Required statement properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<StatementProps>,
@@ -221,10 +165,6 @@ export class Statement {
    * Validates periodStart, periodEnd, fileUrl, and period order.
    * Defaults for optional fields.
    *
-   * @explanation
-   * Factory method to construct a valid Statement.
-   * Throws ValidationError if validation fails.
-   *
    * @param props - Properties required to create the statement.
    * @param id - Optional unique identifier.
    *
@@ -236,10 +176,6 @@ export class Statement {
    *   periodEnd: new Date("2026-01-31"),
    *   fileUrl: "https://example.com/statements/january.pdf",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: StatementProps,
@@ -291,9 +227,6 @@ export class Statement {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two statements by their persisted identity.
-   *
    * @param object - The Statement to compare against.
    *
    * @returns True when both IDs match.
@@ -302,10 +235,6 @@ export class Statement {
    * const A = Statement.create(PROPS, ID);
    * const B = Statement.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Statement | null): boolean {
     if (object == null || object === undefined) {

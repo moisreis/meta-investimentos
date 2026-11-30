@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Statement Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -79,10 +88,6 @@ function BuildStatementKpis(
  * @param statements - The rows of the statement list.
  *
  * @returns The statement KPI list.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useStatementKpis({
   statements,

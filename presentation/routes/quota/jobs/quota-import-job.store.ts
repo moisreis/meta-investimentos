@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Quota Import Job.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { CvmImportWindow } from "@/lib/quota/cvm-import-window"
 
 import type { QuotaImportProgress } from "../types/quota-list.types"
@@ -14,12 +23,8 @@ const JOB_TTL_MS = 10 * 60 * 1000
  * Creates a running quota import job.
  *
  * @remarks
- * Registers the job in the in-memory store and prunes
- * the finished jobs that exceed the time-to-live.
- *
- * @explanation
- * Use after building the import plan so the client can
- * poll the progress snapshot through its job id.
+ * Registers the job in the in-memory store and prunes the
+ * finished jobs that exceed the time-to-live.
  *
  * @param window - The import window being processed.
  * @param monthsTotal - The number of months to import.
@@ -28,10 +33,6 @@ const JOB_TTL_MS = 10 * 60 * 1000
  *
  * @example
  * const JOB_ID = createQuotaImportJob("month", 1);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function createQuotaImportJob(
   window: CvmImportWindow,
@@ -66,10 +67,6 @@ export function createQuotaImportJob(
  *
  * @example
  * const JOB = getQuotaImportJob(JOB_ID);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function getQuotaImportJob(
   id: string
@@ -86,10 +83,6 @@ export function getQuotaImportJob(
  *
  * @example
  * updateQuotaImportJob(JOB_ID, { monthsDone: 1 });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function updateQuotaImportJob(
   id: string,
@@ -112,8 +105,9 @@ export function updateQuotaImportJob(
  * Marks a quota import job as finished.
  *
  * @remarks
- * Writes the terminal status, an optional error message,
- * and the completion timestamp used by the pruner.
+ * Writes the terminal status, an optional error message, and
+ * the
+ * completion timestamp used by the pruner.
  *
  * @param id - The id of the job to complete.
  * @param status - The terminal status.
@@ -121,10 +115,6 @@ export function updateQuotaImportJob(
  *
  * @example
  * completeQuotaImportJob(JOB_ID, "success");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function completeQuotaImportJob(
   id: string,

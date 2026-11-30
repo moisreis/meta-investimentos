@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Update Norm server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -18,14 +27,10 @@ import { UPDATE_NORM_SCHEMA } from "../validations/norm-actions.validation"
  * Updates an existing norm.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the update use case.
- * The acting user is derived from the session, never from
- * the payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the edit norm form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the update use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted norm update payload.
  *
@@ -40,10 +45,6 @@ import { UPDATE_NORM_SCHEMA } from "../validations/norm-actions.validation"
  *   maxAllocation: "100",
  *   targetAllocation: "15",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export async function updateNormAction(
   input: unknown

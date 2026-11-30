@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Start Quota Import server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -27,18 +36,13 @@ import {
  * Starts a real-time quota import for the given window.
  *
  * @remarks
- * Resolves the session first, then validates the import
- * window with **Zod**, builds the import plan and registers
- * a job. The acting user is derived from the session, never
- * from the payload. The actual import runs asynchronously in
- * the background through the fund valuation job, which owns
- * its own composition root, updating the job store while the
- * client polls the progress.
- *
- * @explanation
- * Use as the submit target of the quota confirm-import
- * dialog. The returned job id feeds the progress dialog
- * polling loop.
+ * Resolves the session first, then validates the import window
+ * with **Zod**, builds the import plan and registers a job. The
+ * acting user is derived from the session, never from the
+ * payload. The actual import runs asynchronously in the
+ * background through the fund valuation job, which owns its own
+ * composition root, updating the job store while the client
+ * polls the progress.
  *
  * @param input - The untrusted import window payload.
  *
@@ -48,10 +52,6 @@ import {
  * const RESULT = await startQuotaImportAction({
  *   window: "month",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function startQuotaImportAction(
   input: unknown

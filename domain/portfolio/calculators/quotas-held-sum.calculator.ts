@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates quotas Held Sum.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { QuotaQuantity } from "@/value-objects"
 
 interface CalculatePortfolioQuotasHeldSumProps {
@@ -12,11 +21,6 @@ interface CalculatePortfolioQuotasHeldSumProps {
  * Sums quota quantities held by every position in portfolio.
  * Returns zero if array is empty.
  *
- * @explanation
- * Use this function to aggregate the total quota balance
- * of a portfolio at period end. Each entry represents one
- * position's quota quantity.
- *
  * @param quotaQuantity - Quotas held per position.
  *
  * @returns QuotaQuantity instance.
@@ -28,10 +32,6 @@ interface CalculatePortfolioQuotasHeldSumProps {
  *     { value: QuotaQuantity.create("100000.000000") },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculatePortfolioQuotasHeldSum({
   quotaQuantity,

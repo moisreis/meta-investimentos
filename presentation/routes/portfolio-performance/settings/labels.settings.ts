@@ -1,11 +1,11 @@
-﻿/**
+/**
  * @summary
  * Native select value sent when every portfolio should be
  * calculated.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const PORTFOLIO_PERFORMANCE_ALL_PORTFOLIOS_VALUE =
   "all" as const

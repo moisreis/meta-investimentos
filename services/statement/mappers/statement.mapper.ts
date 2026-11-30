@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Statement values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   Statement,
   type StatementProps,
@@ -11,13 +20,9 @@ import type { StatementResponseDTO } from "../dto/statement-response.dto"
  * Maps a generate `Statement` DTO into entity props.
  *
  * @remarks
- * Parses the primitive DTO values into the domain value
- * objects required by the entity factory. The file URL
- * is omitted because the file is produced downstream.
- *
- * @explanation
- * Use this function to translate the service payload
- * into valid entity props.
+ * Parses the primitive DTO values into the domain value objects
+ * required by the entity factory. The file URL is omitted
+ * because the file is produced downstream.
  *
  * @param dto - Transport payload from the service layer.
  *
@@ -25,10 +30,6 @@ import type { StatementResponseDTO } from "../dto/statement-response.dto"
  *
  * @example
  * const PROPS = toCreateStatementProps(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toCreateStatementProps(
   dto: GenerateStatementDTO
@@ -50,11 +51,8 @@ export function toCreateStatementProps(
  * Maps a `Statement` entity into a response DTO.
  *
  * @remarks
- * Serializes dates to ISO 8601 strings and keeps null
- * ids for portfolio-wide statements.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes dates to ISO 8601 strings and keeps null ids for
+ * portfolio-wide statements.
  *
  * @param entity - The statement domain entity.
  *
@@ -62,10 +60,6 @@ export function toCreateStatementProps(
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(
   entity: Statement

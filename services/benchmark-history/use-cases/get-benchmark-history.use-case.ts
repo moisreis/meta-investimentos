@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Get Benchmark History use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBenchmarkHistory } from "@domain/benchmark-history/interfaces/benchmark-history.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -13,21 +22,13 @@ export interface GetBenchmarkHistoryInput {
  * Retrieves an existing `BenchmarkHistory` by its id.
  *
  * @remarks
- * Throws **NotFoundError** when no entry matches the
- * provided id.
- *
- * @explanation
- * Use this use case to fetch a single benchmark history
- * entry through the service layer.
+ * Throws **NotFoundError** when no entry matches the provided
+ * id.
  *
  * @example
  * const ENTRY = await GET_BENCHMARK_HISTORY_USE_CASE.execute({
  *   benchmarkHistoryId: "entry-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GetBenchmarkHistoryUseCase {
   constructor(
@@ -39,12 +40,8 @@ export class GetBenchmarkHistoryUseCase {
    * Fetches the entry with the provided id.
    *
    * @remarks
-   * Throws **NotFoundError** when no entry matches the
-   * provided id.
-   *
-   * @explanation
-   * Use this method to fetch a single benchmark history
-   * entry through the service layer.
+   * Throws **NotFoundError** when no entry matches the provided
+   * id.
    *
    * @param input - Payload with the target entry id.
    *
@@ -54,10 +51,6 @@ export class GetBenchmarkHistoryUseCase {
    * const ENTRY = await GET_BENCHMARK_HISTORY_USE_CASE.execute({
    *   benchmarkHistoryId: "entry-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: GetBenchmarkHistoryInput

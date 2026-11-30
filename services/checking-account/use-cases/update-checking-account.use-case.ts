@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Update Checking Account use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ICheckingAccount } from "@domain/checking-account/interfaces/checking-account.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId, SignedMoney } from "@/value-objects"
@@ -14,13 +23,8 @@ export interface UpdateCheckingAccountInput {
  * Updates the value of an existing `CheckingAccount`.
  *
  * @remarks
- * Fetches the entry, applies `updateValue` with the
- * provided amount and persists the updated entity.
- *
- * @explanation
- * Use this use case to correct the daily balance of an
- * existing checking account entry through the service
- * layer. The bank account and the date stay untouched.
+ * Fetches the entry, applies `updateValue` with the provided
+ * amount and persists the updated entity.
  *
  * @example
  * const ENTRY = await UPDATE_CHECKING_ACCOUNT_USE_CASE
@@ -28,10 +32,6 @@ export interface UpdateCheckingAccountInput {
  *     checkingAccountId: "checking-account-1",
  *     value: "-1234.56",
  *   });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class UpdateCheckingAccountUseCase {
   constructor(
@@ -43,13 +43,8 @@ export class UpdateCheckingAccountUseCase {
    * Updates and persists a checking account value.
    *
    * @remarks
-   * Fetches the entry, applies `updateValue` with the
-   * provided amount and persists the updated entity.
-   *
-   * @explanation
-   * Use this method to correct the daily balance of an
-   * existing checking account entry. The bank account
-   * and the date stay untouched.
+   * Fetches the entry, applies `updateValue` with the provided
+   * amount and persists the updated entity.
    *
    * @param input - Payload with the target id and value.
    *
@@ -61,10 +56,6 @@ export class UpdateCheckingAccountUseCase {
    *     checkingAccountId: "checking-account-1",
    *     value: "-1234.56",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: UpdateCheckingAccountInput

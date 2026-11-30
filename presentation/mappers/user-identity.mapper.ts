@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps User Identity values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { UserIdentity } from "@/presentation/types/user-identity.types"
 import type { UserResponseDTO } from "@/services/user/dto/user-response.dto"
 
@@ -7,15 +16,9 @@ import type { UserResponseDTO } from "@/services/user/dto/user-response.dto"
  *
  * @remarks
  * Keeps the three fields the chrome renders and drops every
- * other: `id`, `name`, `cpf`, `email`, `role`,
- * `emailVerified` and `createdAt`. A name reaching the
- * sidebar or a detail summary should not take the account
- * behind it along.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so the layout and the
- * parts never import a DTO.
+ * other: `id`, `name`, `cpf`, `email`, `role`, `emailVerified`
+ * and `createdAt`. A name reaching the sidebar or a detail
+ * summary should not take the account behind it along.
  *
  * @param dto - The user read model.
  *
@@ -23,10 +26,6 @@ import type { UserResponseDTO } from "@/services/user/dto/user-response.dto"
  *
  * @example
  * const IDENTITY = ToUserIdentity(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export function ToUserIdentity(
   dto: UserResponseDTO

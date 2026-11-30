@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Position.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { ApplicationRepository } from "@/infrastructure/application/repositories/application.repository"
 import { FundRepository } from "@/infrastructure/fund/repositories/fund.repository"
@@ -33,28 +42,20 @@ interface PositionUseCases {
  * Wires the position use cases to their repositories.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot.
  *
  * The weight use case spans three repositories, because the
- * money invested in a position is the balance it opened
- * with plus the applications and withdrawals it received.
- *
- * @explanation
- * Use this container from any server module that needs a
- * position use case.
+ * money invested in a position is the balance it opened with
+ * plus the applications and withdrawals it received.
  *
  * @returns The wired position use cases.
  *
  * @example
  * const { listFunds: LIST_FUNDS } = PositionContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function PositionContainer(): PositionUseCases {
   const PORTFOLIO_REPOSITORY = new PortfolioRepository(db)

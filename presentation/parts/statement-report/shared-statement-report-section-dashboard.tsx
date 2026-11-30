@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Dashboard UI
+ * component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Path, Svg, Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -11,10 +21,8 @@ import {
 } from "@/presentation/presenters/percentage.presenter"
 import type { StatementReportData } from "@/services/statement/report/statement-report.types"
 
-import {
-  StatementReportGauge,
-  StatementReportHorizontalBars,
-} from "./shared-statement-report-charts"
+import { StatementReportGauge } from "./shared-statement-report-gauge"
+import { StatementReportHorizontalBars } from "./shared-statement-report-horizontal-bars"
 import { STATEMENT_REPORT_SECTION_TITLE_STYLE } from "./shared-statement-report-section-title.constants"
 import { STATEMENT_REPORT_PAGE_TITLE_STYLE } from "./shared-statement-report-page-title.constants"
 import {
@@ -46,10 +54,6 @@ const CARET_DOWN_PATH =
 const GAUGE_WIDTH = 250
 const GAUGE_HEIGHT = 150
 
-/**
- * Picks the arrow direction of a signed figure. A missing or
- * flat value has no arrow.
- */
 function TrendOf(value: string | null): KpiTrend {
   if (value === null) return null
 
@@ -59,12 +63,6 @@ function TrendOf(value: string | null): KpiTrend {
   return null
 }
 
-/**
- * Builds the caption and arrow of a signed-figure KPI. When
- * the arrow states the direction, the caption shows only the
- * magnitude, so the `+` of the signed formatters never sits
- * next to the arrow.
- */
 function BuildFigureCard(
   value: string | null,
   signed: string,
@@ -126,20 +124,12 @@ function KpiCard(props: {
  * Renders the executive dashboard of the report.
  *
  * @remarks
- * Puts the five KPI cards on one row, the year return
- * against the year meta gauge beside the comparison of the
- * meta against the indexes, and the month return chart of
- * the year under them.
- *
- * @explanation
- * Use this component as the second page of the statement
- * document, after the cover.
+ * Puts the five KPI cards on one row, the year return against
+ * the year meta gauge beside the comparison of the meta against
+ * the indexes, and the month return chart of the year under
+ * them.
  *
  * @param data - The report model to render.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export function DashboardSection(props: {
   data: StatementReportData

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddDialog } from "@/presentation/parts/dialogs/entity-add"
@@ -12,9 +21,6 @@ import {
 
 import type { CheckingAccountSelectOptions } from "../types/checking-account-list.types"
 
-/**
- * Props for the checking account add dialog.
- */
 export interface CheckingAccountAddDialogProps {
   dialog: EntityAddDialogModel
   options: CheckingAccountSelectOptions
@@ -25,20 +31,14 @@ export interface CheckingAccountAddDialogProps {
  * Renders the checking account add dialog flow.
  *
  * @remarks
- * Composes the shared add dialog with the add form and
- * the add-another prompt. The result toast fires on
- * success or error; on success the add dialog swaps for
- * the add-another prompt.
+ * Composes the shared add dialog with the add form and the
+ * add-another prompt. The result toast fires on success or
+ * error; on success the add dialog swaps for the add-another
+ * prompt.
  *
  * @param props - Props of the add dialog.
- * @param props.dialog - The add dialog flow state.
- * @param props.options - The registry options.
  *
  * @returns The checking account add dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function CheckingAccountAddDialog({
   dialog,

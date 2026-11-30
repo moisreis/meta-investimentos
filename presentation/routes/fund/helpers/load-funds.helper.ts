@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Funds helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { FundContainer } from "@/presentation/composition/fund.container"
 import { ToFundRows } from "@/presentation/mappers/fund-row.mapper"
@@ -22,30 +31,20 @@ export interface LoadedFundList {
 
 /**
  * @summary
- * Resolves the session user, the registered funds,
- * and the registries linked by the fund rows.
+ * Resolves the session user, the registered funds, and the
+ * registries linked by the fund rows.
  *
  * @remarks
- * Derives the acting user from the session and lists the
- * funds plus the banks, benchmarks, norms, and categories
- * used by the list and the form selects, all through the
- * fund container. Returns null when there is no active
- * session.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the fund listing stay in a single
- * composition point.
+ * Derives the acting user from the session and lists the funds
+ * plus the banks, benchmarks, norms, and categories used by the
+ * list and the form selects, all through the fund container.
+ * Returns null when there is no active session.
  *
  * @returns The fund rows and the registry options,
  *          or `null`.
  *
  * @example
  * const LOADED = await LoadFunds();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadFunds(): Promise<LoadedFundList | null> {
   const USER = await RequireSessionUser()

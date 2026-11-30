@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -25,29 +34,24 @@ export interface PortfolioPerformanceTableColumnOptions {
 
 /**
  * @summary
- * Builds the column definitions of the portfolio
- * performance datatable.
+ * Builds the column definitions of the portfolio performance
+ * datatable.
  *
  * @remarks
- * Renders a selectable list with row actions: the
- * selection column is pinned to the start, the
- * portfolio column resolves its name through `rowFor`
- * and renders it through the shared lookup cell, with
- * the portfolio acronym below the name, the date
- * column uses the date presenter and the patrimony,
- * quotas and daily return columns render the decimal
- * strings aligned to the end. The actions column is
- * pinned to the end and offers a delete action for each
- * row.
+ * Renders a selectable list with row actions: the selection
+ * column is pinned to the start, the portfolio column resolves
+ * its name through `rowFor` and renders it through the shared
+ * lookup cell, with the portfolio acronym below the name, the
+ * date column uses the date presenter and the patrimony, quotas
+ * and daily return columns render the decimal strings aligned
+ * to
+ * the end. The actions column is pinned to the end and offers a
+ * delete action for each row.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row lookup resolver and delete callback.
  *
  * @returns The portfolio performance column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export function CreatePortfolioPerformanceTableColumns(
   columnHelper: ColumnHelper<

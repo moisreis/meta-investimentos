@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Resolve Position Opening helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 import { calculateApplicationQuotas } from "@domain/application/calculators/application-quotas.calculator"
@@ -49,18 +58,9 @@ export interface ResolvePositionOpeningInput {
  *
  * @remarks
  * `previous` is the snapshot the day opens from, when one
- * exists. `quotasHeld` and `balance` are the opening quotas
- * and the opening monetary balance of the day, whichever
- * way they were resolved.
- *
- * @explanation
- * Both performance use cases start a day from this state.
- * The daily quotas and balance are the baseline for the
- * held quotas, the earnings and the daily return.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-10
+ * exists. `quotasHeld` and `balance` are the opening quotas and
+ * the opening monetary balance of the day, whichever way they
+ * were resolved.
  */
 export interface PositionOpening {
   // The previous snapshot, when the day opens from one.
@@ -78,28 +78,11 @@ export interface PositionOpening {
  * Resolves the opening state of a position on a target day.
  *
  * @remarks
- * The opening is the previous snapshot when one exists,
- * because it already carries the accumulated quotas and
- * balance. When none exists, the opening is rebuilt from
- * every active application and withdrawal strictly before
- * the target day, seeded by the position's initial balance
- * when one is recorded.
- *
- * @explanation
- * A client may record an opening position as applications
- * dated before the first calculated day, leaving no
- * snapshot behind. Reading only snapshots would then start
- * that first day from zero and misstate its patrimony,
- * earnings and return. Rebuilding the opening from the
- * movements before the day is what keeps the first
- * calculated day honest, and it is shared by the position
- * and portfolio calculations so both agree on the opening.
- *
- * The initial-balance seed is the position's balance as of
- * its date, so only the movements after that date are
- * folded in. A seed whose date has no quota still
- * contributes its monetary balance, but no quotas, since
- * there is no price to convert it with.
+ * The opening is the previous snapshot when one exists, because
+ * it already carries the accumulated quotas and balance. When
+ * none exists, the opening is rebuilt from every active
+ * application and withdrawal strictly before the target day,
+ * seeded by the position's initial balance when one is recorded.
  *
  * @param input - The position, the day and the repositories.
  *
@@ -117,10 +100,6 @@ export interface PositionOpening {
  *   applicationRepository: APPLICATION_REPO,
  *   withdrawalRepository: WITHDRAWAL_REPO,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-10
  */
 export async function resolvePositionOpening(
   input: ResolvePositionOpeningInput

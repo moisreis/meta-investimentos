@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Portfolio Activity Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -22,30 +31,27 @@ import { PORTFOLIO_ACTIVITY } from "../settings/labels.settings"
  *
  * @remarks
  * Renders one row per movement of the portfolio inside the
- * selected window: the type badge tells an application from
- * a redemption with distinct theme tones, the status column
- * marks active or estornado, the fund column resolves the
- * name and the custodian bank through the shared lookup
- * cell, and the amount and quota columns render the decimal
- * strings aligned to the end. The type and the fund columns
- * are not sortable, because alphabetical order has no
- * meaning for them. The actions column offers a reverse
- * action for each row while still active, delegating to the
- * parent's row actions hook which owns the confirm dialog
- * and toast.
+ * selected window: the type badge tells an application from a
+ * redemption with distinct theme tones, the status column marks
+ * active or estornado, the fund column resolves the name and
+ * the
+ * custodian bank through the shared lookup cell, and the amount
+ * and quota columns render the decimal strings aligned to the
+ * end. The type and the fund columns are not sortable, because
+ * alphabetical order has no meaning for them. The actions
+ * column
+ * offers a reverse action for each row while still active,
+ * delegating to the parent's row actions hook which owns the
+ * confirm dialog and toast.
  *
  * @param columnHelper - The entity column helper.
  * @param rowActions - Row actions handler for reverse.
  *
  * @returns The activity column definitions. The broad third
- *   generic of `ColumnDef` mirrors the application datatable:
- *   TanStack types the columns option of a table as a list of
- *   unknown-valued defs, and only the framework `any` bridges
- *   the differing accessor value types of a single list.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-21
+ * generic of `ColumnDef` mirrors the application datatable:
+ * TanStack types the columns option of a table as a list of
+ * unknown-valued defs, and only the framework `any` bridges the
+ * differing accessor value types of a single list.
  */
 export function CreatePortfolioActivityColumns(
   columnHelper: ColumnHelper<

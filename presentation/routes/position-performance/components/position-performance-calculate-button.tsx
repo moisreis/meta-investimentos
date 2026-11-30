@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Position Performance Calculate Button UI
+ * component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconCalculator } from "@tabler/icons-react"
@@ -13,23 +23,17 @@ export interface PositionPerformanceCalculateButtonProps {
 
 /**
  * @summary
- * Renders the position performance calculate action
- * button.
+ * Renders the position performance calculate action button.
  *
  * @remarks
- * Replaces the add-item button of the shared datatable
- * kit, since performances are calculated instead of
- * created manually. Ghost styled with the calculator
- * icon and the calculation copy.
+ * Replaces the add-item button of the shared datatable kit,
+ * since performances are calculated instead of created manually.
+ * Ghost styled with the calculator icon and the calculation
+ * copy.
  *
  * @param props - The click handler.
- * @param props.onClick - Opens the confirm dialog.
  *
  * @returns The calculate button.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function PositionPerformanceCalculateButton(
   props: PositionPerformanceCalculateButtonProps

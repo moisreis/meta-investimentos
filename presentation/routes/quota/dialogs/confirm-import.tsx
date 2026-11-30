@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Confirm Import UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -41,29 +50,14 @@ interface QuotaConfirmImportDialogProps {
  * Renders the quota confirm-import dialog.
  *
  * @remarks
- * Prompts for the import period through a searchable
- * combobox before the import starts. The confirm button
- * stays pending while the start action resolves; a start
- * error renders below the field.
- *
- * @explanation
- * Use as the submit target of the single-row delete
- * flow of the quota datatable.
+ * Prompts for the import period through a searchable combobox
+ * before the import starts. The confirm button stays pending
+ * while the start action resolves; a start error renders below
+ * the field.
  *
  * @param props - Props of the confirm-import dialog.
- * @param props.open - Controls the dialog visibility.
- * @param props.onOpenChange - Reports the open state.
- * @param props.window - The selected import window.
- * @param props.onWindowChange - Reports the next window.
- * @param props.pending - Locks the form while starting.
- * @param props.error - The start error message, if any.
- * @param props.onConfirm - Starts the import.
  *
  * @returns The quota confirm-import dialog.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function QuotaConfirmImportDialog({
   open,

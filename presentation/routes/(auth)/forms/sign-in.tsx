@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Sign In UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -18,25 +27,14 @@ import { SIGN_IN } from "@/presentation/routes/(auth)/settings/labels.settings"
  * Renders the sign-in form with **Better-Auth** integration.
  *
  * @remarks
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits credentials to the **Better-Auth**
- * email/password endpoint.
- * Shows loading state while submitting.
- *
- * @explanation
- * Use as the sign-in component inside **AuthLayout**.
- * On success, honors the `redirect` query parameter or
- * falls back to the dashboard (/).
+ * Validates fields with **Zod** and shows human-readable error
+ * messages. Submits credentials to the **Better-Auth**
+ * email/password endpoint. Shows loading state while submitting.
  *
  * @returns The sign-in form.
  *
  * @example
  * <SignInForm />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 function SignInForm() {
   const {

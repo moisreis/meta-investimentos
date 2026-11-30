@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Toolbar UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityDatatableAddItemButton } from "@/presentation/parts/components/entity-datatable-add-item-button"
@@ -13,20 +22,13 @@ interface ApplicationDatatableToolbarProps {
  * Renders the application datatable toolbar.
  *
  * @remarks
- * Composes the shared datatable toolbar with the filter
- * group on the left slot and the add-item button on the
- * right slot. The add-item button opens the application
- * add dialog.
+ * Composes the shared datatable toolbar with the filter group on
+ * the left slot and the add-item button on the right slot. The
+ * add-item button opens the application add dialog.
  *
  * @param props - The toolbar slots.
- * @param props.onAddItem - Opens the add dialog.
- * @param props.filters - The left-side filter group.
  *
  * @returns The application datatable toolbar.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function ApplicationDatatableToolbar({
   onAddItem,

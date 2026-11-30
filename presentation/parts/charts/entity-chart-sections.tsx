@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Chart Sections UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityChart } from "@/presentation/parts/charts/entity-chart"
@@ -6,26 +15,26 @@ import type { EntityChartSection } from "@/presentation/parts/charts/entity-char
 
 /**
  * @summary
- * Renders the charts of an entity detail screen, grouped
- * into titled sections.
+ * Renders the charts of an entity detail screen, grouped into
+ * titled sections.
  *
  * @remarks
- * The screen reads as a document: every block — the summary,
- * a group of charts, a table — is introduced by one quiet
- * small heading and separated from the next by a hairline,
- * and no block is boxed inside another.
+ * The screen reads as a document: every block — the summary, a
+ * group of charts, a table — is introduced by one quiet small
+ * heading and separated from the next by a hairline, and no
+ * block is boxed inside another.
  *
- * The performance section spans its first model — the
- * patrimony, the headline chart of the window — across the
- * full width of the content and lays the remaining ones out
- * beside each other; the other sections lay every chart out
- * in that same grid. Every card is the shared chart card and
- * every plot is the shared chart, so the spacing, the type
- * scale and the plot height match the block above them.
+ * The performance section spans its first model — the patrimony,
+ * the headline chart of the window — across the full width of
+ * the content and lays the remaining ones out beside each other;
+ * the other sections lay every chart out in that same grid.
+ * Every card is the shared chart card and every plot is the
+ * shared chart, so the spacing, the type scale and the plot
+ * height match the block above them.
  *
- * Renders nothing when no section has a model — before the
- * first snapshot — so the screen falls back to its empty
- * state without an orphan frame.
+ * Renders nothing when no section has a model — before the first
+ * snapshot — so the screen falls back to its empty state without
+ * an orphan frame.
  *
  * @param props - Props of the entity chart sections.
  *
@@ -33,10 +42,6 @@ import type { EntityChartSection } from "@/presentation/parts/charts/entity-char
  *
  * @example
  * <EntityChartSections sections={SECTIONS} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
  */
 function EntityChartSections({
   sections,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines Main Command settings.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 // The commands the main palette runs: one entry per dialog it
 // can open, carrying the copy it renders, the shortcut that
 // fires it and the route that owns the dialog. The trigger
@@ -17,13 +26,9 @@ export const MAIN_COMMAND_PARAM = "command"
  * Identifies one command of the main palette.
  *
  * @remarks
- * Doubles as the value the `command` search param carries, so
- * a route consumer answers for its own dialog without the
- * shell ever naming a dialog it cannot import.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
+ * Doubles as the value the `command` search param carries, so a
+ * route consumer answers for its own dialog without the shell
+ * ever naming a dialog it cannot import.
  */
 export type MainCommandId =
   | "add-application"
@@ -39,13 +44,9 @@ export type MainCommandId =
  *
  * @remarks
  * `path` is the route that owns the dialog rather than a
- * destination on its own: the row navigates there carrying
- * `id`, and the screen opens the dialog when it sees its own
- * id in the param.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
+ * destination on its own: the row navigates there carrying `id`,
+ * and the screen opens the dialog when it sees its own id in the
+ * param.
  */
 export interface MainCommandSetting {
   // Id the route consumer matches against the search param.

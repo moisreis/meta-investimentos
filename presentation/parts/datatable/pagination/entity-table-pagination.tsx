@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Table Pagination UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import {
@@ -25,15 +34,14 @@ import {
   ENTITY_TABLE_NEXT_PAGE_LABEL,
   ENTITY_TABLE_PAGE_PREFIX_LABEL,
   ENTITY_TABLE_PREVIOUS_PAGE_LABEL,
+} from "../settings/entity-table-labels.settings"
+import {
   FormatBulkDeleteButtonLabel,
   FormatPageSizeDropdownLabel,
   FormatPageSizeLabel,
   FormatSelectedRowsLabel,
-} from "../settings/entity-table-labels.settings"
+} from "../settings/entity-table-labels.presenter"
 
-/**
- * Props for the entity table pagination footer.
- */
 export interface EntityTablePaginationProps<
   TData extends RowData,
 > {
@@ -53,10 +61,6 @@ export interface EntityTablePaginationProps<
  * @param props - The table and the optional bulk delete flow.
  *
  * @returns The pagination footer.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function EntityTablePagination<TData extends RowData>({
   table,

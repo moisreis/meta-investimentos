@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Entity Edit Dialog hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -5,12 +14,6 @@ import { useRouter } from "next/navigation"
 
 import type { EntityFormStatus } from "@/presentation/parts/hooks/use-entity-form.hook"
 
-/**
- * View model of the edit dialog flow of an entity route.
- *
- * @typeParam TData - Row type the edit form is seeded
- *   with.
- */
 export interface EntityEditDialogModel<TData> {
   target: TData | null
   open: boolean
@@ -32,31 +35,16 @@ export interface EntityEditDialogModel<TData> {
  * Coordinates the edit dialog flow of an entity route.
  *
  * @remarks
- * Tracks the row being edited, the dialog open state and
- * the form submit status. The row-actions menu triggers
- * `handleOpen` with the target row. On a successful
- * submit it closes the dialog and refreshes the server
- * data. A ref guards against closing the dialog after the
- * user dismissed it mid-submit.
- *
- * @explanation
- * Use inside the route edit dialog component to keep the
- * flow state out of the presentational layer. The target
- * seeds the edit form with the current row values. The
- * flow is entity agnostic: routes differ only in the row
- * type and the form they render inside the dialog.
- *
- * @typeParam TData - Row type the edit form is seeded
- *   with.
+ * Tracks the row being edited, the dialog open state and the
+ * form submit status. The row-actions menu triggers `handleOpen`
+ * with the target row. On a successful submit it closes the
+ * dialog and refreshes the server data. A ref guards against
+ * closing the dialog after the user dismissed it mid-submit.
  *
  * @returns The edit dialog flow state and handlers.
  *
  * @example
  * const DIALOG = useEntityEditDialog<BankResponseDTO>()
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function useEntityEditDialog<
   TData,

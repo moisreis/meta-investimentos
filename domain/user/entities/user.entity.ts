@@ -1,4 +1,13 @@
-﻿import { EntityId, type CPF } from "@/value-objects"
+/**
+ * @summary
+ * Defines the User domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId, type CPF } from "@/value-objects"
 import { ValidationError } from "@/errors"
 import type { UserRole } from "@/lib/auth/user-role"
 
@@ -25,15 +34,6 @@ export interface UserProps {
  * @remarks
  * Must have name, valid email, first/last name, **CPF**.
  * Instances are immutable after creation.
- *
- * @explanation
- * Core user entity for authentication and profiles.
- * It holds registration data and role-based access.
- * Provides a masked **CPF** to protect personal data.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export class User {
   private readonly _id?: EntityId
@@ -50,15 +50,7 @@ export class User {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare users.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -71,14 +63,7 @@ export class User {
    * @remarks
    * The complete display name.
    *
-   * @explanation
-   * Identifies the user in lists and profile views.
-   *
    * @returns Full name string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get name(): string {
     return this.props.name
@@ -91,14 +76,7 @@ export class User {
    * @remarks
    * Validated email address.
    *
-   * @explanation
-   * Used for login and notification delivery.
-   *
    * @returns Email string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get email(): string {
     return this.props.email
@@ -111,14 +89,7 @@ export class User {
    * @remarks
    * The given name.
    *
-   * @explanation
-   * Use for personalized greetings.
-   *
    * @returns First name string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get firstName(): string {
     return this.props.firstName
@@ -131,14 +102,7 @@ export class User {
    * @remarks
    * The family name.
    *
-   * @explanation
-   * Use for formal communications.
-   *
    * @returns Last name string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get lastName(): string {
     return this.props.lastName
@@ -151,14 +115,7 @@ export class User {
    * @remarks
    * Validated **CPF** value object.
    *
-   * @explanation
-   * Used for Brazilian tax identification.
-   *
    * @returns **CPF** value object.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get cpf(): CPF {
     return this.props.cpf
@@ -171,14 +128,7 @@ export class User {
    * @remarks
    * Shows first 3 and last 2 digits only.
    *
-   * @explanation
-   * Use for display while protecting personal data.
-   *
    * @returns Masked **CPF** string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get maskedCpf(): string {
     const VALUE = this.props.cpf.value
@@ -192,14 +142,7 @@ export class User {
    * @remarks
    * Either USER or MANAGER.
    *
-   * @explanation
-   * Use for authorization decisions.
-   *
    * @returns UserRole value.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get role(): UserRole {
     return this.props.role
@@ -212,14 +155,7 @@ export class User {
    * @remarks
    * Boolean flag, defaults to false.
    *
-   * @explanation
-   * Use to gate features requiring verified email.
-   *
    * @returns True if email verified.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get emailVerified(): boolean {
     return this.props.emailVerified
@@ -232,14 +168,7 @@ export class User {
    * @remarks
    * Nullable string URL.
    *
-   * @explanation
-   * Use for avatar display.
-   *
    * @returns Image URL or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get image(): string | null {
     return this.props.image
@@ -252,14 +181,7 @@ export class User {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -272,14 +194,7 @@ export class User {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the profile last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -296,15 +211,8 @@ export class User {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use User.create instead.
-   *
    * @param props - Required user properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(props: Required<UserProps>, id?: string) {
     this._id = id ? EntityId.create(id) : undefined
@@ -327,10 +235,6 @@ export class User {
    * Validates name, email, firstName, lastName, **CPF**, role.
    * Defaults applied for optional fields.
    *
-   * @explanation
-   * Factory method to construct a valid User.
-   * Throws ValidationError if validation fails.
-   *
    * @param props - Properties required to create the user.
    * @param id - Optional unique identifier.
    *
@@ -344,10 +248,6 @@ export class User {
    *   lastName: "da Silva",
    *   cpf: CPF.create("24301457030"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(props: UserProps, id?: string): User {
     if (!props.name || props.name.trim() === "") {
@@ -400,10 +300,6 @@ export class User {
    * @remarks
    * Only provided fields are replaced; updatedAt refreshed.
    *
-   * @explanation
-   * Returns new User instance with updated profile.
-   * Original instance unchanged.
-   *
    * @param props - Profile fields to update.
    * @param now - Update timestamp (optional, defaults to now).
    *
@@ -414,10 +310,6 @@ export class User {
    *   name: "José Silva",
    *   image: "https://example.com/avatar.jpg",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public updateProfile(
     props: {
@@ -470,9 +362,6 @@ export class User {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two users by their persisted identity.
-   *
    * @param object - The User to compare against.
    *
    * @returns True when both IDs match.
@@ -481,10 +370,6 @@ export class User {
    * const A = User.create(PROPS, ID);
    * const B = User.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: User | null): boolean {
     if (object == null || object === undefined) {

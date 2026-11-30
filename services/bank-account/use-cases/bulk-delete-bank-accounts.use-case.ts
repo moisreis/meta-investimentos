@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Bulk Delete Bank Accounts use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBankAccount } from "@domain/bank-account/interfaces/bank-account.interface"
 import { EntityId } from "@/value-objects"
 
@@ -10,22 +19,13 @@ export interface BulkDeleteBankAccountsInput {
  * Deletes multiple `BankAccount` records.
  *
  * @remarks
- * Hydrates each bank account by its id and removes the
- * rows that still exist. Missing bank accounts are
- * silently skipped.
- *
- * @explanation
- * Use this use case to remove many bank accounts through
- * the service layer.
+ * Hydrates each bank account by its id and removes the rows that
+ * still exist. Missing bank accounts are silently skipped.
  *
  * @example
  * await BULK_DELETE_BANK_ACCOUNTS_USE_CASE.execute({
  *   bankAccountIds: ["bank-account-1", "bank-account-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class BulkDeleteBankAccountsUseCase {
   constructor(private bankAccountRepository: IBankAccount) {}
@@ -35,13 +35,8 @@ export class BulkDeleteBankAccountsUseCase {
    * Removes the bank accounts with the provided ids.
    *
    * @remarks
-   * Hydrates each bank account by its id and removes the
-   * rows that still exist. Missing bank accounts are
-   * silently skipped.
-   *
-   * @explanation
-   * Use this method to delete many bank accounts in one
-   * operation.
+   * Hydrates each bank account by its id and removes the rows that
+   * still exist. Missing bank accounts are silently skipped.
    *
    * @param input - Payload with the target bank account
    *                ids.
@@ -52,10 +47,6 @@ export class BulkDeleteBankAccountsUseCase {
    * await BULK_DELETE_BANK_ACCOUNTS_USE_CASE.execute({
    *   bankAccountIds: ["bank-account-1", "bank-account-2"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: BulkDeleteBankAccountsInput

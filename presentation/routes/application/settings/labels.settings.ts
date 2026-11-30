@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @summary
  * Form copy for the application add flow.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const APPLICATION_FORM = {
   // Add button content.
@@ -152,13 +152,6 @@ export const APPLICATION_DATATABLE = {
   BULK_DELETE_ERROR_TITLE:
     "Não foi possível excluir as aplicações",
 } as const
-
-// Copy used to describe the row before a single reverse.
-export function FormatReverseApplicationDescription(
-  movementLabel: string
-): string {
-  return `Deseja reverter a aplicação de ${movementLabel}? O lançamento será marcado como estornado.`
-}
 
 // KPI copy for the application list screen.
 export const APPLICATION_KPI = {

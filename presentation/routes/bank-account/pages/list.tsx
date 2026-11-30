@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconPigMoney } from "@tabler/icons-react"
@@ -42,24 +51,14 @@ export interface BankAccountListProps {
  * Renders the bank account list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar, the search
- * filters, the empty state and the datatable. The add,
- * edit, bulk delete and row-actions dialog flows are
- * rendered at the page level above the table.
+ * Composes the KPI group, the toolbar, the search filters, the
+ * empty state and the datatable. The add, edit, bulk delete and
+ * row-actions dialog flows are rendered at the page level above
+ * the table.
  *
  * @param props - Props of the bank account list page.
- * @param props.data - The bank account rows, or `null`
- *                     while loading.
- * @param props.options - The registry options.
- * @param props.names - The bank account name lookups.
- * @param props.summaries - The derived per-row entry
- *                          counts.
  *
  * @returns The bank account list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function BankAccountList({
   data,

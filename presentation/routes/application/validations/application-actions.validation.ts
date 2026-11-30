@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Application Actions validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
@@ -9,10 +18,6 @@ import { APPLICATION_FORM_SCHEMA } from "./application-form.validation"
  * The payload accepted by the create application action. The
  * form and the action share this schema, so the client check and
  * the server check can never drift apart.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 const CREATE_APPLICATION_SCHEMA = APPLICATION_FORM_SCHEMA
 

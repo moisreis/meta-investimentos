@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Separator UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"

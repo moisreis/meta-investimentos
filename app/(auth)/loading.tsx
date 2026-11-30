@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Loading UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { SharedAuthFormSkeleton } from "@/presentation/parts/feedback/shared-auth-form-skeleton"
 
 /**
@@ -5,15 +14,10 @@ import { SharedAuthFormSkeleton } from "@/presentation/parts/feedback/shared-aut
  * Streams the authentication screens.
  *
  * @remarks
- * The authentication group has no shell to keep stable, so
- * the fallback is the card itself, centred where the real one
- * lands.
+ * The authentication group has no shell to keep stable, so the
+ * fallback is the card itself, centred where the real one lands.
  *
  * @returns The authentication screen placeholder.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export default function AuthLoading() {
   return (

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Page UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { redirect } from "next/navigation"
 
 /**
@@ -8,10 +17,6 @@ import { redirect } from "next/navigation"
  * The application landing is the portfolio list.
  *
  * @returns A redirect to /portfolio.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-03
  */
 export default function RootPage() {
   redirect("/portfolio")

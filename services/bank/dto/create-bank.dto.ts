@@ -5,10 +5,6 @@
  * @remarks
  * The bank code is a unique institutional identifier.
  *
- * @explanation
- * Use this DTO to create a bank through the service
- * layer.
- *
  * @example
  * const DTO: CreateBankDTO = {
  *   code: "001",
@@ -17,7 +13,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface CreateBankDTO {
   code: string

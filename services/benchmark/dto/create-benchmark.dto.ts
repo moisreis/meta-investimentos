@@ -5,10 +5,6 @@
  * @remarks
  * The acronym is a unique market-style identifier.
  *
- * @explanation
- * Use this DTO to create a benchmark through the
- * service layer.
- *
  * @example
  * const DTO: CreateBenchmarkDTO = {
  *   acronym: "**CDI**",
@@ -17,7 +13,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface CreateBenchmarkDTO {
   acronym: string

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconCategory } from "@tabler/icons-react"
@@ -29,23 +38,14 @@ export interface CategoryListProps {
  * Renders the category list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar with the search
- * filter, the empty state and the datatable. The page
- * renders no markup of its own, so the blocks above the
- * table stay in the parts and the blocks below it stay
- * in the route components.
+ * Composes the KPI group, the toolbar with the search filter,
+ * the empty state and the datatable. The page renders no markup
+ * of its own, so the blocks above the table stay in the parts
+ * and the blocks below it stay in the route components.
  *
  * @param props - Props of the category list page.
- * @param props.data - The category rows, or `null` while
- *                     loading.
- * @param props.summaries - The category summaries the
- *                          KPIs and the row actions read.
  *
  * @returns The category list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function CategoryList({
   data,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Get Withdrawal use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IWithdrawal } from "@domain/withdrawal/interfaces/withdrawal.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -13,21 +22,13 @@ export interface GetWithdrawalInput {
  * Retrieves an existing `Withdrawal` by its id.
  *
  * @remarks
- * Throws **NotFoundError** when no withdrawal matches
- * the provided id.
- *
- * @explanation
- * Use this use case to fetch a single withdrawal
- * through the service layer.
+ * Throws **NotFoundError** when no withdrawal matches the
+ * provided id.
  *
  * @example
  * const WITHDRAWAL = await GET_WITHDRAWAL_USE_CASE.execute({
  *   withdrawalId: "withdrawal-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GetWithdrawalUseCase {
   constructor(private withdrawalRepository: IWithdrawal) {}
@@ -37,12 +38,8 @@ export class GetWithdrawalUseCase {
    * Fetches the withdrawal with the provided id.
    *
    * @remarks
-   * Throws **NotFoundError** when no withdrawal matches
-   * the provided id.
-   *
-   * @explanation
-   * Use this method to fetch a single withdrawal
-   * through the service layer.
+   * Throws **NotFoundError** when no withdrawal matches the
+   * provided id.
    *
    * @param input - Payload with the target withdrawal id.
    *
@@ -52,10 +49,6 @@ export class GetWithdrawalUseCase {
    * const WITHDRAWAL = await GET_WITHDRAWAL_USE_CASE.execute({
    *   withdrawalId: "withdrawal-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: GetWithdrawalInput

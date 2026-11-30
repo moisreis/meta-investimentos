@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Delete Portfolio Performance use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IPortfolioPerformance } from "@domain/portfolio-performance/interfaces/portfolio-performance.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -11,22 +20,13 @@ export interface DeletePortfolioPerformanceInput {
  * Deletes an existing `PortfolioPerformance`.
  *
  * @remarks
- * Fetches the performance and removes it when it exists.
- * Throws **NotFoundError** when no performance matches the
- * provided id.
- *
- * @explanation
- * Use this use case to remove a portfolio performance through the
- * service layer.
+ * Fetches the performance and removes it when it exists. Throws
+ * **NotFoundError** when no performance matches the provided id.
  *
  * @example
  * await DELETE_PORTFOLIO_PERFORMANCE_USE_CASE.execute({
  *   performanceId: "performance-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export class DeletePortfolioPerformanceUseCase {
   constructor(
@@ -38,13 +38,8 @@ export class DeletePortfolioPerformanceUseCase {
    * Deletes the portfolio performance with the provided id.
    *
    * @remarks
-   * Fetches the performance and removes it when it exists.
-   * Throws **NotFoundError** when no performance matches the
-   * provided id.
-   *
-   * @explanation
-   * Use this method to remove a portfolio performance through the
-   * service layer.
+   * Fetches the performance and removes it when it exists. Throws
+   * **NotFoundError** when no performance matches the provided id.
    *
    * @param input - Payload with the target performance id.
    *
@@ -54,10 +49,6 @@ export class DeletePortfolioPerformanceUseCase {
    * await DELETE_PORTFOLIO_PERFORMANCE_USE_CASE.execute({
    *   performanceId: "performance-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-27
    */
   async execute(
     input: DeletePortfolioPerformanceInput

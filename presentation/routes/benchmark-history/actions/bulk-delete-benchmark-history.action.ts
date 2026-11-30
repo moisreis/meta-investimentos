@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Bulk Delete Benchmark History server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -17,15 +26,11 @@ import { BULK_DELETE_BENCHMARK_HISTORY_SCHEMA } from "../validations/benchmark-h
  * Deletes multiple benchmark history entries.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, including a non-empty cap on the selection,
- * and only then runs the bulk delete use case. The acting
- * user is derived from the session, never from the payload.
- * Returns a human-readable error when anything fails.
- *
- * @explanation
- * Use as the submit target of the bulk delete flow of the
- * benchmark history datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, including a non-empty cap on the selection, and only
+ * then runs the bulk delete use case. The acting user is derived
+ * from the session, never from the payload. Returns a
+ * human-readable error when anything fails.
  *
  * @param input - The untrusted entry ids payload.
  *
@@ -35,10 +40,6 @@ import { BULK_DELETE_BENCHMARK_HISTORY_SCHEMA } from "../validations/benchmark-h
  * const RESULT = await bulkDeleteBenchmarkHistoryAction({
  *   benchmarkHistoryIds: ["entry-1", "entry-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export async function bulkDeleteBenchmarkHistoryAction(
   input: unknown

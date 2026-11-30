@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Page UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { Metadata } from "next"
 import { SignUpPage } from "@/presentation/routes/(auth)/pages/sign-up"
 
@@ -12,22 +21,13 @@ export const metadata: Metadata = {
  * Renders the sign-up route page.
  *
  * @remarks
- * The page delegates its content to **SignUpPage**.
- * The authentication layout provides the page frame.
- *
- * @explanation
- * This page connects the sign-up route to the shared sign-up
- * page component in the presentation layer. Use it to keep
- * route wiring separate from component code.
+ * The page delegates its content to **SignUpPage**. The
+ * authentication layout provides the page frame.
  *
  * @returns The sign-up content.
  *
  * @example
  * <SignUpRoutePage />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 export default function SignUpRoutePage() {
   return <SignUpPage />

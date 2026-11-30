@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityMoneyInput } from "@/presentation/parts/components/entity-money-input"
@@ -17,9 +26,6 @@ import type { CheckingAccountNameLookups } from "../types/checking-account-list.
 import { useCheckingAccountEditForm } from "../hooks/use-checking-account-edit-form.hook"
 import { EntityDateInput } from "@/presentation/parts/components/entity-date-input"
 
-/**
- * Props for the edit checking account form.
- */
 export interface EditCheckingAccountFormProps {
   entry: CheckingAccountRow
   names: CheckingAccountNameLookups
@@ -34,31 +40,18 @@ export interface EditCheckingAccountFormProps {
  * Renders the edit checking account form.
  *
  * @remarks
- * Seeds the value field from the provided balance.
- * Shows the bank account and the date as read-only
- * context, since the entity exposes only the value
- * update. Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the balance to the update server action.
- * Shows loading state while submitting and reports
- * the submit status through `onStatusChange` so the
- * parent dialog can react to the outcome.
- *
- * @explanation
- * Use as the edit component of the checking account
- * dialog flow. The parent renders the result toast
- * based on the reported status.
+ * Seeds the value field from the provided balance. Shows the
+ * bank account and the date as read-only context, since the
+ * entity exposes only the value update. Validates fields with
+ * **Zod** and shows human-readable error messages. Submits the
+ * balance to the update server action. Shows loading state while
+ * submitting and reports the submit status through
+ * `onStatusChange` so the parent dialog can react to the
+ * outcome.
  *
  * @param props - Props of the edit checking account form.
- * @param props.entry - The balance being edited.
- * @param props.names - The bank account name lookups.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The edit checking account form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EditCheckingAccountForm({
   entry,

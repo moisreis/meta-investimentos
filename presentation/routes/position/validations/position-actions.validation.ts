@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Position Actions validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
@@ -6,10 +15,6 @@ import { DATE_SCHEMA } from "@/lib/validation/date.validation"
 /**
  * @summary
  * The payload accepted by the delete position action.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 const DELETE_POSITION_SCHEMA = z.object({
   positionId: ID_SCHEMA,

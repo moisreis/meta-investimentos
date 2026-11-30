@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Quota Datatable hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useMemo } from "react"
@@ -27,22 +36,17 @@ const COLUMN_HELPER: ColumnHelper<
  * Coordinates the quota datatable instance.
  *
  * @remarks
- * Creates the shared table instance used by the
- * datatable and the pagination, wiring the fund name
- * resolution into the column definitions. The pagination
- * starts at twenty rows per page; it is seeded through
- * `initialState` so the slice stays mutable — the `state`
- * option would treat it as controlled and ignore every
- * page and page-size change.
+ * Creates the shared table instance used by the datatable and
+ * the pagination, wiring the fund name resolution into the
+ * column definitions. The pagination starts at twenty rows per
+ * page; it is seeded through `initialState` so the slice stays
+ * mutable — the `state` option would treat it as controlled and
+ * ignore every page and page-size change.
  *
  * @param quotas - The rows rendered by the datatable.
  * @param lookups - The quota fund lookups.
  *
  * @returns The shared table instance.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useQuotaDatatable(
   quotas: QuotaRow[],

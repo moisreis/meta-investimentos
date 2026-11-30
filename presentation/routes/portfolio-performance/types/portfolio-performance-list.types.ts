@@ -1,14 +1,17 @@
-import type { DateRange } from "react-day-picker"
+/**
+ * @summary
+ * Defines the Portfolio Performance List view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
 
 import type { EntitySelectFilterOption } from "@/presentation/parts/filters/entity-select-filter"
 
 /**
  * @summary
  * Display data resolved for a performance row.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export interface PortfolioPerformanceRowLookup {
   // Portfolio name shown as the row title.
@@ -21,12 +24,6 @@ export interface PortfolioPerformanceRowLookup {
 export interface PortfolioPerformanceLookups {
   rows: Record<string, PortfolioPerformanceRowLookup>
   portfolioOptions: EntitySelectFilterOption[]
-}
-
-// Filters owned by the performance list.
-export interface PortfolioPerformanceFilters {
-  portfolioId: string | undefined
-  dateRange: DateRange | undefined
 }
 
 // Snapshot of an ongoing performance calculation job.

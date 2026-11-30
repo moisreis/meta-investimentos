@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Sign Up hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { AuthContainer } from "@/presentation/composition/auth.container"
@@ -23,22 +32,11 @@ const SIGN_UP_ERROR_MESSAGES: Record<string, string> = {
  * **Better-Auth** email/password endpoint, unmasking the CPF
  * before it's sent.
  *
- * @explanation
- * Use inside a sign-up form to keep the component
- * presentational. Wire the returned inputs into controlled
- * fields and call `handleSubmit` on submit. Render
- * `fieldErrors` per field to show human-readable messages.
- * Use `status` to trigger result toasts.
- *
  * @returns Form state and handlers.
  *
  * @example
  * const { name, updateName, email, updateEmail, cpf, updateCpf,
  *   fieldErrors, status, handleSubmit } = useSignUp()
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 function useSignUp() {
   const AUTH = AuthContainer()

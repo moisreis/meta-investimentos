@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Bank Account Combobox UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 import { EntityCombobox } from "@/presentation/parts/components/entity-combobox"
 
@@ -17,24 +26,13 @@ interface BankAccountComboboxProps {
 }
 /**
  * @summary
- * Renders the bank account picker of the checking
- * account forms.
+ * Renders the bank account picker of the checking account forms.
  *
  * @remarks
- * A controlled searchable combobox backed by Base UI.
- * The selected option is synced to the form as a
- * string id. Options carry the bank name as the title
- * and the agency and account number as the description.
- *
- * @explanation
- * Use for the bank account field of the checking
- * account forms. Pass the display options through
- * `items` and read the selection through
- * `onValueChange`.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
+ * A controlled searchable combobox backed by Base UI. The
+ * selected option is synced to the form as a string id. Options
+ * carry the bank name as the title and the agency and account
+ * number as the description.
  */
 function BankAccountCombobox({
   id,

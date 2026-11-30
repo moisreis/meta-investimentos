@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Holding Aggregation.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { calculateHoldingAggregation } from "@/domain/portfolio/calculators/holding-aggregation.calculator"
 

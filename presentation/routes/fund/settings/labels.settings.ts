@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @summary
  * Form copy for the fund add/edit screens.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const FUND_FORM = {
   // Add button content.
@@ -155,14 +155,6 @@ export const FUND_KPI = {
   FUNDS_WITHOUT_POSITIONS_COMPARISON: "fundos sem posições",
 } as const
 
-// Formats the delete dialog description with the name.
-function FormatDeleteFundDescription(name: string): string {
-  return (
-    `Deseja excluir o fundo "${name}"? ` +
-    "Esta ação não pode ser desfeita."
-  )
-}
-
 // Empty state copy for the fund list screen.
 export const FUND_EMPTY = {
   TITLE: "Nenhum fundo cadastrado",
@@ -210,5 +202,3 @@ export const FUND_LINKED_POSITIONS = {
     "As posições das suas carteiras que usam este fundo " +
     "aparecem aqui.",
 } as const
-
-export { FormatDeleteFundDescription }

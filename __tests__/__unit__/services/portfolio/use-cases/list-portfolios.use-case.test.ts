@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List Portfolios.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { ListPortfoliosUseCase } from "@/services/portfolio/use-cases/list-portfolios.use-case"

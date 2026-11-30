@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityEditDialog } from "@/presentation/parts/dialogs/entity-edit"
@@ -10,9 +19,6 @@ import {
   BANK_FORM,
 } from "@/presentation/routes/bank/settings/labels.settings"
 
-/**
- * Props for the bank edit dialog.
- */
 export interface BankEditDialogProps {
   dialog: EntityEditDialogModel<BankRow>
 }
@@ -22,19 +28,13 @@ export interface BankEditDialogProps {
  * Renders the bank edit dialog flow.
  *
  * @remarks
- * Composes the shared edit dialog with the edit form
- * seeded from the target row. The result toast fires on
- * success or error; on success the dialog closes and the
- * server data refreshes.
+ * Composes the shared edit dialog with the edit form seeded from
+ * the target row. The result toast fires on success or error; on
+ * success the dialog closes and the server data refreshes.
  *
  * @param props - Props of the bank edit dialog.
- * @param props.dialog - The edit dialog flow state.
  *
  * @returns The bank edit dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function BankEditDialog({ dialog }: BankEditDialogProps) {
   return (

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Toolbar UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { RowData } from "@tanstack/react-table"
@@ -23,14 +32,8 @@ interface AuditLogDatatableToolbarProps<TData extends RowData> {
  * renders on the left side.
  *
  * @param props - The shared table instance.
- * @param props.table - The shared table instance.
- * @param props.filters - The left-side filter group.
  *
  * @returns The audit log datatable toolbar.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function AuditLogDatatableToolbar<TData extends RowData>({
   table,

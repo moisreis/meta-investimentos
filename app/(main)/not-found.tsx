@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Not Found UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { SharedNotFoundPanel } from "@/presentation/parts/feedback/shared-not-found-panel"
 
 /**
@@ -6,14 +15,10 @@ import { SharedNotFoundPanel } from "@/presentation/parts/feedback/shared-not-fo
  *
  * @remarks
  * A signed-in reader who lands on an address the application
- * does not serve keeps their navigation, so the way out is
- * one click away rather than a browser back.
+ * does not serve keeps their navigation, so the way out is one
+ * click away rather than a browser back.
  *
  * @returns The not-found screen.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export default function MainNotFound() {
   return <SharedNotFoundPanel />

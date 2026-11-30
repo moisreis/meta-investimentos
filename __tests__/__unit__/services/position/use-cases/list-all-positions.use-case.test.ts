@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List All Positions.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { ListAllPositionsUseCase } from "@/services/position/use-cases/list-all-positions.use-case"

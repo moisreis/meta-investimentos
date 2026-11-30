@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Portfolio Performance repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   and,
   desc,
@@ -30,28 +39,18 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the portfolio-performance persistence contract.
  *
  * @remarks
- * Maps `portfolio_performance` rows to
- * `PortfolioPerformance` entities and back. Lookups rely on
- * the primary key and the `(portfolio_id, date)` unique
- * pair. Numeric columns are stored as `numeric` and
- * hydrated into the corresponding value objects. The batch
- * `findLatestByPortfolioIds` lookup uses `DISTINCT ON` to
- * resolve the latest snapshot of many portfolios in one
- * query.
- *
- * @explanation
- * Use this repository for all portfolio-performance data
- * access in the infrastructure layer. It translates rows
- * into domain entities and persists entity changes.
+ * Maps `portfolio_performance` rows to `PortfolioPerformance`
+ * entities and back. Lookups rely on the primary key and the
+ * `(portfolio_id, date)` unique pair. Numeric columns are stored
+ * as `numeric` and hydrated into the corresponding value
+ * objects. The batch `findLatestByPortfolioIds` lookup uses
+ * `DISTINCT ON` to resolve the latest snapshot of many
+ * portfolios in one query.
  *
  * @example
  * const PERF_REPO = new PortfolioPerformanceRepository(
  *   DB_CLIENT,
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class PortfolioPerformanceRepository implements IPortfolioPerformance {
   private readonly db: DbClient
@@ -63,20 +62,12 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const PERF_REPO = new PortfolioPerformanceRepository(
    *   DB_CLIENT,
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -89,20 +80,12 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a snapshot by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the snapshot.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const SNAP = await PERF_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(
     id: EntityId
@@ -123,10 +106,6 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load the full performance history
-   * of a single portfolio.
-   *
    * @param portfolioId - The portfolio to filter by.
    *
    * @returns The matching snapshots.
@@ -134,10 +113,6 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @example
    * const SNAPS = await PERF_REPO
    *   .findAllByPortfolioId(PORT_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPortfolioId(
     portfolioId: EntityId
@@ -155,12 +130,8 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * Retrieves all snapshots for the provided portfolio ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when the input is empty.
-   *
-   * @explanation
-   * Use this method to hydrate many performance series
-   * across multiple portfolios in a single query.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when the input is empty.
    *
    * @param portfolioIds - The ids of the portfolios.
    *
@@ -169,10 +140,6 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @example
    * const SNAPS = await PERF_REPO
    *   .findAllByPortfolioIds(PORT_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPortfolioIds(
     portfolioIds: EntityId[]
@@ -198,10 +165,6 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @remarks
    * Returns null when no row matches the pair.
    *
-   * @explanation
-   * Use this method to load a single performance snapshot
-   * by its composite `(portfolio_id, date)` key.
-   *
    * @param portfolioId - The portfolio identifier.
    * @param date - The snapshot date.
    *
@@ -210,10 +173,6 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @example
    * const SNAP = await PERF_REPO
    *   .findByPortfolioIdAndDate(PORT_ID, DATE);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByPortfolioIdAndDate(
     portfolioId: EntityId,
@@ -238,12 +197,8 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * Retrieves the latest snapshot for a portfolio id.
    *
    * @remarks
-   * Orders by date descending and returns the first row.
-   * Returns null when no rows match.
-   *
-   * @explanation
-   * Use this method to load the most recent performance
-   * snapshot of a single portfolio.
+   * Orders by date descending and returns the first row. Returns
+   * null when no rows match.
    *
    * @param portfolioId - The portfolio identifier.
    *
@@ -252,10 +207,6 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @example
    * const SNAP = await PERF_REPO
    *   .findLatestByPortfolioId(PORT_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findLatestByPortfolioId(
     portfolioId: EntityId,
@@ -281,13 +232,9 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * Retrieves the latest snapshot for each portfolio id.
    *
    * @remarks
-   * Uses `DISTINCT ON (portfolio_id)` to return the most
-   * recent row per portfolio in a single query. Replaces
-   * one `findLatestByPortfolioId` call per portfolio.
-   *
-   * @explanation
-   * Use this method to hydrate the latest snapshot of many
-   * portfolios without issuing one query per portfolio.
+   * Uses `DISTINCT ON (portfolio_id)` to return the most recent
+   * row per portfolio in a single query. Replaces one
+   * `findLatestByPortfolioId` call per portfolio.
    *
    * @param portfolioIds - The ids of the portfolios.
    *
@@ -296,10 +243,6 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @example
    * const LATEST = await PERF_REPO
    *   .findLatestByPortfolioIds(PORTFOLIO_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findLatestByPortfolioIds(
     portfolioIds: EntityId[]
@@ -324,18 +267,13 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
 
   /**
    * @summary
-   * Retrieves the latest snapshot of each portfolio within
-   * a date range.
+   * Retrieves the latest snapshot of each portfolio within a date
+   * range.
    *
    * @remarks
    * Uses `DISTINCT ON (portfolio_id)` combined with a date
-   * boundary to return the most recent row of each
-   * portfolio that closes the range in a single query.
-   *
-   * @explanation
-   * Use this method to hydrate the snapshot inside
-   * `[from, to]` of many portfolios without issuing one
-   * query per portfolio.
+   * boundary to return the most recent row of each portfolio that
+   * closes the range in a single query.
    *
    * @param portfolioIds - The ids of the portfolios.
    * @param from - The inclusive start of the range.
@@ -346,10 +284,6 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @example
    * const IN_RANGE = await PERF_REPO
    *   .findLatestByPortfolioIdsInRange(PF_IDS, FROM, TO);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async findLatestByPortfolioIdsInRange(
     portfolioIds: EntityId[],
@@ -386,13 +320,9 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * Retrieves the distinct snapshot dates of the portfolios.
    *
    * @remarks
-   * Uses `DISTINCT ON (date)` to return one row per day,
-   * ordered ascending, in a single query. Returns an empty
-   * array when the input is empty.
-   *
-   * @explanation
-   * Use this method to build the day index that drives the
-   * enabled days of the date range filter.
+   * Uses `DISTINCT ON (date)` to return one row per day, ordered
+   * ascending, in a single query. Returns an empty array when the
+   * input is empty.
    *
    * @param portfolioIds - The ids of the portfolios.
    *
@@ -401,10 +331,6 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @example
    * const DATES = await PERF_REPO
    *   .findDistinctDatesByPortfolioIds(PF_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async findDistinctDatesByPortfolioIds(
     portfolioIds: EntityId[]
@@ -429,20 +355,10 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * Persists the provided performance snapshot.
    *
    * @remarks
-   * Inserts a new row when the entity has no id, and
-   * overwrites the existing row for the same
-   * `(portfolio_id, date)` pair. Updates the existing row or
-   * throws `NotFoundError` when the target row is missing.
-   *
-   * @explanation
-   * Use this method to create or update a performance
-   * snapshot. Returns the persisted entity with its id.
-   *
-   * The conflict clause is what makes a recalculation
-   * possible: a `(portfolio_id, date)` unique index rejects a
-   * second insert, so without it, re-running a period that
-   * already has snapshots would fail on the first day that
-   * does.
+   * Inserts a new row when the entity has no id, and overwrites
+   * the existing row for the same `(portfolio_id, date)` pair.
+   * Updates the existing row or throws `NotFoundError` when the
+   * target row is missing.
    *
    * @param persisted - The snapshot to persist.
    *
@@ -450,10 +366,6 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    *
    * @example
    * const SAVED = await PERF_REPO.save(SNAPSHOT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(
     persisted: PortfolioPerformance
@@ -496,18 +408,10 @@ export class PortfolioPerformanceRepository implements IPortfolioPerformance {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a performance snapshot
-   * by its primary key.
-   *
    * @param id - The unique identifier of the snapshot.
    *
    * @example
    * await PERF_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Bulk Delete Banks.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { BulkDeleteBanksUseCase } from "@/services/bank/use-cases/bulk-delete-banks.use-case"

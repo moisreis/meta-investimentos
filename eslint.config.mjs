@@ -22,11 +22,6 @@ const eslintConfig = defineConfig([
  * The config uses **Next.js** and **TypeScript** rules.
  * It also ignores generated and build-related files.
  *
- * @explanation
- * This config defines the project's linting rules.
- * It combines **Next.js** rules with **TypeScript** rules.
- * Use it as the main **ESLint** config in the project.
- *
  * @author Moisés Reis
  *
  * @date 2026-09-13

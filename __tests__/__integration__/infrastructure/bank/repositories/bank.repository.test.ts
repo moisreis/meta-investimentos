@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Bank.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   describe,
   it,

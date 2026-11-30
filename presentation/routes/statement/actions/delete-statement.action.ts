@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Delete Statement server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { StatementContainer } from "@/presentation/composition/statement.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertStatementAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertStatementAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -18,15 +27,10 @@ import { DELETE_STATEMENT_SCHEMA } from "../validations/statement-actions.valida
  * Deletes a single statement.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the delete use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the single-row delete flow of
- * the statement datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the delete use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted statement id payload.
  *
@@ -36,10 +40,6 @@ import { DELETE_STATEMENT_SCHEMA } from "../validations/statement-actions.valida
  * const RESULT = await deleteStatementAction({
  *   statementId: "statement-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function deleteStatementAction(
   input: unknown

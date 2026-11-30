@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the CNPJ value object.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ValidationError } from "@/errors"
 
 // Maximum length for CNPJ string.
@@ -22,23 +31,11 @@ interface CNPJProps {
  *
  * @remarks
  * Implements value object semantics for **CNPJ** records.
- * Ensures the input passes structural, length, repeated
- * digit, and official checksum validation rules.
- *
- * @explanation
- * Use this domain value object to guarantee that any
- * **CNPJ** instance in the system represents a valid
- * corporate registration number. It strips non-numeric
- * characters upon creation and enforces immutability.
- * Apply it in domain layers where corporate identity
- * validation is required.
+ * Ensures the input passes structural, length, repeated digit,
+ * and official checksum validation rules.
  *
  * @param props - Object containing the sanitized **CNPJ**
  *                digits string.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 export class CNPJ {
   private readonly props: CNPJProps
@@ -58,24 +55,15 @@ export class CNPJ {
    * Creates and validates a new **CNPJ** value object.
    *
    * @remarks
-   * Removes all non-digit characters before performing
-   * length checks and verifying checksum digits.
-   *
-   * @explanation
-   * Use this factory method to construct a valid **CNPJ**
-   * instance. Throws a **ValidationError** if the raw
-   * input string fails validation constraints. Call it
-   * when receiving **CNPJ** data from external sources.
+   * Removes all non-digit characters before performing length
+   * checks and verifying checksum digits.
    *
    * @param value - Raw **CNPJ** string to parse and validate.
+   *
    * @returns Validated CNPJ instance.
    *
    * @example
    * const INSTANCE = CNPJ.create("00000000000191");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static create(value: string): CNPJ {
     if (value === undefined || value === null) {
@@ -116,23 +104,16 @@ export class CNPJ {
    *
    * @remarks
    * Evaluates equality based on the underlying sanitized
-   * numerical value.
-   *
-   * @explanation
-   * Use this method to check whether two **CNPJ** value
-   * objects refer to the same corporate registration.
-   * Call it when comparing identities in domain logic.
+   * numerical
+   * value.
    *
    * @param a - First **CNPJ** instance to compare.
    * @param b - Second **CNPJ** instance to compare.
+   *
    * @returns True if both values match.
    *
    * @example
    * const IS_SAME = CNPJ.equals(cnpjA, cnpjB);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static equals(a: CNPJ, b: CNPJ): boolean {
     return a.value === b.value
@@ -143,24 +124,15 @@ export class CNPJ {
    * Validates check digits for a 14-digit **CNPJ** string.
    *
    * @remarks
-   * Computes expected verification digits using weight
-   * arrays and compares them against provided digits.
-   *
-   * @explanation
-   * Internal helper method that executes the standard
-   * Brazilian **CNPJ** verification algorithm. It uses
-   * weight arrays to compute both check digits and
-   * validates them against the input string.
+   * Computes expected verification digits using weight arrays and
+   * compares them against provided digits.
    *
    * @param digits - Sanitized 14-digit **CNPJ** string.
+   *
    * @returns True if check digits match.
    *
    * @example
    * const VALID = CNPJ.isValid("00000000000191");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   private static isValid(digits: string): boolean {
     // Extracts the first twelve digits for initial check computation.
@@ -192,24 +164,16 @@ export class CNPJ {
    * Calculates a single **CNPJ** verification digit.
    *
    * @remarks
-   * Multiplies each digit by its corresponding weight,
-   * sums the results, and applies modulus 11 logic.
-   *
-   * @explanation
-   * Helper algorithm that returns the expected check
-   * digit character based on partial **CNPJ** input and
-   * weight sequences. Used internally by the validator.
+   * Multiplies each digit by its corresponding weight, sums the
+   * results, and applies modulus 11 logic.
    *
    * @param partial - Partial digit string to compute against.
    * @param weights - Array of numerical weights.
+   *
    * @returns Computed check digit character.
    *
    * @example
    * const DIGIT = CNPJ.computeCheckDigit("000000000001", weights);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   private static computeCheckDigit(
     partial: string,

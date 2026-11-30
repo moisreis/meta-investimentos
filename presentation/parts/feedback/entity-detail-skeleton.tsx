@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Detail Skeleton UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Skeleton } from "@/presentation/ui/skeleton"
 import { cn } from "cn"
 
@@ -8,36 +17,25 @@ const ENTRY_ROW_COUNT = 5
 // Placeholder section rows in the tables below the block.
 const SECTION_ROW_COUNT = 4
 
-/**
- * Props for the entity detail skeleton.
- */
 export interface EntityDetailSkeletonProps {
   className?: string
 }
 
 /**
  * @summary
- * Renders the placeholder of a detail screen while its
- * registry and its linked rows are on their way.
+ * Renders the placeholder of a detail screen while its registry
+ * and its linked rows are on their way.
  *
  * @remarks
- * A detail screen opens with a headline block, a ruled list
- * of registry entries and one or two tables of linked rows.
- * The placeholder holds that same order and those same
- * heights, so the screen the data lands in is the screen the
- * reader was already looking at.
- *
- * @explanation
- * Use as the fallback of a `[id]` route `loading.tsx`.
+ * A detail screen opens with a headline block, a ruled list of
+ * registry entries and one or two tables of linked rows. The
+ * placeholder holds that same order and those same heights, so
+ * the screen the data lands in is the screen the reader was
+ * already looking at.
  *
  * @param props - Props of the skeleton.
- * @param props.className - Optional wrapper class.
  *
  * @returns The detail screen placeholder.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function EntityDetailSkeleton({
   className,

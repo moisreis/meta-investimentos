@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Shared Command Open hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -12,8 +21,8 @@ import type { MainCommandId } from "@/presentation/parts/layout/main/main-comman
 
 /**
  * @summary
- * Opens a screen's dialog when the shell dispatches the
- * command that stands for it.
+ * Opens a screen's dialog when the shell dispatches the command
+ * that stands for it.
  *
  * @remarks
  * The shell reaches a route it may not import by pushing that
@@ -24,24 +33,15 @@ import type { MainCommandId } from "@/presentation/parts/layout/main/main-comman
  * does not reopen a dialog the user already dismissed.
  *
  * The handler is read through a ref and the param is compared
- * by value, so the effect fires on the commit that carries the
+ * by
+ * value, so the effect fires on the commit that carries the
  * command and stays quiet for every later render that merely
  * rebuilt the callback.
- *
- * @explanation
- * Use beside the dialog model a route hook owns, naming the
- * same id the command registry lists for that route. Keeping
- * the call next to the dialog is what lets the shell stay
- * ignorant of which screen answers which command.
  *
  * @param commandId - The command this screen answers for.
  * @param onOpen - Opens the dialog the command stands for.
  *
  * @returns Nothing; the command is consumed as a side effect.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 function useSharedCommandOpen(
   commandId: MainCommandId,

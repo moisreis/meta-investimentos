@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Get Portfolio Performance use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { EntityId } from "@/value-objects"
 import { IPortfolioPerformance } from "@domain/portfolio-performance/interfaces/portfolio-performance.interface"
 import { NotFoundError } from "@errors/not-found.error"
@@ -13,21 +22,13 @@ export interface GetPortfolioPerformanceInput {
  * Retrieves a single portfolio performance snapshot.
  *
  * @remarks
- * Looks up the performance by its id and maps the entity
- * to the response DTO through the service mapper.
- *
- * @explanation
- * Use this use case to fetch one daily portfolio record
- * from the service layer.
+ * Looks up the performance by its id and maps the entity to the
+ * response DTO through the service mapper.
  *
  * @example
  * const RESULT = await USE_CASE.execute({
  *   id: "performance-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GetPortfolioPerformanceUseCase {
   constructor(
@@ -39,12 +40,8 @@ export class GetPortfolioPerformanceUseCase {
    * Retrieves and maps the portfolio performance.
    *
    * @remarks
-   * Looks up the performance by its id and maps the entity
-   * to the response DTO through the service mapper.
-   *
-   * @explanation
-   * Use this method to fetch one daily portfolio record
-   * from the service layer.
+   * Looks up the performance by its id and maps the entity to the
+   * response DTO through the service mapper.
    *
    * @param input - The performance identifier.
    *
@@ -54,10 +51,6 @@ export class GetPortfolioPerformanceUseCase {
    * const RESULT = await USE_CASE.execute({
    *   id: "performance-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: GetPortfolioPerformanceInput

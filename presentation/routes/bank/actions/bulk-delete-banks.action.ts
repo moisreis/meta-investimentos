@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Bulk Delete Banks server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -17,15 +26,11 @@ import { BULK_DELETE_BANKS_SCHEMA } from "../validations/bank-actions.validation
  * Deletes multiple banks.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, including a non-empty cap on the selection,
- * and only then runs the bulk delete use case. The acting
- * user is derived from the session, never from the payload.
- * Returns a human-readable error when anything fails.
- *
- * @explanation
- * Use as the submit target of the bulk delete flow of the
- * bank datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, including a non-empty cap on the selection, and only
+ * then runs the bulk delete use case. The acting user is derived
+ * from the session, never from the payload. Returns a
+ * human-readable error when anything fails.
  *
  * @param input - The untrusted bank ids payload.
  *
@@ -35,10 +40,6 @@ import { BULK_DELETE_BANKS_SCHEMA } from "../validations/bank-actions.validation
  * const RESULT = await bulkDeleteBanksAction({
  *   bankIds: ["bank-1", "bank-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function bulkDeleteBanksAction(
   input: unknown

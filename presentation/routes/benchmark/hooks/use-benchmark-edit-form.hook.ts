@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Benchmark Edit Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityForm } from "@/presentation/parts/hooks/use-entity-form.hook"
@@ -11,14 +20,9 @@ import type { BenchmarkRow } from "@/presentation/types/benchmark-row.types"
  * submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the benchmark schema and the
- * update benchmark server action. Seeds the initial values
- * from the provided benchmark.
- *
- * @explanation
- * Use inside the edit benchmark form to keep the component
- * presentational. Pass the benchmark being edited so the
- * fields start with its current values.
+ * Wraps `useEntityForm` with the benchmark schema and the update
+ * benchmark server action. Seeds the initial values from the
+ * provided benchmark.
  *
  * @param benchmark - Benchmark being edited.
  *
@@ -28,10 +32,6 @@ import type { BenchmarkRow } from "@/presentation/types/benchmark-row.types"
  * const { acronym, updateAcronym, name, updateName,
  *   fieldErrors, status, handleSubmit } =
  *   useBenchmarkEditForm(benchmark)
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useBenchmarkEditForm(benchmark: BenchmarkRow) {
   const {

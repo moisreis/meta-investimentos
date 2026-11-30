@@ -1,4 +1,13 @@
-﻿import { EntityId, type SignedPercentage } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Norm domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId, type SignedPercentage } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 export interface NormProps {
@@ -18,17 +27,9 @@ export interface NormProps {
  * Represents a regulatory norm that constrains allocations.
  *
  * @remarks
- * Must have articleNumber, name, categoryId, and
- * min/max/target allocation percentages.
- * Instances are immutable after creation.
- *
- * @explanation
- * Defines regulatory limits for portfolio allocations.
- * Supports updates with validation.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have articleNumber, name, categoryId, and min/max/target
+ * allocation percentages. Instances are immutable after
+ * creation.
  */
 export class Norm {
   private readonly _id?: EntityId
@@ -45,15 +46,7 @@ export class Norm {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare norms.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -66,14 +59,7 @@ export class Norm {
    * @remarks
    * Regulatory article identifier.
    *
-   * @explanation
-   * Refers to the legal article that defines the norm.
-   *
    * @returns Article number string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get articleNumber(): string {
     return this.props.articleNumber
@@ -86,14 +72,7 @@ export class Norm {
    * @remarks
    * Descriptive name.
    *
-   * @explanation
-   * Human-readable name shown in lists and reports.
-   *
    * @returns Name string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get name(): string {
     return this.props.name
@@ -106,14 +85,7 @@ export class Norm {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Applies the norm to a specific fund category.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get categoryId(): EntityId {
     return this.props.categoryId
@@ -126,14 +98,7 @@ export class Norm {
    * @remarks
    * SignedPercentage value.
    *
-   * @explanation
-   * Lower bound used for allocation compliance checks.
-   *
    * @returns SignedPercentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get minAllocation(): SignedPercentage {
     return this.props.minAllocation
@@ -146,14 +111,7 @@ export class Norm {
    * @remarks
    * SignedPercentage value.
    *
-   * @explanation
-   * Upper bound used for allocation compliance checks.
-   *
    * @returns SignedPercentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get maxAllocation(): SignedPercentage {
     return this.props.maxAllocation
@@ -166,14 +124,7 @@ export class Norm {
    * @remarks
    * SignedPercentage value.
    *
-   * @explanation
-   * Desired value used for allocation compliance checks.
-   *
    * @returns SignedPercentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get targetAllocation(): SignedPercentage {
     return this.props.targetAllocation
@@ -186,14 +137,7 @@ export class Norm {
    * @remarks
    * Required number, defaults to zero.
    *
-   * @explanation
-   * Use to guard concurrent updates in the repository.
-   *
    * @returns Current version number.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   get version(): number {
     return this.props.version
@@ -206,14 +150,7 @@ export class Norm {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -226,14 +163,7 @@ export class Norm {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the norm last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -250,15 +180,8 @@ export class Norm {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Norm.create instead.
-   *
    * @param props - Required norm properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(props: Required<NormProps>, id?: string) {
     this._id = id ? EntityId.create(id) : undefined
@@ -281,10 +204,6 @@ export class Norm {
    * Validates all fields and enforces min <= target <= max.
    * Timestamps default to current time.
    *
-   * @explanation
-   * Factory method to construct a valid Norm.
-   * Throws ValidationError if validation fails.
-   *
    * @param props - Properties required to create the norm.
    * @param id - Optional unique identifier.
    *
@@ -301,10 +220,6 @@ export class Norm {
    *   maxAllocation: SignedPercentage.create("20"),
    *   targetAllocation: SignedPercentage.create("12"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(props: NormProps, id?: string): Norm {
     if (
@@ -376,10 +291,6 @@ export class Norm {
    * @remarks
    * Only provided fields changed; ordering re-validated.
    *
-   * @explanation
-   * Returns new Norm instance with updated fields.
-   * Original unchanged.
-   *
    * @param options - Fields to update.
    * @param now - Update timestamp (optional, defaults to now).
    *
@@ -390,10 +301,6 @@ export class Norm {
    *   name: "Novo Limite",
    *   minAllocation: SignedPercentage.create("3"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public update(
     options: {
@@ -483,9 +390,6 @@ export class Norm {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two norms by their persisted identity.
-   *
    * @param object - The Norm to compare against.
    *
    * @returns True when both IDs match.
@@ -494,10 +398,6 @@ export class Norm {
    * const A = Norm.create(PROPS, ID);
    * const B = Norm.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Norm | null): boolean {
     if (object == null || object === undefined) {

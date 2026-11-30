@@ -1,7 +1,16 @@
+/**
+ * @summary
+ * Provides the Load Portfolio Norm Registry helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LogError } from "@/lib/log/logger"
 import { CategoryContainer } from "@/presentation/composition/category.container"
 import { NormContainer } from "@/presentation/composition/norm.container"
-import { NormsPortfoliosContainer } from "@/presentation/composition/norms-portfolios.container"
+import { NormsPortfolioContainer } from "@/presentation/composition/norms-portfolio.container"
 import { ToCategoryRows } from "@/presentation/mappers/category-row.mapper"
 import { ToNormPortfolioAllocationRows } from "@/presentation/mappers/norm-portfolio-allocation.mapper"
 import { ToNormRows } from "@/presentation/mappers/norm-row.mapper"
@@ -16,25 +25,20 @@ import type {
  * portfolio.
  *
  * @remarks
- * The portfolio forms have two needs that share one query
- * each: the picker has to offer every norm, and the edit
- * form has to show the bounds already stored for its own
- * portfolio. Resolving both here means the list page asks
- * the database once, and the seeded rows are the rows the
- * save use case will reconcile, so the dialog opens showing
- * what is in effect rather than an empty list that would
- * wipe it on submit.
+ * The portfolio forms have two needs that share one query each:
+ * the picker has to offer every norm, and the edit form has to
+ * show the bounds already stored for its own portfolio.
+ * Resolving both here means the list page asks the database
+ * once, and the seeded rows are the rows the save use case will
+ * reconcile, so the dialog opens showing what is in effect
+ * rather than an empty list that would wipe it on submit.
  *
  * A failure here returns `null` instead of an empty registry,
  * because the two are not the same thing: an empty registry
  * claims the portfolio has no norms, and saving on that claim
- * would detach the relations the user configured. `null`
- * tells the form it does not know, so it offers no norm and
- * leaves the stored relations out of the payload entirely.
- *
- * @explanation
- * Use this helper from the portfolio list page loader, and
- * from any screen whose forms edit a portfolio.
+ * would detach the relations the user configured. `null` tells
+ * the form it does not know, so it offers no norm and leaves the
+ * stored relations out of the payload entirely.
  *
  * @param portfolioIds - The portfolios whose relations are
  *                      resolved.
@@ -44,10 +48,6 @@ import type {
  *
  * @example
  * const REGISTRY = await LoadPortfolioNormRegistry(IDS);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-04
  */
 async function LoadPortfolioNormRegistry(
   portfolioIds: string[]
@@ -77,7 +77,7 @@ async function LoadPortfolioNormRegistry(
     }))
 
     const { listByPortfolio: LIST_BY_PORTFOLIO } =
-      NormsPortfoliosContainer()
+      NormsPortfolioContainer()
     const RELATIONS = await Promise.all(
       portfolioIds.map((portfolioId) =>
         LIST_BY_PORTFOLIO.execute({ portfolioId })

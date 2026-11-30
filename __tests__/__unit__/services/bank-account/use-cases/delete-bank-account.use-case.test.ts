@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Delete Bank Account.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { DeleteBankAccountUseCase } from "@/services/bank-account/use-cases/delete-bank-account.use-case"

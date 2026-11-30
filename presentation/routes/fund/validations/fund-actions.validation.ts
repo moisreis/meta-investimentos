@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Fund Actions validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
@@ -11,10 +20,6 @@ import {
  * The payload accepted by the create fund action. The form and
  * the action share this schema, so the client check and the
  * server check can never drift apart.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 const CREATE_FUND_SCHEMA = FUND_FORM_SCHEMA
 

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Application Lookups helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { FormatCnpjOptional } from "@/presentation/presenters/cnpj.presenter"
 import type { ApplicationRow } from "@/presentation/types/application-row.types"
 import type { FundRow } from "@/presentation/types/fund-row.types"
@@ -26,19 +35,13 @@ export const EMPTY_APPLICATION_LOOKUPS: ApplicationLookups = {
  * Builds the lookups of the application datatable.
  *
  * @remarks
- * Resolves each application row to its portfolio and
- * fund display data through the position join, and
- * derives the portfolio and fund options offered by the
- * filters from the portfolios and funds that actually
- * hold applications. Options are ordered by label and
- * carry the portfolio acronym and the formatted fund
- * CNPJ, so the filter pickers read the same way as the
- * `Carteira` and `Fundo` columns.
- *
- * @explanation
- * Use this helper in loaders that need the lookup
- * records consumed by the application datatable columns
- * and filters.
+ * Resolves each application row to its portfolio and fund
+ * display data through the position join, and derives the
+ * portfolio and fund options offered by the filters from the
+ * portfolios and funds that actually hold applications. Options
+ * are ordered by label and carry the portfolio acronym and the
+ * formatted fund CNPJ, so the filter pickers read the same way
+ * as the `Carteira` and `Fundo` columns.
  *
  * @param input - The loaded application list.
  *
@@ -46,10 +49,6 @@ export const EMPTY_APPLICATION_LOOKUPS: ApplicationLookups = {
  *
  * @example
  * const LOOKUPS = BuildApplicationLookups(LOADED);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildApplicationLookups(
   input: BuildApplicationLookupsInput

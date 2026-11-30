@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Checking Account Form validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { MONEY_SCHEMA } from "@/lib/money/money.validation"
@@ -7,10 +16,6 @@ import { DATE_SCHEMA } from "@/lib/validation/date.validation"
 /**
  * @summary
  * Add form schema: bank account, date and value.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export const CHECKING_ACCOUNT_FORM_SCHEMA = z.object({
   bankAccountId: ID_SCHEMA,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Position Lookups helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { FormatCnpjOptional } from "@/presentation/presenters/cnpj.presenter"
 import type { FundRow } from "@/presentation/types/fund-row.types"
 import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
@@ -24,16 +33,10 @@ export const EMPTY_POSITION_LOOKUPS: PositionLookups = {
  * Builds the lookups of the position datatable.
  *
  * @remarks
- * Resolves each position row to its portfolio and fund
- * display data, and derives the portfolio and fund
- * options offered by the filters from the portfolios and
- * funds that actually hold positions. Options are
- * ordered by label.
- *
- * @explanation
- * Use this helper in loaders that need the lookup
- * records consumed by the position datatable columns and
- * filters.
+ * Resolves each position row to its portfolio and fund display
+ * data, and derives the portfolio and fund options offered by
+ * the filters from the portfolios and funds that actually hold
+ * positions. Options are ordered by label.
  *
  * @param input - The loaded position list.
  *
@@ -41,10 +44,6 @@ export const EMPTY_POSITION_LOOKUPS: PositionLookups = {
  *
  * @example
  * const LOOKUPS = BuildPositionLookups(LOADED);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildPositionLookups(
   input: BuildPositionLookupsInput

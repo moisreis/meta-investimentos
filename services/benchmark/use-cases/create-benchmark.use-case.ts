@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create Benchmark use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Benchmark } from "@domain/benchmark/entities/benchmark.entity"
 import { IBenchmark } from "@domain/benchmark/interfaces/benchmark.interface"
 import type { BenchmarkResponseDTO } from "../dto/benchmark-response.dto"
@@ -16,22 +25,14 @@ export interface CreateBenchmarkInput {
  * Creates a new `Benchmark` and persists it.
  *
  * @remarks
- * Builds entity props through the create mapper and
- * saves the benchmark with the benchmark repository.
- *
- * @explanation
- * Use this use case to register a new benchmark through
- * the service layer.
+ * Builds entity props through the create mapper and saves the
+ * benchmark with the benchmark repository.
  *
  * @example
  * const BENCHMARK = await CREATE_BENCHMARK_USE_CASE.execute({
  *   acronym: "**CDI**",
  *   name: "Certificado de Depósito Interbancário",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CreateBenchmarkUseCase {
   constructor(private benchmarkRepository: IBenchmark) {}
@@ -41,12 +42,8 @@ export class CreateBenchmarkUseCase {
    * Creates and persists a new benchmark.
    *
    * @remarks
-   * Builds entity props through the create mapper and
-   * saves the benchmark with the benchmark repository.
-   *
-   * @explanation
-   * Use this method to register a new benchmark through
-   * the service layer.
+   * Builds entity props through the create mapper and saves the
+   * benchmark with the benchmark repository.
    *
    * @param input - The benchmark creation payload.
    *
@@ -57,10 +54,6 @@ export class CreateBenchmarkUseCase {
    *   acronym: "**CDI**",
    *   name: "Certificado de Depósito Interbancário",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CreateBenchmarkInput

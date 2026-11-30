@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Bulk Delete Checking Accounts.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { BulkDeleteCheckingAccountsUseCase } from "@/services/checking-account/use-cases/bulk-delete-checking-accounts.use-case"

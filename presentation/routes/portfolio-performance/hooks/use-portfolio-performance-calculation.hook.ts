@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Portfolio Performance Calculation hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
@@ -23,34 +32,25 @@ const CALCULATION_POLL_INTERVAL_MS = 750
  * Coordinates the portfolio performance calculation flow.
  *
  * @remarks
- * Owns the confirm dialog state, the selected portfolio,
- * the selected period, the start action request and the
- * progress polling loop that reads the job snapshot until
- * it reaches a terminal status. The start request announces
- * itself in the header notification as soon as it is
- * accepted, before the long calculation finishes, so the
- * user is told the job started rather than left wondering.
- * Refreshes the router after a successful calculation so the
- * datatable reflects the new rows.
+ * Owns the confirm dialog state, the selected portfolio, the
+ * selected period, the start action request and the progress
+ * polling loop that reads the job snapshot until it reaches a
+ * terminal status. The start request announces itself in the
+ * header notification as soon as it is accepted, before the long
+ * calculation finishes, so the user is told the job started
+ * rather than left wondering. Refreshes the router after a
+ * successful calculation so the datatable reflects the new rows.
  *
  * `defaultPortfolioId` preselects a portfolio instead of the
  * aggregated option, so a screen that already shows one
- * portfolio opens the dialog on it. The picker stays
- * complete, because the user can still calculate another
- * portfolio from there.
- *
- * @explanation
- * Use as the single source of truth for the calculation
- * dialogs rendered at the list page level.
+ * portfolio opens the dialog on it. The picker stays complete,
+ * because the user can still calculate another portfolio from
+ * there.
  *
  * @param defaultPortfolioId - Portfolio the dialog opens
  *   on, or `null` for the aggregated option.
  *
  * @returns The calculation flow state and handlers.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function usePortfolioPerformanceCalculation(
   defaultPortfolioId: string | null = null

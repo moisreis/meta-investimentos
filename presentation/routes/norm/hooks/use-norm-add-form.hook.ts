@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Norm Add Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { UnmaskPercentage } from "@/presentation/masks/percentage.mask"
@@ -7,20 +16,12 @@ import { NORM_FORM_SCHEMA } from "@/presentation/routes/norm/validations/norm-fo
 
 /**
  * @summary
- * Manages the add norm form state, validation and
- * submission.
+ * Manages the add norm form state, validation and submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the norm schema and the
- * create norm server action. The masked percentage
- * fields are unmasked before they reach the action.
- *
- * @explanation
- * Use inside the add norm form to keep the component
- * presentational. Wire the returned inputs into
- * controlled fields and call `handleSubmit` on submit.
- * Render `fieldErrors` per field to show readable
- * messages. Use `status` to trigger result toasts.
+ * Wraps `useEntityForm` with the norm schema and the create norm
+ * server action. The masked percentage fields are unmasked
+ * before they reach the action.
  *
  * @returns Form state and handlers.
  *
@@ -28,10 +29,6 @@ import { NORM_FORM_SCHEMA } from "@/presentation/routes/norm/validations/norm-fo
  * const { articleNumber, updateArticleNumber, name,
  *   updateName, fieldErrors, status, handleSubmit } =
  *   useNormAddForm()
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useNormAddForm() {
   const {

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates daily Factor.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   GrowthFactor,
   type QuotaPrice,
@@ -22,16 +31,7 @@ interface CalculateDailyFactorProps {
  * Uses current/previous quota values, quantities, and cash flow.
  * Throws if previous day value or quantity is zero.
  *
- * @explanation
- * Use this function each business day to compute the growth
- * factor that feeds into Time-Weighted Return. It adjusts the
- * current day value by cash flow before comparing to previous.
- *
  * @param currentDayQuotaValue - Current day quota price.
- * @param currentDayQuotaQuantity - Current day quota quantity.
- * @param currentDayCashFlow - Current day net cash flow.
- * @param previousDayQuotaValue - Previous day quota price.
- * @param previousDayQuotaQuantity - Previous day quota quantity.
  *
  * @returns GrowthFactor instance.
  *
@@ -45,10 +45,6 @@ interface CalculateDailyFactorProps {
  *   previousDayQuotaQuantity:
  *     QuotaQuantity.create("342021.111191"),
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculateDailyFactor({
   currentDayQuotaValue,

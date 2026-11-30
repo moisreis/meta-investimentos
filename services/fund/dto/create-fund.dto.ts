@@ -3,13 +3,9 @@
  * Defines the payload for creating a `Fund`.
  *
  * @remarks
- * The cnpj must be unique. Optional fees default to
- * null when omitted. Cnpj and ids are strings; value
- * objects are built in the service mapper.
- *
- * @explanation
- * Use this DTO to create a fund through the service
- * layer.
+ * The cnpj must be unique. Optional fees default to null when
+ * omitted. Cnpj and ids are strings; value objects are built in
+ * the service mapper.
  *
  * @example
  * const DTO: CreateFundDTO = {
@@ -20,7 +16,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface CreateFundDTO {
   cnpj: string

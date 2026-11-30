@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Performance UI
+ * component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -9,7 +19,7 @@ import {
   StatementReportBarChart,
   type StatementReportBarGroup,
   type StatementReportBarSeries,
-} from "./shared-statement-report-charts"
+} from "./shared-statement-report-bar-chart"
 import {
   STATEMENT_REPORT_COPY,
   STATEMENT_REPORT_PALETTE,
@@ -22,20 +32,12 @@ import { tw } from "./shared-statement-report-styles.constants"
  *
  * @remarks
  * Puts the return against the target of every month of the
- * reference year side by side, closed by a `Total` column
- * with the accumulated figures, then the signed earnings of
- * every month as a bar that reads blue when it grew and red
- * when it shrank, closed by a green accumulator.
- *
- * @explanation
- * Use this component as the "Desempenho da Carteira" and
- * "Rendimento Mensal" block of the statement document.
+ * reference year side by side, closed by a `Total` column with
+ * the accumulated figures, then the signed earnings of every
+ * month as a bar that reads blue when it grew and red when it
+ * shrank, closed by a green accumulator.
  *
  * @param data - The report model to render.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function PerformanceSection(props: {
   data: StatementReportData
@@ -144,10 +146,6 @@ export function PerformanceSection(props: {
   )
 }
 
-/**
- * Parses a report figure into a chart number, keeping a
- * missing figure as `null`.
- */
 function ToNumber(value: string | null): number | null {
   if (value === null) return null
   const PARSED = Number.parseFloat(value)

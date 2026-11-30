@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Withdrawal Lookups helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { FormatCnpjOptional } from "@/presentation/presenters/cnpj.presenter"
 import type { FundRow } from "@/presentation/types/fund-row.types"
 import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
@@ -26,16 +35,11 @@ export const EMPTY_WITHDRAWAL_LOOKUPS: WithdrawalLookups = {
  * Builds the lookups of the withdrawal datatable.
  *
  * @remarks
- * Resolves each withdrawal row to its portfolio and
- * fund display data through the position join, and
- * derives the portfolio and fund options offered by the
- * filters from the portfolios and funds that actually
- * hold withdrawals. Options are ordered by label.
- *
- * @explanation
- * Use this helper in loaders that need the lookup
- * records consumed by the withdrawal datatable columns
- * and filters.
+ * Resolves each withdrawal row to its portfolio and fund display
+ * data through the position join, and derives the portfolio and
+ * fund options offered by the filters from the portfolios and
+ * funds that actually hold withdrawals. Options are ordered by
+ * label.
  *
  * @param input - The loaded withdrawal list.
  *
@@ -43,10 +47,6 @@ export const EMPTY_WITHDRAWAL_LOOKUPS: WithdrawalLookups = {
  *
  * @example
  * const LOOKUPS = BuildWithdrawalLookups(LOADED);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildWithdrawalLookups(
   input: BuildWithdrawalLookupsInput

@@ -3,13 +3,9 @@
  * Defines the payload for creating a `BankAccount`.
  *
  * @remarks
- * Agency and account number identify the cash account.
- * Portfolio and bank ids are strings; value objects
- * are built in the service mapper.
- *
- * @explanation
- * Use this DTO to create a bank account through the
- * service layer.
+ * Agency and account number identify the cash account. Portfolio
+ * and bank ids are strings; value objects are built in the
+ * service mapper.
  *
  * @example
  * const DTO: CreateBankAccountDTO = {
@@ -21,7 +17,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface CreateBankAccountDTO {
   portfolioId: string

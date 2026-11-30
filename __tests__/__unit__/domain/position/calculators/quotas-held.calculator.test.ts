@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Quotas Held.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { calculateQuotasHeld } from "@/domain/position/calculators/quotas-held.calculator"

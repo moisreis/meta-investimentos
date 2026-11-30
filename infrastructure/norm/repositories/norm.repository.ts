@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Norm repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { and, eq, inArray } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -23,27 +32,15 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the norm persistence contract.
  *
  * @remarks
- * Maps `norm` rows to `Norm` entities and back. Lookups
- * rely on the primary key and the category id index.
- * Percentage columns are stored as `numeric`, which
- * **PostgreSQL** returns as strings; they are hydrated into
- * `SignedPercentage` value objects. A save inserts a new
- * row when the entity has no id and updates the existing
- * row otherwise.
- *
- * @explanation
- * Use this repository for all norm data access in the
- * infrastructure layer. It translates rows into domain
- * entities and persists entity changes. Updates omit
- * `updatedAt` so the `$onUpdate` hook keeps the timestamp
- * in sync with the mutation.
+ * Maps `norm` rows to `Norm` entities and back. Lookups rely on
+ * the primary key and the category id index. Percentage columns
+ * are stored as `numeric`, which **PostgreSQL** returns as
+ * strings; they are hydrated into `SignedPercentage` value
+ * objects. A save inserts a new row when the entity has no id
+ * and updates the existing row otherwise.
  *
  * @example
  * const NORM_REPO = new NormRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class NormRepository implements INorm {
   private readonly db: DbClient
@@ -55,18 +52,10 @@ export class NormRepository implements INorm {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const NORM_REPO = new NormRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -79,20 +68,12 @@ export class NormRepository implements INorm {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a norm by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the norm.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const NORM = await NORM_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<Norm | null> {
     const [ROW] = await this.db
@@ -111,10 +92,6 @@ export class NormRepository implements INorm {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load every norm that belongs to a
-   * single category.
-   *
    * @param categoryId - The category to filter by.
    *
    * @returns The matching norms.
@@ -122,10 +99,6 @@ export class NormRepository implements INorm {
    * @example
    * const NORMS = await NORM_REPO
    *   .findAllByCategoryId(CATEGORY_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByCategoryId(
     categoryId: EntityId
@@ -143,12 +116,8 @@ export class NormRepository implements INorm {
    * Retrieves all norms with any of the provided category ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when the input is empty.
-   *
-   * @explanation
-   * Use this method to hydrate many norms across multiple
-   * categories in a single query.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when the input is empty.
    *
    * @param categoryIds - The ids of the categories.
    *
@@ -157,10 +126,6 @@ export class NormRepository implements INorm {
    * @example
    * const NORMS = await NORM_REPO
    *   .findAllByCategoryIds(CATEGORY_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByCategoryIds(
     categoryIds: EntityId[]
@@ -182,15 +147,11 @@ export class NormRepository implements INorm {
    * Persists the provided norm.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row only when the persisted version
-   * matches the stored version, and bumps the version.
-   * Throws `ConcurrencyError` on version mismatch and
-   * `NotFoundError` when the target row is missing.
-   *
-   * @explanation
-   * Use this method to create or update a norm with
-   * optimistic locking. Returns the persisted entity.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row only when the persisted version matches the
+   * stored version, and bumps the version. Throws
+   * `ConcurrencyError` on version mismatch and `NotFoundError`
+   * when the target row is missing.
    *
    * @param persisted - The norm to persist.
    *
@@ -198,10 +159,6 @@ export class NormRepository implements INorm {
    *
    * @example
    * const SAVED = await NORM_REPO.save(NORM);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: Norm): Promise<Norm> {
     if (persisted.id) {
@@ -255,17 +212,10 @@ export class NormRepository implements INorm {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a norm by its primary key.
-   *
    * @param id - The unique identifier of the norm.
    *
    * @example
    * await NORM_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db.delete(norm).where(eq(norm.id, id))

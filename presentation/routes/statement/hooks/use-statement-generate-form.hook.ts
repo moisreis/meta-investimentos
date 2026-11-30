@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Statement Generate Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityForm } from "@/presentation/parts/hooks/use-entity-form.hook"
@@ -11,18 +20,13 @@ import { GENERATE_STATEMENT_SCHEMA } from "../validations/generate-statement.val
  * submission.
  *
  * @remarks
- * Wraps the shared form hook with the generate schema and
- * the generate statement server action.
+ * Wraps the shared form hook with the generate schema and the
+ * generate statement server action.
  *
- * `defaultPortfolioId` preselects a portfolio, so a screen
- * that already shows one portfolio generates its report
- * without a second selection. The picker stays complete,
- * because the user can still pick another portfolio.
- *
- * @explanation
- * Use inside the generate report form to keep the component
- * presentational. Wire the returned inputs into controlled
- * fields and call `handleSubmit` on submit.
+ * `defaultPortfolioId` preselects a portfolio, so a screen that
+ * already shows one portfolio generates its report without a
+ * second selection. The picker stays complete, because the user
+ * can still pick another portfolio.
  *
  * @param defaultPortfolioId - Portfolio the form opens on,
  *   or an empty string to leave it unset.
@@ -33,10 +37,6 @@ import { GENERATE_STATEMENT_SCHEMA } from "../validations/generate-statement.val
  * const { portfolioId, updatePortfolioId, month, updateMonth,
  *   fieldErrors, status,
  *   handleSubmit } = useStatementGenerateForm(PORTFOLIO_ID)
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useStatementGenerateForm(defaultPortfolioId = "") {
   const {

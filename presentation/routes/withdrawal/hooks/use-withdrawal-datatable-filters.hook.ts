@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Withdrawal Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -24,19 +33,15 @@ interface UseWithdrawalDatatableFiltersOutput {
  * Coordinates the withdrawal datatable filters.
  *
  * @remarks
- * Owns the portfolio, fund and period filters and narrows
- * the rows by the position portfolio, the position fund
- * and the withdrawal date before the table receives
- * them. The period is inclusive of both edges.
+ * Owns the portfolio, fund and period filters and narrows the
+ * rows by the position portfolio, the position fund and the
+ * withdrawal date before the table receives them. The period is
+ * inclusive of both edges.
  *
  * @param withdrawals - The rows rendered by the table.
  * @param lookups - The withdrawal lookups.
  *
  * @returns The filter state and the filtered rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useWithdrawalDatatableFilters(
   withdrawals: WithdrawalRow[],

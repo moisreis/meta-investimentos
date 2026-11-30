@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Filters UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntitySearchFilter } from "@/presentation/parts/filters/entity-search"
@@ -17,14 +26,8 @@ interface StatementDatatableFiltersProps {
  * narrows the table by the portfolio acronym or name.
  *
  * @param props - The filter state and handlers.
- * @param props.query - The current portfolio query.
- * @param props.onQueryChange - Reports the next query.
  *
  * @returns The composed statement filters.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function StatementDatatableFilters({
   query,

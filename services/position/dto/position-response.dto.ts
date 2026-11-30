@@ -3,20 +3,16 @@
  * Represents the shape of the position response.
  *
  * @remarks
- * This DTO is the format of the response for position
- * queries and mutations. Ids are strings, amounts are
- * decimal strings, and dates are ISO 8601.
- *
- * @explanation
- * Use this DTO when exposing a position to the
- * consumers of the service layer.
+ * This DTO is the format of the response for position queries
+ * and mutations. Ids are strings, amounts are decimal strings,
+ * and dates are ISO 8601.
  *
  * @example
  * const RESPONSE = TO_RESPONSE_DTO(POSITION_ENTITY);
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface PositionResponseDTO {
   id: string

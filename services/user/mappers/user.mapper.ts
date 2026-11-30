@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps User values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   User,
   type UserProps,
@@ -11,12 +20,8 @@ import type { UserResponseDTO } from "../dto/user-response.dto"
  * Maps a create `User` DTO into entity props.
  *
  * @remarks
- * Parses the primitive DTO values into domain value
- * objects required by the entity factory.
- *
- * @explanation
- * Use this function to translate the service payload
- * into valid entity props.
+ * Parses the primitive DTO values into domain value objects
+ * required by the entity factory.
  *
  * @param dto - Transport payload from the service layer.
  *
@@ -24,10 +29,6 @@ import type { UserResponseDTO } from "../dto/user-response.dto"
  *
  * @example
  * const PROPS = toCreateUserProps(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toCreateUserProps(
   dto: CreateUserDTO
@@ -48,11 +49,8 @@ export function toCreateUserProps(
  * Maps a `User` entity into a response DTO.
  *
  * @remarks
- * Serializes the **CPF** to a string and timestamps to ISO
- * 8601 strings.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes the **CPF** to a string and timestamps to ISO 8601
+ * strings.
  *
  * @param entity - The user domain entity.
  *
@@ -60,10 +58,6 @@ export function toCreateUserProps(
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(entity: User): UserResponseDTO {
   return {

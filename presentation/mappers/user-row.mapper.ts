@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps User Row values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { UserRow } from "@/presentation/types/user-row.types"
 import type { UserResponseDTO } from "@/services/user/dto/user-response.dto"
 
@@ -6,15 +15,8 @@ import type { UserResponseDTO } from "@/services/user/dto/user-response.dto"
  * Projects a user read model onto the user row.
  *
  * @remarks
- * Keeps the 9 fields the screens render
- * and drops 3 that stay in the
- * service layer:
- * `cpf`, `updatedAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 9 fields the screens render and drops 3 that stay in
+ * the service layer: `cpf`, `updatedAt`.
  *
  * @param dto - The user read model.
  *
@@ -22,10 +24,6 @@ import type { UserResponseDTO } from "@/services/user/dto/user-response.dto"
  *
  * @example
  * const ROW = ToUserRow(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToUserRow(dto: UserResponseDTO): UserRow {
   return {
@@ -47,15 +45,8 @@ export function ToUserRow(dto: UserResponseDTO): UserRow {
  * Projects the user read models onto the user rows.
  *
  * @remarks
- * Keeps the 9 fields the screens render
- * and drops 3 that stay in the
- * service layer:
- * `cpf`, `updatedAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 9 fields the screens render and drops 3 that stay in
+ * the service layer: `cpf`, `updatedAt`.
  *
  * @param dtos - The user read models.
  *
@@ -63,10 +54,6 @@ export function ToUserRow(dto: UserResponseDTO): UserRow {
  *
  * @example
  * const ROWS = ToUserRows(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToUserRows(dtos: UserResponseDTO[]): UserRow[] {
   return dtos.map(ToUserRow)

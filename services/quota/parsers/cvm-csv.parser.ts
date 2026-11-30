@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes CVM Csv.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 import { CvmSourceError } from "@/errors"
 
@@ -13,22 +22,14 @@ import { CvmSourceError } from "@/errors"
  * Maps the `CNPJ_FUNDO`, `DT_COMPTC`, and `VL_QUOTA` columns
  * into typed fields. The price keeps its decimal string form.
  *
- * @explanation
- * Use this interface to represent one parsed line before it
- * becomes a quota upsert. The date is **UTC** midnight.
- *
  * @example
  * const ROW: CvmCsvRow = {
  *   cnpj: "12345678000199",
  *   date: new Date("2026-01-15T00:00:00.000Z"),
  *   price: "12.3456",
  * };
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
-export interface CvmCsvRow {
+interface CvmCsvRow {
   cnpj: string
   date: Date
   price: string
@@ -44,14 +45,9 @@ export interface CvmCsvRow {
  *
  * @remarks
  * Decodes `ISO-8859-1` bytes and maps the `CNPJ_FUNDO`,
- * `DT_COMPTC`, and `VL_QUOTA` columns. Falls back to the
- * legacy `CNPJ_FUNDO_CLASSE` header. Rows with a missing
- * or invalid value are silently skipped.
- *
- * @explanation
- * Use this parser to turn one fund's monthly CSV bytes into
- * normalized rows. The price keeps its decimal string and
- * the date resolves to **UTC** midnight.
+ * `DT_COMPTC`, and `VL_QUOTA` columns. Falls back to the legacy
+ * `CNPJ_FUNDO_CLASSE` header. Rows with a missing or invalid
+ * value are silently skipped.
  *
  * @param bytes - Raw **CVM** file bytes to parse.
  *
@@ -59,10 +55,6 @@ export interface CvmCsvRow {
  *
  * @example
  * const ROWS = parseCvmCsvBytes(FILE_BYTES);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-17
  */
 export function parseCvmCsvBytes(
   bytes: Uint8Array

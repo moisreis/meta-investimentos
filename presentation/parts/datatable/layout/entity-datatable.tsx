@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Datatable UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useRef } from "react"
@@ -13,20 +22,12 @@ import { EntityTableRows } from "../rows/entity-table-row"
 import type { EntityTable } from "../settings/entity-table-features.settings"
 import { EntityTableHeader } from "../table-header/entity-table-header"
 
-/**
- * Props for the entity data-table.
- */
 export interface EntityDatatableProps<TData extends RowData> {
   table: EntityTable<TData>
   className?: string
   /** Enables the bulk delete confirm flow for the selected rows. */
   onBulkDelete?: (items: TData[]) => void | Promise<void>
-  /**
-   * Renders placeholder rows in place of the body while the
-   * rows have not resolved. The header stays real, the
-   * pagination footer steps aside because there is nothing
-   * to paginate yet, and the table announces `aria-busy`.
-   */
+
   pending?: boolean
 }
 
@@ -41,22 +42,17 @@ export interface EntityDatatableProps<TData extends RowData> {
  * fluid column widths fitting the screen through the shared
  * sizing pass. The `<table>` element is rendered directly
  * instead of reusing the `Table` UI primitive, because that
- * primitive owns its own horizontal scrollport: nesting it
- * here would make it the vertical scroll container too,
- * detaching the sticky header from this screen's scroll area.
- * The table is sized `w-full table-fixed`: it always fits the
- * container, and the fluid columns grow or shrink with the
- * available width. The structural table primitives (header,
- * body, rows and cells) are all reused from
- * `presentation/ui/table`.
+ * primitive owns its own horizontal scrollport: nesting it here
+ * would make it the vertical scroll container too, detaching the
+ * sticky header from this screen's scroll area. The table is
+ * sized `w-full table-fixed`: it always fits the container, and
+ * the fluid columns grow or shrink with the available width. The
+ * structural table primitives (header, body, rows and cells) are
+ * all reused from `presentation/ui/table`.
  *
  * @param props - The table and the optional bulk delete flow.
  *
  * @returns The entity data-table.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function EntityDatatable<TData extends RowData>({
   table,

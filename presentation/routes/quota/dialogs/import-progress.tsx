@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Import Progress UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { Button } from "@/presentation/ui/button"
@@ -31,23 +40,14 @@ interface QuotaImportProgressDialogProps {
  * Renders the quota import progress dialog.
  *
  * @remarks
- * While the import runs, shows a determinate progress
- * bar fed by the polled job snapshot plus a status
- * marker with a spinner. On success, shows the
- * aggregated counts; on error, the failure message.
- * The dialog never closes while the import is running.
+ * While the import runs, shows a determinate progress bar fed by
+ * the polled job snapshot plus a status marker with a spinner.
+ * On success, shows the aggregated counts; on error, the failure
+ * message. The dialog never closes while the import is running.
  *
  * @param props - Props of the progress dialog.
- * @param props.open - Controls the dialog visibility.
- * @param props.onOpenChange - Reports the open state.
- * @param props.job - The polled job snapshot, or null.
- * @param props.onDone - Finishes and closes the flow.
  *
  * @returns The quota import progress dialog.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function QuotaImportProgressDialog({
   open,

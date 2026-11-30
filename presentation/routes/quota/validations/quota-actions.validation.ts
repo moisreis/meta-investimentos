@@ -1,35 +1,30 @@
-﻿import { z } from "zod"
+/**
+ * @summary
+ * Defines the Quota Actions validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
 
+import { z } from "zod"
+
+import { CVM_IMPORT_WINDOWS } from "@/lib/quota/cvm-import-window"
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
+
 /**
  * @summary
  * The import windows the CVM import understands. A payload
  * carrying anything else never reaches the import plan builder,
  * so a crafted request cannot ask for an unbounded period.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
-const CVM_IMPORT_WINDOW_SCHEMA = z.enum(
-  [
-    "today",
-    "week",
-    "month",
-    "year-to-date",
-    "last-2-months",
-    "last-6-months",
-  ],
-  { error: "Período de importação inválido." }
-)
+const CVM_IMPORT_WINDOW_SCHEMA = z.enum(CVM_IMPORT_WINDOWS, {
+  error: "Período de importação inválido.",
+})
 
 /**
  * @summary
  * The payload accepted by the get quota dates action.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 const GET_QUOTA_DATES_SCHEMA = z.object({
   fundId: ID_SCHEMA,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Delete Portfolio use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -13,22 +22,13 @@ export interface DeletePortfolioInput {
  * Deletes an existing `Portfolio`.
  *
  * @remarks
- * Fetches the portfolio and removes it when it exists.
- * Throws **NotFoundError** when no portfolio matches the
- * provided id.
- *
- * @explanation
- * Use this use case to remove a portfolio through the
- * service layer.
+ * Fetches the portfolio and removes it when it exists. Throws
+ * **NotFoundError** when no portfolio matches the provided id.
  *
  * @example
  * await DELETE_PORTFOLIO_USE_CASE.execute({
  *   portfolioId: "portfolio-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class DeletePortfolioUseCase {
   constructor(private portfolioRepository: IPortfolio) {}
@@ -38,13 +38,8 @@ export class DeletePortfolioUseCase {
    * Deletes the portfolio with the provided id.
    *
    * @remarks
-   * Fetches the portfolio and removes it when it exists.
-   * Throws **NotFoundError** when no portfolio matches the
-   * provided id.
-   *
-   * @explanation
-   * Use this method to remove a portfolio through the
-   * service layer.
+   * Fetches the portfolio and removes it when it exists. Throws
+   * **NotFoundError** when no portfolio matches the provided id.
    *
    * @param input - Payload with the target portfolio id.
    *
@@ -54,10 +49,6 @@ export class DeletePortfolioUseCase {
    * await DELETE_PORTFOLIO_USE_CASE.execute({
    *   portfolioId: "portfolio-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(input: DeletePortfolioInput): Promise<void> {
     const ID = EntityId.create(input.portfolioId)

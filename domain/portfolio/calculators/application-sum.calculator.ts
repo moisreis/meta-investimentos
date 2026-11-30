@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates application Sum.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { PositiveMoney } from "@/value-objects"
 
 interface CalculatePortfolioApplicationSumProps {
@@ -12,11 +21,6 @@ interface CalculatePortfolioApplicationSumProps {
  * Sums application amounts from every position in portfolio.
  * Returns zero if array is empty.
  *
- * @explanation
- * Use this function to aggregate total capital applied
- * to a portfolio at period end. Each entry represents
- * one position's application amount.
- *
  * @param application - Array of position application amounts.
  *
  * @returns PositiveMoney instance.
@@ -30,10 +34,6 @@ interface CalculatePortfolioApplicationSumProps {
  *     { value: PositiveMoney.create("1000000") },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculatePortfolioApplicationSum({
   application,

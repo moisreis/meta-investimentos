@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Chart Overlay UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { TooltipValueType } from "recharts"
 
 import {
@@ -10,17 +19,8 @@ import {
 import { ResolveSeriesColor } from "./entity-chart-colors.helper"
 import type { EntityChartSeries } from "./entity-chart.types"
 
-/**
- * Height shared by every chart kind, so a ring and an area
- * card always rise to the same height inside their card. The
- * ring reserves part of this budget for its slice legend.
- */
 export const ENTITY_CHART_PLOT_HEIGHT = "h-96"
 
-/**
- * Shown when a tooltip entry has no value, instead of letting a
- * raw `null` reach the screen.
- */
 export const ENTITY_CHART_NO_VALUE = "—"
 
 // Color of a reference line, reused as the fallback color of a
@@ -39,19 +39,12 @@ interface EntityChartTooltipRowProps {
  *
  * @remarks
  * Replaces the raw recharts row, which prints the unformatted
- * number, with a colored dot, the series label and the value
- * the series itself formats. Reused by every chart kind.
+ * number, with a colored dot, the series label and the value the
+ * series itself formats. Reused by every chart kind.
  *
  * @param props - Props of the tooltip row.
- * @param props.color - Color of the series dot.
- * @param props.label - Label of the series.
- * @param props.value - Formatted value of the point.
  *
  * @returns The tooltip row.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 function EntityChartTooltipRow({
   color,
@@ -74,14 +67,6 @@ function EntityChartTooltipRow({
   )
 }
 
-/**
- * Reads a tooltip value as a number, or `null` when the point
- * has no value at that series.
- *
- * Recharts types a tooltip value as a union that also covers a
- * missing entry, so the payload is narrowed once here instead
- * of at every formatter.
- */
 function ReadTooltipNumber(
   value: TooltipValueType | null | undefined
 ): number | null {
@@ -95,9 +80,6 @@ function ReadTooltipNumber(
   return Number.isFinite(PARSED) ? PARSED : null
 }
 
-/**
- * Props of the shared chart tooltip.
- */
 export interface EntityChartTooltipProps {
   // The series of the chart, which own the entry labels and
   // the value formatters.
@@ -116,13 +98,8 @@ export interface EntityChartTooltipProps {
  * reference line still reads.
  *
  * @param props - Props of the tooltip.
- * @param props.series - The series of the chart.
  *
  * @returns The tooltip element.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function EntityChartTooltip({
   series,
@@ -176,13 +153,8 @@ function EntityChartTooltip({
  * takes room away from the plot.
  *
  * @param props - Props of the legend.
- * @param props.series - The series of the chart.
  *
  * @returns The legend element, or `null` for a single series.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function EntityChartLegend({ series }: EntityChartTooltipProps) {
   if (series.length <= 1) return null

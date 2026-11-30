@@ -3,20 +3,16 @@
  * Represents the shape of the audit log response.
  *
  * @remarks
- * This DTO is the format of the response for audit log
- * queries. All ids are strings and the creation date is
- * an ISO 8601 string.
- *
- * @explanation
- * Use this DTO when exposing an audit log entry to the
- * consumers of the service layer.
+ * This DTO is the format of the response for audit log queries.
+ * All ids are strings and the creation date is an ISO 8601
+ * string.
  *
  * @example
  * const RESPONSE = TO_RESPONSE_DTO(AUDIT_LOG_ENTITY);
  *
  * @author Moisés Reis
  *
- * @date 2026-09-25
+ * @date 2026-11-26
  */
 export interface AuditLogResponseDTO {
   id: string

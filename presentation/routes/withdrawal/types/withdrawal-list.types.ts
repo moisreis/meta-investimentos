@@ -1,12 +1,17 @@
+/**
+ * @summary
+ * Defines the Withdrawal List view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { EntitySelectFilterOption } from "@/presentation/parts/filters/entity-select-filter"
 
 /**
  * @summary
  * Display data resolved for a withdrawal row.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export interface WithdrawalRowLookup {
   // Position portfolio id used by the filters.

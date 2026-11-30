@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Datatable Section UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ComponentType, ReactNode } from "react"
@@ -8,9 +17,6 @@ import type { EntityTable } from "../settings/entity-table-features.settings"
 import { EntityDatatable } from "./entity-datatable"
 import { EntityEmptyTable } from "../pagination/entity-empty-table"
 
-/**
- * Props for the shared datatable section.
- */
 export interface SharedDatatableSectionProps<
   TData extends RowData,
 > {
@@ -44,9 +50,9 @@ export interface SharedDatatableSectionProps<
  * stacked with a rule between them, each one a heading, a
  * supporting line and either the table or the shared empty
  * state. Owning that shape here is what keeps a section
- * component in a route down to the table hook and its copy:
- * the frame, the heading and the empty swap are the same
- * everywhere, so only the rows and the words differ.
+ * component in a route down to the table hook and its copy: the
+ * frame, the heading and the empty swap are the same everywhere,
+ * so only the rows and the words differ.
  *
  * The section itself carries no border, and neither does the
  * table inside it. A detail screen is a document of blocks, so
@@ -55,27 +61,11 @@ export interface SharedDatatableSectionProps<
  * every seam it needs — the outer edges included — so a frame
  * around it would double those lines rather than finish them.
  *
- * An empty section swaps the table for the shared empty
- * state, so a window or a list without movements explains
- * itself instead of presenting an empty frame.
- *
- * @explanation
- * Use as the section frame of a read-only detail datatable:
- * a portfolio's positions or activity, a fund's linked
- * positions, a position's activity. Pass the rows through
- * the section hook first, then hand its table here.
+ * An empty section swaps the table for the shared empty state,
+ * so a window or a list without movements explains itself
+ * instead of presenting an empty frame.
  *
  * @param props - Props of the shared datatable section.
- * @param props.titleId - Unique id of the heading.
- * @param props.title - Heading of the section.
- * @param props.description - Supporting line under the
- *   heading.
- * @param props.table - The table behind the section.
- * @param props.hasRows - Whether the table has rows.
- * @param props.emptyIcon - Icon of the empty state.
- * @param props.emptyTitle - Empty state title.
- * @param props.emptyDescription - Empty state description.
- * @param props.toolbar - Slot rendered above the table.
  *
  * @returns The shared datatable section.
  *
@@ -90,10 +80,6 @@ export interface SharedDatatableSectionProps<
  *   emptyTitle={PORTFOLIO_ACTIVITY.EMPTY_TITLE}
  *   emptyDescription={PORTFOLIO_ACTIVITY.EMPTY_DESCRIPTION}
  * />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function SharedDatatableSection<TData extends RowData>({
   titleId,

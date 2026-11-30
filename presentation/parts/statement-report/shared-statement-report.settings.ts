@@ -3,23 +3,19 @@
  * The hex palette of the statement PDF.
  *
  * @remarks
- * Values are hand-converted from the light theme tokens
- * of `app/globals.css`, because **react-pdf** cannot
- * resolve `oklch` variables. Each key documents the
- * shadcn/ui token it mirrors, so the document stays in
- * step with the application design system.
+ * Values are hand-converted from the light theme tokens of
+ * `app/globals.css`, because **react-pdf** cannot resolve
+ * `oklch` variables. Each key documents the shadcn/ui token it
+ * mirrors, so the document stays in step with the application
+ * design system.
  *
- * The `brand*` and `chart*` keys carry the three brand
- * colors of the institutional report (green, blue and
- * purple) that the cover and the charts use.
- *
- * @explanation
- * Use this palette when wiring the **react-pdf**
- * Tailwind converter and the report document.
+ * The `brand*` and `chart*` keys carry the three brand colors of
+ * the institutional report (green, blue and purple) that the
+ * cover and the charts use.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-30
+ * @date 2026-11-26
  */
 export const STATEMENT_REPORT_PALETTE = {
   // Token `--background`.
@@ -59,16 +55,8 @@ export const STATEMENT_REPORT_PALETTE = {
  * The PT-BR copy of the statement PDF.
  *
  * @remarks
- * Follows the application sentence-case convention,
- * with labels as short sentence fragments.
- *
- * @explanation
- * Use these strings in the statement report document
- * so the PDF copy stays consistent with the screens.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
+ * Follows the application sentence-case convention, with labels
+ * as short sentence fragments.
  */
 export const STATEMENT_REPORT_COPY = {
   title: "Relatório de Investimentos",

@@ -1,4 +1,13 @@
-﻿import { EntityId } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Session domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 interface SessionProps {
@@ -16,16 +25,8 @@ interface SessionProps {
  * Represents an authentication session of a user.
  *
  * @remarks
- * Must have user ID, token, and expiration date.
- * Instances are immutable after creation.
- *
- * @explanation
- * Tracks user login sessions with metadata.
- * Provides equality by ID.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have user ID, token, and expiration date. Instances are
+ * immutable after creation.
  */
 export class Session {
   private readonly _id?: EntityId
@@ -42,15 +43,7 @@ export class Session {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare sessions.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -63,14 +56,7 @@ export class Session {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Binds the session to the authenticated application user.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get userId(): EntityId {
     return this.props.userId
@@ -83,14 +69,7 @@ export class Session {
    * @remarks
    * The session token string.
    *
-   * @explanation
-   * Credential presented on each authenticated request.
-   *
    * @returns Token string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get token(): string {
     return this.props.token
@@ -103,14 +82,7 @@ export class Session {
    * @remarks
    * Date after which session is invalid.
    *
-   * @explanation
-   * Instant after which the session is rejected.
-   *
    * @returns Expiration Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get expiresAt(): Date {
     return new Date(this.props.expiresAt)
@@ -123,14 +95,7 @@ export class Session {
    * @remarks
    * Nullable string.
    *
-   * @explanation
-   * Source address recorded for security auditing.
-   *
    * @returns IP address or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get ipAddress(): string | null {
     return this.props.ipAddress
@@ -143,14 +108,7 @@ export class Session {
    * @remarks
    * Nullable string.
    *
-   * @explanation
-   * Client identification for device-based checks.
-   *
    * @returns User agent or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get userAgent(): string | null {
     return this.props.userAgent
@@ -163,14 +121,7 @@ export class Session {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -183,14 +134,7 @@ export class Session {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the session last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -207,15 +151,8 @@ export class Session {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Session.create instead.
-   *
    * @param props - Required session properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<SessionProps>,
@@ -239,12 +176,8 @@ export class Session {
    * Creates a valid Session from the provided properties.
    *
    * @remarks
-   * Validates userId, token, and expiresAt.
-   * Defaults for optional fields.
-   *
-   * @explanation
-   * Factory method to construct a valid Session.
-   * Throws ValidationError if validation fails.
+   * Validates userId, token, and expiresAt. Defaults for optional
+   * fields.
    *
    * @param props - Properties required to create the session.
    * @param id - Optional unique identifier.
@@ -259,10 +192,6 @@ export class Session {
    *   token: "session-token",
    *   expiresAt: new Date("2026-02-01T00:00:00.000Z"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: SessionProps,
@@ -304,9 +233,6 @@ export class Session {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two sessions by their persisted identity.
-   *
    * @param object - The Session to compare against.
    *
    * @returns True when both IDs match.
@@ -315,10 +241,6 @@ export class Session {
    * const A = Session.create(PROPS, ID);
    * const B = Session.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Session | null): boolean {
     if (object == null || object === undefined) {

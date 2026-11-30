@@ -5,10 +5,6 @@
  * @remarks
  * Allocations obey min <= target <= max.
  *
- * @explanation
- * Use this DTO to create a regulatory norm through the
- * service layer.
- *
  * @example
  * const DTO: CreateNormDTO = {
  *   articleNumber: "Art. 12",
@@ -21,7 +17,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface CreateNormDTO {
   articleNumber: string

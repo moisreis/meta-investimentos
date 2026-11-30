@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Empty Table UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ComponentType } from "react"
@@ -12,9 +21,6 @@ import {
   EmptyTitle,
 } from "@/presentation/ui/empty"
 
-/**
- * Props for the entity empty table placeholder.
- */
 export interface EntityEmptyTableProps {
   icon?: ComponentType<{ size?: number; stroke?: number }>
   title: string
@@ -31,24 +37,12 @@ export interface EntityEmptyTableProps {
  *
  * @remarks
  * Props-driven wrapper around the shared `Empty` primitive.
- * Shows an optional icon, a title, an optional description
- * and up to two actions wired to the route callbacks. Stays
- * generic so every route composes its own copy through the
- * settings files.
- *
- * @explanation
- * Use as the shared empty state of the entity datatable kit.
- * Render it whenever a route has no rows to display, so the
- * user sees a friendly prompt instead of a bare table.
+ * Shows an optional icon, a title, an optional description and
+ * up to two actions wired to the route callbacks. Stays generic
+ * so every route composes its own copy through the settings
+ * files.
  *
  * @param props - Props of the entity empty table.
- * @param props.icon - Optional icon rendered in the media.
- * @param props.title - The empty state title.
- * @param props.description - The empty state description.
- * @param props.primaryActionLabel - Primary action label.
- * @param props.onPrimaryAction - Primary action handler.
- * @param props.secondaryActionLabel - Secondary action label.
- * @param props.onSecondaryAction - Secondary action handler.
  *
  * @returns The entity empty table placeholder.
  *
@@ -57,10 +51,6 @@ export interface EntityEmptyTableProps {
  *   description="Nenhum item por aqui."
  *   primaryActionLabel="Criar"
  *   onPrimaryAction={handleCreate} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EntityEmptyTable({
   icon: Icon,

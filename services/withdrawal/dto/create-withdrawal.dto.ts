@@ -3,12 +3,8 @@
  * Defines the payload for creating a `Withdrawal`.
  *
  * @remarks
- * Amount and quotas are decimal strings; date is ISO
- * 8601. Value objects are built in the service mapper.
- *
- * @explanation
- * Use this DTO to register a withdrawal through the
- * service layer.
+ * Amount and quotas are decimal strings; date is ISO 8601. Value
+ * objects are built in the service mapper.
  *
  * @example
  * const DTO: CreateWithdrawalDTO = {
@@ -20,7 +16,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface CreateWithdrawalDTO {
   positionId: string

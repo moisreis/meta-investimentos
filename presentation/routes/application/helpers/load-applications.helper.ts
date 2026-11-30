@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Applications helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { ApplicationContainer } from "@/presentation/composition/application.container"
 import { ToApplicationRows } from "@/presentation/mappers/application-row.mapper"
@@ -19,32 +28,22 @@ export interface LoadedApplicationList {
 
 /**
  * @summary
- * Resolves the session user, the user portfolios, the
- * registered funds, and the applications recorded across
- * the positions of those portfolios.
+ * Resolves the session user, the user portfolios, the registered
+ * funds, and the applications recorded across the positions of
+ * those portfolios.
  *
  * @remarks
- * Derives the acting user from the session, lists the
- * portfolios of that user and every fund, resolves the
- * positions of those portfolios, and delegates the
- * application query to the bulk lookup use case. Every read
- * goes through the container, so the delivery layer never
- * touches a repository. Returns null when there is no
- * active session.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the registry listing stay in a single
- * composition point.
+ * Derives the acting user from the session, lists the portfolios
+ * of that user and every fund, resolves the positions of those
+ * portfolios, and delegates the application query to the bulk
+ * lookup use case. Every read goes through the container, so the
+ * delivery layer never touches a repository. Returns null when
+ * there is no active session.
  *
  * @returns The loaded application list, or `null`.
  *
  * @example
  * const LOADED = await LoadApplications();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadApplications(): Promise<LoadedApplicationList | null> {
   const USER = await RequireSessionUser()

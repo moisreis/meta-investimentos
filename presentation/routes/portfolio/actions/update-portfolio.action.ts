@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Update Portfolio server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -18,18 +27,14 @@ import { UPDATE_PORTFOLIO_SCHEMA } from "../validations/portfolio-actions.valida
  * Updates an existing portfolio of the signed-in user.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the update use case with
- * the user id taken from the session, never from the
- * payload. The caller sends unmasked decimal percentage
- * strings. Returns a human-readable error when anything
- * fails. A best-effort audit entry is written afterwards,
- * naming the fields that changed and the norms the user
- * bound, so the trail explains the allocation a reviewer
- * later asks about.
- *
- * @explanation
- * Use as the submit target of the edit portfolio form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the update use case with the user
+ * id taken from the session, never from the payload. The caller
+ * sends unmasked decimal percentage strings. Returns a
+ * human-readable error when anything fails. A best-effort audit
+ * entry is written afterwards, naming the fields that changed
+ * and the norms the user bound, so the trail explains the
+ * allocation a reviewer later asks about.
  *
  * @param input - The untrusted portfolio update payload.
  *
@@ -50,10 +55,6 @@ import { UPDATE_PORTFOLIO_SCHEMA } from "../validations/portfolio-actions.valida
  *     },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 export async function updatePortfolioAction(
   input: unknown

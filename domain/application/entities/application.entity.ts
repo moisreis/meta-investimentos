@@ -1,4 +1,13 @@
-﻿import {
+/**
+ * @summary
+ * Defines the Application domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import {
   EntityId,
   type PositiveMoney,
   type QuotaQuantity,
@@ -22,16 +31,8 @@ export interface ApplicationProps {
  * Represents a fund application made against a position.
  *
  * @remarks
- * Must have positionId, date, amount, quotas.
- * Instances immutable after creation.
- *
- * @explanation
- * Tracks application transactions with reversal support.
- * Links to position for quota tracking.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have positionId, date, amount, quotas. Instances
+ * immutable after creation.
  */
 export class Application {
   private readonly _id?: EntityId
@@ -48,15 +49,7 @@ export class Application {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the identity used by the repository
-   * and by `equals` to compare applications.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -69,14 +62,7 @@ export class Application {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Links the application to the target position.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get positionId(): EntityId {
     return this.props.positionId
@@ -89,14 +75,7 @@ export class Application {
    * @remarks
    * Required Date.
    *
-   * @explanation
-   * Orders applications in time-series queries.
-   *
    * @returns Application Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get date(): Date {
     return new Date(this.props.date)
@@ -109,14 +88,7 @@ export class Application {
    * @remarks
    * PositiveMoney value.
    *
-   * @explanation
-   * Feeds position cash-flow calculations.
-   *
    * @returns PositiveMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get amount(): PositiveMoney {
     return this.props.amount
@@ -129,14 +101,7 @@ export class Application {
    * @remarks
    * QuotaQuantity value.
    *
-   * @explanation
-   * Tracks the quotas acquired by this application.
-   *
    * @returns QuotaQuantity.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get quotas(): QuotaQuantity {
     return this.props.quotas
@@ -149,14 +114,7 @@ export class Application {
    * @remarks
    * Nullable Date.
    *
-   * @explanation
-   * Distinguishes active from reversed applications.
-   *
    * @returns Reversal Date or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get reversedAt(): Date | null {
     return this.props.reversedAt
@@ -171,14 +129,7 @@ export class Application {
    * @remarks
    * Nullable EntityId.
    *
-   * @explanation
-   * Records who cancelled the application.
-   *
    * @returns EntityId or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get reversedByUserId(): EntityId | null {
     return this.props.reversedByUserId
@@ -191,14 +142,7 @@ export class Application {
    * @remarks
    * Required number, defaults to zero.
    *
-   * @explanation
-   * Use to guard concurrent updates in the repository.
-   *
    * @returns Current version number.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   get version(): number {
     return this.props.version
@@ -211,14 +155,7 @@ export class Application {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -231,14 +168,7 @@ export class Application {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the application last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -255,15 +185,8 @@ export class Application {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Application.create instead.
-   *
    * @param props - Required application properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<ApplicationProps>,
@@ -290,15 +213,10 @@ export class Application {
    * Creates a valid Application from the provided properties.
    *
    * @remarks
-   * Validates positionId, date, amount, quotas.
-   * Optional fields default to null; timestamps to now.
+   * Validates positionId, date, amount, quotas. Optional fields
+   * default to null; timestamps to now.
    *
-   * @explanation
-   * Factory method to construct a valid Application.
-   * Throws ValidationError if validation fails.
-   *
-   * @param props - Properties required to create the
-   *                application.
+   * @param props - Properties required to create the application.
    * @param id - Optional unique identifier.
    *
    * @returns Valid Application.
@@ -312,10 +230,6 @@ export class Application {
    *   amount: PositiveMoney.create("1000.00"),
    *   quotas: QuotaQuantity.create("12.345"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: ApplicationProps,
@@ -365,12 +279,8 @@ export class Application {
    * Reverses this application.
    *
    * @remarks
-   * Returns new reversed Application instance.
-   * Cannot reverse already reversed application.
-   *
-   * @explanation
-   * Use to cancel an application.
-   * Records reversal timestamp and user.
+   * Returns new reversed Application instance. Cannot reverse
+   * already reversed application.
    *
    * @param userId - Reversing user EntityId.
    * @param now - Reversal timestamp (optional, defaults to now).
@@ -381,10 +291,6 @@ export class Application {
    * const REVERSED = application.reverse(
    *   EntityId.create("user-id")
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public reverse(userId: EntityId, now?: Date): Application {
     if (this._id === undefined) {
@@ -422,9 +328,6 @@ export class Application {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two applications by their persisted identity.
-   *
    * @param object - The Application to compare against.
    *
    * @returns True when both IDs match.
@@ -433,10 +336,6 @@ export class Application {
    * const A = Application.create(PROPS, ID)
    * const B = Application.create(PROPS, ID)
    * A.equals(B) // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Application | null): boolean {
     if (object == null || object === undefined) {

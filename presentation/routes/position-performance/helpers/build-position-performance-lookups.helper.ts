@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Position Performance Lookups helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { FormatCnpjOptional } from "@/presentation/presenters/cnpj.presenter"
 import type { FundRow } from "@/presentation/types/fund-row.types"
 import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
@@ -27,19 +36,13 @@ export const EMPTY_POSITION_PERFORMANCE_LOOKUPS: PositionPerformanceLookups =
  * Builds the lookups of the position performance screen.
  *
  * @remarks
- * Resolves each performance row to its position display
- * data, derives the position options offered by the
- * filters from the positions that actually hold
- * performance records, and builds the calculation
- * options offered by the confirm dialog from every
- * position of the user. Options are ordered by label and
- * the filter options carry the formatted fund CNPJ, so
- * the picker reads the same way as the `Fundo` column.
- *
- * @explanation
- * Use this helper in loaders that need the lookup
- * records consumed by the position performance datatable
- * columns, filters and calculate dialog.
+ * Resolves each performance row to its position display data,
+ * derives the position options offered by the filters from the
+ * positions that actually hold performance records, and builds
+ * the calculation options offered by the confirm dialog from
+ * every position of the user. Options are ordered by label and
+ * the filter options carry the formatted fund CNPJ, so the
+ * picker reads the same way as the `Fundo` column.
  *
  * @param input - The loaded position performance list.
  *
@@ -47,10 +50,6 @@ export const EMPTY_POSITION_PERFORMANCE_LOOKUPS: PositionPerformanceLookups =
  *
  * @example
  * const LOOKUPS = BuildPositionPerformanceLookups(LOADED);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildPositionPerformanceLookups(
   input: BuildPositionPerformanceLookupsInput

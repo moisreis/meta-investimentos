@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Categories use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ICategory } from "@domain/category/interfaces/category.interface"
 import type { CategoryResponseDTO } from "../dto/category-response.dto"
 import { toResponseDTO } from "../mappers/category.mapper"
@@ -12,19 +21,10 @@ export interface ListCategoriesInput {
  * Lists all registered `Category` entries.
  *
  * @remarks
- * Supports optional pagination through limit and
- * offset.
- *
- * @explanation
- * Use this use case to list categories through the
- * service layer.
+ * Supports optional pagination through limit and offset.
  *
  * @example
  * const CATEGORIES = await LIST_CATEGORIES_USE_CASE.execute({});
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class ListCategoriesUseCase {
   constructor(private categoryRepository: ICategory) {}
@@ -34,12 +34,7 @@ export class ListCategoriesUseCase {
    * Fetches all categories, optionally paginated.
    *
    * @remarks
-   * Supports optional pagination through limit and
-   * offset.
-   *
-   * @explanation
-   * Use this method to list categories through the
-   * service layer.
+   * Supports optional pagination through limit and offset.
    *
    * @param input - Pagination options.
    *
@@ -48,10 +43,6 @@ export class ListCategoriesUseCase {
    * @example
    * const CATEGORIES = await LIST_CATEGORIES_USE_CASE
    *   .execute();
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: ListCategoriesInput

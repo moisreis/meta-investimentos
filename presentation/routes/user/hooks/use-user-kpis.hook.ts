@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use User Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -18,17 +27,13 @@ interface UseUserKpisInput {
  * Builds the data-driven KPI cards of the user list.
  *
  * @remarks
- * Tallies the registered users, the managers, and the
- * users with and without a verified email. All values
- * are formatted through the count presenter.
+ * Tallies the registered users, the managers, and the users with
+ * and without a verified email. All values are formatted through
+ * the count presenter.
  *
  * @param users - The rows of the user list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function BuildUserKpis(users: readonly UserRow[]): EntityKpi[] {
   const MANAGERS = users.filter(
@@ -78,10 +83,6 @@ function BuildUserKpis(users: readonly UserRow[]): EntityKpi[] {
  * @param input - The rows of the user list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useUserKpis({ users }: UseUserKpisInput): EntityKpi[] {
   const compute = useCallback(

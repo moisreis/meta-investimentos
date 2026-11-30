@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Portfolio repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { and, asc, eq, inArray } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -27,25 +36,14 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Lookups rely on the primary key and the user id index.
  * Percentage columns are stored as `numeric`, which
  * **PostgreSQL** returns as strings; they are hydrated into
- * `SignedPercentage` value objects. A save inserts a new
- * row when the entity has no id and updates the existing
- * row otherwise.
- *
- * @explanation
- * Use this repository for all portfolio data access in the
- * infrastructure layer. It translates rows into domain
- * entities and persists entity changes. Updates omit
- * `updatedAt` so the `$onUpdate` hook keeps the timestamp
- * in sync with the mutation.
+ * `SignedPercentage` value objects. A save inserts a new row
+ * when the entity has no id and updates the existing row
+ * otherwise.
  *
  * @example
  * const PORTFOLIO_REPO = new PortfolioRepository(
  *   DB_CLIENT,
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class PortfolioRepository implements IPortfolio {
   private readonly db: DbClient
@@ -57,20 +55,12 @@ export class PortfolioRepository implements IPortfolio {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const PORTFOLIO_REPO = new PortfolioRepository(
    *   DB_CLIENT,
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -83,10 +73,6 @@ export class PortfolioRepository implements IPortfolio {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a portfolio by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the portfolio.
    *
    * @returns The entity or `null`.
@@ -94,10 +80,6 @@ export class PortfolioRepository implements IPortfolio {
    * @example
    * const PORTFOLIO = await PORTFOLIO_REPO
    *   .findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<Portfolio | null> {
     const [ROW] = await this.db
@@ -116,10 +98,6 @@ export class PortfolioRepository implements IPortfolio {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load every portfolio that belongs
-   * to a single user.
-   *
    * @param userId - The user to filter by.
    *
    * @returns The matching portfolios.
@@ -127,10 +105,6 @@ export class PortfolioRepository implements IPortfolio {
    * @example
    * const PORTS = await PORTFOLIO_REPO
    *   .findAllByUserId(USER_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByUserId(userId: EntityId): Promise<Portfolio[]> {
     const ROWS = await this.db
@@ -148,20 +122,12 @@ export class PortfolioRepository implements IPortfolio {
    * @remarks
    * Every row is returned unless `limit` is provided.
    *
-   * @explanation
-   * Use this method to list every portfolio, optionally
-   * limited and offset for pagination.
-   *
    * @param options - Optional limit and offset values.
    *
    * @returns The matching portfolios.
    *
    * @example
    * const PORTS = await PORTFOLIO_REPO.findAll();
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAll(options?: {
     limit?: number
@@ -190,12 +156,8 @@ export class PortfolioRepository implements IPortfolio {
    * Retrieves all portfolios with any of the provided ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when the input is empty.
-   *
-   * @explanation
-   * Use this method to hydrate many portfolios in one
-   * query instead of one query per id.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when the input is empty.
    *
    * @param ids - The ids of the portfolios to retrieve.
    *
@@ -204,10 +166,6 @@ export class PortfolioRepository implements IPortfolio {
    * @example
    * const PORTS = await PORTFOLIO_REPO
    *   .findAllByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByIds(ids: EntityId[]): Promise<Portfolio[]> {
     if (ids.length === 0) {
@@ -227,15 +185,11 @@ export class PortfolioRepository implements IPortfolio {
    * Persists the provided portfolio.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row only when the persisted version
-   * matches the stored version, and bumps the version.
-   * Throws `ConcurrencyError` on version mismatch and
-   * `NotFoundError` when the target row is missing.
-   *
-   * @explanation
-   * Use this method to create or update a portfolio with
-   * optimistic locking. Returns the persisted entity.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row only when the persisted version matches the
+   * stored version, and bumps the version. Throws
+   * `ConcurrencyError` on version mismatch and `NotFoundError`
+   * when the target row is missing.
    *
    * @param persisted - The portfolio to persist.
    *
@@ -244,10 +198,6 @@ export class PortfolioRepository implements IPortfolio {
    * @example
    * const SAVED = await PORTFOLIO_REPO
    *   .save(PORTFOLIO);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: Portfolio): Promise<Portfolio> {
     if (persisted.id) {
@@ -301,18 +251,10 @@ export class PortfolioRepository implements IPortfolio {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a portfolio by its
-   * primary key.
-   *
    * @param id - The unique identifier of the portfolio.
    *
    * @example
    * await PORTFOLIO_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db.delete(portfolio).where(eq(portfolio.id, id))
@@ -323,20 +265,13 @@ export class PortfolioRepository implements IPortfolio {
    * Removes the portfolios with the provided ids.
    *
    * @remarks
-   * A batched delete avoids an N+1 query pattern. Resolves
-   * when the rows are removed; a no-op for an empty input.
-   *
-   * @explanation
-   * Use this method to delete many portfolios in one query.
+   * A batched delete avoids an N+1 query pattern. Resolves when
+   * the rows are removed; a no-op for an empty input.
    *
    * @param ids - The ids of the portfolios to remove.
    *
    * @example
    * await PORTFOLIO_REPO.deleteByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-22
    */
   async deleteByIds(ids: EntityId[]): Promise<void> {
     if (ids.length === 0) {

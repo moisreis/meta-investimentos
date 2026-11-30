@@ -5,10 +5,6 @@
  * @remarks
  * Allocations obey min <= target <= max.
  *
- * @explanation
- * Use this DTO to link a regulatory norm to a portfolio
- * with specific allocation limits.
- *
  * @example
  * const DTO: CreateNormPortfolioDTO = {
  *   normId: "norm-1",
@@ -20,7 +16,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface CreateNormPortfolioDTO {
   normId: string

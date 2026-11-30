@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Position Activity Table hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo } from "react"
@@ -41,21 +50,17 @@ interface UsePositionActivityTableOutput {
  * detail screen.
  *
  * @remarks
- * Creates the shared table instance used by the datatable
- * and the pagination over the window-filtered rows. The
- * columns are built with row actions and the pagination
- * starts at ten rows per page. The rows are never mutated,
- * so the same table instance serves every window the user
- * picks by swapping the data the hook is called with.
+ * Creates the shared table instance used by the datatable and
+ * the pagination over the window-filtered rows. The columns are
+ * built with row actions and the pagination starts at ten rows
+ * per page. The rows are never mutated, so the same table
+ * instance serves every window the user picks by swapping the
+ * data the hook is called with.
  *
  * @param rows - The activity rows inside the selected window.
  * @param rowActions - Row actions (reverse) handler.
  *
  * @returns The table instance and the row gate.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-21
  */
 function usePositionActivityTable(
   rows: readonly PortfolioActivityRow[],

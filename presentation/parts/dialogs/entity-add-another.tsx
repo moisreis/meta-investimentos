@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Add Another UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconArrowLeft, IconPlus } from "@tabler/icons-react"
@@ -12,9 +21,6 @@ import {
   DialogTitle,
 } from "@/presentation/ui/dialog"
 
-/**
- * Props for the add-another prompt dialog.
- */
 export interface EntityAddAnotherDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -31,24 +37,11 @@ export interface EntityAddAnotherDialogProps {
  * Renders the prompt shown after an entity is added.
  *
  * @remarks
- * Asks the user whether to go back to the datatable or
- * add another instance. Routes supply the copy and the
- * handlers through props.
- *
- * @explanation
- * Use as the shared follow-up of the add dialog flow.
- * After a successful add, open this dialog so the user
- * can decide the next step without leaving the table.
+ * Asks the user whether to go back to the datatable or add
+ * another instance. Routes supply the copy and the handlers
+ * through props.
  *
  * @param props - Props of the add-another prompt dialog.
- * @param props.open - Controls the dialog visibility.
- * @param props.onOpenChange - Reports the open state.
- * @param props.title - Dialog header title.
- * @param props.description - Prompt description.
- * @param props.backLabel - Back-to-table button label.
- * @param props.anotherLabel - Add-another button label.
- * @param props.onBack - Back-to-table handler.
- * @param props.onAddAnother - Add-another handler.
  *
  * @returns The add-another prompt dialog.
  *
@@ -60,10 +53,6 @@ export interface EntityAddAnotherDialogProps {
  *   anotherLabel="Adicionar outra"
  *   onBack={handleBack}
  *   onAddAnother={handleAddAnother} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EntityAddAnotherDialog({
   open,

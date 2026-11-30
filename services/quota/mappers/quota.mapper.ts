@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Quota values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Quota } from "@domain/quota/entities/quota.entity"
 import type { QuotaResponseDTO } from "../dto/quota-response.dto"
 
@@ -6,11 +15,8 @@ import type { QuotaResponseDTO } from "../dto/quota-response.dto"
  * Maps a `Quota` entity into a response DTO.
  *
  * @remarks
- * Serializes the quota price to a decimal string and
- * dates to ISO 8601 strings.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes the quota price to a decimal string and dates to
+ * ISO 8601 strings.
  *
  * @param entity - The quota domain entity.
  *
@@ -18,10 +24,6 @@ import type { QuotaResponseDTO } from "../dto/quota-response.dto"
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(entity: Quota): QuotaResponseDTO {
   return {

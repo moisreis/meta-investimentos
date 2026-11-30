@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Bulk Delete Benchmark History use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBenchmarkHistory } from "@domain/benchmark-history/interfaces/benchmark-history.interface"
 import { EntityId } from "@/value-objects"
 
@@ -10,23 +19,15 @@ export interface BulkDeleteBenchmarkHistoryInput {
  * Deletes multiple `BenchmarkHistory` records.
  *
  * @remarks
- * Hydrates each entry by its id and removes the rows that
- * still exist. Rows that no longer exist are silently
- * skipped. The repository contract exposes single-row
- * deletes, so each removal runs through `delete(id)`.
- *
- * @explanation
- * Use this use case to remove many benchmark history
- * entries through the service layer.
+ * Hydrates each entry by its id and removes the rows that still
+ * exist. Rows that no longer exist are silently skipped. The
+ * repository contract exposes single-row deletes, so each
+ * removal runs through `delete(id)`.
  *
  * @example
  * await BULK_DELETE_BENCHMARK_HISTORY_USE_CASE.execute({
  *   benchmarkHistoryIds: ["entry-1", "entry-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export class BulkDeleteBenchmarkHistoryUseCase {
   constructor(private historyRepository: IBenchmarkHistory) {}
@@ -36,12 +37,8 @@ export class BulkDeleteBenchmarkHistoryUseCase {
    * Removes the entries with the provided ids.
    *
    * @remarks
-   * Skips ids without a matching row. Returns early when
-   * the list is empty.
-   *
-   * @explanation
-   * Use this method to delete the selected benchmark history
-   * rows of the registry in a single flow.
+   * Skips ids without a matching row. Returns early when the list
+   * is empty.
    *
    * @param input - Payload with the target entry ids.
    *
@@ -51,10 +48,6 @@ export class BulkDeleteBenchmarkHistoryUseCase {
    * await BULK_DELETE_BENCHMARK_HISTORY_USE_CASE.execute({
    *   benchmarkHistoryIds: ["entry-1", "entry-2"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-20
    */
   async execute(
     input: BulkDeleteBenchmarkHistoryInput

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Brand.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 // Brand metadata constants for **Meta Investimentos**.
 //
 // The keys are the brand's own names, so a reader sees which

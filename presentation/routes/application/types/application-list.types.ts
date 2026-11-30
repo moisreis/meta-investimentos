@@ -1,12 +1,17 @@
+/**
+ * @summary
+ * Defines the Application List view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { EntitySelectFilterOption } from "@/presentation/parts/filters/entity-select-filter"
 
 /**
  * @summary
  * Display data resolved for an application row.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export interface ApplicationRowLookup {
   // Position portfolio id used by the filters.
@@ -30,9 +35,4 @@ export interface ApplicationLookups {
   rows: Record<string, ApplicationRowLookup>
   portfolioOptions: EntitySelectFilterOption[]
   fundOptions: EntitySelectFilterOption[]
-}
-
-// Options consumed by the application forms.
-export interface FundSelectOptions {
-  funds: { id: string; name: string; cnpj: string }[]
 }

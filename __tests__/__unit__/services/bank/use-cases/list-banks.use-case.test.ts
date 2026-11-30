@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List Banks.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { ListBanksUseCase } from "@/services/bank/use-cases/list-banks.use-case"

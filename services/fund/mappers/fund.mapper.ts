@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Fund values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   Fund,
   type FundProps,
@@ -15,12 +24,8 @@ import type { FundResponseDTO } from "../dto/fund-response.dto"
  * Maps a create `Fund` DTO into entity props.
  *
  * @remarks
- * Parses the primitive DTO values into domain value
- * objects required by the entity factory.
- *
- * @explanation
- * Use this function to translate the service payload
- * into valid entity props.
+ * Parses the primitive DTO values into domain value objects
+ * required by the entity factory.
  *
  * @param dto - Transport payload from the service layer.
  *
@@ -28,10 +33,6 @@ import type { FundResponseDTO } from "../dto/fund-response.dto"
  *
  * @example
  * const PROPS = toCreateFundProps(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toCreateFundProps(
   dto: CreateFundDTO
@@ -61,11 +62,8 @@ export function toCreateFundProps(
  * Maps a `Fund` entity into a response DTO.
  *
  * @remarks
- * Serializes value objects to strings and timestamps
- * to ISO 8601 strings. Nulls are preserved.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes value objects to strings and timestamps to ISO 8601
+ * strings. Nulls are preserved.
  *
  * @param entity - The fund domain entity.
  *
@@ -73,10 +71,6 @@ export function toCreateFundProps(
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(entity: Fund): FundResponseDTO {
   return {

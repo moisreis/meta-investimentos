@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Portfolio Edit Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import {
@@ -21,32 +30,27 @@ import type {
  *
  * @remarks
  * Wraps `useEntityForm` with the portfolio schema and the
- * update portfolio server action. Seeds the initial values
- * from the provided portfolio, masking its percentages, and
- * unmask them before they are sent back.
+ * update
+ * portfolio server action. Seeds the initial values from the
+ * provided portfolio, masking its percentages, and unmask them
+ * before they are sent back.
  *
- * The stored bounds of every attached norm are seeded the
- * same way, which matters because the update use case
- * reconciles the relations against the submitted list: a
- * form seeded with no norms would silently detach all of
- * them on a rename.
+ * The stored bounds of every attached norm are seeded the same
+ * way, which matters because the update use case reconciles the
+ * relations against the submitted list: a form seeded with no
+ * norms would silently detach all of them on a rename.
  *
- * A missing norm registry means the norms could not be read,
- * so `norms` is left out of the payload entirely and the use
- * case keeps the relations as they are. Sending an empty
- * list instead would read as "this portfolio has no norms"
- * and detach them on a query that merely failed.
- *
- * @explanation
- * Use inside the edit portfolio form to keep the component
- * presentational. Pass the portfolio being edited so the
- * fields start with its current values. Wire the returned
- * inputs into controlled fields and call `handleSubmit` on
- * submit. Use `status` to trigger result toasts.
+ * A missing norm registry means the norms could not be read, so
+ * `norms` is left out of the payload entirely and the use case
+ * keeps the relations as they are. Sending an empty list
+ * instead
+ * would read as "this portfolio has no norms" and detach them
+ * on
+ * a query that merely failed.
  *
  * @param portfolio - Portfolio being edited.
- * @param norms - The norm registry, or `null` when it could
- *                not be resolved.
+ * @param norms - The norm registry, or `null` when it could not
+ *                be resolved.
  *
  * @returns Form state and handlers.
  *
@@ -54,10 +58,6 @@ import type {
  * const { acronym, updateAcronym, name, updateName,
  *   fieldErrors, status, handleSubmit } =
  *   usePortfolioEditForm(portfolio, norms)
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function usePortfolioEditForm(
   portfolio: PortfolioRow,

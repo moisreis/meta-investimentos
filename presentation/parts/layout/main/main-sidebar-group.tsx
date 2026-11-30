@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Main Sidebar Group UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ReactNode } from "react"
 
 import {
@@ -28,13 +37,7 @@ interface MainSidebarGroupProps {
  * Renders the group heading followed by one menu item per
  * navigation link.
  *
- * @explanation
- * Use this component in the main sidebar to group related
- * navigation links under a single heading.
- *
  * @param props - Component properties.
- * @param props.label - Group heading text.
- * @param props.items - List of child navigation links.
  *
  * @returns The rendered navigation group.
  *
@@ -49,10 +52,6 @@ interface MainSidebarGroupProps {
  *     items={ITEMS}
  *   />
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export function MainSidebarGroup({
   label,

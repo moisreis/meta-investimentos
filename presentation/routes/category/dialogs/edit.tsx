@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityEditDialog } from "@/presentation/parts/dialogs/entity-edit"
@@ -10,9 +19,6 @@ import {
   CATEGORY_FORM,
 } from "@/presentation/routes/category/settings/labels.settings"
 
-/**
- * Props for the category edit dialog.
- */
 export interface CategoryEditDialogProps {
   dialog: EntityEditDialogModel<CategoryRow>
 }
@@ -22,19 +28,13 @@ export interface CategoryEditDialogProps {
  * Renders the category edit dialog flow.
  *
  * @remarks
- * Composes the shared edit dialog with the edit form
- * seeded from the target row. The result toast fires on
- * success or error; on success the dialog closes and the
- * server data refreshes.
+ * Composes the shared edit dialog with the edit form seeded from
+ * the target row. The result toast fires on success or error; on
+ * success the dialog closes and the server data refreshes.
  *
  * @param props - Props of the category edit dialog.
- * @param props.dialog - The edit dialog flow state.
  *
  * @returns The category edit dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function CategoryEditDialog({
   dialog,

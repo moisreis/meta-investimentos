@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Delete Bank Account use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBankAccount } from "@domain/bank-account/interfaces/bank-account.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -11,22 +20,14 @@ export interface DeleteBankAccountInput {
  * Deletes an existing `BankAccount`.
  *
  * @remarks
- * Fetches the bank account and removes it when it
- * exists. Throws **NotFoundError** when no bank account
- * matches the provided id.
- *
- * @explanation
- * Use this use case to remove a bank account through
- * the service layer.
+ * Fetches the bank account and removes it when it exists. Throws
+ * **NotFoundError** when no bank account matches the provided
+ * id.
  *
  * @example
  * await DELETE_BANK_ACCOUNT_USE_CASE.execute({
  *   bankAccountId: "bank-account-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class DeleteBankAccountUseCase {
   constructor(private bankAccountRepository: IBankAccount) {}
@@ -36,13 +37,9 @@ export class DeleteBankAccountUseCase {
    * Deletes the bank account with the provided id.
    *
    * @remarks
-   * Fetches the bank account and removes it when it
-   * exists. Throws **NotFoundError** when no bank account
-   * matches the provided id.
-   *
-   * @explanation
-   * Use this method to remove a bank account through
-   * the service layer.
+   * Fetches the bank account and removes it when it exists. Throws
+   * **NotFoundError** when no bank account matches the provided
+   * id.
    *
    * @param input - Payload with the target bank account
    *                id.
@@ -53,10 +50,6 @@ export class DeleteBankAccountUseCase {
    * await DELETE_BANK_ACCOUNT_USE_CASE.execute({
    *   bankAccountId: "bank-account-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(input: DeleteBankAccountInput): Promise<void> {
     const ID = EntityId.create(input.bankAccountId)

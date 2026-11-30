@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Layout UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { AuthShell } from "@/presentation/routes/(auth)/layout/shell"
 import { SIGN_IN } from "@/presentation/routes/(auth)/settings/labels.settings"
 
@@ -9,13 +18,7 @@ import { SIGN_IN } from "@/presentation/routes/(auth)/settings/labels.settings"
  * The layout passes the sign-in description to **AuthShell**.
  * The authentication pages render inside the card frame.
  *
- * @explanation
- * This layout wires the sign-in route to the shared
- * authentication layout and its route-specific label settings.
- * Use it to keep route wiring separate from component code.
- *
  * @param props - Props of the sign-in layout.
- * @param props.children - Content rendered inside the frame.
  *
  * @returns The sign-in layout.
  *
@@ -23,10 +26,6 @@ import { SIGN_IN } from "@/presentation/routes/(auth)/settings/labels.settings"
  * <SignInRouteLayout>
  *   <SignInPage />
  * </SignInRouteLayout>
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 export default function SignInRouteLayout({
   children,

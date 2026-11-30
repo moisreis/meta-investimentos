@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Update Fund use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IFund } from "@domain/fund/interfaces/fund.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId, SignedPercentage } from "@/value-objects"
@@ -19,23 +28,15 @@ export interface UpdateFundInput {
  * Updates an existing `Fund`.
  *
  * @remarks
- * Fetches the fund, applies `update` with the provided
- * fields, and persists the updated entity. Undefined
- * fields are kept; null fields are cleared.
- *
- * @explanation
- * Use this use case to edit the editable fields of an
- * existing fund through the service layer.
+ * Fetches the fund, applies `update` with the provided fields,
+ * and persists the updated entity. Undefined fields are kept;
+ * null fields are cleared.
  *
  * @example
  * const FUND = await UPDATE_FUND_USE_CASE.execute({
  *   fundId: "fund-1",
  *   name: "Fundo Multi Mercado II",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class UpdateFundUseCase {
   constructor(private fundRepository: IFund) {}
@@ -45,13 +46,9 @@ export class UpdateFundUseCase {
    * Updates and persists a fund.
    *
    * @remarks
-   * Fetches the fund, applies `update` with the provided
-   * fields, and persists the updated entity. Undefined
-   * fields are kept; null fields are cleared.
-   *
-   * @explanation
-   * Use this method to edit the editable fields of an
-   * existing fund through the service layer.
+   * Fetches the fund, applies `update` with the provided fields,
+   * and persists the updated entity. Undefined fields are kept;
+   * null fields are cleared.
    *
    * @param input - Payload with the target fund id and
    *                field updates.
@@ -63,10 +60,6 @@ export class UpdateFundUseCase {
    *   fundId: "fund-1",
    *   name: "Fundo Multi Mercado II",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: UpdateFundInput

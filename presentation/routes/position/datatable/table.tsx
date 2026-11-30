@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityDatatable } from "@/presentation/parts/datatable/layout/entity-datatable"
@@ -8,10 +17,7 @@ interface PositionDatatableTableProps {
   table: EntityTable<PositionRow>
   /** Renders placeholder rows until the rows resolve. */
   pending?: boolean
-  /**
-   * Enables the bulk delete confirm flow for the selected
-   * rows.
-   */
+
   onBulkDelete?: (items: PositionRow[]) => void | Promise<void>
 }
 
@@ -20,19 +26,12 @@ interface PositionDatatableTableProps {
  * Renders the position datatable.
  *
  * @remarks
- * Composes the shared entity datatable with selection and
- * bulk delete flows enabled.
+ * Composes the shared entity datatable with selection and bulk
+ * delete flows enabled.
  *
  * @param props - The shared table instance.
- * @param props.table - The shared table instance.
- * @param props.onBulkDelete - Optional bulk delete handler.
  *
- * @param props.pending - Renders placeholder rows.
  * @returns The position datatable.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function PositionDatatableTable({
   table,

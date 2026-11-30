@@ -1,6 +1,16 @@
+/**
+ * @summary
+ * Handles the Create Benchmark History server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
+import { BENCHMARK_HISTORY_DUPLICATE_MONTH_MESSAGE } from "../settings/labels.settings"
 import { BenchmarkHistoryContainer } from "@/presentation/composition/benchmark-history.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
 import {
@@ -12,13 +22,8 @@ import {
 import type { BenchmarkHistoryResponseDTO } from "@/services/benchmark-history/dto/benchmark-history-response.dto"
 
 import { BuildBenchmarkHistoryDate } from "../helpers/build-benchmark-history-date.helper"
+import { HasBenchmarkHistoryMonth } from "../helpers/has-benchmark-history-month.helper"
 import { CREATE_BENCHMARK_HISTORY_SCHEMA } from "../validations/benchmark-history-actions.validation"
-
-// Shown when the chosen index already holds a rate for the
-// chosen month. It is reported on the month field as well as in
-// the form alert, because the month is the field to change.
-const DUPLICATE_MONTH_MESSAGE =
-  "Este índice já possui uma taxa registrada neste mês."
 
 /**
  * @summary
@@ -28,17 +33,14 @@ const DUPLICATE_MONTH_MESSAGE =
  * Resolves the session first, then validates the index id, the
  * month key and the rate with **Zod**. The month is anchored to
  * its first day before the duplicate check, so the check asks
- * the same question the unique pair on `(benchmark, date)`
- * would ask. Only then does the record use case run.
+ * the same question the unique pair on `(benchmark, date)` would
+ * ask. Only then does the record use case run.
  *
  * The duplicate is looked up instead of left to the unique
- * index, because a re-entered month is the likeliest mistake
- * on a form people fill in month by month, and a constraint
+ * index, because a re-entered month is the likeliest mistake on
+ * a form people fill in month by month, and a constraint
  * violation would reach the user as a generic failure where a
  * specific one names the field to correct.
- *
- * @explanation
- * Use as the submit target of the record rate form.
  *
  * @param input - The untrusted index, month and rate payload.
  *
@@ -50,10 +52,6 @@ const DUPLICATE_MONTH_MESSAGE =
  *   month: "2026-01",
  *   rate: "-1.88",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export async function createBenchmarkHistoryAction(
   input: unknown
@@ -88,14 +86,18 @@ export async function createBenchmarkHistoryAction(
       benchmarkId: BENCHMARK_ID,
     })
 
-    const ALREADY_RECORDED = ENTRIES.some(
-      (entry) => Date.parse(entry.date) === Date.parse(DATE)
+    const ALREADY_RECORDED = HasBenchmarkHistoryMonth(
+      ENTRIES,
+      DATE
     )
 
     if (ALREADY_RECORDED) {
-      return ActionFailure(DUPLICATE_MONTH_MESSAGE, {
-        month: [DUPLICATE_MONTH_MESSAGE],
-      })
+      return ActionFailure(
+        BENCHMARK_HISTORY_DUPLICATE_MONTH_MESSAGE,
+        {
+          month: [BENCHMARK_HISTORY_DUPLICATE_MONTH_MESSAGE],
+        }
+      )
     }
 
     const ENTRY = await RECORD_BENCHMARK_HISTORY.execute({

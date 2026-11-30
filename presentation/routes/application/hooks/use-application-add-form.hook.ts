@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Application Add Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { UnmaskCurrency } from "@/presentation/masks/currency.mask"
@@ -11,19 +20,12 @@ import { APPLICATION_FORM_SCHEMA } from "@/presentation/routes/application/valid
  * submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the application schema
- * and the add application server action. The portfolio is
- * picked inside the form, so it travels with the payload.
- * The amount is unmasked before it leaves the browser; the
- * quotas are never part of the payload because the server
- * derives them from the quota price of the chosen date.
- *
- * @explanation
- * Use inside the add application form to keep the
- * component presentational. Wire the returned inputs into
- * controlled fields and call `handleSubmit` on submit.
- * Render `fieldErrors` per field to show readable
- * messages. Use `status` to trigger result toasts.
+ * Wraps `useEntityForm` with the application schema and the add
+ * application server action. The portfolio is picked inside the
+ * form, so it travels with the payload. The amount is unmasked
+ * before it leaves the browser; the quotas are never part of the
+ * payload because the server derives them from the quota price
+ * of the chosen date.
  *
  * @param defaultPortfolioId - Portfolio preselected in the
  * form. The portfolio detail screen passes its own id so the
@@ -37,10 +39,6 @@ import { APPLICATION_FORM_SCHEMA } from "@/presentation/routes/application/valid
  *   updateFundId, date, updateDate, amount,
  *   updateAmount, fieldErrors, status,
  *   handleSubmit } = useApplicationAddForm();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useApplicationAddForm(defaultPortfolioId?: string) {
   const {

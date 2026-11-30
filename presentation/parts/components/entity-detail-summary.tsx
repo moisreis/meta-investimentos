@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Detail Summary UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   IconTrendingDown,
   IconTrendingUp,
@@ -18,10 +27,6 @@ import type { UserIdentity } from "@/presentation/types/user-identity.types"
  * Only a figure that gained or lost money is coloured; money
  * that merely moved in or out stays ink. That single rule is
  * what keeps green and red meaning one thing on the screen.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
  */
 export type EntitySummaryTone =
   "neutral" | "positive" | "negative"
@@ -29,10 +34,6 @@ export type EntitySummaryTone =
 /**
  * @summary
  * A single figure of the reconciliation under the headline.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
  */
 export interface EntitySummaryEntry {
   // Stable id of the figure, used as the React key.
@@ -50,13 +51,9 @@ export interface EntitySummaryEntry {
  * The opening block of an entity detail screen.
  *
  * @remarks
- * Every figure arrives already formatted and signed by the
- * route builder, so the part renders text and decides only
- * where it sits and which tone paints it.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
+ * Every figure arrives already formatted and signed by the route
+ * builder, so the part renders text and decides only where it
+ * sits and which tone paints it.
  */
 export interface EntitySummary {
   // Label of the headline figure, naming what it measures.
@@ -78,12 +75,7 @@ export interface EntitySummary {
 
 /**
  * @summary
- * The return earned by the window, next to the headline
- * figure.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
+ * The return earned by the window, next to the headline figure.
  */
 export interface EntitySummaryNote {
   // The signed return, already formatted.
@@ -102,14 +94,10 @@ export interface EntitySummaryNote {
  *
  * @remarks
  * The owner is not part of the summary itself: a figure of
- * account is a fact about the subject, and the person behind
- * the subject is a fact about the page. Keeping them apart
- * lets a screen that has no single owner, a bank or a fund,
- * leave the byline out instead of inventing one.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
+ * account is a fact about the subject, and the person behind the
+ * subject is a fact about the page. Keeping them apart lets a
+ * screen that has no single owner, a bank or a fund, leave the
+ * byline out instead of inventing one.
  */
 export interface EntityDetailSummaryProps extends EntitySummary {
   // The user the subject belongs to, named beside the
@@ -132,64 +120,49 @@ const TONE_TEXT: Record<EntitySummaryTone, string> = {
  * Renders the opening block of an entity detail screen.
  *
  * @remarks
- * Opens the screen with one figure, the closing balance of
- * the selected window, set in the slab reserved for figures
- * of account at a size nothing else on the page competes
- * with. Its return sits under it as a signed figure inside a
- * badge and the horizon it covers beside it, both in muted
- * ink: the number carries the sign and the icon carries the
- * direction, so a coloured line is not what tells the reader
- * whether the money grew. A hairline row underneath
- * reconciles the opening balance with the closing one, so the
- * reader sees where the balance came from before scrolling to
- * any chart.
+ * Opens the screen with one figure, the closing balance of the
+ * selected window, set in the slab reserved for figures of
+ * account at a size nothing else on the page competes with. Its
+ * return sits under it as a signed figure inside a badge and the
+ * horizon it covers beside it, both in muted ink: the number
+ * carries the sign and the icon carries the direction, so a
+ * coloured line is not what tells the reader whether the money
+ * grew. A hairline row underneath reconciles the opening balance
+ * with the closing one, so the reader sees where the balance
+ * came from before scrolling to any chart.
  *
  * The block is a ledger, not a set of cards: labels sit above
  * figures in a shared grid, the rules carry the structure, and
  * no figure is boxed on its own. The headline label is set at
- * the same size as the reconciliation labels, because it names
- * a figure like any other; the figure itself is what makes the
+ * the same size as the reconciliation labels, because it names a
+ * figure like any other; the figure itself is what makes the
  * block the subject of the screen. Every figure is already
- * formatted and signed by the builder, so the direction of
- * money never depends on the colour alone.
+ * formatted and signed by the builder, so the direction of money
+ * never depends on the colour alone.
  *
- * The owner, when the subject belongs to someone, is a byline
- * on the same line as the headline label, opposite it, so the
- * first line answers whose the figures are before the eye
- * reaches for what they are. The byline is set quieter than
- * the figure and carries no box of its own: a name is not
- * worth the attention a number is, and the avatar is small
- * enough to read as a signature rather than as a portrait.
+ * The owner, when the subject belongs to someone, is a byline on
+ * the same line as the headline label, opposite it, so the first
+ * line answers whose the figures are before the eye reaches for
+ * what they are. The byline is set quieter than the figure and
+ * carries no box of its own: a name is not worth the attention a
+ * number is, and the avatar is small enough to read as a
+ * signature rather than as a portrait.
  *
  * The block holds two kinds of subject: a figure of account,
  * which is short, and the name of a registry entry, which is
- * not. So the headline scales with the width of the screen
- * and wraps, and the ledger below it reads as one line per
- * figure on a narrow screen and as four on a wide one. A
- * subject that is long must never push the block out of the
- * screen, and a figure that is short must never lose the
- * weight that makes it the subject of the page.
- *
- * @explanation
- * Use this part as the first block of any detail screen
- * whose subject is a balance that moves over a period.
+ * not. So the headline scales with the width of the screen and
+ * wraps, and the ledger below it reads as one line per figure on
+ * a narrow screen and as four on a wide one. A subject that is
+ * long must never push the block out of the screen, and a figure
+ * that is short must never lose the weight that makes it the
+ * subject of the page.
  *
  * @param props - Props of the detail summary.
- * @param props.label - Label of the headline figure.
- * @param props.value - The headline figure.
- * @param props.note - The return of the window, or `null`
- *   while it is unresolved.
- * @param props.entries - The reconciliation figures.
- * @param props.owner - The user the subject belongs to.
  *
  * @returns The detail summary.
  *
  * @example
  * <EntityDetailSummary {...SUMMARY} owner={OWNER} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
  */
 export function EntityDetailSummary({
   label,

@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @summary
  * Form copy for the checking account add/edit screens.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const CHECKING_ACCOUNT_FORM = {
   // Add button content.
@@ -169,14 +169,6 @@ export const CHECKING_ACCOUNT_DATATABLE_COLUMN_LABELS: Record<
   bankAccountId: CHECKING_ACCOUNT_DATATABLE.COLUMN_BANK_ACCOUNT,
   date: CHECKING_ACCOUNT_DATATABLE.COLUMN_DATE,
   value: CHECKING_ACCOUNT_DATATABLE.COLUMN_VALUE,
-}
-
-// Copy used to describe the row before a single delete.
-export function FormatDeleteCheckingAccountDescription(
-  accountLabel: string,
-  dateLabel: string
-): string {
-  return `Deseja excluir o saldo de ${accountLabel} referente a ${dateLabel}? Esta ação não pode ser desfeita.`
 }
 
 // Empty state copy for the checking account list.

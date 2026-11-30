@@ -5,19 +5,13 @@
  *
  * @remarks
  * Every acronym is matched against the registry with
- * `NormalizeAcronym`, so `IMA-Geral`, `IMA GERAL` and
- * `imagerl` resolve to the same reading. A missing index
- * stays out of the report instead of rendering a blank
- * column.
- *
- * @explanation
- * Use these acronyms to resolve the comparison chart of
- * the dashboard, the indices-by-month table and the
- * accumulated indices section.
+ * `NormalizeAcronym`, so `IMA-Geral`, `IMA GERAL` and `imagerl`
+ * resolve to the same reading. A missing index stays out of the
+ * report instead of rendering a blank column.
  *
  * @author Moisés Reis
  *
- * @date 2026-10-06
+ * @date 2026-11-26
  */
 export const STATEMENT_REPORT_INDEX_ACRONYMS = {
   ipca: "IPCA",
@@ -32,8 +26,8 @@ export const STATEMENT_REPORT_INDEX_ACRONYMS = {
 
 /**
  * @summary
- * The indexes the dashboard compares the portfolio
- * against, in display order.
+ * The indexes the dashboard compares the portfolio against, in
+ * display order.
  */
 export const STATEMENT_REPORT_COMPARISON_ACRONYMS = [
   "CDI",
@@ -43,8 +37,8 @@ export const STATEMENT_REPORT_COMPARISON_ACRONYMS = [
 
 /**
  * @summary
- * The short Portuguese labels of the twelve months, from
- * January to December.
+ * The short Portuguese labels of the twelve months, from January
+ * to December.
  */
 export const STATEMENT_REPORT_MONTH_LABELS = [
   "Jan",
@@ -66,16 +60,11 @@ export const STATEMENT_REPORT_MONTH_LABELS = [
  * The categorical palette of the report charts.
  *
  * @remarks
- * Tints of the three brand colors (green, blue and
- * purple), repeated in order when a chart holds more
- * slices than colors. Each group of a distribution,
- * index figure or asset type takes the color at its own
- * position, so the same figure keeps the same tone across
- * the document.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
+ * Tints of the three brand colors (green, blue and purple),
+ * repeated in order when a chart holds more slices than colors.
+ * Each group of a distribution, index figure or asset type takes
+ * the color at its own position, so the same figure keeps the
+ * same tone across the document.
  */
 export const STATEMENT_REPORT_SERIES_COLORS = [
   "#007149",

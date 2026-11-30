@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Main User Actions UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import {
@@ -32,17 +41,12 @@ interface MainUserActionsProps {
  *
  * @remarks
  * Disabled and tagged with the `Em breve` badge, so every
- * placeholder entry of the menu reads the same way instead
- * of restating the badge per item.
+ * placeholder entry of the menu reads the same way instead of
+ * restating the badge per item.
  *
  * @param props - Props of the placeholder entry.
- * @param props.children - The entry label.
  *
  * @returns The disabled placeholder entry.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 function ComingSoonItem({ children }: { children: string }) {
   return (
@@ -60,25 +64,20 @@ function ComingSoonItem({ children }: { children: string }) {
  * Renders the account menu of the sidebar header.
  *
  * @remarks
- * The trigger names the signed-in user through the shared
- * avatar part, so the picture and the name read the same way
- * here and on a detail screen. Without a resolved profile the
- * identity block is dropped and the menu keeps the chevron
- * alone, which is a quieter shape than a row of placeholder
- * initials pretending to be a person.
+ * The trigger names the signed-in user through the shared avatar
+ * part, so the picture and the name read the same way here and
+ * on a detail screen. Without a resolved profile the identity
+ * block is dropped and the menu keeps the chevron alone, which
+ * is a quieter shape than a row of placeholder initials
+ * pretending to be a person.
  *
  * Every entry past the label is still unshipped, so they are
  * disabled and tagged `Em breve`; only signing out is wired,
  * which sends the browser to the sign-in route.
  *
  * @param props - Props of the account menu.
- * @param props.user - The signed-in user, or `null`.
  *
  * @returns The account menu.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function MainUserActions({ user }: MainUserActionsProps) {
   const { signOut, pending } = useMainSignOut()

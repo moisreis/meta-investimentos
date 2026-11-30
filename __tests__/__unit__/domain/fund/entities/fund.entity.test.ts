@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Fund.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { Fund } from "@/domain/fund/entities/fund.entity"
 import { ValidationError } from "@/errors"

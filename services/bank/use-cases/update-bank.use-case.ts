@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Update Bank use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBank } from "@domain/bank/interfaces/bank.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -15,23 +24,14 @@ export interface UpdateBankInput {
  * Updates an existing `Bank`.
  *
  * @remarks
- * Fetches the bank, applies `rename` and `changeCode`
- * for the provided fields, and persists the updated
- * entity.
- *
- * @explanation
- * Use this use case to edit the editable fields of an
- * existing bank through the service layer.
+ * Fetches the bank, applies `rename` and `changeCode` for the
+ * provided fields, and persists the updated entity.
  *
  * @example
  * const BANK = await UPDATE_BANK_USE_CASE.execute({
  *   bankId: "bank-1",
  *   name: "Banco Bradesco",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class UpdateBankUseCase {
   constructor(private bankRepository: IBank) {}
@@ -41,13 +41,8 @@ export class UpdateBankUseCase {
    * Updates and persists a bank.
    *
    * @remarks
-   * Fetches the bank, applies `rename` and `changeCode`
-   * for the provided fields, and persists the updated
-   * entity.
-   *
-   * @explanation
-   * Use this method to edit the editable fields of an
-   * existing bank through the service layer.
+   * Fetches the bank, applies `rename` and `changeCode` for the
+   * provided fields, and persists the updated entity.
    *
    * @param input - Payload with the target bank id and
    *                field updates.
@@ -59,10 +54,6 @@ export class UpdateBankUseCase {
    *   bankId: "bank-1",
    *   name: "Banco Bradesco",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: UpdateBankInput

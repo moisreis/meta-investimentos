@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Shared Format Audit Entity helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   AUDIT_ENTITIES,
   type AuditEntityToken,
@@ -8,15 +17,10 @@ import {
  * Resolves the display label of an audited entity type.
  *
  * @remarks
- * Matches the entity token case-insensitively against the
- * known set and falls back to the raw recorded name when it
- * is unknown, so a row written by another deployment still
- * says what it audited rather than showing nothing.
- *
- * @explanation
- * Use this helper wherever an audit entity is rendered, so
- * the entity column of the audit log and the header
- * notification name the same record the same way.
+ * Matches the entity token case-insensitively against the known
+ * set and falls back to the raw recorded name when it is
+ * unknown, so a row written by another deployment still says
+ * what it audited rather than showing nothing.
  *
  * @param entity - The recorded audit entity token.
  *
@@ -25,10 +29,6 @@ import {
  * @example
  * const LABEL = FormatAuditEntity("Portfolio");
  * // returns "Carteira"
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export function FormatAuditEntity(entity: string): string {
   const TOKEN = entity.trim().toUpperCase() as AuditEntityToken

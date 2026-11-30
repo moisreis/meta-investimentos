@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Position Performances helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PositionPerformanceContainer } from "@/presentation/composition/position-performance.container"
 import { ToPositionPerformanceRows } from "@/presentation/mappers/position-performance-row.mapper"
@@ -19,32 +28,21 @@ export interface LoadedPositionPerformanceList {
 
 /**
  * @summary
- * Resolves the session user, the user portfolios, the
- * registered funds, the positions held across those
- * portfolios, and the performance records calculated
- * across those positions.
+ * Resolves the session user, the user portfolios, the registered
+ * funds, the positions held across those portfolios, and the
+ * performance records calculated across those positions.
  *
  * @remarks
- * Derives the acting user from the session, lists the
- * user portfolios and every fund, delegates the position
- * query to the bulk lookup use case and the performance
- * query to its bulk counterpart. Returns null when there
- * is no active session.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the registry listing stay in a single
- * composition point.
+ * Derives the acting user from the session, lists the user
+ * portfolios and every fund, delegates the position query to the
+ * bulk lookup use case and the performance query to its bulk
+ * counterpart. Returns null when there is no active session.
  *
  * @returns The loaded position performance list, or
  *          `null`.
  *
  * @example
  * const LOADED = await LoadPositionPerformances();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadPositionPerformances(): Promise<LoadedPositionPerformanceList | null> {
   const USER = await RequireSessionUser()

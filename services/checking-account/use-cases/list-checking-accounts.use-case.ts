@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Checking Accounts use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ICheckingAccount } from "@domain/checking-account/interfaces/checking-account.interface"
 import type { CheckingAccountResponseDTO } from "../dto/checking-account-response.dto"
 import { toResponseDTO } from "../mappers/checking-account.mapper"
@@ -12,20 +21,11 @@ export interface ListCheckingAccountsInput {
  * Lists all registered `CheckingAccount` entries.
  *
  * @remarks
- * Supports optional pagination through limit and
- * offset.
- *
- * @explanation
- * Use this use case to list checking account balances
- * through the service layer.
+ * Supports optional pagination through limit and offset.
  *
  * @example
  * const ENTRIES = await LIST_CHECKING_ACCOUNTS_USE_CASE
  *   .execute({});
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class ListCheckingAccountsUseCase {
   constructor(
@@ -34,16 +34,10 @@ export class ListCheckingAccountsUseCase {
 
   /**
    * @summary
-   * Fetches all checking account entries, optionally
-   * paginated.
+   * Fetches all checking account entries, optionally paginated.
    *
    * @remarks
-   * Supports optional pagination through limit and
-   * offset.
-   *
-   * @explanation
-   * Use this method to list checking account balances
-   * through the service layer.
+   * Supports optional pagination through limit and offset.
    *
    * @param input - Pagination options.
    *
@@ -52,10 +46,6 @@ export class ListCheckingAccountsUseCase {
    * @example
    * const ENTRIES = await LIST_CHECKING_ACCOUNTS_USE_CASE
    *   .execute({});
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: ListCheckingAccountsInput

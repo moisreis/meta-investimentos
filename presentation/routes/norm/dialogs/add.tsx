@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddDialog } from "@/presentation/parts/dialogs/entity-add"
@@ -12,9 +21,6 @@ import {
 import type { NormSelectOptions } from "../types/norm-list.types"
 import { NormAddAnotherDialog } from "./add-another"
 
-/**
- * Props for the norm add dialog.
- */
 export interface NormAddDialogProps {
   dialog: EntityAddDialogModel
   options: NormSelectOptions
@@ -25,21 +31,14 @@ export interface NormAddDialogProps {
  * Renders the norm add dialog flow.
  *
  * @remarks
- * Composes the shared add dialog with the add form and
- * the add-another prompt. On success the add-another
- * prompt opens so the user can return to the table or
- * add another norm. The result toast fires on both
- * outcomes.
+ * Composes the shared add dialog with the add form and the
+ * add-another prompt. On success the add-another prompt opens so
+ * the user can return to the table or add another norm. The
+ * result toast fires on both outcomes.
  *
  * @param props - Props of the norm add dialog.
- * @param props.dialog - The add dialog flow state.
- * @param props.options - The registry options.
  *
  * @returns The norm add dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function NormAddDialog({ dialog, options }: NormAddDialogProps) {
   return (

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Auth Backdrop UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { cn } from "cn"
 
 interface SharedAuthBackdropProps {
@@ -13,20 +22,14 @@ interface SharedAuthBackdropProps {
  * Renders the column that sits over an auth backdrop.
  *
  * @remarks
- * Holds the card, the copyright and anything else the
- * screen stacks in front of the animated background, at
- * the width a sign in form reads best at. The caller only
- * adds its own classes on top of it.
+ * Holds the card, the copyright and anything else the screen
+ * stacks in front of the animated background, at the width a
+ * sign in form reads best at. The caller only adds its own
+ * classes on top of it.
  *
  * @param props - Props of the column.
- * @param props.children - The stacked blocks.
- * @param props.className - Classes merged into the column.
  *
  * @returns The column over the auth backdrop.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function SharedAuthBackdrop({
   children,

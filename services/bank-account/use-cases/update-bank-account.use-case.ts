@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Update Bank Account use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBankAccount } from "@domain/bank-account/interfaces/bank-account.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -15,12 +24,8 @@ export interface UpdateBankAccountInput {
  * Updates an existing `BankAccount`.
  *
  * @remarks
- * Fetches the bank account, applies `update` with the
- * provided fields, and persists the updated entity.
- *
- * @explanation
- * Use this use case to edit the editable fields of an
- * existing bank account through the service layer.
+ * Fetches the bank account, applies `update` with the provided
+ * fields, and persists the updated entity.
  *
  * @example
  * const BANK_ACCOUNT = await UPDATE_BANK_ACCOUNT_USE_CASE
@@ -28,10 +33,6 @@ export interface UpdateBankAccountInput {
  *     bankAccountId: "bank-account-1",
  *     accountNumber: "54321-6",
  *   });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class UpdateBankAccountUseCase {
   constructor(private bankAccountRepository: IBankAccount) {}
@@ -41,12 +42,8 @@ export class UpdateBankAccountUseCase {
    * Updates and persists a bank account.
    *
    * @remarks
-   * Fetches the bank account, applies `update` with the
-   * provided fields, and persists the updated entity.
-   *
-   * @explanation
-   * Use this method to edit the editable fields of an
-   * existing bank account through the service layer.
+   * Fetches the bank account, applies `update` with the provided
+   * fields, and persists the updated entity.
    *
    * @param input - Payload with the target bank account
    *                id and field updates.
@@ -59,10 +56,6 @@ export class UpdateBankAccountUseCase {
    *     bankAccountId: "bank-account-1",
    *     accountNumber: "54321-6",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: UpdateBankAccountInput

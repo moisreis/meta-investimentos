@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Accumulated
+ * Indexes UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -7,7 +17,7 @@ import {
 } from "@/presentation/presenters/percentage.presenter"
 import type { StatementReportAccumulatedIndexRow } from "@/services/statement/report/statement-report.types"
 
-import { StatementReportHorizontalBars } from "./shared-statement-report-charts"
+import { StatementReportHorizontalBars } from "./shared-statement-report-horizontal-bars"
 import { STATEMENT_REPORT_SECTION_TITLE_STYLE } from "./shared-statement-report-section-title.constants"
 import {
   STATEMENT_REPORT_COPY,
@@ -20,24 +30,15 @@ import { tw } from "./shared-statement-report-styles.constants"
  * Renders the accumulated index comparison of the year.
  *
  * @remarks
- * Shows the accumulated rate of the portfolio, the meta
- * and the reference indexes as horizontal bars. The
- * portfolio row reads its share of the meta, and every
- * tracked index row reads the share of the meta the index
- * captured, so a bar always states what it was measured
- * against. The portfolio keeps the brand green and the
- * meta the brand blue, so the two anchor rows never change
- * tone.
- *
- * @explanation
- * Use this component to render the `Índices Acumulados`
- * section of the statement document.
+ * Shows the accumulated rate of the portfolio, the meta and the
+ * reference indexes as horizontal bars. The portfolio row reads
+ * its share of the meta, and every tracked index row reads the
+ * share of the meta the index captured, so a bar always states
+ * what it was measured against. The portfolio keeps the brand
+ * green and the meta the brand blue, so the two anchor rows
+ * never change tone.
  *
  * @param rows - The accumulated index rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export function AccumulatedIndexesSection(props: {
   rows: StatementReportAccumulatedIndexRow[]
@@ -71,12 +72,6 @@ export function AccumulatedIndexesSection(props: {
   )
 }
 
-/**
- * Renders the rate of a row followed by its share, with the
- * suffix the row is read against, so a target row and an
- * index row each print their own wording and a row without a
- * share reads cleanly instead of printing a blank caption.
- */
 function FormatShareCaption(
   rate: string,
   share: string | null,
@@ -89,10 +84,6 @@ function FormatShareCaption(
   )} ${shareLabel}`
 }
 
-/**
- * Picks the bar color of an accumulated index row, keeping
- * the portfolio green and the target blue.
- */
 function PickColor(name: string, index: number): string {
   if (name === STATEMENT_REPORT_COPY.portfolioLabel) {
     return STATEMENT_REPORT_PALETTE.primary

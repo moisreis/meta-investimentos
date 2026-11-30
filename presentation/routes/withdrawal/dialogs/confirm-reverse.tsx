@@ -1,19 +1,22 @@
+/**
+ * @summary
+ * Renders the Confirm Reverse UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
-import { EntityConfirmReverseDialog } from "@/presentation/parts/dialogs/entity-confirm-reverse"
-import { EntityReverseToast } from "@/presentation/parts/toasts/entity-reverse-toast"
+import { SharedConfirmReverseFlow } from "@/presentation/parts/dialogs/shared-confirm-reverse-flow"
 import { FormatPositionLookup } from "@/presentation/presenters/lookup.presenter"
+import { FormatReverseWithdrawalDescription } from "@/presentation/routes/withdrawal/helpers/format-withdrawal-copy.helper"
 import { useWithdrawalRowActions } from "@/presentation/routes/withdrawal/hooks/use-withdrawal-row-actions.hook"
-import {
-  FormatReverseWithdrawalDescription,
-  WITHDRAWAL_DATATABLE,
-} from "@/presentation/routes/withdrawal/settings/labels.settings"
+import { WITHDRAWAL_DATATABLE } from "@/presentation/routes/withdrawal/settings/labels.settings"
 
 import type { WithdrawalLookups } from "../types/withdrawal-list.types"
 
-/**
- * Props for the withdrawal confirm-reverse dialog.
- */
 export interface WithdrawalConfirmReverseDialogProps {
   dialog: ReturnType<typeof useWithdrawalRowActions>
   lookups: WithdrawalLookups
@@ -24,59 +27,36 @@ export interface WithdrawalConfirmReverseDialogProps {
  * Renders the withdrawal confirm-reverse dialog flow.
  *
  * @remarks
- * Composes the shared confirm-reverse dialog with the
- * withdrawal copy and the reverse result toast. The title
- * and description come from the datatable settings; the
- * description resolves the target fund and portfolio names
- * through the lookup presenter.
- *
- * @param props - Props of the confirm-reverse dialog.
- * @param props.dialog - The row actions flow state.
- * @param props.lookups - The withdrawal row lookups.
+ * Resolves the target lookup into a description and supplies the
+ * withdrawal copy to the shared dialog flow.
  *
  * @returns The withdrawal confirm-reverse dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 function WithdrawalConfirmReverseDialog({
   dialog,
   lookups,
 }: WithdrawalConfirmReverseDialogProps) {
   const TARGET = dialog.reverseTarget
-
   const LOOKUP = TARGET ? lookups.rows[TARGET.id] : null
+  const description = LOOKUP
+    ? FormatReverseWithdrawalDescription(
+        FormatPositionLookup(LOOKUP)
+      )
+    : ""
 
   return (
-    <>
-      <EntityConfirmReverseDialog
-        open={dialog.reverseOpen}
-        onOpenChange={dialog.setReverseOpen}
-        title={WITHDRAWAL_DATATABLE.REVERSE_TITLE}
-        description={
-          LOOKUP
-            ? FormatReverseWithdrawalDescription(
-                FormatPositionLookup(LOOKUP)
-              )
-            : ""
-        }
-        confirmLabel={WITHDRAWAL_DATATABLE.REVERSE_CONFIRM_LABEL}
-        cancelLabel={WITHDRAWAL_DATATABLE.REVERSE_CANCEL_LABEL}
-        pending={dialog.reversePending}
-        onConfirm={dialog.handleConfirmReverse}
-      />
-
-      <EntityReverseToast
-        status={dialog.reverseStatus}
-        errorMessage={dialog.reverseError}
-        successTitle={WITHDRAWAL_DATATABLE.REVERSE_SUCCESS_TITLE}
-        successDescription={
-          WITHDRAWAL_DATATABLE.REVERSE_SUCCESS_DESCRIPTION
-        }
-        errorTitle={WITHDRAWAL_DATATABLE.REVERSE_ERROR_TITLE}
-      />
-    </>
+    <SharedConfirmReverseFlow
+      dialog={dialog}
+      description={description}
+      title={WITHDRAWAL_DATATABLE.REVERSE_TITLE}
+      confirmLabel={WITHDRAWAL_DATATABLE.REVERSE_CONFIRM_LABEL}
+      cancelLabel={WITHDRAWAL_DATATABLE.REVERSE_CANCEL_LABEL}
+      successTitle={WITHDRAWAL_DATATABLE.REVERSE_SUCCESS_TITLE}
+      successDescription={
+        WITHDRAWAL_DATATABLE.REVERSE_SUCCESS_DESCRIPTION
+      }
+      errorTitle={WITHDRAWAL_DATATABLE.REVERSE_ERROR_TITLE}
+    />
   )
 }
 

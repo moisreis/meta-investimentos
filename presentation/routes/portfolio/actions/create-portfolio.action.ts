@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Create Portfolio server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -18,17 +27,14 @@ import { CREATE_PORTFOLIO_SCHEMA } from "../validations/portfolio-actions.valida
  * Creates a new portfolio for the signed-in user.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the create use case with
- * the user id taken from the session, never from the
- * payload. The caller sends unmasked decimal percentage
- * strings. Returns a human-readable error when anything
- * fails. A best-effort audit entry is written afterwards, so
- * the creation shows up in the system activity screen even
- * when the user is not watching the portfolio list.
- *
- * @explanation
- * Use as the submit target of the add portfolio form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the create use case with the user
+ * id taken from the session, never from the payload. The caller
+ * sends unmasked decimal percentage strings. Returns a
+ * human-readable error when anything fails. A best-effort audit
+ * entry is written afterwards, so the creation shows up in the
+ * system activity screen even when the user is not watching the
+ * portfolio list.
  *
  * @param input - The untrusted portfolio creation payload.
  *
@@ -48,10 +54,6 @@ import { CREATE_PORTFOLIO_SCHEMA } from "../validations/portfolio-actions.valida
  *     },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 export async function createPortfolioAction(
   input: unknown

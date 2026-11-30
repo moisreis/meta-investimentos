@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Bank values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Bank } from "@domain/bank/entities/bank.entity"
 import { bank } from "@db-schemas/bank.schema"
 
@@ -9,21 +18,12 @@ import { bank } from "@db-schemas/bank.schema"
  * Reconstructs domain value objects from their persisted
  * primitive representations.
  *
- * @explanation
- * Use this function in the repository layer to build the
- * `Bank` entity from a row of the `bank` table.
- * It keeps database details out of the domain layer.
- *
  * @param row - Database row returned by **Drizzle**.
  *
  * @returns The hydrated entity.
  *
  * @example
  * const BANK = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(row: typeof bank.$inferSelect): Bank {
   return Bank.create(
@@ -42,13 +42,8 @@ export function ToDomain(row: typeof bank.$inferSelect): Bank {
  * Maps a bank domain entity into persistence data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `bank` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - Bank domain entity.
  *
@@ -56,10 +51,6 @@ export function ToDomain(row: typeof bank.$inferSelect): Bank {
  *
  * @example
  * const BANK = ToInsert(BANK);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: Bank
@@ -77,12 +68,8 @@ export function ToInsert(
  * Maps a bank entity into update values.
  *
  * @remarks
- * Omits `createdAt` and `updatedAt`. The first never
- * changes; the second refreshes via `$onUpdate`.
- *
- * @explanation
- * Use for updates where **Drizzle** should only touch mutable
- * columns. Timestamps are managed at the database layer.
+ * Omits `createdAt` and `updatedAt`. The first never changes;
+ * the second refreshes via `$onUpdate`.
  *
  * @param entity - Bank domain entity.
  *
@@ -90,10 +77,6 @@ export function ToInsert(
  *
  * @example
  * const BANK = ToUpdate(BANK);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export function ToUpdate(
   entity: Bank

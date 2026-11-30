@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Bank Account.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { BankAccount } from "@/domain/bank-account/entities/bank-account.entity"
 import { ValidationError } from "@/errors"

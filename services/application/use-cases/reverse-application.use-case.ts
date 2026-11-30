@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Reverse Application use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IApplication } from "@domain/application/interfaces/application.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -14,12 +23,8 @@ export interface ReverseApplicationInput {
  * Reverses an existing `Application`.
  *
  * @remarks
- * Fetches the application and applies `reverse` with
- * the provided user, then persists the updated entity.
- *
- * @explanation
- * Use this use case to cancel an application through
- * the service layer.
+ * Fetches the application and applies `reverse` with the
+ * provided user, then persists the updated entity.
  *
  * @example
  * const APPLICATION = await REVERSE_APPLICATION_USE_CASE
@@ -27,10 +32,6 @@ export interface ReverseApplicationInput {
  *     applicationId: "application-1",
  *     reversedByUserId: "user-1",
  *   });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class ReverseApplicationUseCase {
   constructor(private applicationRepository: IApplication) {}
@@ -40,12 +41,8 @@ export class ReverseApplicationUseCase {
    * Reverses and persists the application.
    *
    * @remarks
-   * Fetches the application and applies `reverse` with
-   * the provided user, then persists the updated entity.
-   *
-   * @explanation
-   * Use this method to cancel an application through
-   * the service layer.
+   * Fetches the application and applies `reverse` with the
+   * provided user, then persists the updated entity.
    *
    * @param input - Payload with the target application
    *                id and the reversing user id.
@@ -58,10 +55,6 @@ export class ReverseApplicationUseCase {
    *     applicationId: "application-1",
    *     reversedByUserId: "user-1",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: ReverseApplicationInput

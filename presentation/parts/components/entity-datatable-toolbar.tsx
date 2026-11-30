@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Datatable Toolbar UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 interface EntityDatatableToolbarProps {
   filters?: React.ReactNode
   actions?: React.ReactNode

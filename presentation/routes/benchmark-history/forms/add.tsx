@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { SharedFormWrapper } from "@/presentation/parts/components/shared-form-wrapper"
@@ -11,9 +20,6 @@ import { BENCHMARK_HISTORY_FORM } from "../settings/labels.settings"
 
 import { BenchmarkHistoryFormFields } from "./fields"
 
-/**
- * Props for the record rate form.
- */
 export interface AddBenchmarkHistoryFormProps {
   // Indices the rate can be recorded for.
   benchmarks: BenchmarkRow[]
@@ -30,28 +36,18 @@ export interface AddBenchmarkHistoryFormProps {
  *
  * @remarks
  * Asks for the three facts an entry is made of: which index it
- * belongs to, which month it covers, and the rate of that
- * month. The fields themselves live in the shared group, so the
- * edit flow corrects a rate through the very same questions.
+ * belongs to, which month it covers, and the rate of that month.
+ * The fields themselves live in the shared group, so the edit
+ * flow corrects a rate through the very same questions.
  *
- * Validates fields with **Zod** and shows human-readable
- * error messages. Shows loading state while submitting and
- * reports the submit status through `onStatusChange` so the
- * parent dialog can react.
- *
- * @explanation
- * Use as the form of the record rate dialog flow. The parent
- * renders the result toast based on the reported status.
+ * Validates fields with **Zod** and shows human-readable error
+ * messages. Shows loading state while submitting and reports the
+ * submit status through `onStatusChange` so the parent dialog
+ * can react.
  *
  * @param props - Props of the record rate form.
- * @param props.benchmarks - Options of the index field.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The record rate form.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function AddBenchmarkHistoryForm({
   benchmarks,

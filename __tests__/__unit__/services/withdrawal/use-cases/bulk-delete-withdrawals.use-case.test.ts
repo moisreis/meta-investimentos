@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Bulk Delete Withdrawals.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { BulkDeleteWithdrawalsUseCase } from "@/services/withdrawal/use-cases/bulk-delete-withdrawals.use-case"

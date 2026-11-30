@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Position Performance values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { PositionPerformance } from "@domain/position-performance/entities/position-performance.entity"
 import {
   EntityId,
@@ -10,18 +19,12 @@ import { positionPerformance } from "@db-schemas/position-performance.schema"
 
 /**
  * @summary
- * Maps a position performance persistence row into a
- * domain entity.
+ * Maps a position performance persistence row into a domain
+ * entity.
  *
  * @remarks
  * Reconstructs domain value objects from their persisted
  * primitive representations.
- *
- * @explanation
- * Use this function in the repository layer to build the
- * `PositionPerformance` entity from a row of the
- * `position_performance` table.
- * It keeps database details out of the domain layer.
  *
  * @param row - Database row returned by **Drizzle**.
  *
@@ -29,10 +32,6 @@ import { positionPerformance } from "@db-schemas/position-performance.schema"
  *
  * @example
  * const SNAPSHOT = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(
   row: typeof positionPerformance.$inferSelect
@@ -68,17 +67,12 @@ export function ToDomain(
 
 /**
  * @summary
- * Maps a position performance domain entity into
- * persistence data.
+ * Maps a position performance domain entity into persistence
+ * data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `position_performance` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - Position performance domain entity.
  *
@@ -86,10 +80,6 @@ export function ToDomain(
  *
  * @example
  * const SNAPSHOT = ToInsert(SNAPSHOT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: PositionPerformance
@@ -120,15 +110,9 @@ export function ToInsert(
  *
  * @remarks
  * Omits `createdAt`, which is set once at insertion and never
- * mutated. The `positionId` and `date` columns are included
- * so the result also serves as the `set` clause of an
- * upsert, where they are the conflict target.
- *
- * @explanation
- * `createdAt` is set once at insertion and never mutated, so
- * passing it explicitly is unnecessary. `positionId` and
- * `date` are omitted from neither clause: they identify the
- * row on update and are the conflict target on insert.
+ * mutated. The `positionId` and `date` columns are included so
+ * the result also serves as the `set` clause of an upsert, where
+ * they are the conflict target.
  *
  * @param entity - Position performance domain entity.
  *
@@ -136,10 +120,6 @@ export function ToInsert(
  *
  * @example
  * const SNAPSHOT = ToUpdate(SNAPSHOT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export function ToUpdate(
   entity: PositionPerformance

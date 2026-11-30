@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Session Audit Logs helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { AuditLogContainer } from "@/presentation/composition/audit-log.container"
 
@@ -14,27 +23,18 @@ export interface LoadSessionAuditLogsOutput {
 
 /**
  * @summary
- * Resolves the session user, the system audit trail and
- * the acting users present in it.
+ * Resolves the session user, the system audit trail and the
+ * acting users present in it.
  *
  * @remarks
- * Lists every audit log under the session guard and hydrates
- * the distinct acting users in a single batched query.
- * Returns null when there is no active session.
- *
- * @explanation
- * Use this helper from the audit log page loader so session
- * resolution, audit listing and actor hydration stay in a
- * single composition point.
+ * Lists every audit log under the session guard and hydrates the
+ * distinct acting users in a single batched query. Returns null
+ * when there is no active session.
  *
  * @returns The audit logs and their summaries, or null.
  *
  * @example
  * const BUNDLE = await LoadSessionAuditLogs();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadSessionAuditLogs(): Promise<LoadSessionAuditLogsOutput | null> {
   const USER = await RequireSessionUser()

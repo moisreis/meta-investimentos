@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create Application use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Application } from "@domain/application/entities/application.entity"
 import { IApplication } from "@domain/application/interfaces/application.interface"
 import { NotFoundError } from "@errors/not-found.error"
@@ -21,13 +30,9 @@ export interface CreateApplicationInput {
  * Creates a new `Application` and persists it.
  *
  * @remarks
- * Verifies the target position exists, builds entity
- * props through the create mapper, and saves the
- * application with the application repository.
- *
- * @explanation
- * Use this use case to register a new application
- * through the service layer.
+ * Verifies the target position exists, builds entity props
+ * through the create mapper, and saves the application with the
+ * application repository.
  *
  * @example
  * const APPLICATION = await CREATE_APPLICATION_USE_CASE
@@ -37,10 +42,6 @@ export interface CreateApplicationInput {
  *     amount: "1000",
  *     quotas: "80",
  *   });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CreateApplicationUseCase {
   constructor(
@@ -53,13 +54,9 @@ export class CreateApplicationUseCase {
    * Creates and persists a new application.
    *
    * @remarks
-   * Verifies the target position exists, builds entity
-   * props through the create mapper, and saves the
-   * application with the application repository.
-   *
-   * @explanation
-   * Use this method to register a new application
-   * through the service layer.
+   * Verifies the target position exists, builds entity props
+   * through the create mapper, and saves the application with the
+   * application repository.
    *
    * @param input - The application creation payload.
    *
@@ -73,10 +70,6 @@ export class CreateApplicationUseCase {
    *     amount: "1000",
    *     quotas: "80",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CreateApplicationInput

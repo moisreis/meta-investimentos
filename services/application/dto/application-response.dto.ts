@@ -3,20 +3,16 @@
  * Represents the shape of the application response.
  *
  * @remarks
- * This DTO is the format of the response for application
- * queries and mutations. All ids are strings, dates are
- * ISO 8601 strings, and amounts are decimal strings.
- *
- * @explanation
- * Use this DTO when exposing an application to the
- * consumers of the service layer.
+ * This DTO is the format of the response for application queries
+ * and mutations. All ids are strings, dates are ISO 8601
+ * strings, and amounts are decimal strings.
  *
  * @example
  * const RESPONSE = TO_RESPONSE_DTO(APPLICATION_ENTITY);
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface ApplicationResponseDTO {
   id: string

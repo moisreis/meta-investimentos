@@ -1,4 +1,13 @@
-﻿import { EntityId } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Bank Account domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 export interface BankAccountProps {
@@ -17,14 +26,6 @@ export interface BankAccountProps {
  * @remarks
  * Must have portfolioId, bankId, agency, accountNumber.
  * Instances immutable after creation.
- *
- * @explanation
- * Links a portfolio to a bank account for cash movements.
- * Supports agency and account number updates.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export class BankAccount {
   private readonly _id?: EntityId
@@ -41,15 +42,7 @@ export class BankAccount {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare bank accounts.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -62,14 +55,7 @@ export class BankAccount {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the portfolio that owns this bank account.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get portfolioId(): EntityId {
     return this.props.portfolioId
@@ -82,14 +68,7 @@ export class BankAccount {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the bank hosting the account.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get bankId(): EntityId {
     return this.props.bankId
@@ -102,14 +81,7 @@ export class BankAccount {
    * @remarks
    * Required string.
    *
-   * @explanation
-   * Groups the account under the bank's agency branch.
-   *
    * @returns Agency string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get agency(): string {
     return this.props.agency
@@ -122,14 +94,7 @@ export class BankAccount {
    * @remarks
    * Required string.
    *
-   * @explanation
-   * Identifies the account for transfers and cashouts.
-   *
    * @returns Account number string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get accountNumber(): string {
     return this.props.accountNumber
@@ -142,14 +107,7 @@ export class BankAccount {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -162,14 +120,7 @@ export class BankAccount {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the bank account last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -186,15 +137,8 @@ export class BankAccount {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use BankAccount.create instead.
-   *
    * @param props - Required bank account properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<BankAccountProps>,
@@ -219,10 +163,6 @@ export class BankAccount {
    * @remarks
    * Validates all fields. Timestamps default to current time.
    *
-   * @explanation
-   * Factory method to construct a valid BankAccount.
-   * Throws ValidationError if validation fails.
-   *
    * @param props - Properties required to create the account.
    * @param id - Optional unique identifier.
    *
@@ -239,10 +179,6 @@ export class BankAccount {
    *   agency: "1234",
    *   accountNumber: "56789-0",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: BankAccountProps,
@@ -294,10 +230,6 @@ export class BankAccount {
    * @remarks
    * Only provided fields changed.
    *
-   * @explanation
-   * Returns new BankAccount instance with updated fields.
-   * Original unchanged.
-   *
    * @param options - Fields to update.
    * @param now - Update timestamp (optional, defaults to now).
    *
@@ -308,10 +240,6 @@ export class BankAccount {
    *   agency: "5678",
    *   accountNumber: "98765-4",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public update(
     options: {
@@ -359,9 +287,6 @@ export class BankAccount {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two bank accounts by their persisted identity.
-   *
    * @param object - The BankAccount to compare against.
    *
    * @returns True when both IDs match.
@@ -370,10 +295,6 @@ export class BankAccount {
    * const A = BankAccount.create(PROPS, ID);
    * const B = BankAccount.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: BankAccount | null): boolean {
     if (object == null || object === undefined) {

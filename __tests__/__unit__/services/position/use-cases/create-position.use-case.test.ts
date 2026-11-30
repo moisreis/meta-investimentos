@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Create Position.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { CreatePositionUseCase } from "@/services/position/use-cases/create-position.use-case"

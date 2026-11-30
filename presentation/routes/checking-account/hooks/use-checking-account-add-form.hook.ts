@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Checking Account Add Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { UnmaskCurrency } from "@/presentation/masks/currency.mask"
@@ -7,20 +16,12 @@ import { CHECKING_ACCOUNT_FORM_SCHEMA } from "@/presentation/routes/checking-acc
 
 /**
  * @summary
- * Manages the add checking account form state,
- * validation and submission.
+ * Manages the add checking account form state, validation and
+ * submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the checking account
- * schema and the record server action.
- *
- * @explanation
- * Use inside the add checking account form to keep the
- * component presentational. Wire the returned inputs
- * into controlled fields and call `handleSubmit` on
- * submit. Render `fieldErrors` per field to show
- * readable messages. Use `status` to trigger result
- * toasts.
+ * Wraps `useEntityForm` with the checking account schema and the
+ * record server action.
  *
  * @returns Form state and handlers.
  *
@@ -28,10 +29,6 @@ import { CHECKING_ACCOUNT_FORM_SCHEMA } from "@/presentation/routes/checking-acc
  * const { value, updateValue, bankAccountId,
  *   updateBankAccountId, fieldErrors, status,
  *   handleSubmit } = useCheckingAccountAddForm()
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useCheckingAccountAddForm() {
   const {

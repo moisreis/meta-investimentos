@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Category Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -20,19 +29,14 @@ interface UseCategoryKpisInput {
  * Builds the data-driven KPI cards of the category list.
  *
  * @remarks
- * Tallies the registered categories, the funds linked to
- * them and the number of categories with and without
- * linked funds. All values are formatted through the
- * count presenter.
+ * Tallies the registered categories, the funds linked to them
+ * and the number of categories with and without linked funds.
+ * All values are formatted through the count presenter.
  *
  * @param categories - The rows of the category list.
  * @param summaries - The derived per-row fund counts.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function BuildCategoryKpis(
   categories: readonly CategoryRow[],
@@ -83,16 +87,12 @@ function BuildCategoryKpis(
  * Resolves the KPI cards of the category list.
  *
  * @remarks
- * Delegates the computation to `BuildCategoryKpis` and
- * the memoization to the shared entity KPI hook.
+ * Delegates the computation to `BuildCategoryKpis` and the
+ * memoization to the shared entity KPI hook.
  *
  * @param input - The rows and the derived per-row counts.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useCategoryKpis({
   categories,

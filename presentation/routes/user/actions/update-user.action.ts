@@ -1,7 +1,17 @@
+/**
+ * @summary
+ * Handles the Update User server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { RequireRole } from "@/lib/authz/require-role"
+import { WouldRemoveLastManager } from "@/presentation/policies/manager-retention.policy"
 import { UserContainer } from "@/presentation/composition/user.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
 import {
@@ -18,16 +28,13 @@ import { UPDATE_USER_SCHEMA } from "../validations/user-actions.validation"
  * Updates an existing user.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the update use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails. The updated user is deliberately not echoed back:
- * the response payload of the use case carries the **CPF**,
- * which must never travel to the client.
- *
- * @explanation
- * Use as the submit target of the edit user form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the update use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails. The
+ * updated user is deliberately not echoed back: the response
+ * payload of the use case carries the **CPF**, which must never
+ * travel to the client.
  *
  * @param input - The untrusted user update payload.
  *
@@ -40,10 +47,6 @@ import { UPDATE_USER_SCHEMA } from "../validations/user-actions.validation"
  *   firstName: "Maria",
  *   lastName: "Souza",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function updateUserAction(
   input: unknown
@@ -83,10 +86,9 @@ export async function updateUserAction(
     }
     if (TARGET_BEFORE.role === "MANAGER") {
       const ALL_USERS = await LIST_USERS.execute({})
-      const MANAGER_COUNT = ALL_USERS.filter(
-        (user) => user.role === "MANAGER"
-      ).length
-      if (MANAGER_COUNT <= 1) {
+      if (
+        WouldRemoveLastManager(ALL_USERS, [TARGET_BEFORE.id])
+      ) {
         return ActionFailure(
           "Não é possível rebaixar o último administrador."
         )

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Bank Account Row values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { BankAccountRow } from "@/presentation/types/bank-account-row.types"
 import type { BankAccountResponseDTO } from "@/services/bank-account/dto/bank-account-response.dto"
 
@@ -6,15 +15,8 @@ import type { BankAccountResponseDTO } from "@/services/bank-account/dto/bank-ac
  * Projects a bank account read model onto the bank account row.
  *
  * @remarks
- * Keeps the 5 fields the screens render
- * and drops 2 that stay in the
- * service layer:
- * `createdAt`, `updatedAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 5 fields the screens render and drops 2 that stay in
+ * the service layer: `createdAt`, `updatedAt`.
  *
  * @param dto - The bank account read model.
  *
@@ -22,10 +24,6 @@ import type { BankAccountResponseDTO } from "@/services/bank-account/dto/bank-ac
  *
  * @example
  * const ROW = ToBankAccountRow(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToBankAccountRow(
   dto: BankAccountResponseDTO
@@ -41,18 +39,12 @@ export function ToBankAccountRow(
 
 /**
  * @summary
- * Projects the bank account read models onto the bank account rows.
+ * Projects the bank account read models onto the bank account
+ * rows.
  *
  * @remarks
- * Keeps the 5 fields the screens render
- * and drops 2 that stay in the
- * service layer:
- * `createdAt`, `updatedAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 5 fields the screens render and drops 2 that stay in
+ * the service layer: `createdAt`, `updatedAt`.
  *
  * @param dtos - The bank account read models.
  *
@@ -60,10 +52,6 @@ export function ToBankAccountRow(
  *
  * @example
  * const ROWS = ToBankAccountRows(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToBankAccountRows(
   dtos: BankAccountResponseDTO[]

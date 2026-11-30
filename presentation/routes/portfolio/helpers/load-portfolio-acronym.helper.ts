@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Portfolio Acronym helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PortfolioContainer } from "@/presentation/composition/portfolio.container"
 
@@ -6,14 +15,9 @@ import { PortfolioContainer } from "@/presentation/composition/portfolio.contain
  * Resolves the acronym of a portfolio by its id.
  *
  * @remarks
- * Resolves the session user through the shared auth helper
- * and fetches the portfolio through the container. Returns
- * null when there is no session or the portfolio cannot be
- * found.
- *
- * @explanation
- * Use as the resolver of the dynamic metadata title of
- * the portfolio detail route.
+ * Resolves the session user through the shared auth helper and
+ * fetches the portfolio through the container. Returns null when
+ * there is no session or the portfolio cannot be found.
  *
  * @param portfolioId - The portfolio id to resolve.
  *
@@ -21,10 +25,6 @@ import { PortfolioContainer } from "@/presentation/composition/portfolio.contain
  *
  * @example
  * const ACRONYM = await LoadPortfolioAcronym("portfolio-1");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadPortfolioAcronym(
   portfolioId: string

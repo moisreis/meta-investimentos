@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Create Category server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -18,14 +27,10 @@ import { CREATE_CATEGORY_SCHEMA } from "../validations/category-actions.validati
  * Creates a new category.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the create use case.
- * The acting user is derived from the session, never from
- * the payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the add category form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the create use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted category creation payload.
  *
@@ -35,10 +40,6 @@ import { CREATE_CATEGORY_SCHEMA } from "../validations/category-actions.validati
  * const RESULT = await createCategoryAction({
  *   name: "Renda Fixa",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function createCategoryAction(
   input: unknown

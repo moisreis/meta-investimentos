@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Session Portfolios helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PortfolioContainer } from "@/presentation/composition/portfolio.container"
 
@@ -14,24 +23,15 @@ export interface LoadSessionPortfoliosOutput {
  * Resolves the session user and their portfolios.
  *
  * @remarks
- * Resolves the session through the shared auth helper, lists
- * the portfolios of the signed-in user through the
- * container, and returns both the user id and the portfolio
- * rows. Returns null when there is no active session.
- *
- * @explanation
- * Use this helper from the page loader and the server
- * actions so the session resolution and the portfolio
- * listing stay in a single composition point.
+ * Resolves the session through the shared auth helper, lists the
+ * portfolios of the signed-in user through the container, and
+ * returns both the user id and the portfolio rows. Returns null
+ * when there is no active session.
  *
  * @returns The user id and portfolios, or `null`.
  *
  * @example
  * const BUNDLE = await LoadSessionPortfolios();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadSessionPortfolios(): Promise<LoadSessionPortfoliosOutput | null> {
   const USER = await RequireSessionUser()

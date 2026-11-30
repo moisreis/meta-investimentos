@@ -3,13 +3,9 @@
  * Defines the payload for generating a `Statement`.
  *
  * @remarks
- * The period must not start after it ends. Period dates
- * are ISO 8601 strings. The portfolio id is optional for
- * portfolio-wide statements.
- *
- * @explanation
- * Use this DTO to request the generation of a statement
- * through the service layer.
+ * The period must not start after it ends. Period dates are ISO
+ * 8601 strings. The portfolio id is optional for portfolio-wide
+ * statements.
  *
  * @example
  * const DTO: GenerateStatementDTO = {
@@ -21,7 +17,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface GenerateStatementDTO {
   portfolioId?: string | null

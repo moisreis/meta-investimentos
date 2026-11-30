@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests CPF.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { CPF } from "@/value-objects/cpf.vo"
 import { ValidationError } from "@/errors"

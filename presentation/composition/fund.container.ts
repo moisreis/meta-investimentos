@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Fund.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { BankRepository } from "@/infrastructure/bank/repositories/bank.repository"
 import { BenchmarkRepository } from "@/infrastructure/benchmark/repositories/benchmark.repository"
@@ -37,29 +46,20 @@ interface FundUseCases {
  * Wires the fund use cases to the fund repository.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot.
  *
- * The bank, benchmark, norm, and category listers are
- * wired here too, because the fund route needs the
- * registries linked by the fund rows to resolve its name
- * columns and its form selects.
- *
- * @explanation
- * Use this container from any server module that needs a
- * fund use case.
+ * The bank, benchmark, norm, and category listers are wired here
+ * too, because the fund route needs the registries linked by the
+ * fund rows to resolve its name columns and its form selects.
  *
  * @returns The wired fund use cases.
  *
  * @example
  * const { create: CREATE_FUND } = FundContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function FundContainer(): FundUseCases {
   const REPOSITORY = new FundRepository(db)

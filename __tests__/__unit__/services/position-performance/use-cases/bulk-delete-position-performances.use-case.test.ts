@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Bulk Delete Position Performances.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { BulkDeletePositionPerformancesUseCase } from "@/services/position-performance/use-cases/bulk-delete-position-performances.use-case"

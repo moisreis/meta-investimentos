@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Get Portfolio use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -16,18 +25,10 @@ export interface GetPortfolioInput {
  * Throws **NotFoundError** when no portfolio matches the
  * provided id.
  *
- * @explanation
- * Use this use case to fetch a single portfolio through
- * the service layer.
- *
  * @example
  * const PORTFOLIO = await GET_PORTFOLIO_USE_CASE.execute({
  *   portfolioId: "portfolio-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GetPortfolioUseCase {
   constructor(private portfolioRepository: IPortfolio) {}
@@ -40,10 +41,6 @@ export class GetPortfolioUseCase {
    * Throws **NotFoundError** when no portfolio matches the
    * provided id.
    *
-   * @explanation
-   * Use this method to fetch a single portfolio through
-   * the service layer.
-   *
    * @param input - Payload with the target portfolio id.
    *
    * @returns The matching portfolio.
@@ -52,10 +49,6 @@ export class GetPortfolioUseCase {
    * const PORTFOLIO = await GET_PORTFOLIO_USE_CASE.execute({
    *   portfolioId: "portfolio-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: GetPortfolioInput

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Bank Accounts use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBankAccount } from "@domain/bank-account/interfaces/bank-account.interface"
 import type { BankAccountResponseDTO } from "../dto/bank-account-response.dto"
 import { toResponseDTO } from "../mappers/bank-account.mapper"
@@ -12,20 +21,11 @@ export interface ListBankAccountsInput {
  * Lists all registered `BankAccount` entries.
  *
  * @remarks
- * Supports optional pagination through limit and
- * offset.
- *
- * @explanation
- * Use this use case to list bank accounts through the
- * service layer.
+ * Supports optional pagination through limit and offset.
  *
  * @example
  * const ACCOUNTS = await LIST_BANK_ACCOUNTS_USE_CASE
  *   .execute({});
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class ListBankAccountsUseCase {
   constructor(private bankAccountRepository: IBankAccount) {}
@@ -35,12 +35,7 @@ export class ListBankAccountsUseCase {
    * Fetches all bank accounts, optionally paginated.
    *
    * @remarks
-   * Supports optional pagination through limit and
-   * offset.
-   *
-   * @explanation
-   * Use this method to list bank accounts through the
-   * service layer.
+   * Supports optional pagination through limit and offset.
    *
    * @param input - Pagination options.
    *
@@ -49,10 +44,6 @@ export class ListBankAccountsUseCase {
    * @example
    * const ACCOUNTS = await LIST_BANK_ACCOUNTS_USE_CASE
    *   .execute({});
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: ListBankAccountsInput

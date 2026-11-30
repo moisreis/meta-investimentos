@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Reverse Withdrawal server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -9,7 +18,7 @@ import {
 } from "@/presentation/presenters/action-result.presenter"
 import { WithdrawalContainer } from "@/presentation/composition/withdrawal.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertWithdrawalAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertWithdrawalAccess } from "@/presentation/policies/resource-access.policy"
 
 import { REVERSE_WITHDRAWAL_SCHEMA } from "../validations/withdrawal-actions.validation"
 
@@ -18,17 +27,10 @@ import { REVERSE_WITHDRAWAL_SCHEMA } from "../validations/withdrawal-actions.val
  * Reverses a withdrawal.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the reverse use case.
- * The acting user is derived from the session, never from
- * the payload. Returns a human-readable error when
- * anything fails.
- *
- * @explanation
- * Use as the submit target of the single-row reverse
- * flow of the withdrawal datatable. A reversed
- * withdrawal is marked as estornado and stops counting
- * toward the position, instead of being erased.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the reverse use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted withdrawal id payload.
  *
@@ -38,10 +40,6 @@ import { REVERSE_WITHDRAWAL_SCHEMA } from "../validations/withdrawal-actions.val
  * const RESULT = await reverseWithdrawalAction({
  *   withdrawalId: "withdrawal-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export async function reverseWithdrawalAction(
   input: unknown

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Database.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import "dotenv/config"
 import { drizzle } from "drizzle-orm/neon-http"
 

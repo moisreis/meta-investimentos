@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use User Add Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityForm } from "@/presentation/parts/hooks/use-entity-form.hook"
@@ -6,19 +15,11 @@ import { USER_ADD_FORM_SCHEMA } from "@/presentation/routes/user/validations/use
 
 /**
  * @summary
- * Manages the add user form state, validation and
- * submission.
+ * Manages the add user form state, validation and submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the user schema and the
- * create user server action.
- *
- * @explanation
- * Use inside the add user form to keep the component
- * presentational. Wire the returned inputs into
- * controlled fields and call `handleSubmit` on submit.
- * Render `fieldErrors` per field to show readable
- * messages. Use `status` to trigger result toasts.
+ * Wraps `useEntityForm` with the user schema and the create user
+ * server action.
  *
  * @returns Form state and handlers.
  *
@@ -26,10 +27,6 @@ import { USER_ADD_FORM_SCHEMA } from "@/presentation/routes/user/validations/use
  * const { name, updateName, email, updateEmail, role,
  *   updateRole, fieldErrors, status, handleSubmit } =
  *   useUserAddForm()
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useUserAddForm() {
   const {

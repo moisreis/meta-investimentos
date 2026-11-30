@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Portfolios use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
 import { EntityId } from "@/value-objects"
 import type { PortfolioResponseDTO } from "../dto/portfolio-response.dto"
@@ -14,18 +23,10 @@ export interface ListPortfoliosInput {
  * @remarks
  * Uses the user id to scope the portfolio query.
  *
- * @explanation
- * Use this use case to list the portfolios of a given
- * user through the service layer.
- *
  * @example
  * const PORTFOLIOS = await LIST_PORTFOLIOS_USE_CASE.execute({
  *   userId: "user-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class ListPortfoliosUseCase {
   constructor(private portfolioRepository: IPortfolio) {}
@@ -37,10 +38,6 @@ export class ListPortfoliosUseCase {
    * @remarks
    * Uses the user id to scope the portfolio query.
    *
-   * @explanation
-   * Use this method to list the portfolios of a given
-   * user through the service layer.
-   *
    * @param input - Payload with the target user id.
    *
    * @returns The matching portfolios.
@@ -49,10 +46,6 @@ export class ListPortfoliosUseCase {
    * const PORTFOLIOS = await LIST_PORTFOLIOS_USE_CASE.execute({
    *   userId: "user-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: ListPortfoliosInput

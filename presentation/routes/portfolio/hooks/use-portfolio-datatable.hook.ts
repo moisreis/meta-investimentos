@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Portfolio Datatable hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useMemo } from "react"
@@ -31,25 +40,22 @@ const COLUMN_HELPER: ColumnHelper<
  * Coordinates the portfolio datatable instance.
  *
  * @remarks
- * Creates the shared table instance used by the toolbar,
- * the datatable and the pagination, wiring the row actions,
- * the add/edit dialogs and the bulk delete flow into the
- * column definitions.
- * The pagination starts at twenty rows per page; it is seeded
- * through `initialState` so the slice stays mutable — the
- * `state` option would treat it as controlled and ignore
+ * Creates the shared table instance used by the toolbar, the
+ * datatable and the pagination, wiring the row actions, the
+ * add/edit dialogs and the bulk delete flow into the column
+ * definitions. The pagination starts at twenty rows per page;
+ * it
+ * is seeded through `initialState` so the slice stays mutable —
+ * the `state` option would treat it as controlled and ignore
  * every page and page-size change.
  *
  * @param portfolios - The rows rendered by the datatable.
  * @param performanceFor - Resolves the range snapshot.
  * @param summaries - Derived per-row data (fund and bank
- * account counts plus the owner) keyed by portfolio id.
+ *                    account counts plus the owner) keyed by
+ *                    portfolio id.
  *
  * @returns The table instance plus the action flows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function usePortfolioDatatable(
   portfolios: PortfolioRow[],

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Bank Accounts helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { BankAccountContainer } from "@/presentation/composition/bank-account.container"
 import { ToBankAccountRows } from "@/presentation/mappers/bank-account-row.mapper"
@@ -19,31 +28,20 @@ export interface LoadedBankAccountList {
 
 /**
  * @summary
- * Resolves the session user, the registered bank
- * accounts, and the portfolios, banks and checking
- * entries linked by the rows.
+ * Resolves the session user, the registered bank accounts, and
+ * the portfolios, banks and checking entries linked by the rows.
  *
  * @remarks
  * Derives the acting user from the session and lists, all
- * through the use cases of the bank account container, the
- * bank accounts plus the portfolios, banks and checking
- * account entries used by the list, the form selects and
- * the derived row summaries. Returns null when there is no
- * active session.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the registry listing stay in a single
- * composition point.
+ * through the use cases of the bank account container, the bank
+ * accounts plus the portfolios, banks and checking account
+ * entries used by the list, the form selects and the derived row
+ * summaries. Returns null when there is no active session.
  *
  * @returns The loaded bank account list, or `null`.
  *
  * @example
  * const LOADED = await LoadBankAccounts();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadBankAccounts(): Promise<LoadedBankAccountList | null> {
   const USER = await RequireSessionUser()

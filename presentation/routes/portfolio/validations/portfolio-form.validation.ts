@@ -1,14 +1,19 @@
-﻿import { z } from "zod"
+/**
+ * @summary
+ * Defines the Portfolio Form validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { z } from "zod"
 
 import { IsValidPercentage } from "@/lib/validation/percentage.validation"
 
 /**
  * @summary
  * Validates a single percentage field of the portfolio form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 const PERCENTAGE_SCHEMA = z
   .string()
@@ -23,15 +28,10 @@ const PERCENTAGE_SCHEMA = z
  * Validates the three bounds of one attached norm.
  *
  * @remarks
- * The row carries only what the service stores. The name
- * and the article number the row also holds are dropped
- * here: they are read from the norm registry on the way
- * back in, so a portfolio never keeps a copy of them that
- * can go stale.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-04
+ * The row carries only what the service stores. The name and the
+ * article number the row also holds are dropped here: they are
+ * read from the norm registry on the way back in, so a portfolio
+ * never keeps a copy of them that can go stale.
  */
 const NORM_ALLOCATION_SCHEMA = z
   .object({
@@ -63,7 +63,4 @@ const PORTFOLIO_FORM_SCHEMA = z.object({
   norms: z.array(NORM_ALLOCATION_SCHEMA).optional(),
 })
 
-// Values of the portfolio add/edit form fields.
-type PortfolioFormValues = z.infer<typeof PORTFOLIO_FORM_SCHEMA>
-
-export { PORTFOLIO_FORM_SCHEMA, type PortfolioFormValues }
+export { PORTFOLIO_FORM_SCHEMA }

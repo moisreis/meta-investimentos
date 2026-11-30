@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -14,9 +23,6 @@ import { CATEGORY_FORM } from "@/presentation/routes/category/settings/labels.se
 
 import type { CategoryRow } from "@/presentation/types/category-row.types"
 
-/**
- * Props for the edit category form.
- */
 export interface EditCategoryFormProps {
   category: CategoryRow
   onStatusChange?: (
@@ -30,28 +36,16 @@ export interface EditCategoryFormProps {
  * Renders the edit category form.
  *
  * @remarks
- * Seeds the fields from the provided category.
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the category to the update server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
- *
- * @explanation
- * Use as the edit component of the category dialog flow.
- * The parent renders the result toast and closes on
- * success based on the reported status.
+ * Seeds the fields from the provided category. Validates fields
+ * with **Zod** and shows human-readable error messages. Submits
+ * the category to the update server action. Shows loading state
+ * while submitting and reports the submit status through
+ * `onStatusChange` so the parent dialog can react to the
+ * outcome.
  *
  * @param props - Props of the edit category form.
- * @param props.category - Category being edited.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The edit category form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EditCategoryForm({
   category,

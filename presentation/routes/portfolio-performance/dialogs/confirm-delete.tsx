@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Confirm Delete UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityConfirmDeleteDialog } from "@/presentation/parts/dialogs/entity-confirm-delete"
@@ -7,9 +16,6 @@ import { usePortfolioPerformanceRowActions } from "@/presentation/routes/portfol
 import { PORTFOLIO_PERFORMANCE_DATATABLE } from "@/presentation/routes/portfolio-performance/settings/labels.settings"
 import type { PortfolioPerformanceRowLookup } from "@/presentation/routes/portfolio-performance/types/portfolio-performance-list.types"
 
-/**
- * Props for the portfolio performance confirm-delete dialog.
- */
 export interface PortfolioPerformanceConfirmDeleteDialogProps {
   dialog: ReturnType<typeof usePortfolioPerformanceRowActions>
   lookups: {
@@ -22,21 +28,14 @@ export interface PortfolioPerformanceConfirmDeleteDialogProps {
  * Renders the portfolio performance confirm-delete dialog flow.
  *
  * @remarks
- * Composes the shared confirm-delete dialog with the
- * portfolio performance copy and the delete result toast.
- * The title and description come from the datatable settings;
- * the portfolio name resolves per row through the lookup
- * presenter.
+ * Composes the shared confirm-delete dialog with the portfolio
+ * performance copy and the delete result toast. The title and
+ * description come from the datatable settings; the portfolio
+ * name resolves per row through the lookup presenter.
  *
  * @param props - Props of the confirm-delete dialog.
- * @param props.dialog - The row actions flow state.
- * @param props.lookups - The portfolio performance row lookups.
  *
  * @returns The portfolio performance confirm-delete dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function PortfolioPerformanceConfirmDeleteDialog({
   dialog,

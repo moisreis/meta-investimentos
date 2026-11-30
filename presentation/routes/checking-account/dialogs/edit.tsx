@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityEditDialog } from "@/presentation/parts/dialogs/entity-edit"
@@ -12,9 +21,6 @@ import {
 
 import type { CheckingAccountNameLookups } from "../types/checking-account-list.types"
 
-/**
- * Props for the checking account edit dialog.
- */
 export interface CheckingAccountEditDialogProps {
   dialog: EntityEditDialogModel<CheckingAccountRow>
   names: CheckingAccountNameLookups
@@ -25,20 +31,13 @@ export interface CheckingAccountEditDialogProps {
  * Renders the checking account edit dialog flow.
  *
  * @remarks
- * Composes the shared edit dialog with the edit form
- * seeded from the target row. The result toast fires
- * on success or error; on success the dialog closes
- * and the server data refreshes.
+ * Composes the shared edit dialog with the edit form seeded from
+ * the target row. The result toast fires on success or error; on
+ * success the dialog closes and the server data refreshes.
  *
  * @param props - Props of the edit dialog.
- * @param props.dialog - The edit dialog flow state.
- * @param props.names - The bank account name lookups.
  *
  * @returns The checking account edit dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function CheckingAccountEditDialog({
   dialog,

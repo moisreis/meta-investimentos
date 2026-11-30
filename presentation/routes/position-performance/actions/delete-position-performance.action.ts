@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Delete Position Performance server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PositionPerformanceContainer } from "@/presentation/composition/position-performance.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertPositionPerformanceAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertPositionPerformanceAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -18,15 +27,10 @@ import { DELETE_POSITION_PERFORMANCE_SCHEMA } from "../validations/position-perf
  * Deletes a position performance.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the delete use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the single-row delete
- * flow of the position performance datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the delete use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted performance id payload.
  *
@@ -36,10 +40,6 @@ import { DELETE_POSITION_PERFORMANCE_SCHEMA } from "../validations/position-perf
  * const RESULT = await deletePositionPerformanceAction({
  *   performanceId: "performance-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function deletePositionPerformanceAction(
   input: unknown

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Portfolio Performance Lookups helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
 import type { PortfolioPerformanceRow } from "@/presentation/types/portfolio-performance-row.types"
 
@@ -21,15 +30,10 @@ export const EMPTY_PORTFOLIO_PERFORMANCE_LOOKUPS: PortfolioPerformanceLookups =
  * Builds the lookups of the performance datatable.
  *
  * @remarks
- * Resolves each performance row to its portfolio display
- * data, and derives the portfolio options offered by the
- * filters from the portfolios that actually hold
- * performance records. Options are ordered by label.
- *
- * @explanation
- * Use this helper in loaders that need the lookup
- * records consumed by the performance datatable columns
- * and filters.
+ * Resolves each performance row to its portfolio display data,
+ * and derives the portfolio options offered by the filters from
+ * the portfolios that actually hold performance records. Options
+ * are ordered by label.
  *
  * @param input - The loaded performance list.
  *
@@ -37,10 +41,6 @@ export const EMPTY_PORTFOLIO_PERFORMANCE_LOOKUPS: PortfolioPerformanceLookups =
  *
  * @example
  * const LOOKUPS = BuildPortfolioPerformanceLookups(LOADED);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildPortfolioPerformanceLookups(
   input: BuildPortfolioPerformanceLookupsInput

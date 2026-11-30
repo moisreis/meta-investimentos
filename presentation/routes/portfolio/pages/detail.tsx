@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Detail UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconChartLine } from "@tabler/icons-react"
@@ -42,54 +51,46 @@ interface PortfolioDetailProps {
  * reconcile the opening balance with the closing one — then
  * continues as a document: the windowed performance, the
  * distributions and the checking accounts, the annual monthly
- * history, the positions the portfolio holds and the
- * movements of the window.
+ * history, the positions the portfolio holds and the movements
+ * of the window.
  *
- * The filter in the toolbar selects the window the summary,
- * the performance charts and the movements are computed
- * from. It is the same window control the portfolio list
- * offers, down to the two months side by side, so moving
- * between the two screens does not teach a new gesture; only
- * the enabled days differ, since here the window narrows a
- * single portfolio rather than the session. The values, the
- * chart sections and the rows come from the overview hook and
- * never from component-local logic. The
- * distributions, the checking balances, the positions and
+ * The filter in the toolbar selects the window the summary, the
+ * performance charts and the movements are computed from. It is
+ * the same window control the portfolio list offers, down to the
+ * two months side by side, so moving between the two screens
+ * does not teach a new gesture; only the enabled days differ,
+ * since here the window narrows a single portfolio rather than
+ * the session. The values, the chart sections and the rows come
+ * from the overview hook and never from component-local logic.
+ * The distributions, the checking balances, the positions and
  * the annual monthly history are the exception by design: a
- * holding and a balance are facts about the portfolio today,
- * and the year is a fixed horizon, so they ignore the window.
+ * holding and a balance are facts about the portfolio today, and
+ * the year is a fixed horizon, so they ignore the window.
  *
- * The summary is handed the owner of the portfolio as well,
- * so the block names whose figures they are. The owner comes
- * from the overview data and not from the hook, because a
- * person does not change with the window the way the figures
- * do.
+ * The summary is handed the owner of the portfolio as well, so
+ * the block names whose figures they are. The owner comes from
+ * the overview data and not from the hook, because a person does
+ * not change with the window the way the figures do.
  *
- * Without a single snapshot the summary gives way to the
- * shared empty state. The rest of the screen still renders,
- * because holdings and movements describe what the portfolio
- * has, not only what was snapshotted.
+ * Without a single snapshot the summary gives way to the shared
+ * empty state. The rest of the screen still renders, because
+ * holdings and movements describe what the portfolio has, not
+ * only what was snapshotted.
  *
  * The toolbar actions host the entry points of the flows that
- * act on this portfolio: the add application and add
- * withdrawal dialogs, the performance calculation and the
- * report generation. The last two default to the portfolio on
- * screen instead of asking for it, so the two dialogs the
- * page borrows only need to know the portfolios of the user
- * to keep their pickers complete.
+ * act on this portfolio: the add application and add withdrawal
+ * dialogs, the performance calculation and the report
+ * generation. The last two default to the portfolio on screen
+ * instead of asking for it, so the two dialogs the page borrows
+ * only need to know the portfolios of the user to keep their
+ * pickers complete.
  *
  * @param props - Props of the portfolio detail screen.
- * @param props.data - The overview data, or `null` when the
- *                     portfolio cannot be resolved.
  *
  * @returns The portfolio detail screen.
  *
  * @example
  * <PortfolioDetail data={DATA} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function PortfolioDetail({ data }: PortfolioDetailProps) {
   const DATA = data ?? EMPTY_PORTFOLIO_OVERVIEW

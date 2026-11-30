@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Quota Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -26,10 +35,6 @@ interface UseQuotaDatatableFiltersOutput {
  * @param lookups - The quota fund lookups.
  *
  * @returns The filter state and the filtered rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useQuotaDatatableFilters(
   quotas: QuotaRow[],

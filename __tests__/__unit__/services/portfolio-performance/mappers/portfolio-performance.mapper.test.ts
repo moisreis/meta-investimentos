@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Portfolio Performance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { toResponseDTO } from "@/services/portfolio-performance/mappers/portfolio-performance.mapper"

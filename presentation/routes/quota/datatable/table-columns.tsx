@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -22,22 +31,19 @@ export interface QuotaTableColumnOptions {
  * Builds the column definitions of the quota datatable.
  *
  * @remarks
- * Renders a read-only list: the fund column resolves the
- * fund name through `fundFor` and renders it through the
- * shared lookup cell, with the masked CNPJ below the
- * name, the date column uses the date presenter and the
- * price column renders the decimal string through the
- * currency presenter aligned to the end. No selection or
- * actions columns, since the quota list is read-only.
+ * Renders a read-only list: the fund column resolves the fund
+ * name through `fundFor` and renders it through the shared
+ * lookup cell, with the masked CNPJ below the name, the date
+ * column uses the date presenter and the price column renders
+ * the decimal string through the currency presenter aligned to
+ * the end. No selection or actions columns, since the quota
+ * list
+ * is read-only.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The fund lookup resolver.
  *
  * @returns The quota column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function CreateQuotaTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, QuotaRow>,

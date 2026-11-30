@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Cash Flow Net.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { calculatePortfolioCashFlowNet } from "@/domain/portfolio/calculators/cash-flow-net.calculator"
 import { ValidationError } from "@/errors"

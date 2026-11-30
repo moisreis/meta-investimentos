@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Loading UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { EntityDetailSkeleton } from "@/presentation/parts/feedback/entity-detail-skeleton"
 
 /**
@@ -5,15 +14,11 @@ import { EntityDetailSkeleton } from "@/presentation/parts/feedback/entity-detai
  * Streams the fund detail screen.
  *
  * @remarks
- * The detail screen opens with a fund registry and a table
- * of linked positions, so its fallback is the detail
- * skeleton rather than the list one.
+ * The detail screen opens with a fund registry and a table of
+ * linked positions, so its fallback is the detail skeleton
+ * rather than the list one.
  *
  * @returns The fund detail placeholder.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export default function FundIdLoading() {
   return (

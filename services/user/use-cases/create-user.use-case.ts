@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create User use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { User } from "@domain/user/entities/user.entity"
 import { IUser } from "@domain/user/interfaces/user.interface"
 import type { UserRole } from "@/lib/auth/user-role"
@@ -23,12 +32,8 @@ export interface CreateUserInput {
  * Creates a new `User` and persists it.
  *
  * @remarks
- * Builds entity props through the create mapper and
- * saves the user with the user repository.
- *
- * @explanation
- * Use this use case to register a new user through
- * the service layer.
+ * Builds entity props through the create mapper and saves the
+ * user with the user repository.
  *
  * @example
  * const USER = await CREATE_USER_USE_CASE.execute({
@@ -40,10 +45,6 @@ export interface CreateUserInput {
  *   role: "MANAGER",
  *   image: null,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CreateUserUseCase {
   constructor(private userRepository: IUser) {}
@@ -53,12 +54,8 @@ export class CreateUserUseCase {
    * Creates and persists a new user.
    *
    * @remarks
-   * Builds entity props through the create mapper and
-   * saves the user with the user repository.
-   *
-   * @explanation
-   * Use this method to register a new user through
-   * the service layer.
+   * Builds entity props through the create mapper and saves the
+   * user with the user repository.
    *
    * @param input - The user creation payload.
    *
@@ -74,10 +71,6 @@ export class CreateUserUseCase {
    *   role: "MANAGER",
    *   image: null,
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CreateUserInput

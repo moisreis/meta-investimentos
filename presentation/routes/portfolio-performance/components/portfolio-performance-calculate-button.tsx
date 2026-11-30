@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Portfolio Performance Calculate Button UI
+ * component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconCalculator } from "@tabler/icons-react"
@@ -13,28 +23,17 @@ export interface PortfolioPerformanceCalculateButtonProps {
 
 /**
  * @summary
- * Renders the portfolio performance calculate action
- * button.
+ * Renders the portfolio performance calculate action button.
  *
  * @remarks
- * Replaces the add-item button of the shared datatable
- * kit, since performances are calculated instead of
- * created manually. Ghost styled with the calculator
- * icon and the calculation copy.
- *
- * @explanation
- * Use wherever a calculation can be started: the
- * performance list toolbar, or the portfolio detail
- * toolbar of the portfolio the run defaults to.
+ * Replaces the add-item button of the shared datatable kit,
+ * since performances are calculated instead of created manually.
+ * Ghost styled with the calculator icon and the calculation
+ * copy.
  *
  * @param props - The click handler.
- * @param props.onClick - Opens the confirm dialog.
  *
  * @returns The calculate button.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function PortfolioPerformanceCalculateButton(
   props: PortfolioPerformanceCalculateButtonProps

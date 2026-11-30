@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityEditDialog } from "@/presentation/parts/dialogs/entity-edit"
@@ -12,9 +21,6 @@ import {
   BENCHMARK_HISTORY_FORM,
 } from "../settings/labels.settings"
 
-/**
- * Props for the edit rate dialog.
- */
 export interface BenchmarkHistoryEditDialogProps {
   dialog: EntityEditDialogModel<BenchmarkHistoryRow>
   benchmarks: BenchmarkRow[]
@@ -25,25 +31,14 @@ export interface BenchmarkHistoryEditDialogProps {
  * Renders the edit rate dialog flow.
  *
  * @remarks
- * Composes the shared edit dialog with the edit form seeded
- * from the target row, and the edit result toast. The indices
- * come from the list itself, so re-opening a row for an edit
- * costs no extra query.
- *
- * @explanation
- * Use as the correction flow of the index history screen, so a
- * rate recorded against the wrong index, the wrong month or a
- * mistyped figure is corrected in place.
+ * Composes the shared edit dialog with the edit form seeded from
+ * the target row, and the edit result toast. The indices come
+ * from the list itself, so re-opening a row for an edit costs no
+ * extra query.
  *
  * @param props - Props of the edit rate dialog.
- * @param props.dialog - The edit dialog flow state.
- * @param props.benchmarks - Options of the index field.
  *
  * @returns The edit rate dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function BenchmarkHistoryEditDialog({
   dialog,

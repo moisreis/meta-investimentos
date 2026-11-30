@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates withdrawal Sum.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { PositiveMoney } from "@/value-objects"
 
 interface CalculatePortfolioWithdrawalSumProps {
@@ -12,11 +21,6 @@ interface CalculatePortfolioWithdrawalSumProps {
  * Sums withdrawal amounts from every position in portfolio.
  * Returns zero if array is empty.
  *
- * @explanation
- * Use this function to aggregate total capital withdrawn
- * from a portfolio at period end. Each entry represents
- * one position's withdrawal amount.
- *
  * @param withdrawal - Array of position withdrawal amounts.
  *
  * @returns PositiveMoney instance.
@@ -30,10 +34,6 @@ interface CalculatePortfolioWithdrawalSumProps {
  *     { value: PositiveMoney.create("500000") },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculatePortfolioWithdrawalSum({
   withdrawal,

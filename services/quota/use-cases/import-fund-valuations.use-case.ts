@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Import Fund Valuations use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Fund } from "@domain/fund/entities/fund.entity"
 import { IQuota } from "@domain/quota/interfaces/quota.interface"
 import { IFund } from "@domain/fund/interfaces/fund.interface"
@@ -25,19 +34,11 @@ export const UPSERT_CHUNK_SIZE = 100
  * @remarks
  * The start is inclusive and the end is exclusive.
  *
- * @explanation
- * Use this interface to carry the resolved bounds returned
- * by `resolveCvmWindow`.
- *
  * @example
  * const RANGE: ImportWindowRange = {
  *   start: new Date("2026-01-01T00:00:00.000Z"),
  *   end: new Date("2026-01-31T23:59:59.999Z"),
  * };
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export interface ImportWindowRange {
   start: Date
@@ -52,10 +53,6 @@ export interface ImportWindowRange {
  * Carries the year, month, resolved date range, and the slice
  * offsets used by one import call.
  *
- * @explanation
- * Use this interface to describe one unit of work handled by
- * `ImportFundValuationsUseCase.importMonth`.
- *
  * @example
  * const INPUT: ImportMonthInput = {
  *   year: 2026,
@@ -65,10 +62,6 @@ export interface ImportWindowRange {
  *   offset: 0,
  *   limit: 200,
  * };
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export interface ImportMonthInput {
   year: number
@@ -87,10 +80,6 @@ export interface ImportMonthInput {
  * Reports scanned, imported, and skipped counts plus the
  * pagination state for the next slice.
  *
- * @explanation
- * Use this interface to inspect one month of import progress
- * and decide whether more slices are needed.
- *
  * @example
  * const RESULT: ImportMonthResult = {
  *   fundsScanned: 10,
@@ -99,10 +88,6 @@ export interface ImportMonthInput {
  *   rowsImported: 420,
  *   skipped: 3,
  * };
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export interface ImportMonthResult {
   fundsScanned: number
@@ -121,14 +106,9 @@ export interface ImportMonthResult {
  * Resolves a `CvmImportWindow` to a **UTC** date range.
  *
  * @remarks
- * The resolved range never starts before January 1 of the
- * current year and never extends beyond today.
- *
- * @explanation
- * Use this function to translate a human-friendly window
- * option into concrete dates. It keeps all dates in **UTC**
- * and caps the upper bound to today so no future data is
- * requested.
+ * Relative windows never start before January 1 of the current
+ * year and never extend beyond today. The previous-year window
+ * resolves to the whole December of that year.
  *
  * @param window - The window option to resolve.
  * @param now - The current reference time.
@@ -137,10 +117,6 @@ export interface ImportMonthResult {
  *
  * @example
  * const RANGE = resolveCvmWindow("month");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-17
  */
 export function resolveCvmWindow(
   window: CvmImportWindow,
@@ -149,6 +125,10 @@ export function resolveCvmWindow(
   const TODAY = startOfUtcDay(now)
   const JAN = new Date(Date.UTC(now.getUTCFullYear(), 0, 1))
   const RAW = computeRawRange(window, TODAY, JAN)
+
+  if (window === "last-month-of-previous-year") {
+    return RAW
+  }
 
   const CLAMPED_START = new Date(
     Math.max(RAW.start.getTime(), JAN.getTime())
@@ -201,6 +181,17 @@ function computeRawRange(
         start: startOfUtcDay(addUtcMonths(today, -6)),
         end: endOfUtcDay(today),
       }
+
+    case "last-month-of-previous-year": {
+      const PREVIOUS_YEAR = today.getUTCFullYear() - 1
+
+      return {
+        start: new Date(Date.UTC(PREVIOUS_YEAR, 11, 1)),
+        end: new Date(
+          Date.UTC(PREVIOUS_YEAR, 11, 31, 23, 59, 59, 999)
+        ),
+      }
+    }
   }
 }
 
@@ -213,23 +204,13 @@ function computeRawRange(
  * Imports quota prices for a single month and fund slice.
  *
  * @remarks
- * Downloads the monthly **CVM** archive, extracts only the
- * fund files that belong to the current slice, and upserts
- * rows in small batches.
- *
- * @explanation
- * Use this use case inside an **Inngest** function. The
- * caller owns the fund-slice loop and calls this method
- * once per month and offset. It never holds more data than
- * the current slice.
+ * Downloads the monthly **CVM** archive, extracts only the fund
+ * files that belong to the current slice, and upserts rows in
+ * small batches.
  *
  * @example
  * const RESULT = await IMPORT_FUND_VALUATIONS_USE_CASE
  *   .importMonth(INPUT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-17
  */
 export class ImportFundValuationsUseCase {
   constructor(
@@ -243,15 +224,9 @@ export class ImportFundValuationsUseCase {
    * Fetches and persists one month of quota data.
    *
    * @remarks
-   * Downloads the monthly **CVM** archive, parses the
-   * consolidated CSV, and upserts only the tracked
-   * funds' rows in small batches.
-   *
-   * @explanation
-   * Use this method inside an **Inngest** function. The
-   * caller owns the fund-slice loop and calls this method
-   * once per month and offset. It never holds more data than
-   * the current slice.
+   * Downloads the monthly **CVM** archive, parses the consolidated
+   * CSV, and upserts only the tracked funds' rows in small
+   * batches.
    *
    * @param input - The month, window dates, and slice
    *                parameters.
@@ -261,10 +236,6 @@ export class ImportFundValuationsUseCase {
    * @example
    * const RESULT = await IMPORT_FUND_VALUATIONS_USE_CASE
    *   .importMonth(INPUT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-17
    */
   async importMonth(
     input: ImportMonthInput

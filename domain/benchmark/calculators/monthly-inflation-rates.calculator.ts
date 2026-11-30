@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates monthly Inflation Rates.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { SignedPercentage } from "@/value-objects"
 
 // One recorded reading of the inflation index.
@@ -23,19 +32,12 @@ export interface MonthlyInflationRates {
  * Resolves the monthly inflation index of a year.
  *
  * @remarks
- * Inflation is published after the month it measures, and
- * an operator records it whenever it becomes known, so a
- * month is often still missing when a snapshot is
- * calculated. The most recent reading on or before a month
- * therefore stands in for it. Months that precede every
- * reading stay `null`: nothing can stand in for a reading
- * that was never recorded.
- *
- * @explanation
- * Reads the entries as a series rather than as a lookup,
- * because the caller needs January through the target month
- * in one pass: the target takes the last value, and the
- * accumulated target chains the whole run.
+ * Inflation is published after the month it measures, and an
+ * operator records it whenever it becomes known, so a month is
+ * often still missing when a snapshot is calculated. The most
+ * recent reading on or before a month therefore stands in for
+ * it. Months that precede every reading stay `null`: nothing can
+ * stand in for a reading that was never recorded.
  *
  * @param props - The recorded readings and the date whose
  *   year is being resolved.
@@ -51,10 +53,6 @@ export interface MonthlyInflationRates {
  *   targetDate: new Date("2026-03-15"),
  * });
  * // RATES is [JANUARY, JANUARY, JANUARY].
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function calculateMonthlyInflationRates(
   props: CalculateMonthlyInflationRatesProps

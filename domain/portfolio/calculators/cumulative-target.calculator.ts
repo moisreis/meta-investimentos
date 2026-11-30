@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates cumulative Target.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 import { SignedPercentage } from "@/value-objects"
@@ -14,13 +23,9 @@ interface CalculatePortfolioCumulativeTargetProps {
  * Chains monthly Target factors to compute cumulative value.
  * Result is rounded to 2 decimal places as SignedPercentage.
  *
- * @explanation
- * Use this function to compute the Portfolio's cumulative
- * target return over multiple months. It compounds each
- * monthly target factor in chronological order.
- *
  * @param monthlyTargets - Monthly Target factors in
  *   chronological order.
+ *
  * @returns The cumulative target.
  *
  * @example
@@ -31,10 +36,6 @@ interface CalculatePortfolioCumulativeTargetProps {
  *     { value: SignedPercentage.create("3.44") },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculatePortfolioCumulativeTarget({
   monthlyTargets,

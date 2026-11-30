@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Positive Money.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { PositiveMoney } from "@/value-objects/positive-money.vo"
 import { ValidationError } from "@/errors"

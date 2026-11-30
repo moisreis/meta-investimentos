@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -23,31 +32,26 @@ export interface PositionTableColumnOptions {
 
 /**
  * @summary
- * Builds the column definitions of the position
- * datatable.
+ * Builds the column definitions of the position datatable.
  *
  * @remarks
- * Renders a selectable list with row actions: the
- * selection column is pinned to the start, the
- * portfolio and fund columns resolve their names
- * through `rowFor` and render them through the shared
- * lookup cell, with the portfolio acronym and the
- * masked CNPJ below the respective name, the opening
- * date column uses the date presenter and the initial
- * balance column renders the nullable decimal string
- * through the currency presenter aligned to the end.
- * The actions column is pinned to the end and offers a
- * view and a delete action for each row.
+ * Renders a selectable list with row actions: the selection
+ * column is pinned to the start, the portfolio and fund columns
+ * resolve their names through `rowFor` and render them through
+ * the shared lookup cell, with the portfolio acronym and the
+ * masked CNPJ below the respective name, the opening date
+ * column
+ * uses the date presenter and the initial balance column
+ * renders
+ * the nullable decimal string through the currency presenter
+ * aligned to the end. The actions column is pinned to the end
+ * and offers a view and a delete action for each row.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row lookup resolver, and the view and
  *                  delete callbacks.
  *
  * @returns The position column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export function CreatePositionTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, PositionRow>,

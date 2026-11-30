@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Filters UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntitySearchFilter } from "@/presentation/parts/filters/entity-search"
@@ -17,14 +26,8 @@ interface AuditLogDatatableFiltersProps {
  * narrows the rows by entity, action, entity id or actor.
  *
  * @param props - The filter state and handlers.
- * @param props.query - The current search query.
- * @param props.onQueryChange - Reports the next query.
  *
  * @returns The composed audit log filters.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function AuditLogDatatableFilters({
   query,

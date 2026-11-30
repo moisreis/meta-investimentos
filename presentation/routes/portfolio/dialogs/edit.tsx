@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useRouter } from "next/navigation"
@@ -14,9 +23,6 @@ import {
 import type { NormOptionRegistry } from "@/presentation/types/norms-portfolio.types"
 import type { PortfolioResponseDTO } from "@/services/portfolio/dto/portfolio-response.dto"
 
-/**
- * Props for the portfolio edit dialog.
- */
 export interface PortfolioEditDialogProps {
   dialog: EntityEditDialogModel<PortfolioRow>
   norms: NormOptionRegistry | null
@@ -27,29 +33,21 @@ export interface PortfolioEditDialogProps {
  * Renders the portfolio edit dialog flow.
  *
  * @remarks
- * Composes the shared edit dialog with the edit form
- * seeded from the target row. The result toast fires on
- * success or error; on success the dialog closes and the
- * server data refreshes. The success toast carries a view
- * action that opens the page of the edited portfolio.
+ * Composes the shared edit dialog with the edit form seeded from
+ * the target row. The result toast fires on success or error; on
+ * success the dialog closes and the server data refreshes. The
+ * success toast carries a view action that opens the page of the
+ * edited portfolio.
  *
- * The bounds already stored for the target row are seeded
- * into the form from the same registry that supplies the
- * picker, so submitting without touching the norms leaves
- * the relations as they were. A missing registry keeps the
- * stored relations out of the payload instead of claiming
- * the portfolio has no norms.
+ * The bounds already stored for the target row are seeded into
+ * the form from the same registry that supplies the picker, so
+ * submitting without touching the norms leaves the relations as
+ * they were. A missing registry keeps the stored relations out
+ * of the payload instead of claiming the portfolio has no norms.
  *
  * @param props - Props of the portfolio edit dialog.
- * @param props.dialog - The edit dialog flow state.
- * @param props.norms - The norms the form may attach, and
- *                      the bounds stored per portfolio.
  *
  * @returns The portfolio edit dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function PortfolioEditDialog({
   dialog,

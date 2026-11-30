@@ -1,17 +1,25 @@
+/**
+ * @summary
+ * Defines the Statement Report view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { PortfolioResponseDTO } from "@/services/portfolio/dto/portfolio-response.dto"
 
 /**
  * @summary
- * A single fund position row of the monthly statement,
- * already resolved by the shared holding mapper of the
- * extrato.
+ * A single fund position row of the monthly statement, already
+ * resolved by the shared holding mapper of the extrato.
  *
  * @remarks
  * Mirrors the extrato positions datatable: the fund, the
  * custodian bank with its code, the category and the norm
- * article the fund is enquadred under (when the fund
- * registry links them), the share of the portfolio the
- * position holds and the money invested through it.
+ * article the fund is enquadred under (when the fund registry
+ * links them), the share of the portfolio the position holds and
+ * the money invested through it.
  */
 export interface StatementReportPositionRow {
   fundName: string
@@ -52,9 +60,9 @@ export interface StatementReportPositionRow {
  * The identification data stamped on the report cover.
  *
  * @remarks
- * Carries the portfolio and the period the file answers
- * for. The institution and the document title are copy,
- * so they live in the document settings and never here.
+ * Carries the portfolio and the period the file answers for. The
+ * institution and the document title are copy, so they live in
+ * the document settings and never here.
  */
 export interface StatementReportCover {
   portfolioName: string
@@ -70,34 +78,23 @@ export interface StatementReportCover {
  * One trading day of the month window.
  *
  * @remarks
- * Carries the closing patrimony of the day, the money
- * that entered and left it, the result and the daily
- * return, all projected from the performance snapshot
- * of that day.
+ * Carries the closing patrimony of the day, the money that
+ * entered and left it, the result and the daily return, all
+ * projected from the performance snapshot of that day.
  */
 /**
  * @summary
  * The report model rendered by the statement PDF.
  *
  * @remarks
- * Carries display-ready values: dates and amounts stay
- * raw strings, and derived labels and figures are
- * computed once by the report mapper through the shared
- * period calculators and formatted by the document.
- * Amounts are decimal strings so float drift never
- * enters the pipeline.
- *
- * @explanation
- * Use this model to render the monthly statement
- * document with **react-pdf**. It is the single
- * contract between the report mapper and the PDF view.
+ * Carries display-ready values: dates and amounts stay raw
+ * strings, and derived labels and figures are computed once by
+ * the report mapper through the shared period calculators and
+ * formatted by the document. Amounts are decimal strings so
+ * float drift never enters the pipeline.
  *
  * @example
  * const DATA = BuildStatementReportData(SOURCE);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export interface StatementReportData {
   portfolio: PortfolioResponseDTO
@@ -222,8 +219,8 @@ export interface StatementReportMovementPoint {
 
 /**
  * @summary
- * A labeled share of the portfolio, used by the
- * distribution tables and charts.
+ * A labeled share of the portfolio, used by the distribution
+ * tables and charts.
  */
 export interface StatementReportDistributionRow {
   name: string
@@ -235,8 +232,8 @@ export interface StatementReportDistributionRow {
 
 /**
  * @summary
- * The patrimony and the earnings of the group of funds
- * linked to one reference index.
+ * The patrimony and the earnings of the group of funds linked to
+ * one reference index.
  */
 export interface StatementReportIndexFigureRow {
   name: string
@@ -278,11 +275,11 @@ export interface StatementReportComplianceRow {
  *
  * @remarks
  * The portfolio column carries the chained return of the
- * portfolio in the month; the target column carries the
- * meta computed from the annual rate and the month
- * **IPCA** reading; the index columns carry the monthly
- * reading of each registered benchmark. A missing figure
- * stays `null` so the table renders a dash.
+ * portfolio in the month; the target column carries the meta
+ * computed from the annual rate and the month **IPCA** reading;
+ * the index columns carry the monthly reading of each registered
+ * benchmark. A missing figure stays `null` so the table renders
+ * a dash.
  */
 export interface StatementReportIndexMonthRow {
   month: string

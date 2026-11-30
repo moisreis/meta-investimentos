@@ -1,7 +1,14 @@
-import {
-  FindMainNavigationItem,
-  type MainNavigationItem,
-} from "./main-navigation.settings"
+/**
+ * @summary
+ * Provides the Main Breadcrumb Trail helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import type { MainNavigationItem } from "./main-navigation.settings"
+import { FindMainNavigationItem } from "./main-navigation.helper"
 
 // Href of the page every other page hangs off, which makes
 // its registry item the first crumb of every trail.
@@ -42,17 +49,13 @@ export interface MainBreadcrumbCrumb {
  * comparison below has to be made on one of them. Left
  * unnormalized, a single trailing slash is enough to make the
  * dashboard compare unequal to itself, which is what puts a
- * second copy of the same crumb in the trail. A pathname that
- * is nothing but slashes keeps one, so the root path stays a
- * path instead of becoming an empty string.
+ * second copy of the same crumb in the trail. A pathname that is
+ * nothing but slashes keeps one, so the root path stays a path
+ * instead of becoming an empty string.
  *
  * @param pathname - The current application path.
  *
  * @returns The path without its trailing slashes.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function NormalizePathname(pathname: string): string {
   const TRIMMED = pathname.replace(/\/+$/, "")
@@ -70,10 +73,6 @@ function NormalizePathname(pathname: string): string {
  * renames it in the breadcrumb too.
  *
  * @returns The dashboard crumb, as an ancestor link.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function ReadDashboardCrumb(): MainBreadcrumbCrumb {
   const ITEM = FindMainNavigationItem(DASHBOARD_HREF)
@@ -87,22 +86,18 @@ function ReadDashboardCrumb(): MainBreadcrumbCrumb {
 
 /**
  * @summary
- * Reads the id of a detail row out of the path below a
- * registry item.
+ * Reads the id of a detail row out of the path below a registry
+ * item.
  *
  * @remarks
- * Everything past the matched href is the detail segment, so
- * an empty remainder means the path *is* the registry item and
+ * Everything past the matched href is the detail segment, so an
+ * empty remainder means the path *is* the registry item and
  * holds no id.
  *
  * @param match - The registry item the path belongs to.
  * @param pathname - The normalized application path.
  *
  * @returns The dynamic id, or `null` on a registry page.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function ReadDynamicId(
   match: MainNavigationItem,
@@ -123,25 +118,21 @@ function ReadDynamicId(
  * ends the trail on itself, and a detail page adds one dynamic
  * crumb whose entity name the shell resolves.
  *
- * The dashboard is itself a registry item, which is the one
- * case where the opening crumb and the matched item describe
- * the same page. Emitting both puts the identical crumb in the
- * trail twice — the `Carteiras / Carteiras` a reader sees — so
- * when the two coincide the trail carries the crumb once and
- * marks it current, rather than opening with one copy and
- * closing with another.
- *
- * @example
- * const TRAIL = BuildMainBreadcrumbTrail("/portfolio/id-1");
- * // [Carteiras (link), dynamic crumb]
+ * The dashboard is itself a registry item, which is the one case
+ * where the opening crumb and the matched item describe the same
+ * page. Emitting both puts the identical crumb in the trail
+ * twice — the `Carteiras / Carteiras` a reader sees — so when
+ * the two coincide the trail carries the crumb once and marks it
+ * current, rather than opening with one copy and closing with
+ * another.
  *
  * @param pathname - The current application path.
  *
  * @returns The breadcrumb trail segments.
  *
- * @author Moisés Reis
- *
- * @date 2026-09-25
+ * @example
+ * const TRAIL = BuildMainBreadcrumbTrail("/portfolio/id-1");
+ * // [Carteiras (link), dynamic crumb]
  */
 export function BuildMainBreadcrumbTrail(
   pathname: string

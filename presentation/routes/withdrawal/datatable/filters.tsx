@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Filters UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { DateRange } from "react-day-picker"
@@ -25,25 +34,13 @@ interface WithdrawalDatatableFiltersProps {
  * Composes the withdrawal datatable filters.
  *
  * @remarks
- * Renders the shared select and date range filters on
- * the toolbar, narrowing the table by the portfolio, the
- * fund and the withdrawal period.
+ * Renders the shared select and date range filters on the
+ * toolbar, narrowing the table by the portfolio, the fund and
+ * the withdrawal period.
  *
  * @param props - The filter state and handlers.
- * @param props.portfolioId - The selected portfolio.
- * @param props.fundId - The selected fund.
- * @param props.dateRange - The selected period.
- * @param props.portfolioOptions - The portfolio options.
- * @param props.fundOptions - The fund options.
- * @param props.onPortfolioChange - Reports the portfolio.
- * @param props.onFundChange - Reports the fund.
- * @param props.onDateRangeChange - Reports the period.
  *
  * @returns The composed withdrawal filters.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function WithdrawalDatatableFilters({
   portfolioId,

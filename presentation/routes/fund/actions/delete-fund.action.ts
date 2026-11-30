@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Delete Fund server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -17,15 +26,10 @@ import { DELETE_FUND_SCHEMA } from "../validations/fund-actions.validation"
  * Deletes a fund.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the delete use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the single-row delete flow
- * of the fund datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the delete use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted fund id payload.
  *
@@ -33,10 +37,6 @@ import { DELETE_FUND_SCHEMA } from "../validations/fund-actions.validation"
  *
  * @example
  * const RESULT = await deleteFundAction({ fundId: "fund-1" });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function deleteFundAction(
   input: unknown

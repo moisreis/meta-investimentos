@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Require Session.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, vi } from "vitest"
 import {
   RequireSessionUser,

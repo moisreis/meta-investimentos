@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Quota Import hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
@@ -18,25 +27,16 @@ const IMPORT_POLL_INTERVAL_MS = 750
  * Coordinates the quota import flow.
  *
  * @remarks
- * Owns the confirm dialog state, the selected window, the
- * start action request and the progress polling loop that
- * reads the job snapshot until it reaches a terminal
- * status. The start request announces itself in the header
- * notification as soon as it is accepted, so the import is
- * reported the moment the job is handed off rather than
- * left unmentioned while it runs. Refreshes the router
- * after a successful import so the datatable reflects the
- * new rows.
- *
- * @explanation
- * Use as the single source of truth for the quota import
- * dialogs rendered at the list page level.
+ * Owns the confirm dialog state, the selected window, the start
+ * action request and the progress polling loop that reads the
+ * job snapshot until it reaches a terminal status. The start
+ * request announces itself in the header notification as soon as
+ * it is accepted, so the import is reported the moment the job
+ * is handed off rather than left unmentioned while it runs.
+ * Refreshes the router after a successful import so the
+ * datatable reflects the new rows.
  *
  * @returns The import flow state and handlers.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useQuotaImport() {
   const ROUTER = useRouter()

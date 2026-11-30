@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Bank Edit Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityForm } from "@/presentation/parts/hooks/use-entity-form.hook"
@@ -7,21 +16,12 @@ import type { BankRow } from "@/presentation/types/bank-row.types"
 
 /**
  * @summary
- * Manages the edit bank form state, validation and
- * submission.
+ * Manages the edit bank form state, validation and submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the bank schema and the
- * update bank server action. Seeds the initial values
- * from the provided bank.
- *
- * @explanation
- * Use inside the edit bank form to keep the component
- * presentational. Pass the bank being edited so the
- * fields start with its current values. Wire the
- * returned inputs into controlled fields and call
- * `handleSubmit` on submit. Use `status` to trigger
- * result toasts.
+ * Wraps `useEntityForm` with the bank schema and the update bank
+ * server action. Seeds the initial values from the provided
+ * bank.
  *
  * @param bank - Bank being edited.
  *
@@ -31,10 +31,6 @@ import type { BankRow } from "@/presentation/types/bank-row.types"
  * const { code, updateCode, name, updateName,
  *   fieldErrors, status, handleSubmit } =
  *   useBankEditForm(bank)
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useBankEditForm(bank: BankRow) {
   const {

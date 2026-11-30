@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -17,19 +26,17 @@ export interface BenchmarkTableColumnOptions {
  * Builds the column definitions of the benchmark datatable.
  *
  * @remarks
- * Pins the acronym column to the start and the actions
- * column to the end. The pinned columns keep a fixed width
- * through the size clamp while the fluid name column grows
- * or shrinks to fit the available width.
+ * Pins the acronym column to the start and the actions column
+ * to
+ * the end. The pinned columns keep a fixed width through the
+ * size clamp while the fluid name column grows or shrinks to
+ * fit
+ * the available width.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row action callbacks.
  *
  * @returns The benchmark column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export function CreateBenchmarkTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, BenchmarkRow>,

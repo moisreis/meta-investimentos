@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Page UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { Metadata } from "next"
 
 import { LoadPositionName } from "@/presentation/routes/position/helpers/load-position-name.helper"
@@ -17,19 +26,13 @@ interface PositionIdPageParams {
  * Resolves the metadata of the position detail route.
  *
  * @remarks
- * Uses the fund name of the position as the page title so
- * the browser tab reflects the resolved position. Falls back
- * to a neutral title when the position cannot be found.
+ * Uses the fund name of the position as the page title so the
+ * browser tab reflects the resolved position. Falls back to a
+ * neutral title when the position cannot be found.
  *
  * @param props - The route parameters.
- * @param props.params - Promise of the route parameters with
- * the position id.
  *
  * @returns The resolved page metadata.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export async function generateMetadata({
   params,

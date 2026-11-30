@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityEditDialog } from "@/presentation/parts/dialogs/entity-edit"
@@ -10,14 +19,11 @@ import {
   FUND_FORM,
 } from "@/presentation/routes/fund/settings/labels.settings"
 
-import type { FundSelectOptions } from "../types/fund-list.types"
+import type { FundFormSelectOptions } from "../types/fund-list.types"
 
-/**
- * Props for the fund edit dialog.
- */
 export interface FundEditDialogProps {
   dialog: EntityEditDialogModel<FundRow>
-  options: FundSelectOptions
+  options: FundFormSelectOptions
 }
 
 /**
@@ -25,20 +31,13 @@ export interface FundEditDialogProps {
  * Renders the fund edit dialog flow.
  *
  * @remarks
- * Composes the shared edit dialog with the edit form
- * seeded from the target row. The result toast fires
- * on success or error; on success the dialog closes
- * and the server data refreshes.
+ * Composes the shared edit dialog with the edit form seeded from
+ * the target row. The result toast fires on success or error; on
+ * success the dialog closes and the server data refreshes.
  *
  * @param props - Props of the fund edit dialog.
- * @param props.dialog - The edit dialog flow state.
- * @param props.options - The registry options.
  *
  * @returns The fund edit dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function FundEditDialog({
   dialog,

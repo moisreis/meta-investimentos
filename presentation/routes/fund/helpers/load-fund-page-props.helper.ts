@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Fund Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadFunds } from "../helpers/load-funds.helper"
 import { BuildFundNameLookups } from "../helpers/build-fund-name-lookups.helper"
 import { BuildFundRowSummaries } from "../helpers/build-fund-row-summaries.helper"
@@ -16,10 +25,6 @@ import { FundContainer } from "@/presentation/composition/fund.container"
  *
  * @example
  * const PROPS = await LoadFundPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadFundPageProps(): Promise<FundListProps> {
   const LOADED = await LoadFunds()

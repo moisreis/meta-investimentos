@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Bank database schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   pgSchema,
   text,

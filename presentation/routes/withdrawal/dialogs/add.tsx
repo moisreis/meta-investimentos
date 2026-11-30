@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddDialog } from "@/presentation/parts/dialogs/entity-add"
@@ -12,9 +21,6 @@ import {
 import type { WithdrawalAddOptions } from "../types/withdrawal-add.types"
 import { WithdrawalAddAnotherDialog } from "./add-another"
 
-/**
- * Props for the withdrawal add dialog.
- */
 export interface WithdrawalAddDialogProps {
   dialog: EntityAddDialogModel
   options: WithdrawalAddOptions
@@ -27,27 +33,14 @@ export interface WithdrawalAddDialogProps {
  * Renders the withdrawal add dialog flow.
  *
  * @remarks
- * Composes the shared add dialog with the add form and
- * the add-another prompt. On success the add-another
- * prompt opens so the user can go back to the screen or
- * add another withdrawal. The result toast fires on both
- * outcomes.
+ * Composes the shared add dialog with the add form and the
+ * add-another prompt. On success the add-another prompt opens so
+ * the user can go back to the screen or add another withdrawal.
+ * The result toast fires on both outcomes.
  *
  * @param props - Props of the withdrawal add dialog.
- * @param props.dialog - The add dialog flow state.
- * @param props.options - The portfolio and position
- * options.
- * @param props.defaultPortfolioId - Portfolio preselected
- * in the form.
- * @param props.lockedPortfolioId - Portfolio the flow is
- * locked to. Passed by the portfolio detail screen, which
- * hides the portfolio field and swaps the description.
  *
  * @returns The withdrawal add dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function WithdrawalAddDialog({
   dialog,

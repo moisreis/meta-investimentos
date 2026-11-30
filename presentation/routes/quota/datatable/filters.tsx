@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Filters UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { type DateRange } from "react-day-picker"
@@ -21,23 +30,14 @@ interface QuotaDatatableFiltersProps {
  *
  * @remarks
  * Renders the fund select filter and date range filter on the
- * toolbar, narrowing the table by the selected fund and
- * date range. A separator splits the two, so the fund reads as
- * the subject of the list and the period as the window over
- * it, matching the position toolbar.
+ * toolbar, narrowing the table by the selected fund and date
+ * range. A separator splits the two, so the fund reads as the
+ * subject of the list and the period as the window over it,
+ * matching the position toolbar.
  *
  * @param props - The filter state and handlers.
- * @param props.fundId - The selected fund id.
- * @param props.onFundChange - Reports the next fund id.
- * @param props.fundOptions - The fund options for the select.
- * @param props.dateRange - The selected date range.
- * @param props.onDateRangeChange - Reports the next date range.
  *
  * @returns The composed quota filters.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function QuotaDatatableFilters({
   fundId,

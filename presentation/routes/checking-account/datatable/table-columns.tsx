@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -28,25 +37,20 @@ export interface CheckingAccountTableColumnOptions {
  * datatable.
  *
  * @remarks
- * Pins the selection column to the start and the
- * actions column to the end. The pinned columns keep a
- * fixed width through the size clamp while the fluid
- * ones grow or shrink to fit the available width and
- * their overflow is truncated instead of spilling into
- * the neighbor columns. The value column renders
- * through the currency presenter and the date column
- * through the date presenter. The bank account column
- * resolves its derived data per row through
- * `accountFor`.
+ * Pins the selection column to the start and the actions column
+ * to the end. The pinned columns keep a fixed width through the
+ * size clamp while the fluid ones grow or shrink to fit the
+ * available width and their overflow is truncated instead of
+ * spilling into the neighbor columns. The value column renders
+ * through the currency presenter and the date column through
+ * the
+ * date presenter. The bank account column resolves its derived
+ * data per row through `accountFor`.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row action callbacks.
  *
  * @returns The checking account column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function CreateCheckingAccountTableColumns(
   columnHelper: ColumnHelper<

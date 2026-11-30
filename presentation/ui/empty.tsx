@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Empty UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 

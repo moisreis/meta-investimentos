@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List Checking Accounts By Bank Accounts.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { ListCheckingAccountsByBankAccountsUseCase } from "@/services/checking-account/use-cases/list-checking-accounts-by-bank-accounts.use-case"

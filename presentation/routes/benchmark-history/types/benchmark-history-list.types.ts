@@ -4,7 +4,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-10-01
+ * @date 2026-11-26
  */
 import type { BenchmarkHistoryRow } from "@/presentation/types/benchmark-history-row.types"
 import type { BenchmarkRow } from "@/presentation/types/benchmark-row.types"

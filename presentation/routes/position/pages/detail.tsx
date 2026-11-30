@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Detail UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconChartLine } from "@tabler/icons-react"
@@ -31,39 +40,31 @@ interface PositionDetailProps {
  * Opens with the extrato summary — the closing value of the
  * selected window, the return it earned and the figures that
  * reconcile the opening value with the closing one — then
- * continues as a document: the windowed performance, the
- * annual monthly history and the movements of the window.
+ * continues as a document: the windowed performance, the annual
+ * monthly history and the movements of the window.
  *
- * The filter in the toolbar selects the window the summary,
- * the performance charts and the movements are computed
- * from; the values, the chart sections and the rows come
- * from the overview hook and never from component-local
- * logic. The annual monthly history is the exception by
- * design: the year is a fixed horizon, so it ignores the
- * window.
+ * The filter in the toolbar selects the window the summary, the
+ * performance charts and the movements are computed from; the
+ * values, the chart sections and the rows come from the overview
+ * hook and never from component-local logic. The annual monthly
+ * history is the exception by design: the year is a fixed
+ * horizon, so it ignores the window.
  *
  * The page composes the blocks and owns no markup: the shell
- * pins the toolbar, the summary is the shared detail block
- * and the charts and the movements are the parts that render
- * them.
+ * pins the toolbar, the summary is the shared detail block and
+ * the charts and the movements are the parts that render them.
  *
- * Without a single snapshot the summary gives way to the
- * shared empty state. The rest of the screen still renders,
- * because movements describe what the position did, not only
- * what was snapshotted.
+ * Without a single snapshot the summary gives way to the shared
+ * empty state. The rest of the screen still renders, because
+ * movements describe what the position did, not only what was
+ * snapshotted.
  *
  * @param props - Props of the position detail screen.
- * @param props.data - The overview data, or `null` when the
- *                     position cannot be resolved.
  *
  * @returns The position detail screen.
  *
  * @example
  * <PositionDetail data={DATA} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function PositionDetail({ data }: PositionDetailProps) {
   const DATA = data ?? EMPTY_POSITION_OVERVIEW

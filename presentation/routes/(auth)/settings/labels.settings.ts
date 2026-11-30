@@ -1,12 +1,17 @@
+/**
+ * @summary
+ * Defines Labels settings.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { BRAND } from "@/presentation/constants/brand.constants"
 
 /**
  * @summary
  * Brand copyright notice pinned to the auth screen.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -17,10 +22,6 @@ export const AUTH_COPYRIGHT =
 /**
  * @summary
  * Fallback shown when a form fails without saying why.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export const AUTH_VALIDATION_ERROR =
   "Revise os campos destacados no formulário."
@@ -28,10 +29,6 @@ export const AUTH_VALIDATION_ERROR =
 /**
  * @summary
  * Form labels for the authentication screens.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 
 export const SIGN_IN = {

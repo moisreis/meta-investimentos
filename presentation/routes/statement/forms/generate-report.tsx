@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Generate Report UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useStatementPortfolioOptions } from "../hooks/use-statement-portfolio-options.hook"
@@ -19,9 +28,6 @@ import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
 
 import { StatementPortfolioCombobox } from "./portfolio-combobox"
 
-/**
- * Props for the generate statement form.
- */
 export interface GenerateStatementFormProps {
   portfolios: PortfolioRow[]
   // Portfolio preselected on mount, so a screen that already
@@ -40,28 +46,15 @@ export interface GenerateStatementFormProps {
  * Renders the generate statement form.
  *
  * @remarks
- * Validates fields with **Zod** and shows human-readable
- * error messages. Submits the portfolio id and the month key
- * to the generate server action. Shows loading state while
- * submitting and reports the submit status through
- * `onStatusChange` so the parent dialog can react.
- *
- * @explanation
- * Use as the form of the statement generate dialog flow. The
- * parent renders the result toast based on the reported
- * status.
+ * Validates fields with **Zod** and shows human-readable error
+ * messages. Submits the portfolio id and the month key to the
+ * generate server action. Shows loading state while submitting
+ * and reports the submit status through `onStatusChange` so the
+ * parent dialog can react.
  *
  * @param props - Props of the generate statement form.
- * @param props.portfolios - Options of the portfolio field.
- * @param props.defaultPortfolioId - Portfolio preselected
- *   on mount.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The generate statement form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function GenerateStatementForm({
   portfolios,

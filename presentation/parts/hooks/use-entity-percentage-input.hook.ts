@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Entity Percentage Input hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -19,29 +28,17 @@ interface UseEntityPercentageInputParams {
  * Manages the masked **percentage** input state.
  *
  * @remarks
- * Supports both controlled and uncontrolled modes.
- * Formats input as `0` to `999,99`, or as `-999,99` to
- * `999,99` when `signed` is set.
- *
- * @explanation
- * Use inside the percentage input to keep the
- * component presentational. Pass `value` and
- * `onChange` for controlled mode.
+ * Supports both controlled and uncontrolled modes. Formats input
+ * as `0` to `999,99`, or as `-999,99` to `999,99` when `signed`
+ * is set.
  *
  * @param params - Hook arguments.
- * @param params.value - Controlled masked value.
- * @param params.onChange - Called with masked value on change.
- * @param params.signed - Keeps the sign of a negative value.
  *
  * @returns Value and change handler.
  *
  * @example
  * const { currentValue, handleChange } =
  *   useEntityPercentageInput({ value, onChange })
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function useEntityPercentageInput({
   value,

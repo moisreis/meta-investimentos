@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Quota Price value object.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 import {
   PRICE_DECIMAL_PLACES,
@@ -11,24 +20,15 @@ interface QuotaPriceProps {
 
 /**
  * @summary
- * Encapsulates and validates a non-negative **QuotaPrice** amount.
+ * Encapsulates and validates a non-negative **QuotaPrice**
+ * amount.
  *
  * @remarks
  * Uses **Decimal.js** to handle high-precision operations.
  * Enforces non-negative constraints and rounds values using
  * **PRICE_DECIMAL_PLACES**.
  *
- * @explanation
- * Use this domain value object to model quota prices in
- * financial calculations. It ensures all quota price values
- * are valid and consistently formatted. Apply it in investment
- * domains where quota pricing requires specific precision.
- *
  * @param props - Internal properties container.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 export class QuotaPrice {
   private readonly props: QuotaPriceProps
@@ -51,21 +51,12 @@ export class QuotaPrice {
    * Converts the input to a **Decimal** instance and applies
    * system precision and rounding configurations.
    *
-   * @explanation
-   * Factory method to construct a valid **QuotaPrice**.
-   * Throws a **ValidationError** if the provided input is
-   * missing, non-finite, or less than zero. Call it when
-   * converting raw numeric prices to domain values.
-   *
    * @param value - Numerical value to construct the price.
+   *
    * @returns Validated QuotaPrice instance.
    *
    * @example
    * const PRICE = QuotaPrice.create("10.123456");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static create(value: Decimal.Value): QuotaPrice {
     if (value === undefined || value === null) {
@@ -109,21 +100,13 @@ export class QuotaPrice {
    * @remarks
    * Performs equality evaluation using **Decimal.js**.
    *
-   * @explanation
-   * Use this method to check whether two quota prices carry
-   * equivalent mathematical values. Call it when comparing
-   * prices in domain logic or tests.
-   *
    * @param a - First **QuotaPrice** instance to compare.
    * @param b - Second **QuotaPrice** instance to compare.
+   *
    * @returns True if values are equal.
    *
    * @example
    * const IS_SAME = QuotaPrice.equals(priceA, priceB);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static equals(a: QuotaPrice, b: QuotaPrice): boolean {
     return a.value.equals(b.value)

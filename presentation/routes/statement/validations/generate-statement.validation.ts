@@ -1,12 +1,17 @@
-﻿import { z } from "zod"
+/**
+ * @summary
+ * Defines the Generate Statement validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { z } from "zod"
 
 /**
  * @summary
  * Matches a `YYYY-MM` month key accepted by the form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export const STATEMENT_MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
 

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Position Performance Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadPositionPerformances } from "../helpers/load-position-performances.helper"
 import { BuildPositionPerformanceLookups } from "../helpers/build-position-performance-lookups.helper"
 import type { PositionPerformanceListProps } from "../pages/list"
@@ -14,10 +23,6 @@ import type { PositionPerformanceListProps } from "../pages/list"
  *
  * @example
  * const PROPS = await LoadPositionPerformancePageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadPositionPerformancePageProps(): Promise<PositionPerformanceListProps> {
   const LOADED = await LoadPositionPerformances()

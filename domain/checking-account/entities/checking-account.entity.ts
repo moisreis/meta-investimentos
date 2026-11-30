@@ -1,4 +1,13 @@
-﻿import { EntityId, type SignedMoney } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Checking Account domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId, type SignedMoney } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 export interface CheckingAccountProps {
@@ -12,16 +21,8 @@ export interface CheckingAccountProps {
  * Represents a checking account transaction of a bank account.
  *
  * @remarks
- * Must have bankAccountId, date, value.
- * Instances immutable after creation.
- *
- * @explanation
- * Records deposits and withdrawals of a bank account.
- * Supports value updates.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have bankAccountId, date, value. Instances immutable
+ * after creation.
  */
 export class CheckingAccount {
   private readonly _id?: EntityId
@@ -38,15 +39,7 @@ export class CheckingAccount {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare checking accounts.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -59,14 +52,7 @@ export class CheckingAccount {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the bank account this transaction belongs to.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get bankAccountId(): EntityId {
     return this.props.bankAccountId
@@ -79,14 +65,7 @@ export class CheckingAccount {
    * @remarks
    * Required Date.
    *
-   * @explanation
-   * Orders transactions for time-series queries.
-   *
    * @returns Transaction Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get date(): Date {
     return this.props.date
@@ -99,14 +78,7 @@ export class CheckingAccount {
    * @remarks
    * SignedMoney value.
    *
-   * @explanation
-   * Signed values track credits and debits on the account.
-   *
    * @returns SignedMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get value(): SignedMoney {
     return this.props.value
@@ -123,15 +95,8 @@ export class CheckingAccount {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use CheckingAccount.create instead.
-   *
    * @param props - Required transaction properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<CheckingAccountProps>,
@@ -152,10 +117,6 @@ export class CheckingAccount {
    * @remarks
    * Validates bankAccountId, date, value.
    *
-   * @explanation
-   * Factory method to construct a valid CheckingAccount.
-   * Throws ValidationError if validation fails.
-   *
    * @param props - Properties required to create the account.
    * @param id - Optional unique identifier.
    *
@@ -169,10 +130,6 @@ export class CheckingAccount {
    *   date: new Date("2026-01-01T00:00:00.000Z"),
    *   value: SignedMoney.create("-123.45"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: CheckingAccountProps,
@@ -215,10 +172,6 @@ export class CheckingAccount {
    * @remarks
    * Returns new CheckingAccount instance with updated value.
    *
-   * @explanation
-   * Corrects a posted amount without touching other fields.
-   * Original instance unchanged.
-   *
    * @param value - New SignedMoney value.
    *
    * @returns Updated CheckingAccount.
@@ -227,10 +180,6 @@ export class CheckingAccount {
    * const UPDATED = tx.updateValue(
    *   SignedMoney.create("-150.00")
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public updateValue(value: SignedMoney): CheckingAccount {
     if (!value) {
@@ -259,9 +208,6 @@ export class CheckingAccount {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two transactions by their persisted identity.
-   *
    * @param object - The CheckingAccount to compare against.
    *
    * @returns True when both IDs match.
@@ -270,10 +216,6 @@ export class CheckingAccount {
    * const A = CheckingAccount.create(PROPS, ID);
    * const B = CheckingAccount.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: CheckingAccount | null): boolean {
     if (object == null || object === undefined) {

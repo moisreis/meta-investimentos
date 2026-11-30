@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Update Checking Account server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { CheckingAccountContainer } from "@/presentation/composition/checking-account.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertCheckingAccountAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertCheckingAccountAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -19,15 +28,10 @@ import { UPDATE_CHECKING_ACCOUNT_SCHEMA } from "../validations/checking-account-
  * Updates the value of an existing checking account.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the update use case.
- * The acting user is derived from the session, never from
- * the payload. Returns a human-readable error when
- * anything fails.
- *
- * @explanation
- * Use as the submit target of the edit checking account
- * form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the update use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted balance update payload.
  *
@@ -38,10 +42,6 @@ import { UPDATE_CHECKING_ACCOUNT_SCHEMA } from "../validations/checking-account-
  *   checkingAccountId: "checking-account-1",
  *   value: "-1234.56",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function updateCheckingAccountAction(
   input: unknown

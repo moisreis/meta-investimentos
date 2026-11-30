@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Main Notifications Toggle UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { NotificationsDropdown } from "./main-notifications-dropdown"
 
 /**
@@ -7,10 +16,6 @@ import { NotificationsDropdown } from "./main-notifications-dropdown"
  * @remarks
  * A thin wrapper so the header names the slot rather than the
  * dropdown it happens to render today.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function MainNotificationsToggle() {
   return <NotificationsDropdown />

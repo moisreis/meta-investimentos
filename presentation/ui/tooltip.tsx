@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Tooltip UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"

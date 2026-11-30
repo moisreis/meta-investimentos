@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Delete Benchmark History use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBenchmarkHistory } from "@domain/benchmark-history/interfaces/benchmark-history.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -12,22 +21,14 @@ export interface DeleteBenchmarkHistoryInput {
  *
  * @remarks
  * Fetches the entry and removes it when it exists. Throws
- * **NotFoundError** when no entry matches the provided id,
- * so a stale row menu reports a missing entry instead of
- * silently succeeding.
- *
- * @explanation
- * Use this use case to remove a benchmark history entry
- * through the service layer.
+ * **NotFoundError** when no entry matches the provided id, so a
+ * stale row menu reports a missing entry instead of silently
+ * succeeding.
  *
  * @example
  * await DELETE_BENCHMARK_HISTORY.execute({
  *   benchmarkHistoryId: "history-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export class DeleteBenchmarkHistoryUseCase {
   constructor(
@@ -39,13 +40,8 @@ export class DeleteBenchmarkHistoryUseCase {
    * Deletes the benchmark history with the provided id.
    *
    * @remarks
-   * Fetches the entry and removes it when it exists.
-   * Throws **NotFoundError** when no entry matches the
-   * provided id.
-   *
-   * @explanation
-   * Use this method to remove a benchmark history entry
-   * through the service layer.
+   * Fetches the entry and removes it when it exists. Throws
+   * **NotFoundError** when no entry matches the provided id.
    *
    * @param input - The entry id payload.
    *
@@ -55,10 +51,6 @@ export class DeleteBenchmarkHistoryUseCase {
    * await DELETE_BENCHMARK_HISTORY.execute({
    *   benchmarkHistoryId: "history-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-05
    */
   async execute(
     input: DeleteBenchmarkHistoryInput

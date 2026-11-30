@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Fund Edit Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { UnmaskPercentage } from "@/presentation/masks/percentage.mask"
@@ -8,21 +17,12 @@ import type { FundRow } from "@/presentation/types/fund-row.types"
 
 /**
  * @summary
- * Manages the edit fund form state, validation and
- * submission.
+ * Manages the edit fund form state, validation and submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the fund edit schema
- * and the update fund server action. Seeds the initial
- * values from the provided fund.
- *
- * @explanation
- * Use inside the edit fund form to keep the component
- * presentational. Pass the fund being edited so the
- * fields start with its current values. Wire the
- * returned inputs into controlled fields and call
- * `handleSubmit` on submit. Use `status` to trigger
- * result toasts.
+ * Wraps `useEntityForm` with the fund edit schema and the update
+ * fund server action. Seeds the initial values from the provided
+ * fund.
  *
  * @param fund - Fund being edited.
  *
@@ -32,10 +32,6 @@ import type { FundRow } from "@/presentation/types/fund-row.types"
  * const { name, updateName, bankId, updateBankId,
  *   fieldErrors, status, handleSubmit } =
  *   useFundEditForm(fund)
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useFundEditForm(fund: FundRow) {
   const {

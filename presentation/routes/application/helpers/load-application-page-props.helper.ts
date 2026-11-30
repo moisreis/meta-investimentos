@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Application Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { ApplicationRow } from "@/presentation/types/application-row.types"
 
 import { BuildApplicationLookups } from "../helpers/build-application-lookups.helper"
@@ -13,21 +22,17 @@ import type { ApplicationListProps } from "../pages/list"
  * Resolves the props for the application list page.
  *
  * @remarks
- * Loads the session applications, the fund lookups the
- * table needs and the add flow options. The options are
- * derived from the portfolios and funds the loader already
- * read, so the add dialog can pick a portfolio and a fund
- * without a second round trip.
+ * Loads the session applications, the fund lookups the table
+ * needs and the add flow options. The options are derived from
+ * the portfolios and funds the loader already read, so the add
+ * dialog can pick a portfolio and a fund without a second round
+ * trip.
  *
  * @returns The application list props, or empty props when
  * there is no active session.
  *
  * @example
  * const PROPS = await LoadApplicationPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadApplicationPageProps(): Promise<ApplicationListProps> {
   let data: ApplicationRow[] | null = null

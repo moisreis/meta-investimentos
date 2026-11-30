@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Rounding.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 // Global rounding mode configuration for Decimal operations.

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Get Quota Dates server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -17,16 +26,10 @@ import { GET_QUOTA_DATES_SCHEMA } from "../validations/quota-actions.validation"
  * Returns the dates that have quota entries for a fund.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use to populate the date picker with available dates
- * for the selected fund when adding an application or
- * withdrawal.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the use case. The acting user is
+ * derived from the session, never from the payload. Returns a
+ * human-readable error when anything fails.
  *
  * @param input - The untrusted fund id payload.
  *
@@ -36,10 +39,6 @@ import { GET_QUOTA_DATES_SCHEMA } from "../validations/quota-actions.validation"
  * const RESULT = await getQuotaDatesAction({
  *   fundId: "fund-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function getQuotaDatesAction(
   input: unknown

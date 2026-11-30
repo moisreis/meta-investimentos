@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Watermark UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { View, Image } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 import { readFileSync } from "node:fs"
@@ -46,15 +55,7 @@ function LoadWatermarkSource(): Buffer {
  * prints under the content without competing with it. The cover
  * intentionally omits the watermark.
  *
- * @explanation
- * Use this component on every page after the cover of the
- * statement document.
- *
  * @returns The watermark layer.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-15
  */
 export function Watermark(): ReactElement {
   return (

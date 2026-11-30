@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Transaction Allocation values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   TransactionAllocation,
   type TransactionAllocationProps,
@@ -8,16 +17,11 @@ import type { TransactionAllocationResponseDTO } from "../dto/transaction-alloca
 
 /**
  * @summary
- * Maps a create `TransactionAllocation` DTO into entity
- * props.
+ * Maps a create `TransactionAllocation` DTO into entity props.
  *
  * @remarks
- * Parses the primitive DTO values into domain value
- * objects required by the entity factory.
- *
- * @explanation
- * Use this function to translate the service payload
- * into valid entity props.
+ * Parses the primitive DTO values into domain value objects
+ * required by the entity factory.
  *
  * @param dto - Transport payload from the service layer.
  *
@@ -25,10 +29,6 @@ import type { TransactionAllocationResponseDTO } from "../dto/transaction-alloca
  *
  * @example
  * const PROPS = toCreateTransactionAllocationProps(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toCreateTransactionAllocationProps(
   dto: CreateTransactionAllocationDTO
@@ -42,15 +42,11 @@ export function toCreateTransactionAllocationProps(
 
 /**
  * @summary
- * Maps a `TransactionAllocation` entity into a response
- * DTO.
+ * Maps a `TransactionAllocation` entity into a response DTO.
  *
  * @remarks
- * Serializes value objects to decimal strings and dates
- * to ISO 8601 strings.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes value objects to decimal strings and dates to ISO
+ * 8601 strings.
  *
  * @param entity - The allocation domain entity.
  *
@@ -58,10 +54,6 @@ export function toCreateTransactionAllocationProps(
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(
   entity: TransactionAllocation

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Withdrawal Actions validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
@@ -11,10 +20,6 @@ import { WITHDRAWAL_FORM_SCHEMA } from "./withdrawal-form.validation"
  * are absent on purpose: they are always derived from the quota
  * price of the chosen date by the service layer, and the amount
  * is the only money value the client is allowed to send.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 const ADD_WITHDRAWAL_SCHEMA = WITHDRAWAL_FORM_SCHEMA
 

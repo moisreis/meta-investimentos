@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Statement Datatable hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useMemo } from "react"
@@ -37,13 +46,9 @@ const COLUMN_HELPER = createColumnHelper<
  *
  * @param statements - The rows rendered by the datatable.
  * @param summaries - Derived per-row data (portfolio display
- * plus the generator) keyed by statement id.
+ *                    plus the generator) keyed by statement id.
  *
  * @returns The table instance plus the action flows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useStatementDatatable(
   statements: StatementRow[],

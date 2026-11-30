@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Create User server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -18,16 +27,13 @@ import { CREATE_USER_SCHEMA } from "../validations/user-actions.validation"
  * Creates a new user.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the create use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails. The created user is deliberately not echoed back:
- * the response payload of the use case carries the **CPF**,
- * which must never travel to the client.
- *
- * @explanation
- * Use as the submit target of the add user form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the create use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails. The
+ * created user is deliberately not echoed back: the response
+ * payload of the use case carries the **CPF**, which must never
+ * travel to the client.
  *
  * @param input - The untrusted user creation payload.
  *
@@ -42,10 +48,6 @@ import { CREATE_USER_SCHEMA } from "../validations/user-actions.validation"
  *   cpf: "123.456.789-09",
  *   role: "MANAGER",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function createUserAction(
   input: unknown

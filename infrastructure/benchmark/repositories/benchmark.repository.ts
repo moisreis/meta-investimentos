@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Benchmark repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { asc, desc, eq, inArray } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -25,17 +34,8 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Maps `benchmark` rows to `Benchmark` entities and back.
  * Lookups rely on the primary key and the acronym index.
  *
- * @explanation
- * Use this repository for all benchmark data access in the
- * infrastructure layer. It translates rows into domain
- * entities and persists entity changes.
- *
  * @example
  * const REPO = new BenchmarkRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class BenchmarkRepository implements IBenchmark {
   private readonly db: DbClient
@@ -47,18 +47,10 @@ export class BenchmarkRepository implements IBenchmark {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new BenchmarkRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -71,20 +63,12 @@ export class BenchmarkRepository implements IBenchmark {
    * @remarks
    * Returns `null` when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a benchmark by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the benchmark.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const BENCH = await BENCHMARK_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<Benchmark | null> {
     const [ROW] = await this.db
@@ -101,12 +85,8 @@ export class BenchmarkRepository implements IBenchmark {
    * Retrieves all benchmarks, optionally paginated.
    *
    * @remarks
-   * Results are ordered by name ascending. Every row is
-   * returned unless `limit` is provided.
-   *
-   * @explanation
-   * Use this method to list benchmarks with optional
-   * pagination.
+   * Results are ordered by name ascending. Every row is returned
+   * unless `limit` is provided.
    *
    * @param options - Optional pagination parameters.
    *
@@ -117,10 +97,6 @@ export class BenchmarkRepository implements IBenchmark {
    *   limit: 50,
    *   offset: 0,
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAll(options?: {
     limit?: number
@@ -149,12 +125,8 @@ export class BenchmarkRepository implements IBenchmark {
    * Retrieves all benchmarks with any of the provided ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate many benchmarks in one
-   * query instead of one query per benchmark.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no ids match.
    *
    * @param ids - The ids of the benchmarks.
    *
@@ -163,10 +135,6 @@ export class BenchmarkRepository implements IBenchmark {
    * @example
    * const BENCHES = await BENCHMARK_REPO
    *   .findAllByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByIds(ids: EntityId[]): Promise<Benchmark[]> {
     if (ids.length === 0) {
@@ -186,13 +154,9 @@ export class BenchmarkRepository implements IBenchmark {
    * Retrieves the benchmark with the provided acronym.
    *
    * @remarks
-   * The unique constraint covers the acronym/name pair, so
-   * the acronym alone may match several rows. The most
-   * recently created one wins.
-   *
-   * @explanation
-   * Use this method to load a benchmark by its acronym.
-   * The result is null when no row matches.
+   * The unique constraint covers the acronym/name pair, so the
+   * acronym alone may match several rows. The most recently
+   * created one wins.
    *
    * @param acronym - The acronym of the benchmark.
    *
@@ -201,10 +165,6 @@ export class BenchmarkRepository implements IBenchmark {
    * @example
    * const BENCH = await BENCHMARK_REPO
    *   .findByAcronym("CDI");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByAcronym(
     acronym: string
@@ -224,12 +184,8 @@ export class BenchmarkRepository implements IBenchmark {
    * Persists the provided benchmark.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row otherwise.
-   *
-   * @explanation
-   * Use this method to create or update a benchmark. Returns
-   * the persisted entity with its id.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row otherwise.
    *
    * @param persisted - The benchmark to persist.
    *
@@ -237,10 +193,6 @@ export class BenchmarkRepository implements IBenchmark {
    *
    * @example
    * const SAVED = await BENCHMARK_REPO.save(BENCH);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: Benchmark): Promise<Benchmark> {
     if (persisted.id) {
@@ -274,18 +226,10 @@ export class BenchmarkRepository implements IBenchmark {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a benchmark by its primary
-   * key.
-   *
    * @param id - The unique identifier of the benchmark.
    *
    * @example
    * await BENCHMARK_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db.delete(benchmark).where(eq(benchmark.id, id))

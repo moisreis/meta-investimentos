@@ -1,8 +1,14 @@
+/**
+ * @summary
+ * Tests Date.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
-import {
-  DATE_SCHEMA,
-  MONTH_SCHEMA,
-} from "@/lib/validation/date.validation"
+import { DATE_SCHEMA } from "@/lib/validation/date.validation"
 
 describe("lib/validation/date.validation", () => {
   describe("DATE_SCHEMA", () => {
@@ -74,61 +80,6 @@ describe("lib/validation/date.validation", () => {
 
     it("should reject undefined", () => {
       const result = DATE_SCHEMA.safeParse(undefined)
-      expect(result.success).toBe(false)
-    })
-  })
-
-  describe("MONTH_SCHEMA", () => {
-    it("should accept valid yyyy-MM month", () => {
-      const result = MONTH_SCHEMA.safeParse("2026-01")
-
-      expect(result.success).toBe(true)
-      expect(result.data).toBe("2026-01")
-    })
-
-    it("should accept December", () => {
-      const result = MONTH_SCHEMA.safeParse("2026-12")
-
-      expect(result.success).toBe(true)
-    })
-
-    it("should reject empty string", () => {
-      const result = MONTH_SCHEMA.safeParse("")
-
-      expect(result.success).toBe(false)
-    })
-
-    it("should reject yyyy-M format", () => {
-      const result = MONTH_SCHEMA.safeParse("2026-1")
-
-      expect(result.success).toBe(false)
-    })
-
-    it("should reject full date", () => {
-      const result = MONTH_SCHEMA.safeParse("2026-01-15")
-
-      expect(result.success).toBe(false)
-    })
-
-    it("should accept format with month 13 (format only, no semantic check)", () => {
-      const result = MONTH_SCHEMA.safeParse("2026-13")
-
-      expect(result.success).toBe(true)
-    })
-
-    it("should reject non-month string", () => {
-      const result = MONTH_SCHEMA.safeParse("not-a-month")
-
-      expect(result.success).toBe(false)
-    })
-
-    it("should reject null", () => {
-      const result = MONTH_SCHEMA.safeParse(null)
-      expect(result.success).toBe(false)
-    })
-
-    it("should reject undefined", () => {
-      const result = MONTH_SCHEMA.safeParse(undefined)
       expect(result.success).toBe(false)
     })
   })

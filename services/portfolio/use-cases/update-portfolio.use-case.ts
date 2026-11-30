@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Update Portfolio use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Portfolio } from "@domain/portfolio/entities/portfolio.entity"
 import { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
 import { INormsPortfolios } from "@domain/norms-portfolio/interfaces/norms-portfolios.interface"
@@ -24,16 +33,11 @@ export interface UpdatePortfolioInput {
  * Updates an existing `Portfolio`.
  *
  * @remarks
- * Fetches the portfolio, applies `updateAnnualInterestRate`
- * for the provided fields, and persists the updated entity.
- * The norm-portfolio relations are then reconciled against
- * the submitted list: the norms that are gone are detached,
- * the ones that remain are re-bounded and the new ones are
- * attached.
- *
- * @explanation
- * Use this use case to edit the editable fields of an
- * existing portfolio through the service layer.
+ * Fetches the portfolio, applies `updateAnnualInterestRate` for
+ * the provided fields, and persists the updated entity. The
+ * norm-portfolio relations are then reconciled against the
+ * submitted list: the norms that are gone are detached, the ones
+ * that remain are re-bounded and the new ones are attached.
  *
  * @example
  * const PORTFOLIO = await UPDATE_PORTFOLIO_USE_CASE.execute({
@@ -48,10 +52,6 @@ export interface UpdatePortfolioInput {
  *     },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class UpdatePortfolioUseCase {
   constructor(
@@ -64,16 +64,12 @@ export class UpdatePortfolioUseCase {
    * Updates and persists a portfolio.
    *
    * @remarks
-   * Fetches the portfolio, applies `updateAnnualInterestRate`
-   * for the provided fields, and persists the updated entity.
-   * The norm-portfolio relations are then reconciled against
-   * the submitted list. Omitting `norms` leaves the relations
-   * untouched, so a caller that only renames a portfolio
-   * cannot drop the norms the user configured earlier.
-   *
-   * @explanation
-   * Use this method to edit the editable fields of an
-   * existing portfolio through the service layer.
+   * Fetches the portfolio, applies `updateAnnualInterestRate` for
+   * the provided fields, and persists the updated entity. The
+   * norm-portfolio relations are then reconciled against the
+   * submitted list. Omitting `norms` leaves the relations
+   * untouched, so a caller that only renames a portfolio cannot
+   * drop the norms the user configured earlier.
    *
    * @param input - Payload with the target portfolio id
    *                and field updates.
@@ -85,10 +81,6 @@ export class UpdatePortfolioUseCase {
    *   portfolioId: "portfolio-1",
    *   annualInterestRate: "10.5",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: UpdatePortfolioInput
@@ -111,14 +103,9 @@ export class UpdatePortfolioUseCase {
    * Resolves the portfolio the payload targets.
    *
    * @remarks
-   * Ownership is enforced from the session user id rather
-   * than from anything the payload may claim, so a caller
-   * cannot edit the portfolio of another user by guessing
-   * its id.
-   *
-   * @explanation
-   * Use this method at the top of `execute`, so the
-   * ownership check happens before anything is written.
+   * Ownership is enforced from the session user id rather than
+   * from anything the payload may claim, so a caller cannot edit
+   * the portfolio of another user by guessing its id.
    *
    * @param input - Payload with the target portfolio id and
    *                the acting user id.
@@ -127,10 +114,6 @@ export class UpdatePortfolioUseCase {
    *
    * @example
    * const PORTFOLIO = await this.ResolveOwnedPortfolio(INPUT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   private async ResolveOwnedPortfolio(
     input: UpdatePortfolioInput
@@ -156,14 +139,11 @@ export class UpdatePortfolioUseCase {
    *
    * @remarks
    * Only the fields the payload carries are applied, and the
-   * three allocation bounds are applied together so the
-   * entity can re-check that the minimum still does not
-   * exceed the target and that the target still does not
-   * exceed the maximum.
-   *
-   * @explanation
-   * Use this method to keep `execute` a read, a write and a
-   * reconcile, rather than a chain of conditionals.
+   * three
+   * allocation bounds are applied together so the entity can
+   * re-check that the minimum still does not exceed the target
+   * and
+   * that the target still does not exceed the maximum.
    *
    * @param portfolio - The resolved portfolio.
    * @param input - Payload with the field updates.
@@ -172,10 +152,6 @@ export class UpdatePortfolioUseCase {
    *
    * @example
    * const UPDATED = this.ApplyFields(PORTFOLIO, INPUT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   private ApplyFields(
     portfolio: Portfolio,
@@ -205,17 +181,13 @@ export class UpdatePortfolioUseCase {
    * Reconciles the relations against the submitted norms.
    *
    * @remarks
-   * The submitted list is the whole truth about the norms of
-   * the portfolio: a relation the user removed is detached, a
-   * relation the user kept is re-bounded with the numbers
-   * shown on screen, and a relation the user added is
-   * attached. Every bound goes through the entity, so a range
-   * the user typed that breaks min <= target <= max aborts
-   * the call instead of being stored.
-   *
-   * @explanation
-   * Use this method from `execute` after the portfolio row
-   * exists, because a relation is keyed on its portfolio id.
+   * The submitted list is the whole truth about the norms of the
+   * portfolio: a relation the user removed is detached, a
+   * relation
+   * the user kept is re-bounded with the numbers shown on screen,
+   * and a relation the user added is attached. Every bound goes
+   * through the entity, so a range the user typed that breaks min
+   * <= target <= max aborts the call instead of being stored.
    *
    * @param norms - The norms the form submitted.
    * @param portfolioId - Id of the saved portfolio.
@@ -224,10 +196,6 @@ export class UpdatePortfolioUseCase {
    *
    * @example
    * await this.SyncNormRelations(NORMS, PORTFOLIO_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-04
    */
   private async SyncNormRelations(
     norms: PortfolioNormAllocationDTO[],
@@ -262,10 +230,6 @@ export class UpdatePortfolioUseCase {
    * recreated, which keeps its creation date and lets the
    * repository upsert on the composite key.
    *
-   * @explanation
-   * Use this method from `SyncNormRelations`, once per
-   * submitted norm.
-   *
    * @param norm - The norm the form submitted.
    * @param portfolioId - Id of the saved portfolio.
    *
@@ -273,10 +237,6 @@ export class UpdatePortfolioUseCase {
    *
    * @example
    * await this.SaveNormRelation(NORM, PORTFOLIO_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-04
    */
   private async SaveNormRelation(
     norm: PortfolioNormAllocationDTO,

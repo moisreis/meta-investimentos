@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @summary
  * Form copy for the bank add/edit screens.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const BANK_FORM = {
   // Add button content.
@@ -128,14 +128,6 @@ export const BANK_KPI = {
   BANKS_WITHOUT_ACCOUNTS_COMPARISON: "bancos sem contas",
 } as const
 
-// Formats the delete dialog description with the name.
-function FormatDeleteBankDescription(name: string): string {
-  return (
-    `Deseja excluir o banco "${name}"? ` +
-    "Esta ação não pode ser desfeita."
-  )
-}
-
 // Empty state copy for the bank list screen.
 export const BANK_EMPTY = {
   TITLE: "Nenhum banco cadastrado",
@@ -143,5 +135,3 @@ export const BANK_EMPTY = {
     "Cadastre o primeiro banco para vincular contas às carteiras.",
   PRIMARY_ACTION_LABEL: BANK_FORM.ADD_BUTTON,
 } as const
-
-export { FormatDeleteBankDescription }

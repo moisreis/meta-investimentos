@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Position Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadPositions } from "../helpers/load-positions.helper"
 import { BuildPositionLookups } from "../helpers/build-position-lookups.helper"
 import type { PositionListProps } from "../pages/list"
@@ -14,10 +23,6 @@ import type { PositionListProps } from "../pages/list"
  *
  * @example
  * const PROPS = await LoadPositionPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadPositionPageProps(): Promise<PositionListProps> {
   const LOADED = await LoadPositions()

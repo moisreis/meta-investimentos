@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Progress UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"

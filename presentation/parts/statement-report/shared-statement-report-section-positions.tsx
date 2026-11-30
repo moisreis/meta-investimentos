@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Positions UI
+ * component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -19,18 +29,10 @@ import {
   type StatementReportColumn,
 } from "./shared-statement-report-table"
 
-/**
- * Parses a nullable report figure into a number the totals
- * can sum, reading a position without a snapshot as no
- * movement at all.
- */
 function ToNumber(value: string | null): number {
   return Number.parseFloat(value ?? "0")
 }
 
-/**
- * Sums one nullable figure across every position row.
- */
 function SumRows(
   rows: readonly StatementReportPositionRow[],
   figure: (row: StatementReportPositionRow) => string | null
@@ -41,14 +43,6 @@ function SumRows(
   )
 }
 
-/**
- * The columns of the positions table.
- *
- * The earnings, movement and return figures print their own
- * sign, so the direction reads from the text and never from a
- * colour. The month and year returns cannot be summed, so
- * they stay blank on the closing total row.
- */
 const POSITION_COLUMNS: StatementReportColumn<StatementReportPositionRow>[] =
   [
     {
@@ -139,22 +133,14 @@ const POSITION_COLUMNS: StatementReportColumn<StatementReportPositionRow>[] =
  *
  * @remarks
  * Lists the holdings with the fund, the month and year return
- * percentages, the earnings and the net movement of the
- * position in the reference month, the closing value and the
- * share of the portfolio it holds. The table closes with a
- * bold total row that sums the money columns and the weight,
- * leaving the returns blank. Every signed figure carries its
- * own `+` or `-`, so the direction never depends on colour.
- *
- * @explanation
- * Use this component to render the `Carteira de investimentos`
- * section of the statement document.
+ * percentages, the earnings and the net movement of the position
+ * in the reference month, the closing value and the share of the
+ * portfolio it holds. The table closes with a bold total row
+ * that sums the money columns and the weight, leaving the
+ * returns blank. Every signed figure carries its own `+` or `-`,
+ * so the direction never depends on colour.
  *
  * @param rows - The position rows to render.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function PositionsSection(props: {
   rows: StatementReportPositionRow[]

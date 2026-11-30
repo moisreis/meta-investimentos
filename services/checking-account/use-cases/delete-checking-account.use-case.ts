@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Delete Checking Account use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ICheckingAccount } from "@domain/checking-account/interfaces/checking-account.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -11,22 +20,13 @@ export interface DeleteCheckingAccountInput {
  * Deletes an existing `CheckingAccount` entry.
  *
  * @remarks
- * Fetches the entry and removes it when it exists.
- * Throws **NotFoundError** when no entry matches the
- * provided id.
- *
- * @explanation
- * Use this use case to remove a checking account
- * balance through the service layer.
+ * Fetches the entry and removes it when it exists. Throws
+ * **NotFoundError** when no entry matches the provided id.
  *
  * @example
  * await DELETE_CHECKING_ACCOUNT_USE_CASE.execute({
  *   checkingAccountId: "checking-account-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class DeleteCheckingAccountUseCase {
   constructor(
@@ -38,13 +38,8 @@ export class DeleteCheckingAccountUseCase {
    * Deletes the entry with the provided id.
    *
    * @remarks
-   * Fetches the entry and removes it when it exists.
-   * Throws **NotFoundError** when no entry matches the
-   * provided id.
-   *
-   * @explanation
-   * Use this method to remove a checking account
-   * balance through the service layer.
+   * Fetches the entry and removes it when it exists. Throws
+   * **NotFoundError** when no entry matches the provided id.
    *
    * @param input - Payload with the target entry id.
    *
@@ -54,10 +49,6 @@ export class DeleteCheckingAccountUseCase {
    * await DELETE_CHECKING_ACCOUNT_USE_CASE.execute({
    *   checkingAccountId: "checking-account-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: DeleteCheckingAccountInput

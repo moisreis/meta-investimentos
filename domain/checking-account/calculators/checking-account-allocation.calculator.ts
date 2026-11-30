@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates checking Account Allocation.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 export interface CheckingAccountBalanceEntry {
@@ -24,17 +33,11 @@ export interface CheckingAccountBalanceRow {
  * Allocates checking account balances into weighted rows.
  *
  * @remarks
- * Keeps one row per account and derives the share of the
- * total balance each account holds. Rows are sorted by
- * balance, largest first. When the total balance is zero,
- * every weight is `0.00`, so a month without a recorded
- * balance never divides by zero.
- *
- * @explanation
- * Use this calculator to resolve the checking account table
- * of the statement report before it renders. It only reads
- * the balances the caller provides, so the institution and
- * the account digits pass through untouched.
+ * Keeps one row per account and derives the share of the total
+ * balance each account holds. Rows are sorted by balance,
+ * largest first. When the total balance is zero, every weight is
+ * `0.00`, so a month without a recorded balance never divides by
+ * zero.
  *
  * @param entries - The account balances to allocate.
  *
@@ -53,10 +56,6 @@ export interface CheckingAccountBalanceRow {
  *     balance: "200.00",
  *   },
  * ]);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-15
  */
 export function calculateCheckingAccountAllocation(
   entries: readonly CheckingAccountBalanceEntry[]

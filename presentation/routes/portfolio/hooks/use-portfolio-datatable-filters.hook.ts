@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Portfolio Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import {
@@ -63,20 +72,17 @@ interface UsePortfolioDatatableFiltersOutput {
  * performance index loaded for that range. The range starts
  * covering the full span of available days; every change
  * refetches the latest snapshot per portfolio through the
- * server action. `isPerformanceDay` reports whether any
- * portfolio has a registry on the given calendar day, so
- * the date range filter can keep only those days enabled.
- * Rows are narrowed by the name query before the table
- * receives them.
+ * server
+ * action. `isPerformanceDay` reports whether any portfolio has
+ * a
+ * registry on the given calendar day, so the date range filter
+ * can keep only those days enabled. Rows are narrowed by the
+ * name query before the table receives them.
  *
  * @param portfolios - The rows rendered by the datatable.
  * @param availableDates - UTC day keys with registries.
  *
  * @returns The filter state and derived data.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function usePortfolioDatatableFilters(
   portfolios: PortfolioRow[],

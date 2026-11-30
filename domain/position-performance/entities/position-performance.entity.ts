@@ -1,4 +1,13 @@
-﻿import {
+/**
+ * @summary
+ * Defines the Position Performance domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import {
   EntityId,
   type PositiveMoney,
   type QuotaQuantity,
@@ -29,17 +38,9 @@ export interface PositionPerformanceProps {
  * Represents the performance of a position on a given date.
  *
  * @remarks
- * Must have positionId, date, quotasHeld, patrimony,
- * totals, cashFlowNet, earnings, returnDaily.
- * Instances immutable after creation.
- *
- * @explanation
- * Stores daily performance snapshot for a position.
- * Includes returns at multiple time horizons.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have positionId, date, quotasHeld, patrimony, totals,
+ * cashFlowNet, earnings, returnDaily. Instances immutable after
+ * creation.
  */
 export class PositionPerformance {
   private readonly _id?: EntityId
@@ -56,15 +57,7 @@ export class PositionPerformance {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare snapshots.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -77,14 +70,7 @@ export class PositionPerformance {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the position being measured on that day.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get positionId(): EntityId {
     return this.props.positionId
@@ -97,14 +83,7 @@ export class PositionPerformance {
    * @remarks
    * Required Date.
    *
-   * @explanation
-   * Fixes the trading day this snapshot refers to.
-   *
    * @returns Performance Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get date(): Date {
     return new Date(this.props.date)
@@ -117,14 +96,7 @@ export class PositionPerformance {
    * @remarks
    * QuotaQuantity value.
    *
-   * @explanation
-   * Defines the total quota count on the snapshot date.
-   *
    * @returns QuotaQuantity.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get quotasHeld(): QuotaQuantity {
     return this.props.quotasHeld
@@ -137,14 +109,7 @@ export class PositionPerformance {
    * @remarks
    * PositiveMoney value.
    *
-   * @explanation
-   * Net asset value of the position on that date.
-   *
    * @returns PositiveMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get patrimony(): PositiveMoney {
     return this.props.patrimony
@@ -157,14 +122,7 @@ export class PositionPerformance {
    * @remarks
    * PositiveMoney value.
    *
-   * @explanation
-   * Cumulative applications up to the snapshot date.
-   *
    * @returns PositiveMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get applicationTotal(): PositiveMoney {
     return this.props.applicationTotal
@@ -177,14 +135,7 @@ export class PositionPerformance {
    * @remarks
    * PositiveMoney value.
    *
-   * @explanation
-   * Cumulative redemptions up to the snapshot date.
-   *
    * @returns PositiveMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get redemptionTotal(): PositiveMoney {
     return this.props.redemptionTotal
@@ -197,14 +148,7 @@ export class PositionPerformance {
    * @remarks
    * SignedMoney value.
    *
-   * @explanation
-   * Net applications minus redemptions so far.
-   *
    * @returns SignedMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get cashFlowNet(): SignedMoney {
     return this.props.cashFlowNet
@@ -217,14 +161,7 @@ export class PositionPerformance {
    * @remarks
    * SignedMoney value.
    *
-   * @explanation
-   * Cumulative earnings of the position to date.
-   *
    * @returns SignedMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get earnings(): SignedMoney {
     return this.props.earnings
@@ -237,14 +174,7 @@ export class PositionPerformance {
    * @remarks
    * SignedPercentage value.
    *
-   * @explanation
-   * Single-day return of the position.
-   *
    * @returns SignedPercentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get returnDaily(): SignedPercentage {
     return this.props.returnDaily
@@ -257,14 +187,7 @@ export class PositionPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Rolling monthly return of the position.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get returnMonthly(): SignedPercentage | null {
     return this.props.returnMonthly
@@ -277,14 +200,7 @@ export class PositionPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Rolling yearly return of the position.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get returnYearly(): SignedPercentage | null {
     return this.props.returnYearly
@@ -297,14 +213,7 @@ export class PositionPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Use for trailing 12-month performance.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get returnLast12m(): SignedPercentage | null {
     return this.props.returnLast12m
@@ -317,14 +226,7 @@ export class PositionPerformance {
    * @remarks
    * SignedPercentage value.
    *
-   * @explanation
-   * Weight of the position within the portfolio.
-   *
    * @returns SignedPercentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get allocation(): SignedPercentage {
     return this.props.allocation
@@ -337,14 +239,7 @@ export class PositionPerformance {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -361,15 +256,8 @@ export class PositionPerformance {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use PositionPerformance.create instead.
-   *
    * @param props - Required performance properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<PositionPerformanceProps>,
@@ -392,12 +280,8 @@ export class PositionPerformance {
    * Creates a valid PositionPerformance from the props.
    *
    * @remarks
-   * Validates required fields. Optional returns
-   * default to null. createdAt defaults to current time.
-   *
-   * @explanation
-   * Factory method to construct a valid PositionPerformance.
-   * Throws ValidationError if validation fails.
+   * Validates required fields. Optional returns default to null.
+   * createdAt defaults to current time.
    *
    * @param props - Properties for the performance.
    * @param id - Optional unique identifier.
@@ -419,10 +303,6 @@ export class PositionPerformance {
    *   returnDaily: SignedPercentage.create("0.5"),
    *   allocation: SignedPercentage.create("10"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: PositionPerformanceProps,
@@ -504,9 +384,6 @@ export class PositionPerformance {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two snapshots by their persisted identity.
-   *
    * @param object - The PositionPerformance to compare against.
    *
    * @returns True when both IDs match.
@@ -515,10 +392,6 @@ export class PositionPerformance {
    * const A = PositionPerformance.create(PROPS, ID);
    * const B = PositionPerformance.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: PositionPerformance | null): boolean {
     if (object == null || object === undefined) {

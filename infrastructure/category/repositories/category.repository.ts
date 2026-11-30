@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Category repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { asc, eq, inArray } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -22,21 +31,11 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the category persistence contract.
  *
  * @remarks
- * Maps `category` rows to `Category` entities and back.
- * Lookups rely on the primary key and the name unique
- * constraint.
- *
- * @explanation
- * Use this repository for all category data access in the
- * infrastructure layer. It translates rows into domain
- * entities and persists entity changes.
+ * Maps `category` rows to `Category` entities and back. Lookups
+ * rely on the primary key and the name unique constraint.
  *
  * @example
  * const REPO = new CategoryRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CategoryRepository implements ICategory {
   private readonly db: DbClient
@@ -48,18 +47,10 @@ export class CategoryRepository implements ICategory {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new CategoryRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -72,20 +63,12 @@ export class CategoryRepository implements ICategory {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a category by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the category.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const CAT = await CATEGORY_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<Category | null> {
     const [ROW] = await this.db
@@ -104,10 +87,6 @@ export class CategoryRepository implements ICategory {
    * @remarks
    * Returns null when no row matches the name.
    *
-   * @explanation
-   * Use this method to load a category by its unique name.
-   * Callers must handle the null result.
-   *
    * @param name - The unique name of the category.
    *
    * @returns The entity or `null`.
@@ -115,10 +94,6 @@ export class CategoryRepository implements ICategory {
    * @example
    * const CAT = await CATEGORY_REPO
    *   .findByName("Fixed Income");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByName(name: string): Promise<Category | null> {
     const [ROW] = await this.db
@@ -135,12 +110,8 @@ export class CategoryRepository implements ICategory {
    * Retrieves all categories, optionally paginated.
    *
    * @remarks
-   * Results are sorted by `name` ascending. Every row is
-   * returned unless `limit` is provided.
-   *
-   * @explanation
-   * Use this method to list all categories. Pass pagination
-   * options to control the window of results.
+   * Results are sorted by `name` ascending. Every row is returned
+   * unless `limit` is provided.
    *
    * @param options - Optional pagination parameters.
    *
@@ -151,10 +122,6 @@ export class CategoryRepository implements ICategory {
    *   limit: 10,
    *   offset: 0,
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAll(options?: {
     limit?: number
@@ -183,12 +150,8 @@ export class CategoryRepository implements ICategory {
    * Retrieves all categories with any of the provided ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate many categories in one
-   * query instead of one query per id.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no ids match.
    *
    * @param ids - The ids of the categories to retrieve.
    *
@@ -197,10 +160,6 @@ export class CategoryRepository implements ICategory {
    * @example
    * const CATS = await CATEGORY_REPO
    *   .findAllByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByIds(ids: EntityId[]): Promise<Category[]> {
     if (ids.length === 0) {
@@ -220,12 +179,8 @@ export class CategoryRepository implements ICategory {
    * Persists the provided category.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row otherwise.
-   *
-   * @explanation
-   * Use this method to create or update a category.
-   * Returns the persisted entity with its id.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row otherwise.
    *
    * @param persisted - The category to persist.
    *
@@ -233,10 +188,6 @@ export class CategoryRepository implements ICategory {
    *
    * @example
    * const SAVED = await CATEGORY_REPO.save(CATEGORY);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: Category): Promise<Category> {
     if (persisted.id) {
@@ -270,18 +221,10 @@ export class CategoryRepository implements ICategory {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a category by its primary
-   * key.
-   *
    * @param id - The unique identifier of the category.
    *
    * @example
    * await CATEGORY_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db.delete(category).where(eq(category.id, id))
@@ -292,22 +235,13 @@ export class CategoryRepository implements ICategory {
    * Removes the categories with the provided ids.
    *
    * @remarks
-   * A batched delete avoids an N+1 query pattern.
-   * Resolves when the rows are removed; a no-op for
-   * an empty input.
-   *
-   * @explanation
-   * Use this method to delete many categories in one
-   * query.
+   * A batched delete avoids an N+1 query pattern. Resolves when
+   * the rows are removed; a no-op for an empty input.
    *
    * @param ids - The ids of the categories to remove.
    *
    * @example
    * await CATEGORY_REPO.deleteByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async deleteByIds(ids: EntityId[]): Promise<void> {
     if (ids.length === 0) {

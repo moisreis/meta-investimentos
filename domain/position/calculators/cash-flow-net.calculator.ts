@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates cash Flow Net.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { SignedMoney, type PositiveMoney } from "@/value-objects"
 
 interface CalculateCashFlowNetProps {
@@ -10,16 +19,10 @@ interface CalculateCashFlowNetProps {
  * Calculates the net cash flow for a position.
  *
  * @remarks
- * Subtracts total withdrawals from total applications.
- * Result can be positive, zero, or negative.
- *
- * @explanation
- * Use this function to determine the net capital movement
- * for a position in a period. Positive means net inflows,
- * negative means net outflows.
+ * Subtracts total withdrawals from total applications. Result
+ * can be positive, zero, or negative.
  *
  * @param applications - Total application amount.
- * @param withdrawals - Total withdrawal amount.
  *
  * @returns SignedMoney instance.
  *
@@ -28,10 +31,6 @@ interface CalculateCashFlowNetProps {
  *   applications: PositiveMoney.create("1000000"),
  *   withdrawals: PositiveMoney.create("250000"),
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculateCashFlowNet({
   applications,

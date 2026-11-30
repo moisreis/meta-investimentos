@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Entity Row Actions hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useState } from "react"
@@ -12,11 +21,6 @@ import { useSharedAuditNotification } from "@/presentation/parts/hooks/use-share
 // Router instance returned by the navigation use router hook.
 type EntityRouter = ReturnType<typeof useRouter>
 
-/**
- * Configuration of the row actions of an entity route.
- *
- * @typeParam TData - Row type of the datatable.
- */
 export interface EntityRowActionsConfig<
   TData extends { id: string },
 > {
@@ -29,11 +33,6 @@ export interface EntityRowActionsConfig<
   onView?: (row: TData, router: EntityRouter) => void
 }
 
-/**
- * View model of the row actions of an entity route.
- *
- * @typeParam TData - Row type of the datatable.
- */
 export interface EntityRowActionsModel<TData> {
   handleView: (row: TData) => void
   handleDelete: (row: TData) => void
@@ -59,34 +58,16 @@ export interface EntityRowActionsModel<TData> {
  * Manages the row actions of an entity datatable.
  *
  * @remarks
- * Exposes the optional view navigation callback, the
- * delete target selection with the confirmed delete flow
- * and the reverse target selection with the confirmed
- * reverse flow. Each confirm handler runs its server
- * action, reports the result status for the matching
- * toast, announces the recorded act in the header
- * notification and refreshes the server data after a
+ * Exposes the optional view navigation callback, the delete
+ * target selection with the confirmed delete flow and the
+ * reverse target selection with the confirmed reverse flow. Each
+ * confirm handler runs its server action, reports the result
+ * status for the matching toast, announces the recorded act in
+ * the header notification and refreshes the server data after a
  * success.
- *
- * @explanation
- * Use inside the route datatable to keep the row action
- * state out of the presentational layer. Routes without a
- * detail screen omit `onView` and leave `handleView` as a
- * no-op, so the column builders decide whether to render a
- * view action. Routes with a detail screen pass `onView`
- * to push a route or open an external file. Routes with a
- * reverse flow pass `runReverse` so the row menu can offer
- * a reversal next to the deletion.
- *
- * @typeParam TData - Row type of the datatable.
  *
  * @param config - Action runner and optional view
  *   navigation.
- * @param config.runDelete - Maps the row id to the route
- *   delete action.
- * @param config.runReverse - Maps the row id to the route
- *   reverse action, when the route supports reversals.
- * @param config.onView - Optional detail screen navigation.
  *
  * @returns The row actions and the single-delete and
  *   single-reverse dialog state.
@@ -95,10 +76,6 @@ export interface EntityRowActionsModel<TData> {
  * const ROW_ACTIONS = useEntityRowActions<BankResponseDTO>({
  *   runDelete: (id) => deleteBankAction({ bankId: id }),
  * })
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function useEntityRowActions<TData extends { id: string }>({
   runDelete,

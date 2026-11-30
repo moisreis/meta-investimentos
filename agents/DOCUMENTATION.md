@@ -1,315 +1,140 @@
-# Overview
+# Documentation conventions
 
-This skill defines the rules for writing **TSDoc** documentation comments for code blocks and variables. Follow all Simplified Technical English (**ASD-STE100**) rules: use short sentences, direct verbs, active voice, and approved words only.
+This file defines the TSDoc style used by every hand-written
+`.ts` and `.tsx` file. `npm run structure` checks the file headers.
 
-# Instructions
+Use short, direct sentences in English. Prefer active voice.
+Keep documentation lines within 65 characters.
 
-Always construct **TSDoc** blocks in this strict sequence:
+## File header
 
-- **(1)** `@summary`
-  - Describe what the code block does.
-  - Keep it direct and simple.
-  - Maximum 65 characters per line.
-  - Maximum 2 lines.
-- **(2)** `@remarks`
-  - Provide additional implementation details, constraints, edge cases, or important usage notes.
-  - Use **TSDoc** syntax.
-  - Keep each line within 65 characters.
-- **(3)** `@explanation`
-  - Provide a short paragraph explaining:
-    - Why the code exists.
-    - How it works.
-    - Where it should be used.
-    - When it should be used.
-  - Maximum 65 characters per line.
-  - Keep the explanation concise and practical.
-- **(4)** `@param`
-  - Document parameters when the code block accepts them.
-  - Describe each parameter clearly.
-  - Omit `@param` when there are no parameters.
-- **(5)** `@returns`
-  - Include it when the code produces a return value.
-  - Maximum 25 characters.
-- **(6)** `@example`
-  - Provide a complete, working example.
-  - The example must be easy to copy and paste.
-  - Use realistic values and valid syntax.
-  - The example should demonstrate the intended usage.
-- **(7)** `@author`
-  - Always use `@author Moisés Reis`.
-- **(8)** `@date`
-  - Always use the current date when the code is added.
-
-# Formatting rules
-
-- Maximum 65 characters per line for code and documentation lines. Documentation prose in markdown files is excluded from this limit. JSX markup lines in `.tsx` files are also exempt. Break longer lines manually.
-- When referring to nouns or proper names, such as **Drizzle** or **TypeScript**, always wrap the term in `**` to emphasize and distinguish it from the surrounding text.
-- Each sentence must finish with a period (.).
-- Insert a blank line between each **TSDoc** section (e.g., between `@summary` and `@remarks`, between `@explanation` and `@param`).
-- For complex files, divide functional sections using this pattern:
-
-```typescript
-// ---------------------------------
-// SECTION TITLE
-// ---------------------------------
-
-/**
- * Code block.
- */
-```
-
-- For long parameter descriptions, align multi-line descriptions with the start of the text on the line above:
-
-```typescript
-* @param userId - Owner whose organization is queried
-*                 by the backend service.
-* @param limit - Maximum rows to return; the server caps
-*                this value at 100.
-* @returns User objects.
-```
-
-# Variables
-
-The instructions above apply only to code blocks.
-
-Variables, including `const` and `let` declarations, must still have proper documentation. For variables, use `//` comments with one or two lines, keeping each line within 65 characters.
-
-Variable comments must:
-
-- Use simple, direct text only.
-- Contain no `@` markers.
-- Contain no `@param`, `@returns`, or other **TSDoc** tags.
-- Avoid unnecessary details or verbose explanations.
-
-For example:
-
-```typescript
-// Maximum number of users returned by the query.
-const MAX_USERS = 100;
-
-// Stores the user's preferred display name.
-let displayName = "Moisés";
-```
-
-# Reference example
-
-Custom **React** hooks follow a naming exception. They use _camelCase_ and must be prefixed with `use` instead of the usual _PascalCase_ function rule. Document them exactly like any other function:
+Every file starts with one TSDoc header. The header describes the
+file, not a single declaration.
 
 ```typescript
 /**
  * @summary
- * Tracks the state of the portfolio sidebar.
+ * Calculates the portfolio target allocation.
  *
  * @remarks
- * Hooks are a naming exception: they use camelCase
- * and keep the `use` prefix.
- *
- * @explanation
- * Use this hook in the shell sidebar. It stores the
- * expanded menus and reacts to user clicks.
- *
- * @returns The sidebar state.
- *
- * @example
- * const SIDEBAR = useSidebarState();
+ * The target is a decimal ratio between zero and one.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-13
+ * @date 2026-11-26
  */
-function useSidebarState(): SidebarState {
-  return { isOpen: true, Toggle: ToggleSidebar };
-}
 ```
 
-```typescript
-// ---------------------------------
-// MATHEMATICAL OPERATIONS
-// ---------------------------------
+Required tags:
 
+- `@summary` — one or two sentences. Start on the line below
+  the tag. End each sentence with a period.
+- `@author` — always `Moisés Reis`.
+- `@date` — the date the file was added, in `YYYY-MM-DD` form.
+
+Optional tag:
+
+- `@remarks` — constraints, edge cases or implementation notes.
+  Start on the line below the tag.
+
+A file header does not use `@explanation`, `@example`, `@param`,
+`@returns` or `@throws`. Do not repeat `@author` or `@date` below
+the header.
+
+## Declaration docs
+
+Document exported classes, interfaces, functions, methods and
+components with a TSDoc block. Do not add `@author` or `@date` to
+a declaration block.
+
+```typescript
 /**
  * @summary
- * Returns the arithmetic mean of two numbers.
+ * Creates a portfolio from the given payload.
  *
- * @remarks
- * Both inputs are treated as finite; passing `NaN`
- * propagates `NaN`. For a list of values, use
- * {@link Average} instead.
+ * @param input - Values used to build the portfolio.
  *
- * @explanation
- * Use this function to find the midpoint of two values
- * in calculation modules. It adds both inputs together
- * and divides the sum by two.
+ * @returns The persisted portfolio.
  *
- * @param a - First finite number to calculate.
- * @param b - Second finite number to calculate
- *            for the arithmetic mean.
- * @returns The mean value.
- *
- * @example
- * const RESULT = AddMean(10, 20);
- * // returns 15
- *
- * @author Moisés Reis
- *
- * @date 2026-09-12
+ * @throws ValidationError when the payload is invalid.
  */
-function AddMean(a: number, b: number): number {
-  return (a + b) / 2;
+export class CreatePortfolioUseCase {
+  // ...
 }
 ```
 
-and
+Allowed tags, in this order:
+
+1. `@summary` — required. Describe what the declaration does.
+2. `@remarks` — optional. Add constraints or edge cases.
+3. `@param` — one line per parameter or prop.
+4. `@returns` — describe the value or rendered element.
+5. `@throws` — one line per error type.
+6. `@example` — a short, valid usage example.
+
+Put a blank line between tag sections. Start `@summary` and
+`@remarks` on the line below the tag. A short `@param` may start
+on the tag line; align continuation lines with its text.
 
 ```typescript
-// Maximum number of API retries before failure.
-// Do not increase this value past ten.
-const MAX_RETRIES = 5;
+ * @param userId - Owner whose portfolios are queried.
+ *                 The id must be a non-empty string.
 ```
 
-# React components
+## React components
 
-A **React** component must document its `Props` object, not only plain function arguments. Define a `Props` interface for the component and document every prop with `@param`. Use `@returns` to describe the rendered element. The file name stays _kebab-case_ while the component export uses _PascalCase_.
+A component file uses `.tsx` and a kebab-case file name. The
+component export uses `PascalCase`. Document the `Props` object
+through `@param`, using the `props.` prefix for each field, and
+describe the rendered element with `@returns`.
 
 ```typescript
 interface PortfolioTableProps {
-  entries: PortfolioEntry[];
-  onSelect: (id: string) => void;
+  entries: PortfolioEntry[]
+  onSelect: (id: string) => void
 }
 
 /**
  * @summary
- * Renders the portfolio entries in a table.
- *
- * @remarks
- * This is a Client Component that receives entries
- * and callbacks through its Props object.
+ * Renders portfolio entries in a table.
  *
  * @param props - Props of the component.
  * @param props.entries - Rows to display.
  * @param props.onSelect - Callback for row selection.
+ *
  * @returns The rendered table element.
- *
- * @example
- * <PortfolioTable entries={ENTRIES} onSelect={SelectRow} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
-function PortfolioTable(props: PortfolioTableProps): JSX.Element {
-  return <div>{props.entries.length}</div>;
+function PortfolioTable(props: PortfolioTableProps) {
+  return <div>{props.entries.length}</div>
 }
 ```
 
-# Anti-patterns
+## Variables
 
-Do not violate any of the following rules when writing documentation:
+Use `//` comments for constants and variables. Keep them to one
+or two short lines. Do not use TSDoc tags on variables.
 
-- **Do not place a full description on the tag line for multiline tags.**
+```typescript
+// Maximum number of rows returned by a paged query.
+const MAX_PAGE_SIZE = 100
+```
 
-  Multiline tags such as `@remarks` and `@explanation` start their description on the next line. Short `@param` comments may start on the tag line and continue on the lines below.
+## Proper nouns
 
-  TypeScript:
+Write proper nouns and framework names in plain English. Use
+inline code for API names, file suffixes and values. Bold markup
+is not required.
 
-  ```ts
-  // BAD
-  * @remarks Write remarks here directly on the line
+## Checklist
 
-  // GOOD
-  * @remarks
-  * Write remarks here starting on the next line.
-  ```
-
-- **Do not exceed 65 characters per code or documentation line.**
-
-  TypeScript:
-
-  ```ts
-  // BAD
-  * @summary This line is far too long and clearly exceeds the
-  * maximum character limit.
-
-  // GOOD
-  * @summary
-  * This line stays strictly below the 65 character limit
-  * by using manual line breaks.
-  ```
-
-- **Do not alter the tag order or skip tag separation.**
-
-  TypeScript:
-
-  ```ts
-  // BAD
-  * @author Moisés Reis
-  * @summary Missing empty line and wrong sequence
-
-  // GOOD
-  * @summary
-  * Correct order with blank lines between tags.
-  *
-  * @author Moisés Reis
-  ```
-
-- **Do not use TSDoc tags on standard variables.**
-
-  TypeScript:
-
-  ```ts
-  // BAD
-  /**
-   * @param count - Total items.
-   */
-  const COUNT = 10;
-
-  // GOOD
-  // Stores the total number of items.
-  const COUNT = 10;
-  ```
-
-- **Do not omit periods at the end of sentences.**
-
-  TypeScript:
-
-  ```ts
-  // BAD
-  * @summary Returns the sum of two values
-
-  // GOOD
-  * @summary
-  * Returns the sum of two values.
-  ```
-
-- **Do not leave proper nouns unformatted.**
-
-  TypeScript:
-
-  ```ts
-  // BAD
-  * Connects to the Drizzle client for TypeScript.
-
-  // GOOD
-  * Connects to the **Drizzle** client for **TypeScript**.
-  ```
-
-# Checklist
-
-Verify every point before finalizing documentation comments:
-
-- [ ] Does the **TSDoc** block follow the strict order?
-- [ ] Are all code and documentation lines 65 characters or fewer?
-- [ ] Do **React** components document a `Props` interface with `@param`?
-- [ ] Are `@param` prop names documented with the `props.` prefix?
-- [ ] Do custom **React** hooks use _camelCase_ with the `use` prefix?
-- [ ] Does every sentence end with a period?
-- [ ] Are all proper nouns and tools wrapped in `**`?
-- [ ] Is there a blank line between each major tag section?
-- [ ] Does `@summary` contain no more than 2 lines?
-- [ ] Does `@explanation` follow the WHWW pattern?
-- [ ] Does `@explanation` address Why, How, Where, and When?
-- [ ] Are multiline `@param` descriptions properly aligned?
-- [ ] Does `@returns` stay within 25 characters?
-- [ ] Is `@author` strictly set to `Moisés Reis`?
-- [ ] Is `@date` set to the current date in `YYYY-MM-DD` format?
-- [ ] Do variables use simple `//` comments without `@` tags?
+- [ ] The file has one header with `@summary`, `@author` and
+      `@date`.
+- [ ] The header starts with `@summary` and has no member tags.
+- [ ] `@author` is `Moisés Reis` and `@date` uses `YYYY-MM-DD`.
+- [ ] Each exported declaration has a concise `@summary`.
+- [ ] Only `@summary`, `@remarks`, `@param`, `@returns`,
+      `@throws` and `@example` appear in TSDoc blocks.
+- [ ] Tag sections have a blank line between them.
+- [ ] Every sentence ends with a period.
+- [ ] Lines stay within 65 characters.
+- [ ] Variables use `//` comments, not TSDoc tags.

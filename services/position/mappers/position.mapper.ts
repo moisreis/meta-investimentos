@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Position values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   Position,
   type PositionProps,
@@ -18,12 +27,8 @@ const FULL_ALLOCATION = "100"
  * Maps a create `Position` DTO into entity props.
  *
  * @remarks
- * Parses the primitive DTO values into domain value
- * objects required by the entity factory.
- *
- * @explanation
- * Use this function to translate the service payload
- * into valid entity props.
+ * Parses the primitive DTO values into domain value objects
+ * required by the entity factory.
  *
  * @param dto - Transport payload from the service layer.
  *
@@ -31,10 +36,6 @@ const FULL_ALLOCATION = "100"
  *
  * @example
  * const PROPS = toCreatePositionProps(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toCreatePositionProps(
   dto: CreatePositionDTO
@@ -59,11 +60,8 @@ export function toCreatePositionProps(
  * Maps a `Position` entity into a response DTO.
  *
  * @remarks
- * Serializes value objects to decimal strings and dates
- * to ISO 8601 strings. Null fields are preserved.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes value objects to decimal strings and dates to ISO
+ * 8601 strings. Null fields are preserved.
  *
  * @param entity - The position domain entity.
  *
@@ -71,10 +69,6 @@ export function toCreatePositionProps(
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(
   entity: Position

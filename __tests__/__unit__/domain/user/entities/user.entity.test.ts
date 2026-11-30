@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests User.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { User } from "@/domain/user/entities/user.entity"
@@ -13,9 +22,8 @@ const PERSISTED_ID = EntityId.create("user-123")
 const NOW = new Date("2026-06-15T10:00:00.000Z")
 
 /**
- * Builds a valid prop bag for `User.create`.
- *
  * @param overrides - Props to override.
+ *
  * @returns Complete User props.
  */
 function createProps(): {

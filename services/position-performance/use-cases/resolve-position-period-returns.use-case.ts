@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Resolve Position Period Returns use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { calculateReturn } from "@domain/position/calculators/return.calculator"
 import type { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
 import type { IPosition } from "@domain/position/interfaces/position.interface"
@@ -37,21 +46,15 @@ export interface PositionPeriodReturnsDTO {
 
 /**
  * @summary
- * Resolves the period returns of a position performance
- * window.
+ * Resolves the period returns of a position performance window.
  *
  * @remarks
- * Fetches the position, walks to its portfolio and rejects
- * it when that portfolio belongs to another user, lists the
- * daily snapshots of the position and chains the daily
- * growth factors of the year, month and selected window
- * horizons through the domain return calculator. The
- * business logic runs here, on the server, so the browser
- * never receives the domain formula.
- *
- * @explanation
- * Use this use case whenever a client needs the chained
- * returns of a position performance window.
+ * Fetches the position, walks to its portfolio and rejects it
+ * when that portfolio belongs to another user, lists the daily
+ * snapshots of the position and chains the daily growth factors
+ * of the year, month and selected window horizons through the
+ * domain return calculator. The business logic runs here, on the
+ * server, so the browser never receives the domain formula.
  *
  * @param input - The position, its owning user and the
  *   inclusive window boundaries.
@@ -65,10 +68,6 @@ export interface PositionPeriodReturnsDTO {
  *   from: FROM_DATE,
  *   to: TO_DATE,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
  */
 export class ResolvePositionPeriodReturnsUseCase {
   constructor(
@@ -82,17 +81,12 @@ export class ResolvePositionPeriodReturnsUseCase {
    * Resolves the chained period returns of the window.
    *
    * @remarks
-   * Fetches the position, walks to its portfolio, rejects it
-   * when that portfolio belongs to another user, lists the
-   * daily snapshots of the position and chains the daily
-   * growth factors of the year, month and window horizons
-   * through the domain return calculator. The business logic
-   * runs here, on the server, so the browser never receives
-   * the domain formula.
-   *
-   * @explanation
-   * Use this method whenever a client needs the chained
-   * returns of a position performance window.
+   * Fetches the position, walks to its portfolio, rejects it when
+   * that portfolio belongs to another user, lists the daily
+   * snapshots of the position and chains the daily growth factors
+   * of the year, month and window horizons through the domain
+   * return calculator. The business logic runs here, on the
+   * server, so the browser never receives the domain formula.
    *
    * @param input - The position, its owning user and the
    *   inclusive window boundaries.
@@ -106,10 +100,6 @@ export class ResolvePositionPeriodReturnsUseCase {
    *   from: FROM_DATE,
    *   to: TO_DATE,
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-29
    */
   async execute(
     input: ResolvePositionPeriodReturnsInput

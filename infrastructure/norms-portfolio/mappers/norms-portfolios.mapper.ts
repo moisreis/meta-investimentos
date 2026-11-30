@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Norms Portfolios values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { NormsPortfolios } from "@domain/norms-portfolio/entities/norms-portfolios.entity"
 import { EntityId, SignedPercentage } from "@/value-objects"
 import { normsPortfolios } from "@db-schemas/norms-portfolios.schema"
@@ -10,22 +19,12 @@ import { normsPortfolios } from "@db-schemas/norms-portfolios.schema"
  * Reconstructs domain value objects from their persisted
  * primitive representations.
  *
- * @explanation
- * Use this function in the repository layer to build the
- * `NormsPortfolios` entity from a row of the
- * `norms_portfolios` table.
- * It keeps database details out of the domain layer.
- *
  * @param row - Database row returned by **Drizzle**.
  *
  * @returns The hydrated entity.
  *
  * @example
  * const REL = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(
   row: typeof normsPortfolios.$inferSelect
@@ -48,13 +47,8 @@ export function ToDomain(
  * Maps a norms portfolio domain entity into persistence data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `norms_portfolios` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - Norms portfolio domain entity.
  *
@@ -62,10 +56,6 @@ export function ToDomain(
  *
  * @example
  * const REL = ToInsert(REL);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: NormsPortfolios

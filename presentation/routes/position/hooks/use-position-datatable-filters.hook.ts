@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Position Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -22,18 +31,13 @@ interface UsePositionDatatableFiltersOutput {
  *
  * @remarks
  * Owns the portfolio, fund and opening period filters and
- * narrows the rows by the position portfolio, the
- * position fund and the position creation date before
- * the table receives them. The period is inclusive of
- * both edges.
+ * narrows the rows by the position portfolio, the position fund
+ * and the position creation date before the table receives them.
+ * The period is inclusive of both edges.
  *
  * @param positions - The rows rendered by the table.
  *
  * @returns The filter state and the filtered rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function usePositionDatatableFilters(
   positions: PositionRow[]

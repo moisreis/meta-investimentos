@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Layout UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Metadata } from "next"
 import {
   Geist,
@@ -69,26 +78,17 @@ export const metadata: Metadata = {
  * Renders the root layout for the application.
  *
  * @remarks
- * The layout loads the application fonts and theme provider.
- * It also enables hydration support for the active theme.
- *
- * @explanation
- * This layout defines the shared application document structure.
- * It applies fonts and renders children inside **ThemeProvider**.
- * Use it as the root layout for all application routes.
+ * The layout loads the application fonts and theme provider. It
+ * also enables hydration support for the active theme.
  *
  * @param props - Props of the root layout.
- * @param props.children - Content rendered by the layout.
+ *
  * @returns The root application document.
  *
  * @example
  * <RootLayout>
  *   <main>Application content.</main>
  * </RootLayout>
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export default function RootLayout({
   children,

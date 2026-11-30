@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Quota Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -15,18 +24,14 @@ import { QUOTA_KPI } from "../settings/labels.settings"
  * Builds the data-driven KPI cards of the quota list.
  *
  * @remarks
- * Tallies the stored quotas, the distinct funds linked
- * to them and the most recent quota date. Counts are
- * formatted through the count presenter and the latest
- * date through the date presenter.
+ * Tallies the stored quotas, the distinct funds linked to them
+ * and the most recent quota date. Counts are formatted through
+ * the count presenter and the latest date through the date
+ * presenter.
  *
  * @param quotas - The rows of the quota list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildQuotaKpis(
   quotas: readonly QuotaRow[]
@@ -72,10 +77,6 @@ export function BuildQuotaKpis(
  * @param input - The quota rows.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useQuotaKpis({
   quotas,

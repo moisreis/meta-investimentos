@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Mobile hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import * as React from "react"
 
 const MOBILE_BREAKPOINT = 768

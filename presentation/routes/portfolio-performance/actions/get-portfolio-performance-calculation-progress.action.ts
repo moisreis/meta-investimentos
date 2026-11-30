@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Handles the Get Portfolio Performance Calculation Progress
+ * server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -15,17 +25,12 @@ import { getPortfolioPerformanceCalculationJob } from "../jobs/portfolio-perform
 
 /**
  * @summary
- * Returns the current snapshot of a performance
- * calculation job.
+ * Returns the current snapshot of a performance calculation job.
  *
  * @remarks
- * Resolves the session user and reads the in-memory job
- * by id. A successful result carrying `null` means there
- * is no active session or the job no longer exists.
- *
- * @explanation
- * Use as the polling target of the calculation progress
- * dialog.
+ * Resolves the session user and reads the in-memory job by id. A
+ * successful result carrying `null` means there is no active
+ * session or the job no longer exists.
  *
  * @param input - The untrusted job id payload.
  *
@@ -36,10 +41,6 @@ import { getPortfolioPerformanceCalculationJob } from "../jobs/portfolio-perform
  *   await getPortfolioPerformanceCalculationProgressAction({
  *     jobId: "job-1",
  *   });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function getPortfolioPerformanceCalculationProgressAction(
   input: unknown

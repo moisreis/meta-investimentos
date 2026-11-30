@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Fund contracts.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { Fund } from "@domain/fund/entities/fund.entity"
 import type { CNPJ, EntityId } from "@/value-objects"
 
@@ -15,19 +24,11 @@ export interface CategoryRowCount {
  * Defines the repository contract for `Fund` entities.
  *
  * @remarks
- * An `IFund` persists, retrieves, and removes funds.
- * Supports lookup by id and cnpj.
- *
- * @explanation
- * Use this interface to implement data access for funds.
- * Persistence implementations map rows to `Fund` entities.
+ * An `IFund` persists, retrieves, and removes funds. Supports
+ * lookup by id and cnpj.
  *
  * @example
  * const FUND = await FUND_REPO.findById(ID);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export interface IFund {
   /**
@@ -37,20 +38,12 @@ export interface IFund {
    * @remarks
    * Returns null when no fund matches.
    *
-   * @explanation
-   * Use this method to look up a single fund by its
-   * unique identifier. Callers check null for existence.
-   *
    * @param id - The unique identifier of the fund.
    *
    * @returns The entry or `null`.
    *
    * @example
    * const FUND = await FUND_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   findById(id: EntityId): Promise<Fund | null>
 
@@ -61,21 +54,12 @@ export interface IFund {
    * @remarks
    * Returns null when no fund matches.
    *
-   * @explanation
-   * Use this method to look up a fund by its
-   * corporate registration number. Callers check null
-   * for existence.
-   *
    * @param cnpj - The cnpj of the fund.
    *
    * @returns The entry or `null`.
    *
    * @example
    * const FUND = await FUND_REPO.findByCnpj(CNPJ);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   findByCnpj(cnpj: CNPJ): Promise<Fund | null>
 
@@ -86,22 +70,12 @@ export interface IFund {
    * @remarks
    * Use limit and offset to paginate results.
    *
-   * @explanation
-   * Use this method to list all funds. Pass options
-   * to paginate when the dataset is large.
-   *
    * @param options - The pagination options.
-   * @param options.limit - Maximum funds to return.
-   * @param options.offset - Starting offset.
    *
    * @returns The matching entries.
    *
    * @example
    * const FUNDS = await FUND_REPO.findAll();
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   findAll(options?: {
     limit?: number
@@ -115,21 +89,12 @@ export interface IFund {
    * @remarks
    * Returns an empty array when no funds match.
    *
-   * @explanation
-   * Use this method to fetch multiple funds by their
-   * unique identifiers. Returns an empty array for
-   * no matches.
-   *
    * @param ids - The unique identifiers of the funds.
    *
    * @returns The matching entries.
    *
    * @example
    * const FUNDS = await FUND_REPO.findAllByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   findAllByIds(ids: EntityId[]): Promise<Fund[]>
 
@@ -140,10 +105,6 @@ export interface IFund {
    * @remarks
    * Returns an empty array when no funds match.
    *
-   * @explanation
-   * Use this method to list funds linked to a bank.
-   * Returns an empty array for no matches.
-   *
    * @param bankId - The id of the bank.
    *
    * @returns The matching entries.
@@ -151,10 +112,6 @@ export interface IFund {
    * @example
    * const FUNDS = await FUND_REPO
    *   .findAllByBankId(BANK_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   findAllByBankId(bankId: EntityId): Promise<Fund[]>
 
@@ -165,10 +122,6 @@ export interface IFund {
    * @remarks
    * Returns an empty array when no funds match.
    *
-   * @explanation
-   * Use this method to list funds that track a given
-   * benchmark. Returns an empty array for no matches.
-   *
    * @param benchmarkId - The id of the benchmark.
    *
    * @returns The matching entries.
@@ -176,10 +129,6 @@ export interface IFund {
    * @example
    * const FUNDS = await FUND_REPO
    *   .findAllByBenchmarkId(BENCHMARK_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   findAllByBenchmarkId(benchmarkId: EntityId): Promise<Fund[]>
 
@@ -190,10 +139,6 @@ export interface IFund {
    * @remarks
    * Returns an empty array when no funds match.
    *
-   * @explanation
-   * Use this method to list funds bound to a given
-   * norm. Returns an empty array for no matches.
-   *
    * @param normId - The id of the norm.
    *
    * @returns The matching entries.
@@ -201,10 +146,6 @@ export interface IFund {
    * @example
    * const FUNDS = await FUND_REPO
    *   .findAllByNormId(NORM_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-14
    */
   findAllByNormId(normId: EntityId): Promise<Fund[]>
 
@@ -215,10 +156,6 @@ export interface IFund {
    * @remarks
    * Returns an empty array when no funds match.
    *
-   * @explanation
-   * Use this method to list funds belonging to a
-   * category. Returns an empty array for no matches.
-   *
    * @param categoryId - The id of the category.
    *
    * @returns The matching entries.
@@ -226,10 +163,6 @@ export interface IFund {
    * @example
    * const FUNDS = await FUND_REPO
    *   .findAllByCategoryId(CATEGORY_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   findAllByCategoryId(categoryId: EntityId): Promise<Fund[]>
 
@@ -238,13 +171,9 @@ export interface IFund {
    * Counts the fund rows linked to each provided category.
    *
    * @remarks
-   * Returns an entry per matched category and an empty
-   * array when the input is empty. Categories without
-   * funds are absent from the result.
-   *
-   * @explanation
-   * Use this method to tally funds through a single
-   * grouped query instead of hydrating every row.
+   * Returns an entry per matched category and an empty array when
+   * the input is empty. Categories without funds are absent from
+   * the result.
    *
    * @param categoryIds - The identifiers of the categories.
    *
@@ -253,10 +182,6 @@ export interface IFund {
    * @example
    * const COUNTS = await FUND_REPO
    *   .countByCategoryIds(CATEGORY_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   countByCategoryIds(
     categoryIds: EntityId[]
@@ -267,12 +192,8 @@ export interface IFund {
    * Persists the provided fund.
    *
    * @remarks
-   * Inserts a new record when the fund has no id;
-   * otherwise updates the existing record.
-   *
-   * @explanation
-   * Use this method to create or update a fund record.
-   * The persisted entity with its id is returned.
+   * Inserts a new record when the fund has no id; otherwise
+   * updates the existing record.
    *
    * @param fund - The fund to persist.
    *
@@ -280,10 +201,6 @@ export interface IFund {
    *
    * @example
    * const FUND = await FUND_REPO.save(NEW_FUND);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   save(fund: Fund): Promise<Fund>
 
@@ -294,20 +211,12 @@ export interface IFund {
    * @remarks
    * Resolves when the fund is removed.
    *
-   * @explanation
-   * Use this method to delete a fund record.
-   * The promise resolves once the operation completes.
-   *
    * @param id - The unique identifier of the fund.
    *
    * @returns Resolves when removed.
    *
    * @example
    * await FUND_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   delete(id: EntityId): Promise<void>
 
@@ -318,20 +227,12 @@ export interface IFund {
    * @remarks
    * Resolves when the rows are removed.
    *
-   * @explanation
-   * Use this method to delete many funds in one
-   * batched operation.
-   *
    * @param ids - The unique identifiers of the funds.
    *
    * @returns Resolves when removed.
    *
    * @example
    * await FUND_REPO.deleteByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   deleteByIds(ids: EntityId[]): Promise<void>
 }

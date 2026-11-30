@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Norms use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { INorm } from "@domain/norm/interfaces/norm.interface"
 import { EntityId } from "@/value-objects"
 import type { NormResponseDTO } from "../dto/norm-response.dto"
@@ -14,18 +23,10 @@ export interface ListNormsInput {
  * @remarks
  * Uses the category id to scope the norm query.
  *
- * @explanation
- * Use this use case to list the norms of a given
- * category through the service layer.
- *
  * @example
  * const NORMS = await LIST_NORMS_USE_CASE.execute({
  *   categoryId: "category-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class ListNormsUseCase {
   constructor(private normRepository: INorm) {}
@@ -37,10 +38,6 @@ export class ListNormsUseCase {
    * @remarks
    * Uses the category id to scope the norm query.
    *
-   * @explanation
-   * Use this method to list the norms of a given
-   * category through the service layer.
-   *
    * @param input - Payload with the target category id.
    *
    * @returns The matching norms.
@@ -49,10 +46,6 @@ export class ListNormsUseCase {
    * const NORMS = await LIST_NORMS_USE_CASE.execute({
    *   categoryId: "category-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: ListNormsInput

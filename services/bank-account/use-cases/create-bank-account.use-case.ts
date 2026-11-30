@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create Bank Account use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { BankAccount } from "@domain/bank-account/entities/bank-account.entity"
 import { IBankAccount } from "@domain/bank-account/interfaces/bank-account.interface"
 import type { BankAccountResponseDTO } from "../dto/bank-account-response.dto"
@@ -18,13 +27,8 @@ export interface CreateBankAccountInput {
  * Creates a new `BankAccount` and persists it.
  *
  * @remarks
- * Builds entity props through the create mapper and
- * saves the bank account with the bank account
- * repository.
- *
- * @explanation
- * Use this use case to register a new bank account
- * through the service layer.
+ * Builds entity props through the create mapper and saves the
+ * bank account with the bank account repository.
  *
  * @example
  * const BANK_ACCOUNT = await CREATE_BANK_ACCOUNT_USE_CASE
@@ -34,10 +38,6 @@ export interface CreateBankAccountInput {
  *     agency: "0001",
  *     accountNumber: "12345-6",
  *   });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CreateBankAccountUseCase {
   constructor(private bankAccountRepository: IBankAccount) {}
@@ -47,13 +47,8 @@ export class CreateBankAccountUseCase {
    * Creates and persists a new bank account.
    *
    * @remarks
-   * Builds entity props through the create mapper and
-   * saves the bank account with the bank account
-   * repository.
-   *
-   * @explanation
-   * Use this method to register a new bank account
-   * through the service layer.
+   * Builds entity props through the create mapper and saves the
+   * bank account with the bank account repository.
    *
    * @param input - The bank account creation payload.
    *
@@ -67,10 +62,6 @@ export class CreateBankAccountUseCase {
    *     agency: "0001",
    *     accountNumber: "12345-6",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CreateBankAccountInput

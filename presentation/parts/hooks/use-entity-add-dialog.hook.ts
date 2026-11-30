@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Entity Add Dialog hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -5,9 +14,6 @@ import { useRouter } from "next/navigation"
 
 import type { EntityFormStatus } from "@/presentation/parts/hooks/use-entity-form.hook"
 
-/**
- * View model of the add dialog flow of an entity route.
- */
 export interface EntityAddDialogModel {
   open: boolean
   setOpen: (open: boolean) => void
@@ -32,28 +38,17 @@ export interface EntityAddDialogModel {
  * Coordinates the add dialog flow of an entity route.
  *
  * @remarks
- * Tracks the add dialog open state, the form submit
- * status and the add-another prompt. On a successful
- * submit it swaps the add dialog for the add-another
- * prompt. The form key bumps so each new session starts
- * with a fresh form. A ref guards against reopening the
- * prompt after the user closed the dialog mid-submit.
- *
- * @explanation
- * Use inside the route add dialog component to keep the
- * flow state out of the presentational layer. The toolbar
- * add-item button triggers `handleOpen`. The flow is
- * entity agnostic: routes differ only in the form they
- * render inside the dialog.
+ * Tracks the add dialog open state, the form submit status and
+ * the add-another prompt. On a successful submit it swaps the
+ * add dialog for the add-another prompt. The form key bumps so
+ * each new session starts with a fresh form. A ref guards
+ * against reopening the prompt after the user closed the dialog
+ * mid-submit.
  *
  * @returns The add dialog flow state and handlers.
  *
  * @example
  * const DIALOG = useEntityAddDialog()
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function useEntityAddDialog(): EntityAddDialogModel {
   const ROUTER = useRouter()

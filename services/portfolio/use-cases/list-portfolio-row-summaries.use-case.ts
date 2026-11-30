@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Portfolio Row Summaries use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { IBankAccount } from "@domain/bank-account/interfaces/bank-account.interface"
 import type { IPosition } from "@domain/position/interfaces/position.interface"
 import { EntityId } from "@/value-objects"
@@ -23,25 +32,16 @@ interface PortfolioRowCount {
  * Summarizes the holdings of a set of portfolios.
  *
  * @remarks
- * Runs two grouped queries in parallel — one over the
- * `position` rows and one over the `bank_account` rows —
- * so no rows are materialized. Because the `(portfolio,
- * fund)` pair is unique, the position count equals the
- * number of distinct funds held by each portfolio.
- *
- * @explanation
- * Use this use case whenever a loader needs per-row
- * derived tallies. Entities keep their own repository
- * contract; this service composes them into one payload.
+ * Runs two grouped queries in parallel — one over the `position`
+ * rows and one over the `bank_account` rows — so no rows are
+ * materialized. Because the `(portfolio, fund)` pair is unique,
+ * the position count equals the number of distinct funds held by
+ * each portfolio.
  *
  * @example
  * const SUMMARIES = await LIST_SUMMARIES_USE_CASE.execute({
  *   portfolioIds: ["pf-1", "pf-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class ListPortfolioRowSummariesUseCase {
   constructor(
@@ -54,13 +54,9 @@ export class ListPortfolioRowSummariesUseCase {
    * Tallies the funds and bank accounts of each portfolio.
    *
    * @remarks
-   * Returns an entry only for portfolios that matched at
-   * least one row; callers fall back to zero when a
-   * portfolio is absent from the result.
-   *
-   * @explanation
-   * Use this method to resolve the derived holdings counts
-   * of a portfolio list in a single service call.
+   * Returns an entry only for portfolios that matched at least one
+   * row; callers fall back to zero when a portfolio is absent from
+   * the result.
    *
    * @param input - Payload with the portfolio ids.
    *
@@ -70,10 +66,6 @@ export class ListPortfolioRowSummariesUseCase {
    * const SUMMARIES = await LIST_SUMMARIES_USE_CASE.execute({
    *   portfolioIds: ["pf-1", "pf-2"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: ListPortfolioRowSummariesInput

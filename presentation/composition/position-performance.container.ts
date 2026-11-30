@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Position Performance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { ApplicationRepository } from "@/infrastructure/application/repositories/application.repository"
 import { FundRepository } from "@/infrastructure/fund/repositories/fund.repository"
@@ -36,28 +45,20 @@ interface PositionPerformanceUseCases {
  * repositories.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot. The daily calculation use
- * case spans eight repositories, because one snapshot reads
- * the fund, its quotas, the movements, the position history
- * and the norms that define the target allocation.
- *
- * @explanation
- * Use this container from any server module that needs a
- * position performance use case.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot. The daily calculation use case spans
+ * eight repositories, because one snapshot reads the fund, its
+ * quotas, the movements, the position history and the norms that
+ * define the target allocation.
  *
  * @returns The wired position performance use cases.
  *
  * @example
  * const { list: LIST_PORTFOLIOS } =
  *   PositionPerformanceContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function PositionPerformanceContainer(): PositionPerformanceUseCases {
   const PORTFOLIO_REPOSITORY = new PortfolioRepository(db)

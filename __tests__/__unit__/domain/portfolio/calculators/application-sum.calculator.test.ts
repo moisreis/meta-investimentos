@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Application Sum.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { calculatePortfolioApplicationSum } from "@/domain/portfolio/calculators/application-sum.calculator"
 import { ValidationError } from "@/errors"

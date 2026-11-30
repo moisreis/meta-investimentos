@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Filters UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { DateRange } from "react-day-picker"
@@ -22,22 +31,13 @@ interface PortfolioPerformanceDatatableFiltersProps {
  * Composes the performance datatable filters.
  *
  * @remarks
- * Renders the shared select and date range filters on
- * the toolbar, narrowing the table by the portfolio and
- * the calculation period.
+ * Renders the shared select and date range filters on the
+ * toolbar, narrowing the table by the portfolio and the
+ * calculation period.
  *
  * @param props - The filter state and handlers.
- * @param props.portfolioId - The selected portfolio.
- * @param props.dateRange - The selected period.
- * @param props.portfolioOptions - The portfolio options.
- * @param props.onPortfolioChange - Reports the portfolio.
- * @param props.onDateRangeChange - Reports the period.
  *
  * @returns The composed performance filters.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function PortfolioPerformanceDatatableFilters({
   portfolioId,

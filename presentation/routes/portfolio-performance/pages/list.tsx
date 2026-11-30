@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconChartLine } from "@tabler/icons-react"
@@ -34,24 +43,15 @@ export interface PortfolioPerformanceListProps {
  * Renders the portfolio performance list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar with the calculate
- * button, the portfolio and period filters, the empty
- * state and the selectable datatable with row delete action.
- * The calculate-confirm, calculate-progress and confirm delete
+ * Composes the KPI group, the toolbar with the calculate button,
+ * the portfolio and period filters, the empty state and the
+ * selectable datatable with row delete action. The
+ * calculate-confirm, calculate-progress and confirm delete
  * dialogs render at the page level above the table.
  *
  * @param props - Props of the performance list page.
- * @param props.data - The performance rows, or `null`
- *                     while loading.
- * @param props.portfolios - The user portfolios offered
- *                           by the calculate dialog.
- * @param props.lookups - The performance lookups.
  *
  * @returns The performance list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function PortfolioPerformanceList({
   data,

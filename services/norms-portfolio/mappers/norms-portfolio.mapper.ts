@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Norms Portfolio values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   NormsPortfolios,
   type NormsPortfoliosProps,
@@ -11,12 +20,8 @@ import type { NormPortfolioResponseDTO } from "../dto/norm-portfolio-response.dt
  * Maps a create `NormsPortfolios` DTO into entity props.
  *
  * @remarks
- * Parses the primitive DTO values into domain value
- * objects required by the entity factory.
- *
- * @explanation
- * Use this function to translate the service payload
- * into valid entity props.
+ * Parses the primitive DTO values into domain value objects
+ * required by the entity factory.
  *
  * @param dto - Transport payload from the service layer.
  *
@@ -24,10 +29,6 @@ import type { NormPortfolioResponseDTO } from "../dto/norm-portfolio-response.dt
  *
  * @example
  * const PROPS = toCreateNormsPortfoliosProps(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toCreateNormsPortfoliosProps(
   dto: CreateNormPortfolioDTO
@@ -48,11 +49,8 @@ export function toCreateNormsPortfoliosProps(
  * Maps a `NormsPortfolios` entity into a response DTO.
  *
  * @remarks
- * Serializes value objects to decimal strings and dates
- * to ISO 8601 strings.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes value objects to decimal strings and dates to ISO
+ * 8601 strings.
  *
  * @param entity - The norm-portfolio domain entity.
  *
@@ -60,10 +58,6 @@ export function toCreateNormsPortfoliosProps(
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(
   entity: NormsPortfolios

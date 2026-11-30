@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconUsers } from "@tabler/icons-react"
@@ -27,20 +36,14 @@ export interface UserListProps {
  * Renders the user list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar with the search
- * filter, the empty state and the datatable. The KPIs
- * are read off the rows alone, so the screen needs no
- * extra query beyond the list itself.
+ * Composes the KPI group, the toolbar with the search filter,
+ * the empty state and the datatable. The KPIs are read off the
+ * rows alone, so the screen needs no extra query beyond the list
+ * itself.
  *
  * @param props - Props of the user list page.
- * @param props.data - The user rows, or `null` while
- *                     loading.
  *
  * @returns The user list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function UserList({ data }: UserListProps) {
   const PENDING = data === null

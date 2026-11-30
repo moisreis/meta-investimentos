@@ -1,13 +1,18 @@
+/**
+ * @summary
+ * Defines the Position Overview view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { PortfolioActivityRow } from "@/presentation/types/portfolio-activity-row.types"
 import type { PositionPerformanceResponseDTO } from "@/services/position-performance/dto/position-performance-response.dto"
 
 /**
  * @summary
  * Data resolved by the position detail loader.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export interface PositionOverviewData {
   // Id of the resolved position, empty while it cannot

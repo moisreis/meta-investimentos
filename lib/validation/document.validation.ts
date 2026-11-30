@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Document validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 // Weight factors used for the first CNPJ check digit.
 const FIRST_WEIGHTS = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
 
@@ -9,13 +18,9 @@ const SECOND_WEIGHTS = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
  * Strips every non-digit character from a document value.
  *
  * @remarks
- * Accepts a masked or a raw value. The result length is
- * not checked here, so the caller decides what a valid
- * document looks like.
- *
- * @explanation
- * Use before counting or weighting the digits of a CPF
- * or a CNPJ. It returns only digits, without validation.
+ * Accepts a masked or a raw value. The result length is not
+ * checked here, so the caller decides what a valid document
+ * looks like.
  *
  * @param value - Masked or raw document string.
  *
@@ -23,10 +28,6 @@ const SECOND_WEIGHTS = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
  *
  * @example
  * const DIGITS = StripDocumentDigits("529.982.247-25");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function StripDocumentDigits(value: string): string {
   return value.replace(/\D/g, "")
@@ -37,14 +38,8 @@ function StripDocumentDigits(value: string): string {
  * Validates a **CPF** by its check digits.
  *
  * @remarks
- * Accepts masked (`000.000.000-00`) or digits-only
- * values. Rejects repeated digit sequences and wrong
- * check digits.
- *
- * @explanation
- * Use in sign-up and user form schemas before
- * submitting. It validates the digit count and both
- * check digits.
+ * Accepts masked (`000.000.000-00`) or digits-only values.
+ * Rejects repeated digit sequences and wrong check digits.
  *
  * @param value - Masked or raw **CPF** string.
  *
@@ -52,10 +47,6 @@ function StripDocumentDigits(value: string): string {
  *
  * @example
  * const VALID = IsValidCpf("529.982.247-25");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-17
  */
 function IsValidCpf(value: string): boolean {
   const DIGITS = StripDocumentDigits(value)
@@ -93,13 +84,8 @@ function IsValidCpf(value: string): boolean {
  * Validates a **CNPJ** by its check digits.
  *
  * @remarks
- * Accepts masked (`00.000.000/0000-00`) or digits-only
- * values. Rejects repeated digit sequences and wrong
- * check digits.
- *
- * @explanation
- * Use in fund form schemas before submitting. It
- * validates the digit count and both check digits.
+ * Accepts masked (`00.000.000/0000-00`) or digits-only values.
+ * Rejects repeated digit sequences and wrong check digits.
  *
  * @param value - Masked or raw **CNPJ** string.
  *
@@ -107,10 +93,6 @@ function IsValidCpf(value: string): boolean {
  *
  * @example
  * const VALID = IsValidCnpj("11.222.333/0001-81");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function IsValidCnpj(value: string): boolean {
   const DIGITS = StripDocumentDigits(value)

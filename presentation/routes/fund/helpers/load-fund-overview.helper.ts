@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Fund Overview helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { LogError } from "@/lib/log/logger"
 import { FundContainer } from "@/presentation/composition/fund.container"
@@ -15,20 +24,14 @@ import type {
  * Resolves the fund detail screen data.
  *
  * @remarks
- * Resolves the session through the shared auth helper,
- * loads the fund through the container, then lists the
- * portfolios of the session user, the positions held
- * across them and the registries the fund links to. The
- * positions are narrowed to the fund and their portfolio
- * names are resolved from the user portfolios, so the
- * screen never shows a position the session user cannot
- * see. Returns null when there is no session or the fund
- * cannot be resolved.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution, the fund lookup and the registry listing
- * stay in a single composition point.
+ * Resolves the session through the shared auth helper, loads the
+ * fund through the container, then lists the portfolios of the
+ * session user, the positions held across them and the
+ * registries the fund links to. The positions are narrowed to
+ * the fund and their portfolio names are resolved from the user
+ * portfolios, so the screen never shows a position the session
+ * user cannot see. Returns null when there is no session or the
+ * fund cannot be resolved.
  *
  * @param fundId - The fund id to resolve.
  *
@@ -36,10 +39,6 @@ import type {
  *
  * @example
  * const DATA = await LoadFundOverview("fund-1");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export async function LoadFundOverview(
   fundId: string

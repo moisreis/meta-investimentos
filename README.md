@@ -91,7 +91,7 @@ presentation/  Delivery layer: routes, parts, UI primitives, composition root.
    │
 services/      Application layer: use cases, DTOs, mappers.
    │
-domain/        Business rules: entities, events, calculators, interfaces.
+domain/        Business rules: entities, calculators, interfaces.
    │
 infrastructure/  Persistence: Drizzle repositories and row mappers.
 ```
@@ -107,13 +107,13 @@ so a screen stays testable without a database.
 
 | Layer          | Folder            | Holds                                                                                                                         |
 | -------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Domain         | `domain/`         | 23 bounded contexts. Entities, domain events, calculators (the equations) and repository interfaces. No framework imports.    |
+| Domain         | `domain/`         | 23 bounded contexts. Entities, calculators (the equations) and repository interfaces. No framework imports.                 |
 | Value objects  | `value-objects/`  | `EntityId`, `PositiveMoney`, `SignedMoney`, `SignedPercentage`, `QuotaPrice`, `QuotaQuantity`, `GrowthFactor`, `Cpf`, `Cnpj`. |
 | Application    | `services/`       | 20 modules of use cases (`*.use-case.ts`), DTOs and mappers. Orchestrates domain objects and repository interfaces.           |
 | Infrastructure | `infrastructure/` | Drizzle repository implementations and row-to-entity mappers. The only layer that knows SQL exists.                           |
 | Presentation   | `presentation/`   | Route modules, shared parts, presenters, masks, settings and the composition root.                                            |
 | Delivery       | `app/`            | App Router routes. A route file decides the title and loads props; it never renders markup itself.                            |
-| Jobs           | `jobs/`           | Long-running tasks: statement generation.                                                                                     |
+| Jobs           | `jobs/`           | Long-running tasks: fund valuation import, portfolio and position performance, statement generation.                         |
 
 ### Directory map
 
@@ -124,18 +124,22 @@ so a screen stays testable without a database.
 │   └── api/                Auth handler and the statement PDF endpoint
 ├── clients/                External clients: database, auth
 ├── constants/              Shared constants: rounding and benchmark inflation
-├── database/               Drizzle schemas and relations
-├── domain/                 Entities, events, calculators, interfaces
+├── database/               Drizzle schemas
+├── domain/                 Entities, calculators, interfaces
 ├── errors/                 Domain error types
 ├── infrastructure/         Repositories and mappers
 ├── jobs/                   Background job entry points
 ├── lib/                    Cross-cutting helpers: auth, authz, dates, money, validation
 ├── presentation/
 │   ├── composition/        Containers: the only wiring point
+│   ├── constants/          Presentation constants
+│   ├── mappers/            Row and view mappers
+│   ├── masks/              Input and value masks
 │   ├── parts/              Shared parts, on the entity, shared and main shelves
 │   ├── presenters/         Value presenters for the UI
 │   ├── routes/             One module per route
 │   ├── theme/              Theme provider and hotkeys
+│   ├── types/              Shared view types
 │   └── ui/                 shadcn/ui primitives
 ├── scripts/                Structure check scripts
 ├── services/               Use cases, DTOs and mappers
@@ -149,10 +153,13 @@ A route module owns its screen end to end:
 ```
 presentation/routes/portfolio/
 ├── actions/       Server actions
+├── components/    Screen-specific components
 ├── datatable/     filters, table, table-columns, toolbar
 ├── dialogs/       add, edit, confirm-delete
+├── forms/         Add and edit forms
 ├── helpers/       load-portfolio-page-props.helper.ts
 ├── hooks/         use-portfolio-datatable.hook.ts, ...
+├── jobs/          Job state stores
 ├── pages/         list.tsx, detail.tsx
 ├── settings/      labels.settings.ts
 ├── types/         Row and column shapes
@@ -276,8 +283,8 @@ The suite is split in two, and the split is enforced by
 `scripts/check-test-structure.ts`:
 
 - `__tests__/__unit__/` — never touches the database. Repositories
-  are faked. Coverage thresholds: 95% on `domain/`, `value-objects/`
-  and `lib/`, 85% on `services/`.
+  are faked. Coverage thresholds: 95% on `domain/` and
+  `value-objects/`, 90% on `lib/`, 85% on `services/`.
 - `__tests__/__integration__/` — the only place a repository runs
   for real. Coverage threshold: 80% on `infrastructure/`. The suite
   runs serially because the tests share one database.
@@ -285,16 +292,19 @@ The suite is split in two, and the split is enforced by
 The test tree mirrors the source tree, and the file name mirrors the
 file under test. A test file for `domain/portfolio/calculators/target.calculator.ts`
 is `__tests__/__unit__/domain/portfolio/calculators/target.calculator.test.ts`.
+Presentation mappers are part of that mirrored-suite contract too.
 The suffix is always `.test.ts`, never `.spec.ts`.
 
 ## Conventions
 
-The repository is strict about structure, and the rules are
-machine-checked. `npm run structure` runs three scripts:
+The repository is strict about structure. The structural rules are
+machine-checked, and the written rules live beside them.
+`npm run structure` runs three scripts:
 
-- `scripts/check-structure.ts` — owns the folder shape. Allowed
-  route folders, one suffix per folder, no cross-route imports, no
-  empty folders, and the 65-character line limit.
+- `scripts/check-structure.ts` — owns the folder shape and file
+  headers. Allowed route folders, one suffix per folder, no
+  cross-route imports, no empty folders, canonical file headers, and
+  the 65-character line limit in route files.
 - `scripts/check-presentation-structure.ts` — owns the file shape.
   Every `.ts` file in `presentation/` declares its concern through
   its suffix, no barrel file hides a symbol, a route page composes
@@ -302,25 +312,31 @@ machine-checked. `npm run structure` runs three scripts:
   instead of behaviour, and no file outside `composition/` imports an
   inner layer.
 - `scripts/check-test-structure.ts` — owns the test shape. The
-  mirrored test of every entity, event, calculator, mapper,
-  repository, use case, lib helper and value object must exist.
+  mirrored test of every entity, calculator, mapper (including
+  presentation mappers), repository, use case, lib helper and value
+  object must exist.
 
 The written rules live in `agents/CONVENTIONS.md` (naming and
 structure) and `agents/DOCUMENTATION.md` (TSDoc). The short version:
 
 - File names are kebab-case and carry a suffix that names the
-  responsibility: `*.entity.ts`, `*.event.ts`, `*.calculator.ts`,
-  `*.use-case.ts`, `*.repository.ts`, `*.mapper.ts`, `*.action.ts`,
-  `*.validation.ts`, `*.presenter.ts`, `*.mask.ts`, `*.settings.ts`,
-  `*.test.ts`. Validation schemas use `*.validation.ts`, never
-  `*.schema.ts`; that suffix belongs to Drizzle.
-- `const` is `SCREAMING_SNAKE_CASE`, other variables are `camelCase`,
-  functions are `PascalCase`, and React hooks are `camelCase` with a
-  `use` prefix.
+  responsibility: `*.entity.ts`, `*.vo.ts`, `*.interface.ts`,
+  `*.calculator.ts`, `*.use-case.ts`, `*.mapper.ts`, `*.dto.ts`,
+  `*.repository.ts`, `*.schema.ts`, `*.action.ts`, `*.client.ts`,
+  `*.config.ts`, `*.constants.ts`, `*.container.ts`, `*.helper.ts`,
+  `*.hook.ts`, `*.mask.ts`, `*.policy.ts`, `*.presenter.ts`,
+  `*.validation.ts`, `*.settings.ts`, `*.types.ts`, `*.store.ts`,
+  `*.test.ts`, `*.setup.ts`, and bare `*.tsx` for components.
+  `*.schema.ts` belongs to Drizzle; validation uses
+  `*.validation.ts`, never `*.schema.ts`.
+- `const` is `SCREAMING_SNAKE_CASE`, other variables and functions
+  are `camelCase`, classes and React components are `PascalCase`,
+  and hooks use the `use` prefix.
 - A file stays under 250 lines of code and holds one responsibility.
-  A God file is a defect.
-- Every file carries a TSDoc block with `@summary`, `@remarks`,
-  `@explanation` and `@author`.
+- Every file starts with a TSDoc header containing `@summary`,
+  `@author` and `@date`. Declaration blocks use concise TSDoc with
+  only `@summary`, `@remarks`, `@param`, `@returns`, `@throws` and
+  `@example`. `@explanation` is not used.
 - Lines stay within 65 characters, except JSX and prose in markdown.
 
 ## Continuous integration
@@ -341,9 +357,9 @@ These are the limitations of the current state of the repository,
 listed so nobody has to rediscover them:
 
 - **The test job is not in CI.** See the section above.
-- **One integration flow is unwritten.** The withdrawal flow has a
-  unit suite with faked repositories; its database-backed behaviour
-  is not proven yet.
+- **Most use-case flows lack a database-backed suite.** Only the
+  add-application flow has one. Other flows rely on unit suites
+  with faked repositories.
 
 ## License
 

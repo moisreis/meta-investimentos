@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Fund Row values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { FundRow } from "@/presentation/types/fund-row.types"
 import type { FundResponseDTO } from "@/services/fund/dto/fund-response.dto"
 
@@ -6,15 +15,8 @@ import type { FundResponseDTO } from "@/services/fund/dto/fund-response.dto"
  * Projects a fund read model onto the fund row.
  *
  * @remarks
- * Keeps the 8 fields the screens render
- * and drops 2 that stay in the
- * service layer:
- * `createdAt`, `updatedAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 8 fields the screens render and drops 2 that stay in
+ * the service layer: `createdAt`, `updatedAt`.
  *
  * @param dto - The fund read model.
  *
@@ -22,10 +24,6 @@ import type { FundResponseDTO } from "@/services/fund/dto/fund-response.dto"
  *
  * @example
  * const ROW = ToFundRow(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToFundRow(dto: FundResponseDTO): FundRow {
   return {
@@ -46,15 +44,8 @@ export function ToFundRow(dto: FundResponseDTO): FundRow {
  * Projects the fund read models onto the fund rows.
  *
  * @remarks
- * Keeps the 8 fields the screens render
- * and drops 2 that stay in the
- * service layer:
- * `createdAt`, `updatedAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 8 fields the screens render and drops 2 that stay in
+ * the service layer: `createdAt`, `updatedAt`.
  *
  * @param dtos - The fund read models.
  *
@@ -62,10 +53,6 @@ export function ToFundRow(dto: FundResponseDTO): FundRow {
  *
  * @example
  * const ROWS = ToFundRows(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToFundRows(dtos: FundResponseDTO[]): FundRow[] {
   return dtos.map(ToFundRow)

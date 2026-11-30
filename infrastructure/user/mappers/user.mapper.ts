@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps User values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { User } from "@domain/user/entities/user.entity"
 import { CPF } from "@/value-objects"
 import { user } from "@db-schemas/user.schema"
@@ -10,21 +19,12 @@ import { user } from "@db-schemas/user.schema"
  * Reconstructs domain value objects from their persisted
  * primitive representations.
  *
- * @explanation
- * Use this function in the repository layer to build the
- * `User` entity from a row of the `user` table.
- * It keeps database details out of the domain layer.
- *
  * @param row - Database row returned by **Drizzle**.
  *
  * @returns The hydrated entity.
  *
  * @example
  * const USER = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(row: typeof user.$inferSelect): User {
   return User.create(
@@ -49,13 +49,8 @@ export function ToDomain(row: typeof user.$inferSelect): User {
  * Maps a user domain entity into persistence data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `user` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - User domain entity.
  *
@@ -63,10 +58,6 @@ export function ToDomain(row: typeof user.$inferSelect): User {
  *
  * @example
  * const USER = ToInsert(USER);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: User
@@ -93,21 +84,12 @@ export function ToInsert(
  * Omits `createdAt` and `updatedAt`. The first never changes;
  * the second refreshes via `$onUpdate`.
  *
- * @explanation
- * `createdAt` is set once at insertion and never mutated.
- * `updatedAt` is auto-refreshed by **Drizzle**'s `$onUpdate`,
- * so passing it explicitly is unnecessary.
- *
  * @param entity - User domain entity.
  *
  * @returns Row update values.
  *
  * @example
  * const USER = ToUpdate(USER);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export function ToUpdate(
   entity: User

@@ -4,21 +4,16 @@
  *
  * @remarks
  * The chrome names whoever is behind a screen: the sidebar
- * header names the signed-in user and a detail summary names
- * the owner of the subject. Both need a first name, a last
- * name and a picture, and nothing else, so the shape is
- * narrower than the user row. It carries no e-mail, no CPF
- * and no role, so a name can cross into the client without
- * carrying the account behind it.
- *
- * @explanation
- * Use this type in loaders, in layout props and in the parts
- * that render a person. The route loader maps the response
- * DTO into it, so no view file depends on the service layer.
+ * header names the signed-in user and a detail summary names the
+ * owner of the subject. Both need a first name, a last name and
+ * a picture, and nothing else, so the shape is narrower than the
+ * user row. It carries no e-mail, no CPF and no role, so a name
+ * can cross into the client without carrying the account behind
+ * it.
  *
  * @author Moisés Reis
  *
- * @date 2026-10-05
+ * @date 2026-11-26
  */
 export interface UserIdentity {
   // First name of the person.

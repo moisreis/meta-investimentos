@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Fund repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { asc, eq, inArray, sql } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -25,21 +34,12 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the fund persistence contract.
  *
  * @remarks
- * Maps `fund` rows to `Fund` entities and back. Lookups
- * rely on the primary key, the **CNPJ** unique constraint,
- * and the indexes on bank, benchmark, norm, and category.
- *
- * @explanation
- * Use this repository for all fund data access in the
- * infrastructure layer. It translates rows into domain
- * entities and persists entity changes.
+ * Maps `fund` rows to `Fund` entities and back. Lookups rely on
+ * the primary key, the **CNPJ** unique constraint, and the
+ * indexes on bank, benchmark, norm, and category.
  *
  * @example
  * const REPO = new FundRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class FundRepository implements IFund {
   private readonly db: DbClient
@@ -51,18 +51,10 @@ export class FundRepository implements IFund {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new FundRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -75,20 +67,12 @@ export class FundRepository implements IFund {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a fund by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the fund.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const FUND = await FUND_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<Fund | null> {
     const [ROW] = await this.db
@@ -105,12 +89,8 @@ export class FundRepository implements IFund {
    * Retrieves all funds with any of the provided ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate many funds in one query
-   * instead of one query per id.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no ids match.
    *
    * @param ids - The ids of the funds to retrieve.
    *
@@ -118,10 +98,6 @@ export class FundRepository implements IFund {
    *
    * @example
    * const FUNDS = await FUND_REPO.findAllByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByIds(ids: EntityId[]): Promise<Fund[]> {
     if (ids.length === 0) {
@@ -143,10 +119,6 @@ export class FundRepository implements IFund {
    * @remarks
    * Returns null when no row matches the **CNPJ**.
    *
-   * @explanation
-   * Use this method to load a fund by its unique **CNPJ**.
-   * Callers must handle the null result.
-   *
    * @param cnpj - The unique **CNPJ** of the fund.
    *
    * @returns The entity or `null`.
@@ -155,10 +127,6 @@ export class FundRepository implements IFund {
    * const FUND = await FUND_REPO.findByCnpj(
    *   "12345678000199",
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByCnpj(cnpj: CNPJ): Promise<Fund | null> {
     const [ROW] = await this.db
@@ -175,12 +143,8 @@ export class FundRepository implements IFund {
    * Retrieves all funds, optionally paginated.
    *
    * @remarks
-   * Results are sorted by `name` ascending. Every row is
-   * returned unless `limit` is provided.
-   *
-   * @explanation
-   * Use this method to list all funds. Pass pagination
-   * options to control the window of results.
+   * Results are sorted by `name` ascending. Every row is returned
+   * unless `limit` is provided.
    *
    * @param options - Optional pagination parameters.
    *
@@ -191,10 +155,6 @@ export class FundRepository implements IFund {
    *   limit: 10,
    *   offset: 0,
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAll(options?: {
     limit?: number
@@ -225,10 +185,6 @@ export class FundRepository implements IFund {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load all funds that belong to a
-   * given bank.
-   *
    * @param bankId - The id of the bank.
    *
    * @returns The matching entities.
@@ -236,10 +192,6 @@ export class FundRepository implements IFund {
    * @example
    * const FUNDS = await FUND_REPO
    *   .findAllByBankId(BANK_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByBankId(bankId: EntityId): Promise<Fund[]> {
     const ROWS = await this.db
@@ -257,10 +209,6 @@ export class FundRepository implements IFund {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load all funds benchmarked against
-   * a given benchmark.
-   *
    * @param benchmarkId - The id of the benchmark.
    *
    * @returns The matching entities.
@@ -268,10 +216,6 @@ export class FundRepository implements IFund {
    * @example
    * const FUNDS = await FUND_REPO
    *   .findAllByBenchmarkId(BENCH_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByBenchmarkId(
     benchmarkId: EntityId
@@ -291,10 +235,6 @@ export class FundRepository implements IFund {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load all funds bound to a given
-   * norm.
-   *
    * @param normId - The id of the norm.
    *
    * @returns The matching entities.
@@ -302,10 +242,6 @@ export class FundRepository implements IFund {
    * @example
    * const FUNDS = await FUND_REPO
    *   .findAllByNormId(NORM_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-14
    */
   async findAllByNormId(normId: EntityId): Promise<Fund[]> {
     const ROWS = await this.db
@@ -323,10 +259,6 @@ export class FundRepository implements IFund {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load all funds tagged with a given
-   * category.
-   *
    * @param categoryId - The id of the category.
    *
    * @returns The matching entities.
@@ -334,10 +266,6 @@ export class FundRepository implements IFund {
    * @example
    * const FUNDS = await FUND_REPO
    *   .findAllByCategoryId(CAT_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByCategoryId(
     categoryId: EntityId
@@ -355,14 +283,9 @@ export class FundRepository implements IFund {
    * Counts the fund rows linked to each provided category.
    *
    * @remarks
-   * Runs a grouped query so no rows are hydrated.
-   * Returns an empty array when the input is empty.
-   * Only categories that own at least one fund appear
-   * in the result.
-   *
-   * @explanation
-   * Use this method to tally funds across many
-   * categories in a single aggregated query.
+   * Runs a grouped query so no rows are hydrated. Returns an empty
+   * array when the input is empty. Only categories that own at
+   * least one fund appear in the result.
    *
    * @param categoryIds - The ids of the categories.
    *
@@ -371,10 +294,6 @@ export class FundRepository implements IFund {
    * @example
    * const COUNTS = await FUND_REPO
    *   .countByCategoryIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async countByCategoryIds(
     categoryIds: EntityId[]
@@ -410,12 +329,8 @@ export class FundRepository implements IFund {
    * Persists the provided fund.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row otherwise.
-   *
-   * @explanation
-   * Use this method to create or update a fund. Returns
-   * the persisted entity with its id.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row otherwise.
    *
    * @param persisted - The fund to persist.
    *
@@ -423,10 +338,6 @@ export class FundRepository implements IFund {
    *
    * @example
    * const SAVED = await FUND_REPO.save(FUND);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: Fund): Promise<Fund> {
     if (persisted.id) {
@@ -460,17 +371,10 @@ export class FundRepository implements IFund {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a fund by its primary key.
-   *
    * @param id - The unique identifier of the fund.
    *
    * @example
    * await FUND_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db.delete(fund).where(eq(fund.id, id))
@@ -481,21 +385,13 @@ export class FundRepository implements IFund {
    * Removes the funds with the provided ids.
    *
    * @remarks
-   * A batched delete avoids an N+1 query pattern.
-   * Resolves when the rows are removed; a no-op for
-   * an empty input.
-   *
-   * @explanation
-   * Use this method to delete many funds in one query.
+   * A batched delete avoids an N+1 query pattern. Resolves when
+   * the rows are removed; a no-op for an empty input.
    *
    * @param ids - The ids of the funds to remove.
    *
    * @example
    * await FUND_REPO.deleteByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async deleteByIds(ids: EntityId[]): Promise<void> {
     if (ids.length === 0) {

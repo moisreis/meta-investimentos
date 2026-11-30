@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Create Bank server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -20,14 +29,10 @@ import { CREATE_BANK_SCHEMA } from "../validations/bank-actions.validation"
  * Creates a new bank.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the create use case.
- * The acting user is derived from the session, never from
- * the payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the add bank form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the create use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted bank creation payload.
  *
@@ -38,10 +43,6 @@ import { CREATE_BANK_SCHEMA } from "../validations/bank-actions.validation"
  *   code: "237",
  *   name: "Banco Bradesco",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function createBankAction(
   input: unknown

@@ -1,4 +1,13 @@
-﻿import { EntityId } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Category domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 export interface CategoryProps {
@@ -13,14 +22,6 @@ export interface CategoryProps {
  *
  * @remarks
  * Must have name. Instances immutable after creation.
- *
- * @explanation
- * Classifies funds for regulatory norms and reporting.
- * Supports renaming.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export class Category {
   private readonly _id?: EntityId
@@ -37,15 +38,7 @@ export class Category {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the identity used by the repository
-   * and by `equals` to compare categories.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -58,14 +51,7 @@ export class Category {
    * @remarks
    * Required string.
    *
-   * @explanation
-   * Shown in classification lists and reports.
-   *
    * @returns Name string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get name(): string {
     return this.props.name
@@ -78,14 +64,7 @@ export class Category {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -98,14 +77,7 @@ export class Category {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the category last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -122,15 +94,8 @@ export class Category {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Category.create instead.
-   *
    * @param props - Required category properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<CategoryProps>,
@@ -155,10 +120,6 @@ export class Category {
    * @remarks
    * Validates name. Timestamps default to current time.
    *
-   * @explanation
-   * Factory method to construct a valid Category.
-   * Throws ValidationError if validation fails.
-   *
    * @param props - Properties required to create the category.
    * @param id - Optional unique identifier.
    *
@@ -168,10 +129,6 @@ export class Category {
    * const CATEGORY = Category.create({
    *   name: "Ações",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: CategoryProps,
@@ -203,10 +160,6 @@ export class Category {
    * @remarks
    * Returns new Category instance with updated name.
    *
-   * @explanation
-   * Use to change category name.
-   * Original instance unchanged.
-   *
    * @param name - New category name.
    * @param now - Update timestamp (optional, defaults to now).
    *
@@ -214,10 +167,6 @@ export class Category {
    *
    * @example
    * const RENAMED = category.rename("Renda Fixa");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public rename(name: string, now?: Date): Category {
     if (!name || name.trim() === "") {
@@ -247,9 +196,6 @@ export class Category {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two categories by their persisted identity.
-   *
    * @param object - The Category to compare against.
    *
    * @returns True when both IDs match.
@@ -258,10 +204,6 @@ export class Category {
    * const A = Category.create(PROPS, ID);
    * const B = Category.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Category | null): boolean {
     if (object == null || object === undefined) {

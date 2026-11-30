@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Create Withdrawal server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { WithdrawalContainer } from "@/presentation/composition/withdrawal.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertPositionAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertPositionAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -19,17 +28,14 @@ import { ADD_WITHDRAWAL_SCHEMA } from "../validations/withdrawal-actions.validat
  * Records a withdrawal in a position.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the add withdrawal use
- * case. The acting user is derived from the session, never
- * from the payload. The amount is checked as a positive
- * money value and the action never receives a quota value:
- * the use case resolves the fund of the position and
- * derives the quotas from the quota price of the given date.
- * Returns a human-readable error when anything fails.
- *
- * @explanation
- * Use as the submit target of the add withdrawal form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the add withdrawal use case. The
+ * acting user is derived from the session, never from the
+ * payload. The amount is checked as a positive money value and
+ * the action never receives a quota value: the use case resolves
+ * the fund of the position and derives the quotas from the quota
+ * price of the given date. Returns a human-readable error when
+ * anything fails.
  *
  * @param input - The untrusted withdrawal creation payload.
  *
@@ -41,10 +47,6 @@ import { ADD_WITHDRAWAL_SCHEMA } from "../validations/withdrawal-actions.validat
  *   date: "2026-01-10",
  *   amount: "500",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function createWithdrawalAction(
   input: unknown

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Record Benchmark History use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { BenchmarkHistory } from "@domain/benchmark-history/entities/benchmark-history.entity"
 import { IBenchmarkHistory } from "@domain/benchmark-history/interfaces/benchmark-history.interface"
 import { NotFoundError } from "@errors/not-found.error"
@@ -20,13 +29,9 @@ export interface RecordBenchmarkHistoryInput {
  * Records a `BenchmarkHistory` entry and persists it.
  *
  * @remarks
- * Verifies the target benchmark exists, builds entity
- * props through the create mapper, and saves the entry
- * with the benchmark history repository.
- *
- * @explanation
- * Use this use case to register a benchmark history
- * entry through the service layer.
+ * Verifies the target benchmark exists, builds entity props
+ * through the create mapper, and saves the entry with the
+ * benchmark history repository.
  *
  * @example
  * const ENTRY = await RECORD_BENCHMARK_HISTORY_USE_CASE
@@ -35,10 +40,6 @@ export interface RecordBenchmarkHistoryInput {
  *     date: "2026-03-01T00:00:00.000Z",
  *     rate: "13.65",
  *   });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class RecordBenchmarkHistoryUseCase {
   constructor(
@@ -51,13 +52,9 @@ export class RecordBenchmarkHistoryUseCase {
    * Records and persists the benchmark history entry.
    *
    * @remarks
-   * Verifies the target benchmark exists, builds entity
-   * props through the create mapper, and saves the entry
-   * with the benchmark history repository.
-   *
-   * @explanation
-   * Use this method to register a benchmark history
-   * entry through the service layer.
+   * Verifies the target benchmark exists, builds entity props
+   * through the create mapper, and saves the entry with the
+   * benchmark history repository.
    *
    * @param input - The entry creation payload.
    *
@@ -70,10 +67,6 @@ export class RecordBenchmarkHistoryUseCase {
    *     date: "2026-03-01T00:00:00.000Z",
    *     rate: "13.65",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: RecordBenchmarkHistoryInput

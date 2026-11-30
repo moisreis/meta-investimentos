@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Bulk Delete Categories.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { BulkDeleteCategoriesUseCase } from "@/services/category/use-cases/bulk-delete-categories.use-case"

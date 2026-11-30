@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Fund Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -15,17 +24,12 @@ interface UseFundDatatableFiltersOutput {
  * Coordinates the fund datatable filters.
  *
  * @remarks
- * Owns the search query and narrows the rows by the
- * fund name or **CNPJ** before the table receives
- * them.
+ * Owns the search query and narrows the rows by the fund name or
+ * **CNPJ** before the table receives them.
  *
  * @param funds - The rows rendered by the datatable.
  *
  * @returns The filter state and the filtered rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useFundDatatableFilters(
   funds: FundRow[]

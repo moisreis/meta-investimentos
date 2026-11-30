@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates return.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 import {
@@ -17,13 +26,9 @@ interface CalculatePortfolioReturnProps {
  * Chains daily growth factors to compute cumulative return.
  * Result is rounded to 2 decimal places as SignedPercentage.
  *
- * @explanation
- * Use this function to measure portfolio performance over a
- * period. It neutralizes cash flow effects by using daily
- * growth factors that already incorporate daily flows.
- *
  * @param dailyGrowthFactors - Daily growth factors in
  *   chronological order.
+ *
  * @returns The cumulative return.
  *
  * @example
@@ -34,10 +39,6 @@ interface CalculatePortfolioReturnProps {
  *     { value: GrowthFactor.create("1.00040729") },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculatePortfolioReturn({
   dailyGrowthFactors,

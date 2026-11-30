@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Portfolio Row values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
 import type { PortfolioResponseDTO } from "@/services/portfolio/dto/portfolio-response.dto"
 
@@ -6,15 +15,8 @@ import type { PortfolioResponseDTO } from "@/services/portfolio/dto/portfolio-re
  * Projects a portfolio read model onto the portfolio row.
  *
  * @remarks
- * Keeps the 5 fields the screens render
- * and drops the 2 that stay in the
- * service layer:
- * `createdAt`, `updatedAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 5 fields the screens render and drops the 2 that
+ * stay in the service layer: `createdAt`, `updatedAt`.
  *
  * @param dto - The portfolio read model.
  *
@@ -22,10 +24,6 @@ import type { PortfolioResponseDTO } from "@/services/portfolio/dto/portfolio-re
  *
  * @example
  * const ROW = ToPortfolioRow(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToPortfolioRow(
   dto: PortfolioResponseDTO
@@ -44,15 +42,8 @@ export function ToPortfolioRow(
  * Projects the portfolio read models onto the portfolio rows.
  *
  * @remarks
- * Keeps the 5 fields the screens render
- * and drops the 2 that stay in the
- * service layer:
- * `createdAt`, `updatedAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 5 fields the screens render and drops the 2 that
+ * stay in the service layer: `createdAt`, `updatedAt`.
  *
  * @param dtos - The portfolio read models.
  *
@@ -60,10 +51,6 @@ export function ToPortfolioRow(
  *
  * @example
  * const ROWS = ToPortfolioRows(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToPortfolioRows(
   dtos: PortfolioResponseDTO[]

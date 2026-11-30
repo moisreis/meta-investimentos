@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Category Row Summaries helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { CategoryRow } from "@/presentation/types/category-row.types"
 
 import type {
@@ -10,14 +19,9 @@ import type {
  * Composes the derived data of the category rows.
  *
  * @remarks
- * Merges the grouped fund counts with the category rows,
- * keyed by category id. Categories without any linked
- * fund fall back to a zero count.
- *
- * @explanation
- * Use this helper in loaders that need the per-row
- * summary record consumed by the datatable and the KPI
- * hooks.
+ * Merges the grouped fund counts with the category rows, keyed
+ * by category id. Categories without any linked fund fall back
+ * to a zero count.
  *
  * @param categories - The category rows.
  * @param counts - The fund counts from the service.
@@ -27,10 +31,6 @@ import type {
  * @example
  * const SUMMARIES = BuildCategoryRowSummaries(
  *   CATEGORIES, COUNTS);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildCategoryRowSummaries(
   categories: CategoryRow[],

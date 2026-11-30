@@ -1,32 +1,20 @@
-"use client"
+/**
+ * @summary
+ * Renders the Calculate Confirm UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
 
-import * as React from "react"
+"use client"
 
 import type { DateRange } from "react-day-picker"
 
-import { EntityDateRangeFilter } from "@/presentation/parts/filters/entity-date-range"
-import { Button } from "@/presentation/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/presentation/ui/dialog"
-
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@/presentation/ui/field"
-
-import { PortfolioPerformancePortfolioCombobox } from "../forms/portfolio-combobox"
-import { usePortfolioPerformanceWindow } from "../hooks/use-portfolio-performance-window.hook"
+import { SharedPerformanceCalculateConfirm } from "@/presentation/parts/dialogs/shared-performance-calculate-confirm"
 import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
 
+import { usePortfolioPerformanceWindow } from "../hooks/use-portfolio-performance-window.hook"
 import {
   PORTFOLIO_PERFORMANCE_CALCULATE,
   PORTFOLIO_PERFORMANCE_DATATABLE,
@@ -50,30 +38,10 @@ interface PortfolioPerformanceCalculateConfirmDialogProps {
  * Renders the portfolio performance confirm dialog.
  *
  * @remarks
- * Prompts for the target portfolio through a searchable
- * combobox offering every portfolio or the aggregated
- * option, and for the calculation period through the
- * shared date range filter. The confirm button stays
- * pending while the start action resolves; a start error
- * renders below the period field.
- *
- * @param props - Props of the confirm dialog.
- * @param props.open - Controls the dialog visibility.
- * @param props.onOpenChange - Reports the open state.
- * @param props.portfolios - The user portfolios.
- * @param props.portfolioId - The selected portfolio id.
- * @param props.onPortfolioChange - Reports the portfolio.
- * @param props.dateRange - The selected period.
- * @param props.onDateRangeChange - Reports the period.
- * @param props.pending - Locks the form while starting.
- * @param props.error - The start error message, if any.
- * @param props.onConfirm - Starts the calculation.
+ * Resolves the picker items through the route hook and supplies
+ * the portfolio copy to the shared confirm dialog.
  *
  * @returns The confirm dialog.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function PortfolioPerformanceCalculateConfirmDialog({
   open,
@@ -95,78 +63,49 @@ function PortfolioPerformanceCalculateConfirmDialog({
     })
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>
-            {PORTFOLIO_PERFORMANCE_CALCULATE.CONFIRM_TITLE}
-          </DialogTitle>
-          <DialogDescription>
-            {PORTFOLIO_PERFORMANCE_CALCULATE.CONFIRM_DESCRIPTION}
-          </DialogDescription>
-        </DialogHeader>
-
-        <Field>
-          <FieldLabel htmlFor="performance-calculate-portfolio">
-            {PORTFOLIO_PERFORMANCE_CALCULATE.FIELD_PORTFOLIO}
-          </FieldLabel>
-
-          <FieldContent>
-            <PortfolioPerformancePortfolioCombobox
-              id="performance-calculate-portfolio"
-              name="portfolio"
-              value={portfolioId}
-              onValueChange={handlePortfolioChange}
-              placeholder={
-                PORTFOLIO_PERFORMANCE_DATATABLE.FILTER_PORTFOLIO_PLACEHOLDER
-              }
-              items={items}
-              disabled={pending}
-            />
-
-            <FieldDescription>
-              {
-                PORTFOLIO_PERFORMANCE_CALCULATE.FIELD_PORTFOLIO_DESCRIPTION
-              }
-            </FieldDescription>
-          </FieldContent>
-        </Field>
-
-        <Field>
-          <FieldLabel>
-            {PORTFOLIO_PERFORMANCE_CALCULATE.FIELD_DATE_RANGE}
-          </FieldLabel>
-
-          <FieldContent>
-            <EntityDateRangeFilter
-              value={dateRange}
-              onChange={onDateRangeChange}
-              placeholder={
-                PORTFOLIO_PERFORMANCE_DATATABLE.FILTER_DATE_PLACEHOLDER
-              }
-              variant="field"
-            />
-
-            {error ? <FieldError>{error}</FieldError> : null}
-          </FieldContent>
-        </Field>
-
-        <DialogFooter>
-          <Button
-            variant="outline"
-            disabled={pending}
-            onClick={() => onOpenChange(false)}
-          >
-            {PORTFOLIO_PERFORMANCE_CALCULATE.CANCEL_BUTTON}
-          </Button>
-          <Button disabled={pending} onClick={onConfirm}>
-            {pending
-              ? PORTFOLIO_PERFORMANCE_CALCULATE.CONFIRM_PENDING_BUTTON
-              : PORTFOLIO_PERFORMANCE_CALCULATE.CONFIRM_BUTTON}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <SharedPerformanceCalculateConfirm
+      open={open}
+      onOpenChange={onOpenChange}
+      targetFieldId="performance-calculate-portfolio"
+      targetName="portfolio"
+      targetId={portfolioId}
+      onTargetChange={handlePortfolioChange}
+      targetLabel={
+        PORTFOLIO_PERFORMANCE_CALCULATE.FIELD_PORTFOLIO
+      }
+      targetDescription={
+        PORTFOLIO_PERFORMANCE_CALCULATE.FIELD_PORTFOLIO_DESCRIPTION
+      }
+      targetPlaceholder={
+        PORTFOLIO_PERFORMANCE_DATATABLE.FILTER_PORTFOLIO_PLACEHOLDER
+      }
+      targetEmptyLabel={
+        PORTFOLIO_PERFORMANCE_CALCULATE.ALL_PORTFOLIOS_LABEL
+      }
+      items={items}
+      dateRange={dateRange}
+      onDateRangeChange={onDateRangeChange}
+      datePlaceholder={
+        PORTFOLIO_PERFORMANCE_DATATABLE.FILTER_DATE_PLACEHOLDER
+      }
+      title={PORTFOLIO_PERFORMANCE_CALCULATE.CONFIRM_TITLE}
+      description={
+        PORTFOLIO_PERFORMANCE_CALCULATE.CONFIRM_DESCRIPTION
+      }
+      dateRangeLabel={
+        PORTFOLIO_PERFORMANCE_CALCULATE.FIELD_DATE_RANGE
+      }
+      error={error}
+      pending={pending}
+      onConfirm={onConfirm}
+      cancelLabel={PORTFOLIO_PERFORMANCE_CALCULATE.CANCEL_BUTTON}
+      confirmLabel={
+        PORTFOLIO_PERFORMANCE_CALCULATE.CONFIRM_BUTTON
+      }
+      pendingLabel={
+        PORTFOLIO_PERFORMANCE_CALCULATE.CONFIRM_PENDING_BUTTON
+      }
+    />
   )
 }
 

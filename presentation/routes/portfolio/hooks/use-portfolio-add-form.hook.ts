@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Portfolio Add Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { UnmaskPercentage } from "@/presentation/masks/percentage.mask"
@@ -13,28 +22,17 @@ import type { NormPortfolioAllocation } from "@/presentation/types/norms-portfol
  * submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the portfolio schema and the
- * create portfolio server action, unmasking the percentage
- * fields before they are sent. The norm bounds are
- * unmasked the same way, because a masked comma would
- * otherwise reach `SignedPercentage.create` as NaN.
- *
- * @explanation
- * Use inside the add portfolio form to keep the component
- * presentational. Wire the returned inputs into controlled
- * fields and call `handleSubmit` on submit. Render
- * `fieldErrors` per field to show human-readable messages.
- * Use `status` to trigger result toasts.
+ * Wraps `useEntityForm` with the portfolio schema and the create
+ * portfolio server action, unmasking the percentage fields
+ * before they are sent. The norm bounds are unmasked the same
+ * way, because a masked comma would otherwise reach
+ * `SignedPercentage.create` as NaN.
  *
  * @returns Form state and handlers.
  *
  * @example
  * const { acronym, updateAcronym, name, updateName,
  *   fieldErrors, status, handleSubmit } = usePortfolioAddForm()
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function usePortfolioAddForm() {
   const {

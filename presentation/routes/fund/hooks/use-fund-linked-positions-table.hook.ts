@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Fund Linked Positions Table hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo } from "react"
@@ -38,15 +47,15 @@ interface UseFundLinkedPositionsTableOutput {
 
 /**
  * @summary
- * Coordinates the linked positions datatable of the fund
- * detail screen.
+ * Coordinates the linked positions datatable of the fund detail
+ * screen.
  *
  * @remarks
- * Creates the shared table instance used by the datatable
- * and the pagination over the rows resolved by the loader.
- * The columns are read-only and built once, the view
- * action opens the position detail screen the row came
- * from, and the pagination starts at ten rows per page.
+ * Creates the shared table instance used by the datatable and
+ * the pagination over the rows resolved by the loader. The
+ * columns are read-only and built once, the view action opens
+ * the position detail screen the row came from, and the
+ * pagination starts at ten rows per page.
  *
  * @param rows - The positions linked to the fund.
  *
@@ -54,10 +63,6 @@ interface UseFundLinkedPositionsTableOutput {
  *
  * @example
  * const { hasRows, table } = useFundLinkedPositionsTable(ROWS);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function useFundLinkedPositionsTable(
   rows: readonly FundLinkedPositionRow[]

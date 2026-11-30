@@ -4,14 +4,10 @@
  * `Portfolio`.
  *
  * @remarks
- * The bounds obey min <= target <= max and are decimal
- * strings. Only the norm id is stored: the name and the
- * article number are read from the norm registry, so a
- * portfolio never keeps a copy of them that can go stale.
- *
- * @explanation
- * Use this DTO for the norm list of a portfolio payload,
- * whether the portfolio is being created or updated.
+ * The bounds obey min <= target <= max and are decimal strings.
+ * Only the norm id is stored: the name and the article number
+ * are read from the norm registry, so a portfolio never keeps a
+ * copy of them that can go stale.
  *
  * @example
  * const DTO: PortfolioNormAllocationDTO = {
@@ -23,7 +19,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-10-04
+ * @date 2026-11-26
  */
 export interface PortfolioNormAllocationDTO {
   normId: string

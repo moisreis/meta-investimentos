@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Withdrawal Quotas.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { calculateWithdrawalQuotas } from "@/domain/withdrawal/calculators/withdrawal-quotas.calculator"

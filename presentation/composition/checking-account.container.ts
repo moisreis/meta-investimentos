@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Checking Account.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { BankRepository } from "@/infrastructure/bank/repositories/bank.repository"
 import { BankAccountRepository } from "@/infrastructure/bank-account/repositories/bank-account.repository"
@@ -30,37 +39,27 @@ interface CheckingAccountUseCases {
 
 /**
  * @summary
- * Wires the checking account use cases to their
- * repositories.
+ * Wires the checking account use cases to their repositories.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot.
  *
- * Recording an entry spans two aggregates, so the bank
- * account repository is wired as well: the use case checks
- * that the target bank account exists before saving. The
- * bank account and bank listers are wired for the same
- * reason the fund route wires its registries, the route
- * needs them to resolve the name columns and the form
- * selects.
- *
- * @explanation
- * Use this container from any server module that needs a
- * checking account use case.
+ * Recording an entry spans two aggregates, so the bank account
+ * repository is wired as well: the use case checks that the
+ * target bank account exists before saving. The bank account and
+ * bank listers are wired for the same reason the fund route
+ * wires its registries, the route needs them to resolve the name
+ * columns and the form selects.
  *
  * @returns The wired checking account use cases.
  *
  * @example
  * const { record: RECORD_ENTRY } =
  *   CheckingAccountContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function CheckingAccountContainer(): CheckingAccountUseCases {
   const REPOSITORY = new CheckingAccountRepository(db)

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Create Portfolio data transfer shapes.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { PortfolioNormAllocationDTO } from "./portfolio-norm-allocation.dto"
 
 /**
@@ -5,14 +14,10 @@ import type { PortfolioNormAllocationDTO } from "./portfolio-norm-allocation.dto
  * Defines the payload for creating a `Portfolio`.
  *
  * @remarks
- * The annual interest rate must not be negative.
- * Percentages are decimal strings. The allocation of the
- * portfolio is not part of this payload: it belongs to the
- * norms attached to it, in `norms`.
- *
- * @explanation
- * Use this DTO to create a portfolio through the service
- * layer.
+ * The annual interest rate must not be negative. Percentages are
+ * decimal strings. The allocation of the portfolio is not part
+ * of this payload: it belongs to the norms attached to it, in
+ * `norms`.
  *
  * @example
  * const DTO: CreatePortfolioDTO = {
@@ -29,10 +34,6 @@ import type { PortfolioNormAllocationDTO } from "./portfolio-norm-allocation.dto
  *     },
  *   ],
  * };
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export interface CreatePortfolioDTO {
   acronym: string

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Update Benchmark History.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   describe,
   it,
@@ -53,10 +62,6 @@ describe("services/benchmark-history/use-cases/update-benchmark-history.use-case
     useRealClock()
   })
 
-  /**
-   * Stores an entry of the first index on `DATE`, which is the
-   * entry every case below corrects.
-   */
   async function SeedEntry() {
     return benchmarkHistoryRepository.save(
       buildBenchmarkHistory({

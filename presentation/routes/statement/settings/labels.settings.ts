@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @summary
  * Form copy for the statement generate screen.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const STATEMENT_FORM = {
   // Generate button content.
@@ -123,21 +123,6 @@ export const STATEMENT_KPI = {
   CURRENT_MONTH_COMPARISON: "relatórios do mês",
 } as const
 
-// Formats the delete dialog description with the period.
-function FormatDeleteStatementDescription(
-  period: string,
-  portfolioName: string
-): string {
-  const PORTFOLIO = portfolioName
-    ? ` da carteira "${portfolioName}"`
-    : ""
-
-  return (
-    `Deseja excluir o relatório de ${period}${PORTFOLIO}? ` +
-    "Esta ação não pode ser desfeita."
-  )
-}
-
 // Empty state copy for the statement list screen.
 export const STATEMENT_EMPTY = {
   TITLE: "Nenhum relatório gerado",
@@ -146,5 +131,3 @@ export const STATEMENT_EMPTY = {
     "acompanhar a movimentação do período.",
   PRIMARY_ACTION_LABEL: STATEMENT_FORM.GENERATE_BUTTON,
 } as const
-
-export { FormatDeleteStatementDescription }

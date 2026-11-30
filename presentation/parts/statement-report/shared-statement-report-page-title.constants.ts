@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Shared Statement Report Page Title.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { STATEMENT_REPORT_FONT_FAMILY } from "./shared-statement-report-fonts.constants"
 import { STATEMENT_REPORT_PALETTE } from "./shared-statement-report.settings"
 
@@ -13,18 +22,9 @@ import { STATEMENT_REPORT_PALETTE } from "./shared-statement-report.settings"
  * italic, which is what tells the two levels apart without a
  * rule between them.
  *
- * The size matches the `text-2xl` utility the page headings
- * used before the display font landed, so adding the typeface
- * leaves the page geometry untouched.
- *
- * @explanation
- * Use this object on the opening `Text` of every page instead of
- * a local font size, so a change to the title scale lands in a
- * single source.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-15
+ * The size matches the `text-2xl` utility the page headings used
+ * before the display font landed, so adding the typeface leaves
+ * the page geometry untouched.
  */
 export const STATEMENT_REPORT_PAGE_TITLE_STYLE = {
   fontFamily: STATEMENT_REPORT_FONT_FAMILY,

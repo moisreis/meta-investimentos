@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Generate Report UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddDialog } from "@/presentation/parts/dialogs/entity-add"
@@ -13,9 +22,6 @@ import {
 import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
 import type { StatementResponseDTO } from "@/services/statement/dto/statement-response.dto"
 
-/**
- * Props for the statement generate-report dialog.
- */
 export interface StatementGenerateReportDialogProps {
   dialog: ReturnType<typeof useStatementGenerateDialog>
   portfolios: PortfolioRow[]
@@ -31,23 +37,15 @@ export interface StatementGenerateReportDialogProps {
  * Renders the statement generate-report dialog flow.
  *
  * @remarks
- * Composes the shared add dialog with the generate form and
- * the result toast. On success the dialog closes and the
- * page refreshes so the new statement appears in the table.
- * The success toast carries a download action that opens the
+ * Composes the shared add dialog with the generate form and the
+ * result toast. On success the dialog closes and the page
+ * refreshes so the new statement appears in the table. The
+ * success toast carries a download action that opens the
  * generated PDF, built from the statement the form reported.
  *
  * @param props - Props of the generate-report dialog.
- * @param props.dialog - The generate dialog flow state.
- * @param props.portfolios - Options of the portfolio field.
- * @param props.defaultPortfolioId - Portfolio preselected
- *   when the dialog opens.
  *
  * @returns The statement generate-report dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function StatementGenerateReportDialog({
   dialog,

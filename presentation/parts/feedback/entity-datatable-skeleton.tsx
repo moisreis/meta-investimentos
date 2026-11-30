@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Datatable Skeleton UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Skeleton } from "@/presentation/ui/skeleton"
 import { cn } from "cn"
 
@@ -16,44 +25,30 @@ const TABLE_ROW_COUNT = 10
 // grid reads as a table rather than a wall of bars.
 const CELL_WIDTHS = ["w-24", "w-16", "w-20", "w-12", "w-28"]
 
-/**
- * Props for the entity datatable skeleton.
- */
 export interface EntityDatatableSkeletonProps {
   className?: string
 }
 
 /**
  * @summary
- * Renders the placeholder of a list screen while its rows
- * are on their way.
+ * Renders the placeholder of a list screen while its rows are on
+ * their way.
  *
  * @remarks
- * The placeholder mirrors the real screen: a KPI bar, a
- * toolbar line and a ruled grid. Holding those three heights
- * is the whole point. A fallback shaped differently from the
- * screen it stands in for makes the arrival of the data feel
- * like a jump, which is worse than waiting a moment longer.
+ * The placeholder mirrors the real screen: a KPI bar, a toolbar
+ * line and a ruled grid. Holding those three heights is the
+ * whole point. A fallback shaped differently from the screen it
+ * stands in for makes the arrival of the data feel like a jump,
+ * which is worse than waiting a moment longer.
  *
- * The KPI bar mirrors the strip as well: it scrolls on a
- * narrow screen and every placeholder keeps the same floor
- * of width the real card keeps, so the placeholder does not
- * arrive as a row of bars that then reshapes into figures.
- *
- * @explanation
- * Use as the fallback of a route `loading.tsx`, and as the
- * pending body of a list screen whose rows have not
- * resolved. Both are the same wait, so both should look the
- * same.
+ * The KPI bar mirrors the strip as well: it scrolls on a narrow
+ * screen and every placeholder keeps the same floor of width the
+ * real card keeps, so the placeholder does not arrive as a row
+ * of bars that then reshapes into figures.
  *
  * @param props - Props of the skeleton.
- * @param props.className - Optional wrapper class.
  *
  * @returns The list screen placeholder.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function EntityDatatableSkeleton({
   className,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Get Norm use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { INorm } from "@domain/norm/interfaces/norm.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -13,21 +22,12 @@ export interface GetNormInput {
  * Retrieves an existing `Norm` by its id.
  *
  * @remarks
- * Throws **NotFoundError** when no norm matches the
- * provided id.
- *
- * @explanation
- * Use this use case to fetch a single norm through
- * the service layer.
+ * Throws **NotFoundError** when no norm matches the provided id.
  *
  * @example
  * const NORM = await GET_NORM_USE_CASE.execute({
  *   normId: "norm-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GetNormUseCase {
   constructor(private normRepository: INorm) {}
@@ -37,12 +37,7 @@ export class GetNormUseCase {
    * Fetches the norm with the provided id.
    *
    * @remarks
-   * Throws **NotFoundError** when no norm matches the
-   * provided id.
-   *
-   * @explanation
-   * Use this method to fetch a single norm through
-   * the service layer.
+   * Throws **NotFoundError** when no norm matches the provided id.
    *
    * @param input - Payload with the target norm id.
    *
@@ -52,10 +47,6 @@ export class GetNormUseCase {
    * const NORM = await GET_NORM_USE_CASE.execute({
    *   normId: "norm-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(input: GetNormInput): Promise<NormResponseDTO> {
     const ID = EntityId.create(input.normId)

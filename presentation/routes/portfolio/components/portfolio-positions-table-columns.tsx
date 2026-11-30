@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Portfolio Positions Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -7,7 +16,7 @@ import { EntityLookupCell } from "@/presentation/parts/datatable/columns/entity-
 import type { EntityTableFeatures } from "@/presentation/parts/datatable/settings/entity-table-features.settings"
 import { FormatCurrency } from "@/presentation/presenters/currency.presenter"
 import { FormatPercentage } from "@/presentation/presenters/percentage.presenter"
-import type { PortfolioHolding } from "@/presentation/types/portfolio-holding.types"
+import type { PortfolioHolding } from "@/services/portfolio/dto/portfolio-holding.dto"
 
 import { PORTFOLIO_POSITIONS } from "../settings/labels.settings"
 
@@ -17,13 +26,13 @@ import { PORTFOLIO_POSITIONS } from "../settings/labels.settings"
  * datatable.
  *
  * @remarks
- * Renders one row per holding of the portfolio: the fund
- * column resolves the name and the custodian bank through
- * the shared lookup cell, the bank column names the
- * institution with its code, and the weight and invested
- * value columns render the decimal strings aligned to the
- * end. The fund and bank columns are not sortable, because
- * alphabetical order has no meaning for them.
+ * Renders one row per holding of the portfolio: the fund column
+ * resolves the name and the custodian bank through the shared
+ * lookup cell, the bank column names the institution with its
+ * code, and the weight and invested value columns render the
+ * decimal strings aligned to the end. The fund and bank columns
+ * are not sortable, because alphabetical order has no meaning
+ * for them.
  *
  * @param columnHelper - The entity column helper.
  *
@@ -32,10 +41,6 @@ import { PORTFOLIO_POSITIONS } from "../settings/labels.settings"
  *   TanStack types the columns option of a table as a list of
  *   unknown-valued defs, and only the framework `any` bridges
  *   the differing accessor value types of a single list.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function CreatePortfolioPositionsColumns(
   columnHelper: ColumnHelper<

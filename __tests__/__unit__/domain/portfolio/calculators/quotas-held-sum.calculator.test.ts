@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Quotas Held Sum.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { calculatePortfolioQuotasHeldSum } from "@/domain/portfolio/calculators/quotas-held-sum.calculator"
 import { ValidationError } from "@/errors"

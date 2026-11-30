@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Bank Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -15,16 +24,12 @@ interface UseBankDatatableFiltersOutput {
  * Coordinates the bank datatable filters.
  *
  * @remarks
- * Owns the search query and narrows the rows by the bank
- * name before the table receives them.
+ * Owns the search query and narrows the rows by the bank name
+ * before the table receives them.
  *
  * @param banks - The rows rendered by the datatable.
  *
  * @returns The filter state and the filtered rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useBankDatatableFilters(
   banks: BankRow[]

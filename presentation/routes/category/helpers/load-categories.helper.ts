@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Categories helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { CategoryContainer } from "@/presentation/composition/category.container"
 import { ToCategoryRows } from "@/presentation/mappers/category-row.mapper"
@@ -9,21 +18,13 @@ import type { CategoryRow } from "@/presentation/types/category-row.types"
  *
  * @remarks
  * Derives the acting user from the session and lists all
- * categories of the platform through the use case. Returns
- * null when there is no active session.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the category listing stay in a single place.
+ * categories of the platform through the use case. Returns null
+ * when there is no active session.
  *
  * @returns The category rows, or `null`.
  *
  * @example
  * const CATEGORIES = await LoadCategories();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadCategories(): Promise<
   CategoryRow[] | null

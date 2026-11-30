@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Bank Account Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadBankAccounts } from "../helpers/load-bank-accounts.helper"
 import { BuildBankAccountRowSummaries } from "../helpers/build-bank-account-row-summaries.helper"
 import { BuildBankAccountNameLookups } from "../helpers/build-bank-account-name-lookups.helper"
@@ -15,10 +24,6 @@ import type { BankAccountListProps } from "../pages/list"
  *
  * @example
  * const PROPS = await LoadBankAccountPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadBankAccountPageProps(): Promise<BankAccountListProps> {
   const LOADED = await LoadBankAccounts()

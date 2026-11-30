@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Bank Row Summaries use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { IBankAccount } from "@domain/bank-account/interfaces/bank-account.interface"
 import { EntityId } from "@/value-objects"
 
@@ -15,23 +24,13 @@ export interface BankRowSummaryDTO {
  * Summarizes the holdings of a set of banks.
  *
  * @remarks
- * Runs a single grouped query over the `bank_account`
- * rows so no rows are materialized.
- *
- * @explanation
- * Use this use case whenever a loader needs the derived
- * count of bank accounts linked to each bank. The bank
- * repository stays untouched; this service composes the
- * count into one payload.
+ * Runs a single grouped query over the `bank_account` rows so no
+ * rows are materialized.
  *
  * @example
  * const SUMMARIES = await LIST_SUMMARIES_USE_CASE.execute({
  *   bankIds: ["bank-1", "bank-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class ListBankRowSummariesUseCase {
   constructor(private bankAccountRepository: IBankAccount) {}
@@ -41,13 +40,9 @@ export class ListBankRowSummariesUseCase {
    * Tallies the bank accounts of each bank.
    *
    * @remarks
-   * Returns an entry only for banks that matched at
-   * least one row; callers fall back to zero when a
-   * bank is absent from the result.
-   *
-   * @explanation
-   * Use this method to resolve the derived account
-   * counts of a bank list in a single service call.
+   * Returns an entry only for banks that matched at least one row;
+   * callers fall back to zero when a bank is absent from the
+   * result.
    *
    * @param input - Payload with the bank ids.
    *
@@ -57,10 +52,6 @@ export class ListBankRowSummariesUseCase {
    * const SUMMARIES = await LIST_SUMMARIES_USE_CASE.execute({
    *   bankIds: ["bank-1", "bank-2"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: ListBankRowSummariesInput

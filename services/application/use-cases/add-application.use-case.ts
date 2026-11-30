@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Add Application use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { calculateApplicationQuotas } from "@domain/application/calculators/application-quotas.calculator"
 import type { IPosition } from "@domain/position/interfaces/position.interface"
 import type { IQuota } from "@domain/quota/interfaces/quota.interface"
@@ -20,29 +29,21 @@ export interface AddApplicationInput {
 
 /**
  * @summary
- * Records an application, opening its position when
- * the portfolio does not hold the fund yet.
+ * Records an application, opening its position when the
+ * portfolio does not hold the fund yet.
  *
  * @remarks
- * Resolves the position of the fund inside the
- * portfolio and creates it through the create
- * position use case when it is missing. A new
- * position starts with the full 100% allocation and
- * the redistribute use case then splits the
- * portfolio evenly, so every position share changes
- * as new positions are created.
+ * Resolves the position of the fund inside the portfolio and
+ * creates it through the create position use case when it is
+ * missing. A new position starts with the full 100% allocation
+ * and the redistribute use case then splits the portfolio
+ * evenly, so every position share changes as new positions are
+ * created.
  *
- * The number of quotas is never provided by the
- * caller: the quota price of the application date
- * is loaded and the domain application quotas
- * calculator derives the quantity before the
+ * The number of quotas is never provided by the caller: the
+ * quota price of the application date is loaded and the domain
+ * application quotas calculator derives the quantity before the
  * application is created.
- *
- * @explanation
- * Use this use case to add an application to a
- * portfolio from the presentation layer. It owns
- * the whole flow so the server action stays a thin
- * adapter.
  *
  * @example
  * const APPLICATION = await ADD_APPLICATION_USE_CASE.execute({
@@ -51,10 +52,6 @@ export interface AddApplicationInput {
  *   date: "2026-01-10",
  *   amount: "1000",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class AddApplicationUseCase {
   constructor(
@@ -70,19 +67,12 @@ export class AddApplicationUseCase {
    * Adds the application to the portfolio.
    *
    * @remarks
-   * Resolves the position of the fund inside the
-   * portfolio and creates it through the create
-   * position use case when it is missing. A new
-   * position starts with the full 100% allocation and
-   * the redistribute use case then splits the
-   * portfolio evenly, so every position share changes
-   * as new positions are created.
-   *
-   * @explanation
-   * Use this method to add an application to a
-   * portfolio. The quotas are always calculated by
-   * the system from the quota price of the given
-   * application date.
+   * Resolves the position of the fund inside the portfolio and
+   * creates it through the create position use case when it is
+   * missing. A new position starts with the full 100% allocation
+   * and the redistribute use case then splits the portfolio
+   * evenly, so every position share changes as new positions are
+   * created.
    *
    * @param input - Payload with the portfolio, the
    * fund, the application date and the amount.
@@ -96,10 +86,6 @@ export class AddApplicationUseCase {
    *   date: "2026-01-10",
    *   amount: "1000",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: AddApplicationInput

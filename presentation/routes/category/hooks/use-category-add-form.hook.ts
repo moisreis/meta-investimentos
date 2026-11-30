@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Category Add Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityForm } from "@/presentation/parts/hooks/use-entity-form.hook"
@@ -10,26 +19,14 @@ import { CATEGORY_FORM_SCHEMA } from "@/presentation/routes/category/validations
  * submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the category schema and
- * the create category server action.
- *
- * @explanation
- * Use inside the add category form to keep the
- * component presentational. Wire the returned inputs
- * into controlled fields and call `handleSubmit` on
- * submit. Render `fieldErrors` per field to show
- * readable messages. Use `status` to trigger result
- * toasts.
+ * Wraps `useEntityForm` with the category schema and the create
+ * category server action.
  *
  * @returns Form state and handlers.
  *
  * @example
  * const { name, updateName, fieldErrors, status,
  *   handleSubmit } = useCategoryAddForm()
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useCategoryAddForm() {
   const {

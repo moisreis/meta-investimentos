@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -23,23 +32,18 @@ export interface CategoryTableColumnOptions {
  * Builds the column definitions of the category datatable.
  *
  * @remarks
- * Pins the selection column to the start and the actions
- * column to the end. The pinned columns keep a fixed
- * width through the size clamp while the fluid ones grow
- * or shrink to fit the available width and their overflow
- * is truncated instead of spilling into the neighbor
- * columns. The fund count column resolves its derived
- * data per row through `summaryFor` and renders through
- * the count presenter, aligned to the end.
+ * Pins the selection column to the start and the actions column
+ * to the end. The pinned columns keep a fixed width through the
+ * size clamp while the fluid ones grow or shrink to fit the
+ * available width and their overflow is truncated instead of
+ * spilling into the neighbor columns. The fund count column
+ * resolves its derived data per row through `summaryFor` and
+ * renders through the count presenter, aligned to the end.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row action callbacks.
  *
  * @returns The category column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function CreateCategoryTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, CategoryRow>,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Bulk Delete Portfolios server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -17,15 +26,11 @@ import { BULK_DELETE_PORTFOLIOS_SCHEMA } from "../validations/portfolio-actions.
  * Deletes multiple portfolios owned by the signed-in user.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, including a non-empty cap on the selection,
- * and only then runs the bulk delete use case with the user
- * id taken from the session, never from the payload. Rows of
- * another user are silently skipped by the use case.
- *
- * @explanation
- * Use as the submit target of the bulk delete flow of the
- * portfolio datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, including a non-empty cap on the selection, and only
+ * then runs the bulk delete use case with the user id taken from
+ * the session, never from the payload. Rows of another user are
+ * silently skipped by the use case.
  *
  * @param input - The untrusted portfolio ids payload.
  *
@@ -35,10 +40,6 @@ import { BULK_DELETE_PORTFOLIOS_SCHEMA } from "../validations/portfolio-actions.
  * const RESULT = await bulkDeletePortfoliosAction({
  *   portfolioIds: ["portfolio-1", "portfolio-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 export async function bulkDeletePortfoliosAction(
   input: unknown

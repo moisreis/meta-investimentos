@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconScale } from "@tabler/icons-react"
@@ -32,23 +41,14 @@ export interface NormListProps {
  * Renders the norm list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar with the search
- * filter, the empty state and the datatable. The page
- * renders no markup of its own, so the blocks above the
- * table stay in the parts and the blocks below it stay
- * in the route components.
+ * Composes the KPI group, the toolbar with the search filter,
+ * the empty state and the datatable. The page renders no markup
+ * of its own, so the blocks above the table stay in the parts
+ * and the blocks below it stay in the route components.
  *
  * @param props - Props of the norm list page.
- * @param props.data - The norm rows, or `null` while
- *                     loading.
- * @param props.options - The registry form options.
- * @param props.names - The category name lookups.
  *
  * @returns The norm list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function NormList({ data, options, names }: NormListProps) {
   const PENDING = data === null

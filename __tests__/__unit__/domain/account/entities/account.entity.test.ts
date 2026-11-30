@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Account.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { Account } from "@/domain/account/entities/account.entity"

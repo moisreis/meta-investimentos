@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Index.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 export { CNPJ } from "./cnpj.vo"
 export { CPF } from "./cpf.vo"
 export { EntityId } from "./entity-id.vo"

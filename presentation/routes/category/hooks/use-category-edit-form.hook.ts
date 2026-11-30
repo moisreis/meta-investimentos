@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Category Edit Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityForm } from "@/presentation/parts/hooks/use-entity-form.hook"
@@ -11,17 +20,9 @@ import type { CategoryRow } from "@/presentation/types/category-row.types"
  * submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the category schema and
- * the update category server action. Seeds the initial
- * values from the provided category.
- *
- * @explanation
- * Use inside the edit category form to keep the
- * component presentational. Pass the category being
- * edited so the fields start with its current values.
- * Wire the returned inputs into controlled fields and
- * call `handleSubmit` on submit. Use `status` to
- * trigger result toasts.
+ * Wraps `useEntityForm` with the category schema and the update
+ * category server action. Seeds the initial values from the
+ * provided category.
  *
  * @param category - Category being edited.
  *
@@ -30,10 +31,6 @@ import type { CategoryRow } from "@/presentation/types/category-row.types"
  * @example
  * const { name, updateName, fieldErrors, status,
  *   handleSubmit } = useCategoryEditForm(category)
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useCategoryEditForm(category: CategoryRow) {
   const {

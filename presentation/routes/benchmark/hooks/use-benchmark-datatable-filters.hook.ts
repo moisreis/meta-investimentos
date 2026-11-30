@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Benchmark Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -15,16 +24,12 @@ interface UseBenchmarkDatatableFiltersOutput {
  * Coordinates the benchmark datatable filters.
  *
  * @remarks
- * Owns the search query and narrows the rows by the
- * benchmark name before the table receives them.
+ * Owns the search query and narrows the rows by the benchmark
+ * name before the table receives them.
  *
  * @param benchmarks - The rows rendered by the datatable.
  *
  * @returns The filter state and the filtered rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useBenchmarkDatatableFilters(
   benchmarks: BenchmarkRow[]

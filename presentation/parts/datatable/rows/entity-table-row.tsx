@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Table Row UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { RowData } from "@tanstack/react-table"
@@ -16,9 +25,6 @@ import {
   ENTITY_TABLE_NO_MATCH_STATE_LABEL,
 } from "../settings/entity-table-labels.settings"
 
-/**
- * Props for the entity table row group.
- */
 export interface EntityTableRowsProps<TData extends RowData> {
   table: EntityTable<TData>
 }
@@ -35,10 +41,6 @@ export interface EntityTableRowsProps<TData extends RowData> {
  * @param props - The table instance.
  *
  * @returns The row group or the empty state.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function EntityTableRows<TData extends RowData>({
   table,

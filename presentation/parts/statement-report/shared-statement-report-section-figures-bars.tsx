@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Figures Bars UI
+ * component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -13,7 +23,7 @@ import type {
 import {
   StatementReportHorizontalBars,
   type StatementReportBarRow,
-} from "./shared-statement-report-charts"
+} from "./shared-statement-report-horizontal-bars"
 import { STATEMENT_REPORT_SECTION_TITLE_STYLE } from "./shared-statement-report-section-title.constants"
 import { STATEMENT_REPORT_COPY } from "./shared-statement-report.settings"
 import { tw } from "./shared-statement-report-styles.constants"
@@ -28,19 +38,11 @@ type FigureRow = StatementReportIndexFigureRow
  *
  * @remarks
  * Splits the index figures into two bar lists, one for the
- * earnings and one for the patrimony, so the reader compares
- * how each reference index drives the result and the money
- * of the portfolio.
- *
- * @explanation
- * Use this component to render the `Rendimento e Patrimônio
- * por Índice` charts of the statement document.
+ * earnings and one for the patrimony, so the reader compares how
+ * each reference index drives the result and the money of the
+ * portfolio.
  *
  * @param rows - The patrimony and earnings per index.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-15
  */
 export function IndexBarsSection(props: {
   rows: StatementReportIndexFigureRow[]
@@ -63,21 +65,13 @@ export function IndexBarsSection(props: {
  * Renders the earnings and the patrimony per category.
  *
  * @remarks
- * Splits the asset-type figures, which group the funds by
- * the category of the fund registry, into two bar lists, one
- * for the earnings and one for the patrimony, so the reader
- * compares how each category drives the result and the money
- * of the portfolio.
- *
- * @explanation
- * Use this component to render the `Rendimento e Patrimônio
- * por Categoria` charts of the statement document.
+ * Splits the asset-type figures, which group the funds by the
+ * category of the fund registry, into two bar lists, one for the
+ * earnings and one for the patrimony, so the reader compares how
+ * each category drives the result and the money of the
+ * portfolio.
  *
  * @param rows - The patrimony and earnings per category.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-15
  */
 export function CategoryBarsSection(props: {
   rows: StatementReportAssetTypeRow[]
@@ -97,24 +91,15 @@ export function CategoryBarsSection(props: {
 
 /**
  * @summary
- * Renders the earnings and the patrimony of a group of funds
- * as two horizontal bar lists.
+ * Renders the earnings and the patrimony of a group of funds as
+ * two horizontal bar lists.
  *
  * @remarks
- * Splits one set of figure rows into two bar lists, one for
- * the earnings and one for the patrimony. Both lists keep the
- * order and the color of the source rows, so a group sits on
- * the same tone in the two charts. The earnings keep their
- * sign in the reading, because a losing group is a real
- * figure.
- *
- * @explanation
- * Shared by the index and the category bars sections, which
- * differ only in the source rows and the titles.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-15
+ * Splits one set of figure rows into two bar lists, one for the
+ * earnings and one for the patrimony. Both lists keep the order
+ * and the color of the source rows, so a group sits on the same
+ * tone in the two charts. The earnings keep their sign in the
+ * reading, because a losing group is a real figure.
  */
 function FiguresBars(props: {
   rows: FigureRow[]
@@ -153,9 +138,6 @@ function FiguresBars(props: {
   )
 }
 
-/**
- * Renders one titled block of horizontal bars.
- */
 function FiguresBarsBlock(props: {
   title: string
   rows: StatementReportBarRow[]
@@ -172,11 +154,6 @@ function FiguresBarsBlock(props: {
   )
 }
 
-/**
- * Parses a figure into a chart number. A negative earnings
- * stays negative so the bar keeps its magnitude while the
- * display carries the sign.
- */
 function ToNumber(value: string): number {
   const PARSED = Number.parseFloat(value)
   return Number.isFinite(PARSED) ? PARSED : 0

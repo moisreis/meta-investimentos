@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Quota Quantity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { QuotaQuantity } from "@/value-objects/quota-quantity.vo"
 import { ValidationError } from "@/errors"

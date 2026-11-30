@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Return.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { calculatePortfolioReturn } from "@/domain/portfolio/calculators/return.calculator"
 import { ValidationError } from "@/errors"

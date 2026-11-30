@@ -1,16 +1,20 @@
+/**
+ * @summary
+ * Renders the Confirm Delete UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityConfirmDeleteDialog } from "@/presentation/parts/dialogs/entity-confirm-delete"
 import { EntityDeleteToast } from "@/presentation/parts/toasts/entity-delete-toast"
+import { FormatDeleteFundDescription } from "@/presentation/routes/fund/helpers/format-fund-copy.helper"
 import { useFundRowActions } from "@/presentation/routes/fund/hooks/use-fund-row-actions.hook"
-import {
-  FUND_DATATABLE,
-  FormatDeleteFundDescription,
-} from "@/presentation/routes/fund/settings/labels.settings"
+import { FUND_DATATABLE } from "@/presentation/routes/fund/settings/labels.settings"
 
-/**
- * Props for the fund confirm-delete dialog.
- */
 export interface FundConfirmDeleteDialogProps {
   dialog: ReturnType<typeof useFundRowActions>
 }
@@ -20,18 +24,13 @@ export interface FundConfirmDeleteDialogProps {
  * Renders the fund confirm-delete dialog flow.
  *
  * @remarks
- * Composes the shared confirm-delete dialog with the
- * fund copy and the delete result toast. The title
- * and description come from the datatable settings.
+ * Composes the shared confirm-delete dialog with the fund copy
+ * and the delete result toast. The title and description come
+ * from the datatable settings.
  *
  * @param props - Props of the confirm-delete dialog.
- * @param props.dialog - The row actions flow state.
  *
  * @returns The fund confirm-delete dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function FundConfirmDeleteDialog({
   dialog,

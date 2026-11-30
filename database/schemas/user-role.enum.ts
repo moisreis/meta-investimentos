@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes User Role.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { pgSchema } from "drizzle-orm/pg-core"
 
 // Declares the roles a user can hold on the platform.

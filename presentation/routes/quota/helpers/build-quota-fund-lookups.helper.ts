@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Quota Fund Lookups helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { FormatCnpjOptional } from "@/presentation/presenters/cnpj.presenter"
 import type { FundRow } from "@/presentation/types/fund-row.types"
 import type { QuotaRow } from "@/presentation/types/quota-row.types"
@@ -15,20 +24,15 @@ export const EMPTY_QUOTA_FUND_LOOKUPS: QuotaFundLookups = {
  * Builds the fund lookups of the quota datatable.
  *
  * @remarks
- * Maps each quota id to its fund display data so the
- * datatable can resolve the fund column without joining
- * tables, and derives the distinct funds the toolbar filter
- * offers. Each option carries the fund name as its label and
- * its formatted CNPJ as its description, so the combobox
- * shows the name above the CNPJ and can be searched by
- * either, matching the position filter.
+ * Maps each quota id to its fund display data so the datatable
+ * can resolve the fund column without joining tables, and
+ * derives the distinct funds the toolbar filter offers. Each
+ * option carries the fund name as its label and its formatted
+ * CNPJ as its description, so the combobox shows the name above
+ * the CNPJ and can be searched by either, matching the position
+ * filter.
  *
  * Options are ordered by label.
- *
- * @explanation
- * Use this helper in loaders that need the lookup
- * records consumed by the quota datatable columns and
- * filters.
  *
  * @param quotas - The stored quotas.
  * @param funds - The registered funds.
@@ -37,10 +41,6 @@ export const EMPTY_QUOTA_FUND_LOOKUPS: QuotaFundLookups = {
  *
  * @example
  * const LOOKUPS = BuildQuotaFundLookups(QUOTAS, FUNDS);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildQuotaFundLookups(
   quotas: QuotaRow[],

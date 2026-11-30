@@ -1,4 +1,14 @@
+/**
+ * @summary
+ * Provides the Load Position Overview helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
+import { IsOwnerOnlyAccess } from "@/presentation/policies/resource-access.policy"
 import { LogError, LogWarn } from "@/lib/log/logger"
 import { ApplicationContainer } from "@/presentation/composition/application.container"
 import { BankContainer } from "@/presentation/composition/bank.container"
@@ -32,24 +42,18 @@ const EMPTY_POSITION_OVERVIEW_EXTRAS: LoadedPositionOverviewExtras =
  * Resolves the position detail screen data.
  *
  * @remarks
- * Resolves the session through the shared auth helper,
- * loads the position through the container, walks to its
- * portfolio and rejects when that portfolio belongs to
- * another user. The daily snapshots of the position are
- * listed through the container too and the distinct UTC day
- * keys are derived from their dates. The fund, the bank and
- * the movements are all loaded in parallel. A failure of the
- * registers degrades to the empty extras, so the summary and
- * the performance charts stay visible while the activity
- * table explains the missing records through its own empty
- * copy. Returns null when there is no session, the position
- * is missing, or the position is not owned by the session
- * user.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution, the ownership check and the snapshot listing
- * stay in a single composition point.
+ * Resolves the session through the shared auth helper, loads the
+ * position through the container, walks to its portfolio and
+ * rejects when that portfolio belongs to another user. The daily
+ * snapshots of the position are listed through the container too
+ * and the distinct UTC day keys are derived from their dates.
+ * The fund, the bank and the movements are all loaded in
+ * parallel. A failure of the registers degrades to the empty
+ * extras, so the summary and the performance charts stay visible
+ * while the activity table explains the missing records through
+ * its own empty copy. Returns null when there is no session, the
+ * position is missing, or the position is not owned by the
+ * session user.
  *
  * @param positionId - The position id to resolve.
  *
@@ -57,10 +61,6 @@ const EMPTY_POSITION_OVERVIEW_EXTRAS: LoadedPositionOverviewExtras =
  *
  * @example
  * const DATA = await LoadPositionOverview("position-1");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export async function LoadPositionOverview(
   positionId: string
@@ -78,7 +78,7 @@ export async function LoadPositionOverview(
       portfolioId: POSITION.portfolioId,
     })
 
-    if (PORTFOLIO.userId !== USER.id) {
+    if (!IsOwnerOnlyAccess(PORTFOLIO.userId, USER.id)) {
       LogWarn(
         "LoadPositionOverview",
         `position ${positionId} does not belong to the session user.`
@@ -129,28 +129,21 @@ export async function LoadPositionOverview(
  *
  * @remarks
  * Lists the fund and the bank registries in parallel, then
- * lists the applications and the withdrawals of the position
- * in parallel too. The activity rows are built from the fund
- * name and the custodian bank name resolved above, so a fund
- * can never be labeled with a name that differs from the one
- * the registry returns. A failure here degrades to the empty
- * extras, so a registry outage does not take the summary and
- * the performance charts down with it.
- *
- * @explanation
- * Use this helper from the position detail loader. It keeps
- * the movement listing isolated, so a registry outage cannot
- * fail the whole overview.
+ * lists
+ * the applications and the withdrawals of the position in
+ * parallel too. The activity rows are built from the fund name
+ * and the custodian bank name resolved above, so a fund can
+ * never be labeled with a name that differs from the one the
+ * registry returns. A failure here degrades to the empty
+ * extras,
+ * so a registry outage does not take the summary and the
+ * performance charts down with it.
  *
  * @param fundId - The fund the position holds.
  * @param positionId - The position whose movements are
- *   resolved.
+ *                     resolved.
  *
  * @returns The activity rows, still unfiltered by the window.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 async function LoadPositionOverviewExtras(
   fundId: string,

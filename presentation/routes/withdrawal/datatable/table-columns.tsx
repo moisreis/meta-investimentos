@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -24,33 +33,27 @@ export interface WithdrawalTableColumnOptions {
 
 /**
  * @summary
- * Builds the column definitions of the withdrawal
- * datatable.
+ * Builds the column definitions of the withdrawal datatable.
  *
  * @remarks
- * Renders a selectable list with row actions: the
- * selection column is pinned to the start, the
- * portfolio and fund columns resolve their names
- * through `rowFor` and render them through the shared
- * lookup cell, with the portfolio acronym and the
- * masked CNPJ below the respective name, the date
- * column uses the date presenter, the amount and
- * quota columns render the decimal strings aligned to
- * the end and the status column turns the reversal
- * state into an `Ativo` or `Estornado` badge. The
- * actions column is pinned to the end and offers the
- * reverse action while the row is still active,
- * since a reversed withdrawal can no longer be
- * reversed again.
+ * Renders a selectable list with row actions: the selection
+ * column is pinned to the start, the portfolio and fund columns
+ * resolve their names through `rowFor` and render them through
+ * the shared lookup cell, with the portfolio acronym and the
+ * masked CNPJ below the respective name, the date column uses
+ * the date presenter, the amount and quota columns render the
+ * decimal strings aligned to the end and the status column
+ * turns
+ * the reversal state into an `Ativo` or `Estornado` badge. The
+ * actions column is pinned to the end and offers the reverse
+ * action while the row is still active, since a reversed
+ * withdrawal can no longer be reversed again.
  *
  * @param columnHelper - The entity column helper.
- * @param options - The row lookup resolver and action callbacks.
+ * @param options - The row lookup resolver and action
+ *                  callbacks.
  *
  * @returns The withdrawal column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export function CreateWithdrawalTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, WithdrawalRow>,

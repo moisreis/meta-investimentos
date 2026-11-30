@@ -1,16 +1,22 @@
+/**
+ * @summary
+ * Renders the Portfolio Positions Datatable UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconChartDonut } from "@tabler/icons-react"
 
 import { SharedDatatableSection } from "@/presentation/parts/datatable/layout/shared-datatable-section"
-import type { PortfolioHolding } from "@/presentation/types/portfolio-holding.types"
+import type { PortfolioHolding } from "@/services/portfolio/dto/portfolio-holding.dto"
 
 import { usePortfolioPositionsTable } from "../hooks/use-portfolio-positions-table.hook"
 import { PORTFOLIO_POSITIONS } from "../settings/labels.settings"
 
-/**
- * Props of the positions section.
- */
 export interface PortfolioPositionsDatatableProps {
   // The holdings of the portfolio.
   holdings: readonly PortfolioHolding[]
@@ -18,31 +24,24 @@ export interface PortfolioPositionsDatatableProps {
 
 /**
  * @summary
- * Renders the positions section of the portfolio detail
- * screen.
+ * Renders the positions section of the portfolio detail screen.
  *
  * @remarks
  * Renders the read-only positions datatable, built from the
  * holdings through the section hook, under one quiet heading.
- * Like the distributions, the section ignores the
- * selected window: a holding is a fact about the portfolio
- * today, so narrowing the date range must not change which
- * positions are listed. A portfolio without holdings swaps
- * the datatable for the shared empty state, so the missing
- * records explain themselves instead of presenting an empty
- * frame.
+ * Like the distributions, the section ignores the selected
+ * window: a holding is a fact about the portfolio today, so
+ * narrowing the date range must not change which positions are
+ * listed. A portfolio without holdings swaps the datatable for
+ * the shared empty state, so the missing records explain
+ * themselves instead of presenting an empty frame.
  *
  * @param props - Props of the positions section.
- * @param props.holdings - The holdings of the portfolio.
  *
  * @returns The positions section.
  *
  * @example
  * <PortfolioPositionsDatatable holdings={HOLDINGS} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 function PortfolioPositionsDatatable({
   holdings,

@@ -1,20 +1,25 @@
+/**
+ * @summary
+ * Defines the Entity Chart Section view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { EntityChartModel } from "@/presentation/parts/charts/entity-chart.types"
 
 /**
  * @summary
- * A titled group of charts of an entity detail screen,
- * rendered in read order.
+ * A titled group of charts of an entity detail screen, rendered
+ * in read order.
  *
  * @remarks
- * The section decorates its own models: it owns the title,
- * which model spans the full width (the featured one) and
- * the render order. Because the type is structural, the
- * route-owned section types of the portfolio and of the
- * position satisfy it unchanged.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
+ * The section decorates its own models: it owns the title, which
+ * model spans the full width (the featured one) and the render
+ * order. Because the type is structural, the route-owned section
+ * types of the portfolio and of the position satisfy it
+ * unchanged.
  */
 export interface EntityChartSection {
   // Stable id of the section, used as the React key and as

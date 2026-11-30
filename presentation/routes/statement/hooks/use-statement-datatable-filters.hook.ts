@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Statement Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -21,13 +30,8 @@ interface UseStatementDatatableFiltersInput {
  * record.
  *
  * @param statements - The rows rendered by the datatable.
- * @param summaries - Derived per-row data keyed by id.
  *
  * @returns The query state and the filtered rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useStatementDatatableFilters({
   statements,

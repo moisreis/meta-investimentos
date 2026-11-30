@@ -4,7 +4,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export interface ApplicationFundOption {
   id: string
@@ -18,10 +18,6 @@ export interface ApplicationFundOption {
 /**
  * @summary
  * Portfolio offered by the add application form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export interface ApplicationPortfolioOption {
   id: string

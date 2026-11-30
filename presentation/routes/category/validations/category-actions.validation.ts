@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Category Actions validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
@@ -8,10 +17,6 @@ import { CATEGORY_FORM_SCHEMA } from "./category-form.validation"
  * The payload accepted by the create category action. The form
  * and the action share this schema, so the client check and the
  * server check can never drift apart.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 const CREATE_CATEGORY_SCHEMA = CATEGORY_FORM_SCHEMA
 

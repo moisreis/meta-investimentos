@@ -1,22 +1,16 @@
 /**
  * @summary
- * Share a position holds of its portfolio, and the money
- * behind it.
+ * Share a position holds of its portfolio, and the money behind
+ * it.
  *
  * @remarks
- * Projects the weight read model onto the fields the
- * screens render. The share and the money stay decimal
- * strings so the presenters are the only place that
- * formats them.
- *
- * @explanation
- * Use this type in dialogs, forms and hooks. The route
- * loader maps the response DTO into it, so no view file
- * depends on the service layer.
+ * Projects the weight read model onto the fields the screens
+ * render. The share and the money stay decimal strings so the
+ * presenters are the only place that formats them.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-28
+ * @date 2026-11-26
  */
 export interface PositionWeightRow {
   positionId: string

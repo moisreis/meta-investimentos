@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconCoin } from "@tabler/icons-react"
@@ -21,11 +30,11 @@ import { FUND_EMPTY } from "../settings/labels.settings"
 import type {
   FundNameLookups,
   FundRowSummary,
-  FundSelectOptions,
+  FundFormSelectOptions,
 } from "../types/fund-list.types"
 
 // Empty options used while the loader resolves.
-const EMPTY_OPTIONS: FundSelectOptions = {
+const EMPTY_OPTIONS: FundFormSelectOptions = {
   banks: [],
   benchmarks: [],
   norms: [],
@@ -34,7 +43,7 @@ const EMPTY_OPTIONS: FundSelectOptions = {
 
 export interface FundListProps {
   data: FundRow[] | null
-  options?: FundSelectOptions | null
+  options?: FundFormSelectOptions | null
   summaries?: Record<string, FundRowSummary> | null
   names?: FundNameLookups
 }
@@ -44,30 +53,15 @@ export interface FundListProps {
  * Renders the fund list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar with the search
- * filter, the empty state and the datatable. The add and
- * the edit dialogs are opened with the banks, the
- * benchmarks and the categories the form needs, so the
- * options travel with the page instead of being fetched
- * by each dialog.
+ * Composes the KPI group, the toolbar with the search filter,
+ * the empty state and the datatable. The add and the edit
+ * dialogs are opened with the banks, the benchmarks and the
+ * categories the form needs, so the options travel with the page
+ * instead of being fetched by each dialog.
  *
  * @param props - Props of the fund list page.
- * @param props.data - The fund rows, or `null` while
- *                     loading.
- * @param props.options - The bank, benchmark and category
- *                       options of the add and edit
- *                       forms.
- * @param props.summaries - The fund summaries the KPIs and
- *                          the row actions read.
- * @param props.names - The fund name lookups the row
- *                      actions and the delete dialogs
- *                      read.
  *
  * @returns The fund list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function FundList({
   data,

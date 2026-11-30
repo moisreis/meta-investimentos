@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Auth.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { createAuthClient } from "better-auth/react"

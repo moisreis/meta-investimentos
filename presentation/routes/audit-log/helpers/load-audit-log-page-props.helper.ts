@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Audit Log Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadSessionAuditLogs } from "../helpers/load-session-audit-logs.helper"
 import type { AuditLogListProps } from "../pages/list"
 import type { AuditLogRow } from "@/presentation/types/audit-log-row.types"
@@ -15,10 +24,6 @@ import type { AuditLogRowSummary } from "../types/audit-log-list.types"
  *
  * @example
  * const PROPS = await LoadAuditLogPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadAuditLogPageProps(): Promise<AuditLogListProps> {
   let data: AuditLogRow[] | null = null

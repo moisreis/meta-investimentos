@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Get Position Performance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { GetPositionPerformanceUseCase } from "@/services/position-performance/use-cases/get-position-performance.use-case"

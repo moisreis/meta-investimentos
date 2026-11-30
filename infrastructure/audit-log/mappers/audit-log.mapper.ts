@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Audit Log values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { AuditLog } from "@domain/audit-log/entities/audit-log.entity"
 import { EntityId } from "@/value-objects"
 import { auditLog } from "@db-schemas/audit-log.schema"
@@ -10,21 +19,12 @@ import { auditLog } from "@db-schemas/audit-log.schema"
  * Reconstructs domain value objects from their persisted
  * primitive representations.
  *
- * @explanation
- * Use this function in the repository layer to build the
- * `AuditLog` entity from a row of the `audit_log` table.
- * It keeps database details out of the domain layer.
- *
  * @param row - Database row returned by **Drizzle**.
  *
  * @returns The hydrated entity.
  *
  * @example
  * const LOG = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(
   row: typeof auditLog.$inferSelect
@@ -47,13 +47,8 @@ export function ToDomain(
  * Maps an audit log domain entity into persistence data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `audit_log` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - Audit log domain entity.
  *
@@ -61,10 +56,6 @@ export function ToDomain(
  *
  * @example
  * const LOG = ToInsert(LOG);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: AuditLog

@@ -3,20 +3,16 @@
  * Represents the shape of the withdrawal response.
  *
  * @remarks
- * This DTO is the format of the response for withdrawal
- * queries and mutations. All ids are strings, dates are
- * ISO 8601 strings, and amounts are decimal strings.
- *
- * @explanation
- * Use this DTO when exposing a withdrawal to the
- * consumers of the service layer.
+ * This DTO is the format of the response for withdrawal queries
+ * and mutations. All ids are strings, dates are ISO 8601
+ * strings, and amounts are decimal strings.
  *
  * @example
  * const RESPONSE = TO_RESPONSE_DTO(WITHDRAWAL_ENTITY);
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface WithdrawalResponseDTO {
   id: string

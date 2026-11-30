@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Checkbox UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"

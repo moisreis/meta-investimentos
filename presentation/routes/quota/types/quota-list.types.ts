@@ -1,13 +1,18 @@
+/**
+ * @summary
+ * Defines the Quota List view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { CvmImportWindow } from "@/lib/quota/cvm-import-window"
 import type { EntitySelectFilterOption } from "@/presentation/parts/filters/entity-select-filter"
 
 /**
  * @summary
  * Fund data resolved for a quota row.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export interface QuotaFundLookup {
   // Fund id for filtering.

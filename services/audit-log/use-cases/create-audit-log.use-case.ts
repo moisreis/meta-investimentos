@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create Audit Log use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { AuditLog } from "@domain/audit-log/entities/audit-log.entity"
 import { IAuditLog } from "@domain/audit-log/interfaces/audit-log.interface"
 import { EntityId } from "@/value-objects"
@@ -17,12 +26,8 @@ export interface CreateAuditLogInput {
  * Creates an audit log entry.
  *
  * @remarks
- * Builds the audit log entity through the factory method
- * and persists it through the audit log repository.
- *
- * @explanation
- * Use this use case from server actions to record
- * significant operations for compliance and debugging.
+ * Builds the audit log entity through the factory method and
+ * persists it through the audit log repository.
  *
  * @param input - The audit log creation payload.
  *
@@ -35,10 +40,6 @@ export interface CreateAuditLogInput {
  *   action: "CREATED",
  *   userId: "user-456",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-04
  */
 export class CreateAuditLogUseCase {
   constructor(private auditLogRepository: IAuditLog) {}
@@ -48,11 +49,8 @@ export class CreateAuditLogUseCase {
    * Creates and persists an audit log entry.
    *
    * @remarks
-   * Builds the audit log entity through the factory method
-   * and saves it through the repository.
-   *
-   * @explanation
-   * Use this method to record an operation for audit trail.
+   * Builds the audit log entity through the factory method and
+   * saves it through the repository.
    *
    * @param input - The audit log creation payload.
    *
@@ -65,10 +63,6 @@ export class CreateAuditLogUseCase {
    *   action: "CREATED",
    *   userId: "user-456",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-04
    */
   async execute(
     input: CreateAuditLogInput

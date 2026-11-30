@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List Portfolio Norms.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { ListPortfolioNormsUseCase } from "@/services/norms-portfolio/use-cases/list-portfolio-norms.use-case"

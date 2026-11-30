@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates withdrawal Quotas Sum.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { QuotaQuantity } from "@/value-objects"
 
 interface CalculateWithdrawalQuotasSumProps {
@@ -9,12 +18,8 @@ interface CalculateWithdrawalQuotasSumProps {
  * Calculates total withdrawal quotas from multiple entries.
  *
  * @remarks
- * Sums all quota quantities from withdrawals.
- * Returns zero if array is empty.
- *
- * @explanation
- * Use this function to aggregate the total quotas redeemed
- * through all withdrawals from a position during a period.
+ * Sums all quota quantities from withdrawals. Returns zero if
+ * array is empty.
  *
  * @param quotaQuantity - Array of withdrawal quota quantities.
  *
@@ -27,10 +32,6 @@ interface CalculateWithdrawalQuotasSumProps {
  *     { value: QuotaQuantity.create("100000.000000") },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculateWithdrawalQuotasSum({
   quotaQuantity,

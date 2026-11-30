@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Status Marker UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   IconAlertCircle,
   IconCircleCheck,
@@ -13,14 +22,12 @@ import {
 import type { ComponentPropsWithoutRef, ReactNode } from "react"
 
 /**
- * The states a job reports while it runs and once it stops.
- *
  * @remarks
- * Named for what the job is doing rather than for its colour,
- * so a caller says `status="error"` and the marker decides
- * what that looks like. The four tones are fixed here because
- * a job that failed must never read as one that succeeded, and
- * a spinner that stopped spinning must be visibly not running.
+ * Named for what the job is doing rather than for its colour, so
+ * a caller says `status="error"` and the marker decides what
+ * that looks like. The four tones are fixed here because a job
+ * that failed must never read as one that succeeded, and a
+ * spinner that stopped spinning must be visibly not running.
  */
 export type EntityJobTone =
   "running" | "success" | "error" | "warning"
@@ -64,10 +71,10 @@ interface EntityStatusMarkerProps extends Omit<
  *
  * @remarks
  * A polled job reports through a small set of lines: it is
- * running, it finished, it failed, or it finished with
- * something left out. Each line carries an icon whose colour
- * says how seriously to take it, and getting that pairing
- * right in three dialogs is three chances to get it wrong.
+ * running, it finished, it failed, or it finished with something
+ * left out. Each line carries an icon whose colour says how
+ * seriously to take it, and getting that pairing right in three
+ * dialogs is three chances to get it wrong.
  *
  * Putting the icon and its colour together here means the
  * pairing is decided once. A failure is destructive wherever it
@@ -78,13 +85,7 @@ interface EntityStatusMarkerProps extends Omit<
  * Only the running tone animates. A spinner is a claim that
  * something is still moving, so it must stop when the job does.
  *
- * @explanation
- * Use for every status line of a job progress dialog. Pass the
- * tone and the text; the marker owns the icon and the emphasis.
- *
  * @param props - Props of the status marker.
- * @param props.tone - The job state to report.
- * @param props.children - The text the marker reports.
  *
  * @returns The status marker.
  *
@@ -92,10 +93,6 @@ interface EntityStatusMarkerProps extends Omit<
  * <EntityStatusMarker tone="error">
  *   {QUOTA_IMPORT.ERROR_DESCRIPTION}
  * </EntityStatusMarker>
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function EntityStatusMarker({
   tone,

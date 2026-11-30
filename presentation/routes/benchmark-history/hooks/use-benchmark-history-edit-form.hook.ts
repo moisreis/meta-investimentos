@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Benchmark History Edit Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import {
@@ -13,25 +22,19 @@ import { BENCHMARK_HISTORY_FORM_SCHEMA } from "../validations/benchmark-history-
 
 /**
  * @summary
- * Manages the edit rate form state, validation and
- * submission.
+ * Manages the edit rate form state, validation and submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the history schema and the
- * update rate server action, so a correction is validated by
- * exactly the rules a first registration is.
+ * Wraps `useEntityForm` with the history schema and the update
+ * rate server action, so a correction is validated by exactly
+ * the rules a first registration is.
  *
  * The initial values are read back from the stored row: the
  * month through the inverse of the helper that anchored it, and
  * the rate through the signed mask, because the column hands
  * over a decimal point where the field speaks a decimal comma.
- * The stored rate is therefore shown the way it was typed
- * rather than as the raw column value.
- *
- * @explanation
- * Use inside the edit rate form to keep the component
- * presentational. Pass the entry being edited so the fields
- * start with its current values.
+ * The stored rate is therefore shown the way it was typed rather
+ * than as the raw column value.
  *
  * @param entry - The entry being edited.
  *
@@ -40,10 +43,6 @@ import { BENCHMARK_HISTORY_FORM_SCHEMA } from "../validations/benchmark-history-
  * @example
  * const { values, updateField, fieldErrors, status,
  *   handleSubmit } = useBenchmarkHistoryEditForm(entry)
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function useBenchmarkHistoryEditForm(
   entry: BenchmarkHistoryRow

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Checking Account Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadCheckingAccounts } from "../helpers/load-checking-accounts.helper"
 import { BuildCheckingAccountNameLookups } from "../helpers/build-checking-account-name-lookups.helper"
 import type { CheckingAccountListProps } from "../pages/list"
@@ -7,18 +16,14 @@ import type { CheckingAccountListProps } from "../pages/list"
  * Resolves the props for the checking account list page.
  *
  * @remarks
- * Loads the session checking account entries and their
- * display names.
+ * Loads the session checking account entries and their display
+ * names.
  *
  * @returns The checking account list props, or empty props when
  * there is no active session.
  *
  * @example
  * const PROPS = await LoadCheckingAccountPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadCheckingAccountPageProps(): Promise<CheckingAccountListProps> {
   const LOADED = await LoadCheckingAccounts()

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Submit Button UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { cn } from "cn"
 import { Button } from "@/presentation/ui/button"
 import { IconLoader } from "@tabler/icons-react"

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates withdrawal Sum.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { PositiveMoney } from "@/value-objects"
 
 interface CalculateWithdrawalSumProps {
@@ -9,12 +18,8 @@ interface CalculateWithdrawalSumProps {
  * Calculates the total withdrawal amount from multiple entries.
  *
  * @remarks
- * Sums all withdrawal amounts in the array.
- * Returns zero if array is empty.
- *
- * @explanation
- * Use this function to aggregate all withdrawals made from a
- * position during a period. Each entry is one withdrawal.
+ * Sums all withdrawal amounts in the array. Returns zero if
+ * array is empty.
  *
  * @param withdrawal - Array of withdrawal amounts.
  *
@@ -27,10 +32,6 @@ interface CalculateWithdrawalSumProps {
  *     { value: PositiveMoney.create("500000") },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculateWithdrawalSum({
   withdrawal,

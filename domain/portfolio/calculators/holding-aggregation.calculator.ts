@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates holding Aggregation.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 export interface HoldingAggregationEntry {
@@ -23,23 +32,14 @@ export interface HoldingAggregationRow {
 
 /**
  * @summary
- * Aggregates holdings into labeled patrimony and earnings
- * rows.
+ * Aggregates holdings into labeled patrimony and earnings rows.
  *
  * @remarks
  * Groups the entries by label, sums the patrimony and the
  * earnings of each group and derives the share of the total
  * patrimony each group holds. Rows are sorted by patrimony,
- * largest first. When the total patrimony is zero, every
- * weight is `0.00`, so an empty portfolio never divides by
- * zero.
- *
- * @explanation
- * Use this calculator to resolve the groups of the statement
- * report — by reference index and by asset type — before a
- * table or a chart renders them. It only regroups what the
- * caller provides, so the registry lookups and the group
- * labels stay outside.
+ * largest first. When the total patrimony is zero, every weight
+ * is `0.00`, so an empty portfolio never divides by zero.
  *
  * @param entries - The holdings to aggregate, already
  *   labeled by the caller.
@@ -51,10 +51,6 @@ export interface HoldingAggregationRow {
  *   { label: "CDI", patrimony: "800.00", earnings: "8.00" },
  *   { label: "IPCA", patrimony: "200.00", earnings: "1.00" },
  * ]);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-15
  */
 export function calculateHoldingAggregation(
   entries: readonly HoldingAggregationEntry[]

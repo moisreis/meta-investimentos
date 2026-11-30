@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Audit Log repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { and, desc, eq, inArray } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -17,21 +26,12 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the audit log persistence contract.
  *
  * @remarks
- * Maps `audit_log` rows to `AuditLog` entities and back.
- * Lookups rely on the primary key, the `(entity, entity_id)`
- * index, and the user id index.
- *
- * @explanation
- * Use this repository for all audit log data access in the
- * infrastructure layer. It translates rows into domain
- * entities and persists entity changes.
+ * Maps `audit_log` rows to `AuditLog` entities and back. Lookups
+ * rely on the primary key, the `(entity, entity_id)` index, and
+ * the user id index.
  *
  * @example
  * const REPO = new AuditLogRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class AuditLogRepository implements IAuditLog {
   private readonly db: DbClient
@@ -43,18 +43,10 @@ export class AuditLogRepository implements IAuditLog {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new AuditLogRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -67,20 +59,12 @@ export class AuditLogRepository implements IAuditLog {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load an audit log by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the audit log.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const LOG = await AUDIT_LOG_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<AuditLog | null> {
     const [ROW] = await this.db
@@ -97,22 +81,14 @@ export class AuditLogRepository implements IAuditLog {
    * Retrieves all audit logs ordered by most recent first.
    *
    * @remarks
-   * Orders by creation timestamp descending so the newest
-   * entry appears first. Returns an empty array when the
-   * table has no rows.
-   *
-   * @explanation
-   * Use this method to render the system-wide audit trail
-   * in a read-only registry screen.
+   * Orders by creation timestamp descending so the newest entry
+   * appears first. Returns an empty array when the table has no
+   * rows.
    *
    * @returns All audit log entries.
    *
    * @example
    * const LOGS = await AUDIT_LOG_REPO.findAll();
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async findAll(): Promise<AuditLog[]> {
     const ROWS = await this.db
@@ -130,10 +106,6 @@ export class AuditLogRepository implements IAuditLog {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to trace the full history of a given
-   * audited entity type.
-   *
    * @param entity - The name of the audited entity.
    *
    * @returns The matching entities.
@@ -141,10 +113,6 @@ export class AuditLogRepository implements IAuditLog {
    * @example
    * const LOGS = await AUDIT_LOG_REPO
    *   .findAllByEntity("Bank");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByEntity(entity: string): Promise<AuditLog[]> {
     const ROWS = await this.db
@@ -162,10 +130,6 @@ export class AuditLogRepository implements IAuditLog {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load the history of one specific
-   * entity instance identified by its type and id.
-   *
    * @param entity - The name of the audited entity.
    * @param entityId - The id of the audited instance.
    *
@@ -174,10 +138,6 @@ export class AuditLogRepository implements IAuditLog {
    * @example
    * const LOGS = await AUDIT_LOG_REPO
    *   .findAllByEntityAndEntityId("Bank", "1");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByEntityAndEntityId(
     entity: string,
@@ -201,12 +161,8 @@ export class AuditLogRepository implements IAuditLog {
    * Retrieves all logs for the provided entity ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when no rows match.
-   *
-   * @explanation
-   * Use this method to trace the history of many audited
-   * entities of the same type in one query.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no rows match.
    *
    * @param entity - The name of the audited entity.
    * @param entityIds - The ids of the audited entities.
@@ -216,10 +172,6 @@ export class AuditLogRepository implements IAuditLog {
    * @example
    * const LOGS = await AUDIT_LOG_REPO
    *   .findAllByEntityAndEntityIds("Bank", IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByEntityAndEntityIds(
     entity: string,
@@ -249,10 +201,6 @@ export class AuditLogRepository implements IAuditLog {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to trace all actions performed by one
-   * acting user across all audited entity types.
-   *
    * @param userId - The id of the acting user.
    *
    * @returns The matching entities.
@@ -260,10 +208,6 @@ export class AuditLogRepository implements IAuditLog {
    * @example
    * const LOGS = await AUDIT_LOG_REPO
    *   .findAllByUserId("user-1");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByUserId(userId: EntityId): Promise<AuditLog[]> {
     const ROWS = await this.db
@@ -279,12 +223,8 @@ export class AuditLogRepository implements IAuditLog {
    * Retrieves all logs performed by the provided user ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when no rows match.
-   *
-   * @explanation
-   * Use this method to trace the actions of many acting
-   * users in one query instead of one query per id.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no rows match.
    *
    * @param userIds - The ids of the acting users.
    *
@@ -293,10 +233,6 @@ export class AuditLogRepository implements IAuditLog {
    * @example
    * const LOGS = await AUDIT_LOG_REPO
    *   .findAllByUserIds(USER_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByUserIds(
     userIds: EntityId[]
@@ -318,12 +254,8 @@ export class AuditLogRepository implements IAuditLog {
    * Persists the provided audit log.
    *
    * @remarks
-   * Audit logs are append-only: the record is always
-   * inserted, regardless of whether the entity carries an id.
-   *
-   * @explanation
-   * Use this method to record a new audit log entry. The
-   * returned entity includes the database-generated id.
+   * Audit logs are append-only: the record is always inserted,
+   * regardless of whether the entity carries an id.
    *
    * @param persisted - The audit log to persist.
    *
@@ -331,10 +263,6 @@ export class AuditLogRepository implements IAuditLog {
    *
    * @example
    * const SAVED = await AUDIT_LOG_REPO.save(LOG);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: AuditLog): Promise<AuditLog> {
     const [ROW] = await this.db

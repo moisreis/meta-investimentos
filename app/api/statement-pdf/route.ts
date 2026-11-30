@@ -1,6 +1,15 @@
+/**
+ * @summary
+ * Describes Route.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { runStatementPdfGenerate } from "@/jobs/statement-generate.job"
 import { RequireSessionUser } from "@/lib/auth/require-session"
-import { GENERATE_STATEMENT_SCHEMA } from "@/presentation/routes/statement/validations/statement-actions.validation"
+import { GENERATE_STATEMENT_ACTION_SCHEMA } from "@/presentation/routes/statement/validations/statement-actions.validation"
 import type { NextRequest } from "next/server"
 
 // The message returned when the request is not authorized.
@@ -11,31 +20,19 @@ const UNAUTHORIZED_MESSAGE = "Não autorizado."
  * Serves the monthly statement PDF of a portfolio.
  *
  * @remarks
- * Resolves the session first, then validates the
- * `portfolioId` and `month` query parameters with the
- * same **Zod** schema the generate form uses. The job
- * owns the check that the portfolio belongs to the
- * acting user, so the handler never trusts the id on
- * its own. The response is a `application/pdf` file
- * opened inline.
- *
- * @explanation
- * Use this endpoint as the entry point of the statement
- * PDF pipeline: it renders the report on demand from
- * the persisted data. The `fileUrl` stored by the
- * generate flow points at this endpoint, so opening a
- * report from the statement registry serves the file
- * with no external storage dependency.
+ * Resolves the session first, then validates the `portfolioId`
+ * and `month` query parameters with the same **Zod** schema the
+ * generate form uses. The job owns the check that the portfolio
+ * belongs to the acting user, so the handler never trusts the id
+ * on its own. The response is a `application/pdf` file opened
+ * inline.
  *
  * @param request - The incoming server request.
+ *
  * @returns The PDF response, or an error response.
  *
  * @example
  * GET /api/statement-pdf?portfolioId=p1&month=2026-09
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export async function GET(
   request: NextRequest
@@ -48,7 +45,7 @@ export async function GET(
     })
   }
 
-  const PARSED = GENERATE_STATEMENT_SCHEMA.safeParse({
+  const PARSED = GENERATE_STATEMENT_ACTION_SCHEMA.safeParse({
     portfolioId: request.nextUrl.searchParams.get("portfolioId"),
     month: request.nextUrl.searchParams.get("month"),
   })

@@ -1,12 +1,21 @@
+/**
+ * @summary
+ * Provides the Use Shared Avatar Upload hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
 
+import { AVATAR_UPLOAD_MAX_BYTES } from "@/presentation/parts/settings/shared-avatar-upload.settings"
 import {
-  AVATAR_UPLOAD_MAX_BYTES,
   FormatAvatarUploadFileMeta,
   IsAllowedAvatarMimeType,
-} from "@/presentation/parts/settings/shared-avatar-upload.settings"
+} from "@/presentation/parts/settings/shared-avatar-upload.presenter"
 
 // States the attachment card renders, mirroring the
 // `Attachment` contract so the UI never has to translate one
@@ -44,18 +53,13 @@ interface UseSharedAvatarUploadErrors {
  * Reads a picked file as a data URL.
  *
  * @remarks
- * A data URL rather than an object URL, because the value
- * this produces is the one that gets persisted: an object URL
- * dies with the tab, and a record cannot carry a dead
- * reference.
+ * A data URL rather than an object URL, because the value this
+ * produces is the one that gets persisted: an object URL dies
+ * with the tab, and a record cannot carry a dead reference.
  *
  * @param file - The picked file.
  *
  * @returns The file as a data URL.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function ReadFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -75,31 +79,22 @@ function ReadFileAsDataUrl(file: File): Promise<string> {
 
 /**
  * @summary
- * Manages the state of an image picker that persists its pick
- * as a data URL.
+ * Manages the state of an image picker that persists its pick as
+ * a data URL.
  *
  * @remarks
  * Decides whether a picked file is acceptable, reads it, and
- * reports the result through `onValueChange`. The preview is
- * an object URL of the picked file so the choice shows up the
- * moment it is made, while the value that gets persisted is
- * the data URL the same file is read into; the object URL is
- * revoked as soon as it is replaced or the part unmounts.
+ * reports the result through `onValueChange`. The preview is an
+ * object URL of the picked file so the choice shows up the
+ * moment it is made, while the value that gets persisted is the
+ * data URL the same file is read into; the object URL is revoked
+ * as soon as it is replaced or the part unmounts.
  *
  * A read that resolves after the user cleared the field is
- * dropped, so clearing during a read cannot leave a stale
- * image behind.
- *
- * @explanation
- * Use inside the avatar upload part to keep it presentational.
- * Wire the returned `handleChange` to the file input and
- * `handleClear` to the remove action, and render `state`,
- * `preview` and `error`.
+ * dropped, so clearing during a read cannot leave a stale image
+ * behind.
  *
  * @param params - Hook arguments.
- * @param params.value - The persisted image.
- * @param params.onValueChange - Reports the next image.
- * @param params.errors - Sentences shown when a pick is refused.
  *
  * @returns The preview, the file meta, the state and the
  * handlers of the picker.
@@ -108,10 +103,6 @@ function ReadFileAsDataUrl(file: File): Promise<string> {
  * const { preview, state, handleChange } = useSharedAvatarUpload(
  *   { value, onValueChange, errors: ERRORS }
  * )
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function useSharedAvatarUpload({
   value,
@@ -147,15 +138,11 @@ function useSharedAvatarUpload({
    * Checks a picked file and reads it into the value.
    *
    * @remarks
-   * The order matters: a file that is refused never reaches
-   * the reader, so a rejected pick leaves the current image
-   * alone and only reports why it was refused.
+   * The order matters: a file that is refused never reaches the
+   * reader, so a rejected pick leaves the current image alone and
+   * only reports why it was refused.
    *
    * @param file - The picked file.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-05
    */
   async function SelectFile(file: File): Promise<void> {
     if (!IsAllowedAvatarMimeType(file.type)) {
@@ -197,15 +184,11 @@ function useSharedAvatarUpload({
    * Handles a pick coming from the file input.
    *
    * @remarks
-   * The input is reset on every change, otherwise picking the
-   * same file twice in a row fires no event the second time
-   * and the field looks stuck.
+   * The input is reset on every change, otherwise picking the same
+   * file twice in a row fires no event the second time and the
+   * field looks stuck.
    *
    * @param event - Change event of the file input.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-05
    */
   function HandleChange(
     event: React.ChangeEvent<HTMLInputElement>
@@ -224,12 +207,8 @@ function useSharedAvatarUpload({
    * Drops the current pick and clears the value.
    *
    * @remarks
-   * Bumps the read counter first, so a read still in flight
-   * cannot write the image back after the user removed it.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-05
+   * Bumps the read counter first, so a read still in flight cannot
+   * write the image back after the user removed it.
    */
   function HandleClear(): void {
     READ_ID.current += 1

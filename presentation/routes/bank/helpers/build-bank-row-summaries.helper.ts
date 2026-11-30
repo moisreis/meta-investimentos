@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Bank Row Summaries helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type {
   BankRowSummary,
   BankRowSummaryInput,
@@ -10,14 +19,9 @@ import type { BankRow } from "@/presentation/types/bank-row.types"
  * Composes the derived data of the bank rows.
  *
  * @remarks
- * Merges the grouped bank account counts with the bank
- * rows, keyed by bank id. Banks without any linked
- * account fall back to a zero count.
- *
- * @explanation
- * Use this helper in loaders that need the per-row
- * summary record consumed by the datatable and the KPI
- * hooks.
+ * Merges the grouped bank account counts with the bank rows,
+ * keyed by bank id. Banks without any linked account fall back
+ * to a zero count.
  *
  * @param banks - The bank rows.
  * @param counts - The account counts from the service.
@@ -26,10 +30,6 @@ import type { BankRow } from "@/presentation/types/bank-row.types"
  *
  * @example
  * const SUMMARIES = BuildBankRowSummaries(BANKS, COUNTS);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildBankRowSummaries(
   banks: BankRow[],

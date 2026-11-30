@@ -1,4 +1,13 @@
-﻿import { EntityId, type SignedPercentage } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Portfolio domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId, type SignedPercentage } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 export interface PortfolioProps {
@@ -20,14 +29,6 @@ export interface PortfolioProps {
  * Instances are immutable. The allocation of the portfolio is
  * not held here: it belongs to the norms attached to it, in
  * `norms-portfolio`.
- *
- * @explanation
- * Core portfolio entity with the target return. Supports
- * rate, acronym and name updates.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export class Portfolio {
   private readonly _id?: EntityId
@@ -44,15 +45,7 @@ export class Portfolio {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare portfolios.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -65,14 +58,7 @@ export class Portfolio {
    * @remarks
    * Required string.
    *
-   * @explanation
-   * Short identifier used in lists and reports.
-   *
    * @returns Acronym string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get acronym(): string {
     return this.props.acronym
@@ -85,14 +71,7 @@ export class Portfolio {
    * @remarks
    * Required string.
    *
-   * @explanation
-   * Human-readable name shown in lists and reports.
-   *
    * @returns Name string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get name(): string {
     return this.props.name
@@ -105,14 +84,7 @@ export class Portfolio {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Binds the portfolio to the owning application user.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get userId(): EntityId {
     return this.props.userId
@@ -125,14 +97,7 @@ export class Portfolio {
    * @remarks
    * SignedPercentage value.
    *
-   * @explanation
-   * Target annual return used for projections.
-   *
    * @returns SignedPercentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get annualInterestRate(): SignedPercentage {
     return this.props.annualInterestRate
@@ -145,14 +110,7 @@ export class Portfolio {
    * @remarks
    * Required number, defaults to zero.
    *
-   * @explanation
-   * Use to guard concurrent updates in the repository.
-   *
    * @returns Current version number.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   get version(): number {
     return this.props.version
@@ -165,14 +123,7 @@ export class Portfolio {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -185,14 +136,7 @@ export class Portfolio {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the portfolio last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -209,15 +153,8 @@ export class Portfolio {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Portfolio.create instead.
-   *
    * @param props - Required portfolio properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<PortfolioProps>,
@@ -242,10 +179,6 @@ export class Portfolio {
    * @remarks
    * Validates all fields. Enforces non-negative rate.
    *
-   * @explanation
-   * Factory method to construct a valid Portfolio.
-   * Throws ValidationError if validation fails.
-   *
    * @param props - Properties required to create the portfolio.
    * @param id - Optional unique identifier.
    *
@@ -260,10 +193,6 @@ export class Portfolio {
    *   ),
    *   annualInterestRate: SignedPercentage.create("10.5"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: PortfolioProps,
@@ -314,12 +243,8 @@ export class Portfolio {
    * Updates the annual interest rate of this portfolio.
    *
    * @remarks
-   * Returns new Portfolio with updated rate.
-   * Rate must not be negative.
-   *
-   * @explanation
-   * Use to change target return rate.
-   * Original instance unchanged.
+   * Returns new Portfolio with updated rate. Rate must not be
+   * negative.
    *
    * @param annualInterestRate - New SignedPercentage rate.
    * @param now - Update timestamp (optional, defaults to now).
@@ -330,10 +255,6 @@ export class Portfolio {
    * const UPDATED = portfolio.updateAnnualInterestRate(
    *   SignedPercentage.create("12.0"),
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public updateAnnualInterestRate(
     annualInterestRate: SignedPercentage,
@@ -367,12 +288,8 @@ export class Portfolio {
    * Updates the acronym of this portfolio.
    *
    * @remarks
-   * Returns new Portfolio with updated acronym.
-   * Acronym must not be blank.
-   *
-   * @explanation
-   * Use to change the portfolio acronym.
-   * Original instance unchanged.
+   * Returns new Portfolio with updated acronym. Acronym must not
+   * be blank.
    *
    * @param acronym - New acronym string.
    * @param now - Update timestamp (optional, defaults to now).
@@ -381,10 +298,6 @@ export class Portfolio {
    *
    * @example
    * const UPDATED = portfolio.updateAcronym("IPCA+");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-22
    */
   public updateAcronym(acronym: string, now?: Date): Portfolio {
     if (!acronym || acronym.trim() === "") {
@@ -410,12 +323,8 @@ export class Portfolio {
    * Updates the name of this portfolio.
    *
    * @remarks
-   * Returns new Portfolio with updated name.
-   * Name must not be blank.
-   *
-   * @explanation
-   * Use to change the portfolio display name.
-   * Original instance unchanged.
+   * Returns new Portfolio with updated name. Name must not be
+   * blank.
    *
    * @param name - New name string.
    * @param now - Update timestamp (optional, defaults to now).
@@ -424,10 +333,6 @@ export class Portfolio {
    *
    * @example
    * const UPDATED = portfolio.updateName("Renda Fixa IPCA");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-22
    */
   public updateName(name: string, now?: Date): Portfolio {
     if (!name || name.trim() === "") {
@@ -457,9 +362,6 @@ export class Portfolio {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two portfolios by their persisted identity.
-   *
    * @param object - The Portfolio to compare against.
    *
    * @returns True when both IDs match.
@@ -468,10 +370,6 @@ export class Portfolio {
    * const A = Portfolio.create(PROPS, ID);
    * const B = Portfolio.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Portfolio | null): boolean {
     if (object == null || object === undefined) {

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List Norms.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { ListNormsUseCase } from "@/services/norm/use-cases/list-norms.use-case"

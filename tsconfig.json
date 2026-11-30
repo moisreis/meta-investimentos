@@ -26,9 +26,7 @@
       "@clients/*": ["./clients/*"],
       "@database/*": ["./database/*"],
       "@db-schemas": ["./database/schemas/index.ts"],
-      "@db-schemas/*": ["./database/schemas/*"],
-      "@db-relations": ["./database/relations/index.ts"],
-      "@db-relations/*": ["./database/relations/*"]
+      "@db-schemas/*": ["./database/schemas/*"]
     }
   },
   "include": [

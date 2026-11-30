@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Date Range UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useState } from "react"
@@ -63,40 +72,28 @@ export interface EntityDateRangeFilterProps {
  *
  * @remarks
  * Composes the shared popover and calendar primitives. The
- * trigger displays the selected range through the pt-BR
- * date presenter, or the placeholder when nothing is
- * selected. Days matched by `isDateDisabled` are disabled
- * in the calendar and the popover closes once a full range
- * is picked.
+ * trigger displays the selected range through the pt-BR date
+ * presenter, or the placeholder when nothing is selected. Days
+ * matched by `isDateDisabled` are disabled in the calendar and
+ * the popover closes once a full range is picked.
  *
- * The calendar hides the outside days. With more than one
- * month on screen the leading and trailing days of every
- * grid are the neighbouring month's days, so drawing them
- * would render each boundary date twice and, once a range
- * spans the boundary, paint the same day as both an edge of
- * the previous month and an edge of the current one.
+ * The calendar hides the outside days. With more than one month
+ * on screen the leading and trailing days of every grid are the
+ * neighbouring month's days, so drawing them would render each
+ * boundary date twice and, once a range spans the boundary,
+ * paint the same day as both an edge of the previous month and
+ * an edge of the current one.
  *
- * `variant` picks the trigger look, so the same control
- * serves the datatable toolbar and the calculation forms.
- * The `toolbar` variant is a borderless ghost button that
- * shrinks to its label. The `field` variant is bordered,
- * fills the width of its field and left-aligns the icon and
- * the label, which is what a form control has to do.
+ * `variant` picks the trigger look, so the same control serves
+ * the datatable toolbar and the calculation forms. The `toolbar`
+ * variant is a borderless ghost button that shrinks to its
+ * label. The `field` variant is bordered, fills the width of its
+ * field and left-aligns the icon and the label, which is what a
+ * form control has to do.
  *
  * @param props - The filter contract.
- * @param props.value - The selected range.
- * @param props.onChange - Reports the next range.
- * @param props.isDateDisabled - Disables a calendar day.
- * @param props.placeholder - Trigger text when empty.
- * @param props.numberOfMonths - Months shown side by side.
- * @param props.variant - Toolbar or form field look.
- * @param props.className - Overrides the trigger classes.
  *
  * @returns The date range filter.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EntityDateRangeFilter({
   value,

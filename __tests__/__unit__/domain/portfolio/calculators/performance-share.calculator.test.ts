@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Performance Share.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { calculatePerformanceShare } from "@/domain/portfolio/calculators/performance-share.calculator"
 

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Benchmark Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadBenchmarks } from "../helpers/load-benchmarks.helper"
 import type { BenchmarkListProps } from "../pages/list"
 
@@ -13,10 +22,6 @@ import type { BenchmarkListProps } from "../pages/list"
  *
  * @example
  * const PROPS = await LoadBenchmarkPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export async function LoadBenchmarkPageProps(): Promise<BenchmarkListProps> {
   const BENCHMARKS = await LoadBenchmarks()

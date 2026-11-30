@@ -4,22 +4,15 @@
  *
  * @remarks
  * A server action names one of these tokens for the record it
- * touched. The key is the uppercased form of what is stored
- * in the `entity` column, and the value is the Brazilian
- * Portuguese word the product shows for it. The audit log
- * screen and the header notification both resolve the token
- * through this table, so an entry is worded the same way
- * wherever it is read.
- *
- * @explanation
- * Add a token here when the product starts auditing a new
- * kind of record. A token nobody has heard of still renders,
- * falling back to the raw recorded value, so a row written
- * by another deployment stays legible.
+ * touched. The key is the uppercased form of what is stored in
+ * the `entity` column, and the value is the Brazilian Portuguese
+ * word the product shows for it. The audit log screen and the
+ * header notification both resolve the token through this table,
+ * so an entry is worded the same way wherever it is read.
  *
  * @author Moisés Reis
  *
- * @date 2026-10-05
+ * @date 2026-11-26
  */
 export const AUDIT_ENTITIES = {
   APPLICATION: "Aplicação",
@@ -47,24 +40,16 @@ export type AuditEntityToken = keyof typeof AUDIT_ENTITIES
 
 /**
  * @summary
- * The canonical way each entity token is stored in the
- * `entity` column and handed to the notification.
+ * The canonical way each entity token is stored in the `entity`
+ * column and handed to the notification.
  *
  * @remarks
- * The token keys above are all capitals; the stored value is
- * the human casing this table maps them to, so a bank row is
+ * The token keys above are all capitals; the stored value is the
+ * human casing this table maps them to, so a bank row is
  * recorded as `Bank`, exactly as legacy rows already are.
  * Renderers match case-insensitively, but grouping on the raw
- * value (as the audit KPIs do) needs one casing for every
- * row, and this is the casing that guarantees it.
- *
- * @explanation
- * Add the matching name here when an entity gains a token
- * above, so an action that names it cannot misspell it.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
+ * value (as the audit KPIs do) needs one casing for every row,
+ * and this is the casing that guarantees it.
  */
 export const AUDIT_ENTITY_NAMES = {
   APPLICATION: "Application",

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Position Chart Sections helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { DateRange } from "react-day-picker"
 
 import { BuildAnnualChartModels } from "@/presentation/parts/charts/entity-annual-chart-models.helper"
@@ -11,9 +20,6 @@ import {
   POSITION_CHART_SECTIONS,
 } from "../settings/labels.settings"
 
-/**
- * Inputs of the position chart sections builder.
- */
 export interface BuildPositionChartSectionsInput {
   // Daily snapshots of the position, feeding the windowed
   // performance charts and the annual monthly charts.
@@ -31,17 +37,10 @@ export interface BuildPositionChartSectionsInput {
  * @remarks
  * Groups the charts into their titled sections: the windowed
  * performance and the annual monthly history. The performance
- * section features its patrimony chart full width, because it
- * is the headline of the screen. A section whose models are
- * empty is dropped, so neither an empty ring nor an empty
- * frame is ever rendered, and the sections read in render
- * order.
- *
- * @explanation
- * Use this helper from the overview hook. It is a pure
- * composition point: every chart is built by the shared part
- * builders, so the section titles and the render order live
- * next to the charts they order.
+ * section features its patrimony chart full width, because it is
+ * the headline of the screen. A section whose models are empty
+ * is dropped, so neither an empty ring nor an empty frame is
+ * ever rendered, and the sections read in render order.
  *
  * @param input - The records and the window the charts are
  *   derived from.
@@ -54,10 +53,6 @@ export interface BuildPositionChartSectionsInput {
  *   dateRange,
  *   year,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export function BuildPositionChartSections(
   input: BuildPositionChartSectionsInput

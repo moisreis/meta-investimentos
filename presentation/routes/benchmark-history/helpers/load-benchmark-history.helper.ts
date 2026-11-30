@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Benchmark History helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { BenchmarkContainer } from "@/presentation/composition/benchmark.container"
 import { BenchmarkHistoryContainer } from "@/presentation/composition/benchmark-history.container"
@@ -21,29 +30,20 @@ export interface LoadedBenchmarkHistoryList {
  * @remarks
  * Lists all benchmarks, then fetches the history for each
  * benchmark in parallel, flattens the groups into one global
- * index and attaches the benchmark name and acronym to each
- * row. Returns null when there is no active session.
+ * index and attaches the benchmark name and acronym to each row.
+ * Returns null when there is no active session.
  *
- * The benchmarks travel back with the history rather than
- * being loaded again by the screen: the record dialog needs
- * them for its index picker, and the loader already read them
- * to compose the rows, so handing them over is free and keeps
- * the picker from ever offering an index the list did not.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the benchmark history composition stay in a
- * single composition point.
+ * The benchmarks travel back with the history rather than being
+ * loaded again by the screen: the record dialog needs them for
+ * its index picker, and the loader already read them to compose
+ * the rows, so handing them over is free and keeps the picker
+ * from ever offering an index the list did not.
  *
  * @returns The benchmark history rows and the benchmarks, or
  * null.
  *
  * @example
  * const LOADED = await LoadBenchmarkHistory();
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export async function LoadBenchmarkHistory(): Promise<LoadedBenchmarkHistoryList | null> {
   const USER = await RequireSessionUser()

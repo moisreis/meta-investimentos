@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Norm Datatable hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useMemo } from "react"
@@ -26,23 +35,18 @@ const COLUMN_HELPER: ColumnHelper<EntityTableFeatures, NormRow> =
  * Coordinates the norm datatable instance.
  *
  * @remarks
- * Creates the shared table instance used by the toolbar,
- * the datatable and the pagination, wiring the add/edit
- * dialogs and the category name lookup into the column
- * definitions.
- * The pagination starts at twenty rows per page; it is seeded
+ * Creates the shared table instance used by the toolbar, the
+ * datatable and the pagination, wiring the add/edit dialogs and
+ * the category name lookup into the column definitions. The
+ * pagination starts at twenty rows per page; it is seeded
  * through `initialState` so the slice stays mutable — the
- * `state` option would treat it as controlled and ignore
- * every page and page-size change.
+ * `state` option would treat it as controlled and ignore every
+ * page and page-size change.
  *
  * @param norms - The rows rendered by the datatable.
  * @param names - The category name lookups.
  *
  * @returns The shared table and the dialog flows.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useNormDatatable(
   norms: NormRow[],

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -31,26 +40,22 @@ export interface FundTableColumnOptions {
  * Builds the column definitions of the fund datatable.
  *
  * @remarks
- * Pins the selection and **CNPJ** columns to the start
- * and the actions column to the end. The pinned
- * columns keep a fixed width through the size clamp
- * while the fluid ones grow or shrink to fit the
- * available width and their overflow is truncated
- * instead of spilling into the neighbor columns. Count
- * and percentage columns render through their
- * presenters and are aligned to the end. The position
- * count column resolves its derived data per row
- * through `summaryFor` and the registry columns resolve
- * their names through the name lookups.
+ * Pins the selection and **CNPJ** columns to the start and the
+ * actions column to the end. The pinned columns keep a fixed
+ * width through the size clamp while the fluid ones grow or
+ * shrink to fit the available width and their overflow is
+ * truncated instead of spilling into the neighbor columns.
+ * Count
+ * and percentage columns render through their presenters and
+ * are
+ * aligned to the end. The position count column resolves its
+ * derived data per row through `summaryFor` and the registry
+ * columns resolve their names through the name lookups.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row action callbacks.
  *
  * @returns The fund column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function CreateFundTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, FundRow>,

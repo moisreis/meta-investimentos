@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Fund Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -20,19 +29,15 @@ interface UseFundKpisInput {
  * Builds the data-driven KPI cards of the fund list.
  *
  * @remarks
- * Tallies the registered funds, the positions linked
- * to them and the number of funds with and without
- * linked positions. All values are formatted through
- * the count presenter.
+ * Tallies the registered funds, the positions linked to them
+ * and
+ * the number of funds with and without linked positions. All
+ * values are formatted through the count presenter.
  *
  * @param funds - The rows of the fund list.
  * @param summaries - The per-row position counts.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function BuildFundKpis(
   funds: readonly FundRow[],
@@ -80,16 +85,12 @@ function BuildFundKpis(
  * Resolves the KPI cards of the fund list.
  *
  * @remarks
- * Delegates the computation to `BuildFundKpis` and
- * the memoization to the shared entity KPI hook.
+ * Delegates the computation to `BuildFundKpis` and the
+ * memoization to the shared entity KPI hook.
  *
  * @param input - The rows and the per-row counts.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useFundKpis({
   funds,

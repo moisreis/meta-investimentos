@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Entity Id.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { EntityId } from "@/value-objects/entity-id.vo"
 import { ValidationError } from "@/errors"

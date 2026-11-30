@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Application Datatable hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useMemo } from "react"
@@ -31,20 +40,16 @@ const COLUMN_HELPER: ColumnHelper<
  * Coordinates the application datatable instance.
  *
  * @remarks
- * Creates the shared table instance used by the
- * datatable and the pagination, wiring the portfolio and
- * fund name resolution into the column definitions. The
- * pagination starts at twenty rows per page; it is seeded
- * through `initialState` so the slice stays mutable.
+ * Creates the shared table instance used by the datatable and
+ * the pagination, wiring the portfolio and fund name resolution
+ * into the column definitions. The pagination starts at twenty
+ * rows per page; it is seeded through `initialState` so the
+ * slice stays mutable.
  *
  * @param applications - The rows rendered by the table.
  * @param lookups - The application lookups.
  *
  * @returns The shared table instance and row actions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function useApplicationDatatable(
   applications: ApplicationRow[],

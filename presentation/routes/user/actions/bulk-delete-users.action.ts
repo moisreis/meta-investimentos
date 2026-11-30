@@ -1,7 +1,17 @@
+/**
+ * @summary
+ * Handles the Bulk Delete Users server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { RequireRole } from "@/lib/authz/require-role"
+import { WouldRemoveLastManager } from "@/presentation/policies/manager-retention.policy"
 import { UserContainer } from "@/presentation/composition/user.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
 import {
@@ -18,15 +28,11 @@ import { BULK_DELETE_USERS_SCHEMA } from "../validations/user-actions.validation
  * Deletes multiple users.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, including a non-empty cap on the selection,
- * and only then runs the bulk delete use case. The acting
- * user is derived from the session, never from the payload.
- * Returns a human-readable error when anything fails.
- *
- * @explanation
- * Use as the submit target of the bulk delete flow of the
- * user datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, including a non-empty cap on the selection, and only
+ * then runs the bulk delete use case. The acting user is derived
+ * from the session, never from the payload. Returns a
+ * human-readable error when anything fails.
  *
  * @param input - The untrusted user ids payload.
  *
@@ -36,10 +42,6 @@ import { BULK_DELETE_USERS_SCHEMA } from "../validations/user-actions.validation
  * const RESULT = await bulkDeleteUsersAction({
  *   userIds: ["user-1", "user-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function bulkDeleteUsersAction(
   input: unknown
@@ -88,10 +90,12 @@ export async function bulkDeleteUsersAction(
     }
     if (MANAGERS_TO_DELETE.length > 0) {
       const ALL_USERS = await LIST_USERS.execute({})
-      const MANAGER_COUNT = ALL_USERS.filter(
-        (user) => user.role === "MANAGER"
-      ).length
-      if (MANAGER_COUNT - MANAGERS_TO_DELETE.length < 1) {
+      if (
+        WouldRemoveLastManager(
+          ALL_USERS,
+          MANAGERS_TO_DELETE.map((manager) => manager.id)
+        )
+      ) {
         return ActionFailure(
           "Não é possível excluir o último administrador."
         )

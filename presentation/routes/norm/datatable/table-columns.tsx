@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -20,21 +29,17 @@ export interface NormTableColumnOptions {
  * Builds the column definitions of the norm datatable.
  *
  * @remarks
- * Pins the article column to the start and the actions
- * column to the end. The category column resolves its
- * name through the lookup the loader hands the table,
- * and the three allocation columns are formatted through
- * the percentage presenter.
+ * Pins the article column to the start and the actions column
+ * to
+ * the end. The category column resolves its name through the
+ * lookup the loader hands the table, and the three allocation
+ * columns are formatted through the percentage presenter.
  *
  * @param columnHelper - The entity column helper.
- * @param options - The row action callbacks and the
- *                  category name lookup.
+ * @param options - The row action callbacks and the category
+ *                  name lookup.
  *
  * @returns The norm column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export function CreateNormTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, NormRow>,

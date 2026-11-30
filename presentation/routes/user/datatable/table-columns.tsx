@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -32,20 +41,16 @@ export interface UserTableColumnOptions {
  * Builds the column definitions of the user datatable.
  *
  * @remarks
- * Pins the selection and actions columns to the start and
- * the end. The user column renders the name with the email
- * as a subtitle while the CPF, role and verification
- * columns render their display labels. Dates render
- * through the date presenter aligned to the end.
+ * Pins the selection and actions columns to the start and the
+ * end. The user column renders the name with the email as a
+ * subtitle while the CPF, role and verification columns render
+ * their display labels. Dates render through the date presenter
+ * aligned to the end.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row action callbacks.
  *
  * @returns The user column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function CreateUserTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, UserRow>,

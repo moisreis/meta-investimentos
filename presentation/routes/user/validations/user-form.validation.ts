@@ -1,4 +1,13 @@
-﻿import { z } from "zod"
+/**
+ * @summary
+ * Defines the User Form validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { z } from "zod"
 
 import { IsValidCpf } from "@/lib/validation/document.validation"
 import { AVATAR_UPLOAD_MAX_DATA_URL_LENGTH } from "@/presentation/parts/settings/shared-avatar-upload.settings"
@@ -10,19 +19,15 @@ import { AVATAR_UPLOAD_MAX_DATA_URL_LENGTH } from "@/presentation/parts/settings
  * @remarks
  * Accepts a data URL, which is what the picker stores, and a
  * hosted URL, which is what records created before the picker
- * still carry. The empty string is part of the contract
- * rather than an absent optional, because a form holds an
- * untouched field as an empty string and "no avatar" is a
- * legitimate state, not a missing value.
+ * still carry. The empty string is part of the contract rather
+ * than an absent optional, because a form holds an untouched
+ * field as an empty string and "no avatar" is a legitimate
+ * state, not a missing value.
  *
- * The length ceiling is the server's half of the size the
- * picker enforces: the client check is a courtesy, and this is
- * what stops a hand-crafted request from writing a photo into
- * a text column.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
+ * The length ceiling is the server's half of the size the picker
+ * enforces: the client check is a courtesy, and this is what
+ * stops a hand-crafted request from writing a photo into a text
+ * column.
  */
 const USER_IMAGE_SCHEMA = z
   .union([z.literal(""), z.url()])
@@ -37,10 +42,6 @@ const USER_IMAGE_SCHEMA = z
 /**
  * @summary
  * Validates the user add form fields with **Zod**.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 const USER_ADD_FORM_SCHEMA = z.object({
   name: z.string().trim().min(1, "Informe o nome."),

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Table Pinned Column UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { CSSProperties } from "react"
@@ -11,9 +20,6 @@ import type {
   EntityTableAlign,
 } from "../settings/entity-table-features.settings"
 
-/**
- * Props for the pinned entity table column.
- */
 export interface EntityTablePinnedColumnProps<
   TData extends RowData,
 > {
@@ -30,18 +36,13 @@ export interface EntityTablePinnedColumnProps<
  * Renders a frozen (pinned) data column.
  *
  * @remarks
- * Delegates to the shared cell and layers dedicated pin
- * styling on top: a solid background so scrolling content
- * does not bleed through, raised stacking and a leading-edge
- * border and shadow.
+ * Delegates to the shared cell and layers dedicated pin styling
+ * on top: a solid background so scrolling content does not bleed
+ * through, raised stacking and a leading-edge border and shadow.
  *
  * @param props - The table, the cell and its pin region.
  *
  * @returns The pinned data column element.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function EntityTablePinnedColumn<TData extends RowData>({
   table,

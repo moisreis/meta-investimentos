@@ -1,6 +1,15 @@
+/**
+ * @summary
+ * Provides the Build Portfolio Activity Rows helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { ApplicationResponseDTO } from "@/services/application/dto/application-response.dto"
 import type { WithdrawalResponseDTO } from "@/services/withdrawal/dto/withdrawal-response.dto"
-import type { PortfolioHolding } from "@/presentation/types/portfolio-holding.types"
+import type { PortfolioHolding } from "@/services/portfolio/dto/portfolio-holding.dto"
 import type {
   PortfolioActivityKind,
   PortfolioActivityRow,
@@ -60,42 +69,36 @@ function SortNewestFirst(
 
 /**
  * @summary
- * Resolves the activity rows of a portfolio from its
- * holdings and its movements.
+ * Resolves the activity rows of a portfolio from its holdings
+ * and its movements.
  *
  * @remarks
- * Joins every application and withdrawal with the
- * holding of its position, which already carries the fund
- * name and the custodian bank name, so a row renders with
- * the two lines a user expects without loading the fund and
- * bank registries a second time. A movement whose position
- * has no resolved holding is dropped, since it could not be
- * labeled. Reversed movements remain listed and carry
- * `reversedAt`. The rows come out newest first, which is
- * the order a recent activity table should open in.
- *
- * @explanation
- * Use this helper from the portfolio detail loader. The
- * filtering by the selected window is applied later, over
- * these rows, so re-picking the dates never re-queries the
- * database.
+ * Joins every application and withdrawal with the holding of
+ * its
+ * position, which already carries the fund name and the
+ * custodian bank name, so a row renders with the two lines a
+ * user expects without loading the fund and bank registries a
+ * second time. A movement whose position has no resolved
+ * holding
+ * is dropped, since it could not be labeled. Reversed movements
+ * remain listed and carry `reversedAt`. The rows come out
+ * newest
+ * first, which is the order a recent activity table should open
+ * in.
  *
  * @param holdings - The resolved holdings of the portfolio,
- *   keyed by position through their `positionId`.
+ *                   keyed by position through their
+ *                   `positionId`.
  * @param applications - The applications of the portfolio's
- *   positions, reversed or not.
+ *                       positions, reversed or not.
  * @param withdrawals - The withdrawals of the portfolio's
- *   positions, reversed or not.
+ *                      positions, reversed or not.
  *
  * @returns The activity rows, newest first.
  *
  * @example
  * const ROWS = BuildPortfolioActivityRows(
  *   HOLDINGS, APPLICATIONS, WITHDRAWALS);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-21
  */
 export function BuildPortfolioActivityRows(
   holdings: readonly PortfolioHolding[],

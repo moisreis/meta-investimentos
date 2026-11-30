@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Fallback Cell UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { PRESENTER_FALLBACK } from "@/presentation/constants/presenter.constants"
 
 /**
@@ -11,19 +20,10 @@ import { PRESENTER_FALLBACK } from "@/presentation/constants/presenter.constants
  * Owning it here is what keeps every datatable's absent value
  * looking the same instead of each route picking its own.
  *
- * @explanation
- * Use as the cell body whenever a row has no value for a
- * column, rather than rendering an empty cell or a literal
- * dash in a route file.
- *
  * @returns The muted fallback cell body.
  *
  * @example
  * <EntityFallbackCell />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function EntityFallbackCell() {
   return (

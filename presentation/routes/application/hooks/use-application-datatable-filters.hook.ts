@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Application Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -24,19 +33,16 @@ interface UseApplicationDatatableFiltersOutput {
  * Coordinates the application datatable filters.
  *
  * @remarks
- * Owns the portfolio, fund and period filters and narrows
- * the rows by the position portfolio, the position fund
- * and the application date before the table receives
- * them. The period is inclusive of both edges.
+ * Owns the portfolio, fund and period filters and narrows the
+ * rows by the position portfolio, the position fund and the
+ * application date before the table receives them. The period
+ * is
+ * inclusive of both edges.
  *
  * @param applications - The rows rendered by the table.
  * @param lookups - The application lookups.
  *
  * @returns The filter state and the filtered rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useApplicationDatatableFilters(
   applications: ApplicationRow[],

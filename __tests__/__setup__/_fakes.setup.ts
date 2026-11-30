@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes _fakes.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Buffer } from "buffer"
 
 import type { IAccount } from "@domain/account/interfaces/account.interface"
@@ -77,33 +86,30 @@ import type { CPF } from "@/value-objects/cpf.vo"
 import { PositiveMoney as PositiveMoneyVo } from "@/value-objects/positive-money.vo"
 import { QuotaQuantity as QuotaQuantityVo } from "@/value-objects/quota-quantity.vo"
 
-import type { CvmCsvRow } from "@services/quota/parsers/cvm-csv.parser"
+type CvmCsvRow = {
+  cnpj: string
+  date: Date
+  price: string
+}
 
 // -------------------------------------------------------------------
 // GENERIC IN-MEMORY STORE
 // -------------------------------------------------------------------
 
-/**
- * Anything the in-memory repository can key and rehydrate.
- */
 interface EntityWithId {
   id?: EntityId
 }
 
-/**
- * Entity factory signature shared by every aggregate.
- */
 type EntityFactory<T> = (props: unknown, id?: string) => T
 
 /**
- * In-memory store shared by every fake repository.
- *
  * @remarks
- * Service unit tests mock only at the repository boundary. Each fake mirrors
- * the production interface method-for-method, keeping the filter semantics
- * (paging, ordering, reversed-row filtering) aligned with the real
- * repository so a service test cannot pass against a fake that behaves
- * differently from production.
+ * Service unit tests mock only at the repository boundary. Each
+ * fake mirrors the production interface method-for-method,
+ * keeping the filter semantics (paging, ordering, reversed-row
+ * filtering) aligned with the real repository so a service test
+ * cannot pass against a fake that behaves differently from
+ * production.
  */
 export interface InMemoryStore<T extends EntityWithId> {
   store: Map<string, T>
@@ -114,11 +120,11 @@ export interface InMemoryStore<T extends EntityWithId> {
 }
 
 /**
- * Creates the base in-memory storage used by the fake repositories.
- *
- * @param buildKey - Derives the natural key of a not-yet-persisted entity.
+ * @param buildKey - Derives the natural key of a
+ *                   not-yet-persisted entity.
  * @param rehydrate - Recreates the entity with an assigned id.
  * @param props - Extracts the constructor props of an entity.
+ *
  * @returns The base storage surface.
  */
 function createStore<T extends EntityWithId>(
@@ -155,10 +161,9 @@ function createStore<T extends EntityWithId>(
 }
 
 /**
- * Returns the subset of a store matching a predicate.
- *
  * @param store - Source store.
  * @param predicate - Row filter.
+ *
  * @returns Matching rows in insertion order.
  */
 function filter<T extends EntityWithId>(
@@ -169,10 +174,9 @@ function filter<T extends EntityWithId>(
 }
 
 /**
- * Returns the subset of a store restricted to the given ids.
- *
  * @param store - Source store.
  * @param ids - Identifiers to keep.
+ *
  * @returns Matching rows, ordered like `ids`.
  */
 function filterByIds<T extends EntityWithId>(
@@ -185,10 +189,9 @@ function filterByIds<T extends EntityWithId>(
 }
 
 /**
- * Sorts rows by a comparable timestamp ascending.
- *
  * @param rows - Rows to sort.
  * @param select - Extracts the timestamp.
+ *
  * @returns A new sorted array.
  */
 function byDateAsc<T>(rows: T[], select: (row: T) => Date): T[] {
@@ -198,11 +201,10 @@ function byDateAsc<T>(rows: T[], select: (row: T) => Date): T[] {
 }
 
 /**
- * Returns true when a date lies inside an inclusive range.
- *
  * @param date - Date under test.
  * @param start - Lower bound.
  * @param end - Upper bound.
+ *
  * @returns Whether the date is within the bounds.
  */
 function within(date: Date, start: Date, end: Date): boolean {
@@ -212,10 +214,9 @@ function within(date: Date, start: Date, end: Date): boolean {
 }
 
 /**
- * Applies `limit`/`offset` paging options to a row list.
- *
  * @param rows - Rows to page.
  * @param options - Optional paging window.
+ *
  * @returns The requested page.
  */
 function paginate<T>(
@@ -236,8 +237,6 @@ function paginate<T>(
 // -------------------------------------------------------------------
 
 /**
- * Creates an in-memory `IBank`.
- *
  * @returns Fake repository.
  */
 export function createFakeBankRepository(): IBank {
@@ -274,8 +273,6 @@ export function createFakeBankRepository(): IBank {
 }
 
 /**
- * Creates an in-memory `ICategory`.
- *
  * @returns Fake repository.
  */
 export function createFakeCategoryRepository(): ICategory {
@@ -312,8 +309,6 @@ export function createFakeCategoryRepository(): ICategory {
 }
 
 /**
- * Creates an in-memory `IBenchmark`.
- *
  * @returns Fake repository.
  */
 export function createFakeBenchmarkRepository(): IBenchmark {
@@ -350,8 +345,6 @@ export function createFakeBenchmarkRepository(): IBenchmark {
 }
 
 /**
- * Creates an in-memory `IBenchmarkHistory`.
- *
  * @returns Fake repository.
  */
 export function createFakeBenchmarkHistoryRepository(): IBenchmarkHistory {
@@ -414,8 +407,6 @@ export function createFakeBenchmarkHistoryRepository(): IBenchmarkHistory {
 }
 
 /**
- * Creates an in-memory `IUser`.
- *
  * @returns Fake repository.
  */
 export function createFakeUserRepository(): IUser {
@@ -469,8 +460,6 @@ export function createFakeUserRepository(): IUser {
 }
 
 /**
- * Creates an in-memory `ISession`.
- *
  * @returns Fake repository.
  */
 export function createFakeSessionRepository(): ISession {
@@ -512,8 +501,6 @@ export function createFakeSessionRepository(): ISession {
 }
 
 /**
- * Creates an in-memory `IAccount`.
- *
  * @returns Fake repository.
  */
 export function createFakeAccountRepository(): IAccount {
@@ -564,8 +551,6 @@ export function createFakeAccountRepository(): IAccount {
 }
 
 /**
- * Creates an in-memory `IVerification`.
- *
  * @returns Fake repository.
  */
 export function createFakeVerificationRepository(): IVerification {
@@ -599,11 +584,9 @@ export function createFakeVerificationRepository(): IVerification {
 }
 
 /**
- * Creates an in-memory `IAuditLog`.
- *
  * @remarks
- * Mirrors production: `save` always inserts and never updates, matching the
- * append-only semantics of the real repository.
+ * Mirrors production: `save` always inserts and never updates,
+ * matching the append-only semantics of the real repository.
  *
  * @returns Fake repository.
  */
@@ -675,8 +658,6 @@ export function createFakeAuditLogRepository(): IAuditLog {
 }
 
 /**
- * Creates an in-memory `IFund`.
- *
  * @returns Fake repository.
  */
 export function createFakeFundRepository(): IFund {
@@ -756,8 +737,6 @@ export function createFakeFundRepository(): IFund {
 }
 
 /**
- * Creates an in-memory `INorm`.
- *
  * @returns Fake repository.
  */
 export function createFakeNormRepository(): INorm {
@@ -798,8 +777,6 @@ export function createFakeNormRepository(): INorm {
 }
 
 /**
- * Creates an in-memory `IPortfolio`.
- *
  * @returns Fake repository.
  */
 export function createFakePortfolioRepository(): IPortfolio {
@@ -845,8 +822,6 @@ export function createFakePortfolioRepository(): IPortfolio {
 }
 
 /**
- * Creates an in-memory `INormsPortfolios`.
- *
  * @returns Fake repository.
  */
 export function createFakeNormsPortfoliosRepository(): INormsPortfolios {
@@ -890,8 +865,6 @@ export function createFakeNormsPortfoliosRepository(): INormsPortfolios {
 }
 
 /**
- * Creates an in-memory `IPosition`.
- *
  * @returns Fake repository.
  */
 export function createFakePositionRepository(): IPosition {
@@ -968,8 +941,6 @@ export function createFakePositionRepository(): IPosition {
 }
 
 /**
- * Creates an in-memory `IBankAccount`.
- *
  * @returns Fake repository.
  */
 export function createFakeBankAccountRepository(): IBankAccount {
@@ -1053,8 +1024,6 @@ export function createFakeBankAccountRepository(): IBankAccount {
 }
 
 /**
- * Creates an in-memory `ICheckingAccount`.
- *
  * @returns Fake repository.
  */
 export function createFakeCheckingAccountRepository(): ICheckingAccount {
@@ -1131,8 +1100,6 @@ export function createFakeCheckingAccountRepository(): ICheckingAccount {
 }
 
 /**
- * Creates an in-memory `IQuota`.
- *
  * @returns Fake repository.
  */
 export function createFakeQuotaRepository(): IQuota {
@@ -1250,8 +1217,6 @@ export function createFakeQuotaRepository(): IQuota {
 }
 
 /**
- * Creates an in-memory `IApplication`.
- *
  * @returns Fake repository.
  */
 export function createFakeApplicationRepository(): IApplication {
@@ -1359,8 +1324,6 @@ export function createFakeApplicationRepository(): IApplication {
 }
 
 /**
- * Creates an in-memory `IWithdrawal`.
- *
  * @returns Fake repository.
  */
 export function createFakeWithdrawalRepository(): IWithdrawal {
@@ -1468,8 +1431,6 @@ export function createFakeWithdrawalRepository(): IWithdrawal {
 }
 
 /**
- * Creates an in-memory `ITransactionAllocation`.
- *
  * @returns Fake repository.
  */
 export function createFakeTransactionAllocationRepository(): ITransactionAllocation {
@@ -1532,8 +1493,6 @@ export function createFakeTransactionAllocationRepository(): ITransactionAllocat
 }
 
 /**
- * Creates an in-memory `IPortfolioPerformance`.
- *
  * @returns Fake repository.
  */
 export function createFakePortfolioPerformanceRepository(): IPortfolioPerformance {
@@ -1650,8 +1609,6 @@ export function createFakePortfolioPerformanceRepository(): IPortfolioPerformanc
 }
 
 /**
- * Creates an in-memory `IPositionPerformance`.
- *
  * @returns Fake repository.
  */
 export function createFakePositionPerformanceRepository(): IPositionPerformance {
@@ -1737,8 +1694,6 @@ export function createFakePositionPerformanceRepository(): IPositionPerformance 
 }
 
 /**
- * Creates an in-memory `IStatement`.
- *
  * @returns Fake repository.
  */
 export function createFakeStatementRepository(): IStatement {
@@ -1796,9 +1751,6 @@ export function createFakeStatementRepository(): IStatement {
 // CVM CLIENT FAKE
 // -------------------------------------------------------------------
 
-/**
- * In-memory `ICvmClient` used by the quota import service tests.
- */
 export interface FakeCvmClient extends ICvmClient {
   /** Registers the raw monthly payload returned for a period. */
   __setMonthlyFile(
@@ -1817,10 +1769,9 @@ export interface FakeCvmClient extends ICvmClient {
 }
 
 /**
- * Builds the `"YYYY-MM"` key used to store monthly payloads.
- *
  * @param year - Calendar year.
  * @param month - Calendar month.
+ *
  * @returns Zero-padded period key.
  */
 function periodKey(year: number, month: number): string {
@@ -1828,10 +1779,9 @@ function periodKey(year: number, month: number): string {
 }
 
 /**
- * Creates an in-memory `ICvmClient`.
- *
  * @remarks
- * No network access: payloads are registered up front and returned verbatim.
+ * No network access: payloads are registered up front and
+ * returned verbatim.
  *
  * @returns Fake client with `__setMonthlyFile` test helpers.
  */
@@ -1879,11 +1829,9 @@ export function createFakeCvmClient(): FakeCvmClient {
 }
 
 /**
- * Builds one fake repository per aggregate.
- *
  * @remarks
- * Each call returns a fresh, isolated set so no test can observe another
- * test's rows.
+ * Each call returns a fresh, isolated set so no test can observe
+ * another test's rows.
  *
  * @returns Fresh fakes for every repository plus the CVM client.
  */

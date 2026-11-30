@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Benchmark History Datatable hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo } from "react"
@@ -33,16 +42,12 @@ const COLUMN_HELPER = createColumnHelper<
  * descending so the newest rate appears first.
  *
  * The row actions, the add dialog and the edit dialog are wired
- * into the column definitions, so the table is the single
- * source of what each row can do.
+ * into the column definitions, so the table is the single source
+ * of what each row can do.
  *
  * @param history - The rows rendered by the datatable.
  *
  * @returns The shared table instance and the dialog flows.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useBenchmarkHistoryDatatable(
   history: BenchmarkHistoryRow[]

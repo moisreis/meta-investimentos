@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Month Input UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -11,9 +20,6 @@ import {
   ComboboxList,
 } from "@/presentation/ui/combobox"
 
-/**
- * One month of the month picker.
- */
 interface MonthOption {
   // Zero-based month index, kept so the key can be rebuilt
   // without parsing the label back.
@@ -44,9 +50,6 @@ const MONTH_OPTIONS: readonly MonthOption[] = [
 // ahead without becoming an endless list.
 const YEAR_RANGE = 6
 
-/**
- * Props for the month picker.
- */
 export interface EntityMonthInputProps {
   // Id linked to the field label.
   id: string
@@ -111,37 +114,20 @@ function ToMonthKey(year: number, month: number): string {
  * Renders a picker whose value is a whole month.
  *
  * @remarks
- * Composes two searchable comboboxes side by side: one for
- * the month, from Janeiro to Dezembro, and one for the year.
- * The pair replaces the day grid of the calendar variants, so
- * choosing a reporting period no longer asks for a day that
- * the value then discards.
+ * Composes two searchable comboboxes side by side: one for the
+ * month, from Janeiro to Dezembro, and one for the year. The
+ * pair replaces the day grid of the calendar variants, so
+ * choosing a reporting period no longer asks for a day that the
+ * value then discards.
  *
  * The value contract stays `yyyy-MM`, so a form schema, a
- * generate action and a period helper that read a month key
- * are untouched by picking this control. A partial selection,
- * a month without a year or the reverse, is reported as an
- * empty string so a required schema keeps rejecting it until
- * both halves are chosen.
- *
- * @explanation
- * Use for a field whose value is a reporting period rather
- * than a day, such as the reference month of a statement. The
- * copy is passed in rather than read from a settings file, so
- * a part stays independent of the route that uses it.
+ * generate action and a period helper that read a month key are
+ * untouched by picking this control. A partial selection, a
+ * month without a year or the reverse, is reported as an empty
+ * string so a required schema keeps rejecting it until both
+ * halves are chosen.
  *
  * @param props - Props of the month input.
- * @param props.id - Id linked to the field label.
- * @param props.name - Name of the field.
- * @param props.value - The selected `yyyy-MM` key.
- * @param props.onValueChange - Reports the next key.
- * @param props.placeholder - Copy while nothing is set.
- * @param props.required - Marks the field as required.
- * @param props.disabled - Blocks the interaction.
- * @param props.aria-invalid - Marks the field as invalid.
- * @param props.gridLabel - Accessible label of the picker.
- * @param props.yearFrom - First year offered.
- * @param props.yearTo - Last year offered.
  *
  * @returns The month picker.
  *
@@ -154,10 +140,6 @@ function ToMonthKey(year: number, month: number): string {
  *   placeholder={STATEMENT_DIALOG.FIELD_MONTH_PLACEHOLDER}
  *   gridLabel={STATEMENT_DIALOG.FIELD_MONTH_GRID_LABEL}
  * />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function EntityMonthInput({
   id,

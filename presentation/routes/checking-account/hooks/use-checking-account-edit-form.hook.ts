@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Checking Account Edit Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import {
@@ -11,21 +20,13 @@ import type { CheckingAccountRow } from "@/presentation/types/checking-account-r
 
 /**
  * @summary
- * Manages the edit checking account form state,
- * validation and submission.
+ * Manages the edit checking account form state, validation and
+ * submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the checking account
- * edit schema and the update server action. Seeds the
- * initial value from the provided balance.
- *
- * @explanation
- * Use inside the edit checking account form to keep the
- * component presentational. Pass the balance being
- * edited so the value field starts with its current
- * amount. Wire the returned inputs into controlled
- * fields and call `handleSubmit` on submit. Use
- * `status` to trigger result toasts.
+ * Wraps `useEntityForm` with the checking account edit schema
+ * and the update server action. Seeds the initial value from the
+ * provided balance.
  *
  * @param entry - Balance being edited.
  *
@@ -34,10 +35,6 @@ import type { CheckingAccountRow } from "@/presentation/types/checking-account-r
  * @example
  * const { value, updateValue, fieldErrors, status,
  *   handleSubmit } = useCheckingAccountEditForm(entry)
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useCheckingAccountEditForm(entry: CheckingAccountRow) {
   const {

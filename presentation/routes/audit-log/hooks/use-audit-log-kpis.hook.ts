@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Audit Log Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -60,17 +69,13 @@ function BuildAuditLogKpis(
  * Builds the data-driven KPI cards of the audit log list.
  *
  * @remarks
- * Tallies the total entries, the distinct audited entities
- * and actions and the activities of the last 24 hours. All
- * values are formatted through the count presenter.
+ * Tallies the total entries, the distinct audited entities and
+ * actions and the activities of the last 24 hours. All values
+ * are formatted through the count presenter.
  *
  * @param auditLogs - The rows of the audit log list.
  *
  * @returns The audit log KPI list.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useAuditLogKpis({
   auditLogs,

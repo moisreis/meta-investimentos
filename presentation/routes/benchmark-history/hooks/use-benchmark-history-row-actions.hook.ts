@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Benchmark History Row Actions hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityRowActions } from "@/presentation/parts/hooks/use-entity-row-actions.hook"
@@ -6,8 +15,8 @@ import type { BenchmarkHistoryRow } from "@/presentation/types/benchmark-history
 
 /**
  * @summary
- * Binds the index history row actions to the shared
- * entity row actions hook.
+ * Binds the index history row actions to the shared entity row
+ * actions hook.
  *
  * @remarks
  * Maps the row id to the route delete server action only. The
@@ -15,10 +24,6 @@ import type { BenchmarkHistoryRow } from "@/presentation/types/benchmark-history
  * result toast status.
  *
  * @returns The row actions and delete dialog state.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function useBenchmarkHistoryRowActions() {
   return useEntityRowActions<BenchmarkHistoryRow>({

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Toolbar UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { RowData } from "@tanstack/react-table"
@@ -29,15 +38,8 @@ interface StatementDatatableToolbarProps<TData extends RowData> {
  * side.
  *
  * @param props - The shared table instance.
- * @param props.table - The shared table instance.
- * @param props.onGenerateReport - Opens the generate dialog.
- * @param props.filters - The left-side filter group.
  *
  * @returns The statement datatable toolbar.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function StatementDatatableToolbar<TData extends RowData>({
   table,

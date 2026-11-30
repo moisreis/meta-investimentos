@@ -1,8 +1,19 @@
+/**
+ * @summary
+ * Renders the Registry Combobox UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
-import { EntityCombobox } from "@/presentation/parts/components/entity-combobox"
+
+import { SharedEntityCombobox } from "@/presentation/parts/forms/shared-entity-combobox"
+import type { EntityComboboxItem } from "@/presentation/parts/components/entity-combobox"
 
 import { FUND_FORM } from "../settings/labels.settings"
-import type { EntityComboboxItem } from "@/presentation/parts/components/entity-combobox"
+
 interface FundRegistryComboboxProps {
   id: string
   name: string
@@ -15,52 +26,20 @@ interface FundRegistryComboboxProps {
   clearable?: boolean
   "aria-invalid"?: boolean | "true" | "false"
 }
+
 /**
  * @summary
  * Renders the registry pickers of the fund forms.
  *
  * @remarks
- * A controlled searchable combobox backed by Base UI.
- * The selected option is synced to the form as a
- * string id. Options may carry an optional description
- * rendered under the name, such as the bank code.
- *
- * @explanation
- * Use for the bank, benchmark and category fields of
- * the fund forms. Pass the display options through
- * `items` and read the selection through `onValueChange`.
- * Set `clearable` on optional fields so the user can
- * remove the current choice back to an empty value.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
+ * Supplies the route's empty label to the shared combobox and
+ * forwards the controlled field props unchanged.
  */
-function FundRegistryCombobox({
-  id,
-  name,
-  value,
-  onValueChange,
-  placeholder,
-  items,
-  required,
-  disabled,
-  clearable,
-  "aria-invalid": ariaInvalid,
-}: FundRegistryComboboxProps) {
+function FundRegistryCombobox(props: FundRegistryComboboxProps) {
   return (
-    <EntityCombobox
-      id={id}
-      name={name}
-      value={value}
-      onValueChange={onValueChange}
-      placeholder={placeholder}
-      items={items}
-      required={required}
-      disabled={disabled}
-      clearable={clearable}
+    <SharedEntityCombobox
+      {...props}
       emptyLabel={FUND_FORM.SEARCH_EMPTY}
-      aria-invalid={ariaInvalid}
     />
   )
 }

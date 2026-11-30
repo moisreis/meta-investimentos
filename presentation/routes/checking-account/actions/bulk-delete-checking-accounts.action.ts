@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Bulk Delete Checking Accounts server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { CheckingAccountContainer } from "@/presentation/composition/checking-account.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertCheckingAccountAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertCheckingAccountAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -18,15 +27,11 @@ import { BULK_DELETE_CHECKING_ACCOUNTS_SCHEMA } from "../validations/checking-ac
  * Deletes multiple checking account balances.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, including a non-empty cap on the selection,
- * and only then runs the bulk delete use case. The acting
- * user is derived from the session, never from the payload.
- * Returns a human-readable error when anything fails.
- *
- * @explanation
- * Use as the submit target of the datatable bulk delete
- * flow.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, including a non-empty cap on the selection, and only
+ * then runs the bulk delete use case. The acting user is derived
+ * from the session, never from the payload. Returns a
+ * human-readable error when anything fails.
  *
  * @param input - The untrusted balance ids payload.
  *
@@ -36,10 +41,6 @@ import { BULK_DELETE_CHECKING_ACCOUNTS_SCHEMA } from "../validations/checking-ac
  * const RESULT = await bulkDeleteCheckingAccountsAction({
  *   checkingAccountIds: ["entry-1", "entry-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function bulkDeleteCheckingAccountsAction(
   input: unknown

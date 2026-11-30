@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Auth Fluid Backdrop UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { cn } from "cn"
 
 import { AsciiFluid } from "@/presentation/ui/ascii-fluid"
@@ -22,22 +31,13 @@ interface SharedAuthFluidBackdropProps {
  *
  * @remarks
  * Pins the shared ASCII fluid behind the whole viewport and
- * centres it on the screen, so the backdrop never scrolls
- * away from the form. The palette and the cell size are
- * props, so the screen decides the mood rather than the
- * renderer.
+ * centres it on the screen, so the backdrop never scrolls away
+ * from the form. The palette and the cell size are props, so the
+ * screen decides the mood rather than the renderer.
  *
  * @param props - Props of the backdrop.
- * @param props.backgroundColor - Backdrop colour.
- * @param props.color - Fluid colour.
- * @param props.cellSize - Side of a fluid cell, in pixels.
- * @param props.className - Classes merged into the backdrop.
  *
  * @returns The animated backdrop of the auth screen.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function SharedAuthFluidBackdrop({
   backgroundColor = "#f4f4f0",

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Monthly Inflation Rates.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { calculateMonthlyInflationRates } from "@/domain/benchmark/calculators/monthly-inflation-rates.calculator"

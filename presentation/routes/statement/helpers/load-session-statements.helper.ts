@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Session Statements helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PortfolioContainer } from "@/presentation/composition/portfolio.container"
 import { StatementContainer } from "@/presentation/composition/statement.container"
@@ -14,28 +23,19 @@ export interface LoadSessionStatementsOutput {
 
 /**
  * @summary
- * Resolves the session user, their portfolios and the
- * statements of those portfolios.
+ * Resolves the session user, their portfolios and the statements
+ * of those portfolios.
  *
  * @remarks
- * Derives the acting user from the session, lists the
- * portfolios through the portfolio use case and lists every
- * statement of those portfolios in a single batched query.
- * Returns null when there is no active session.
- *
- * @explanation
- * Use this helper from the statement page loader so session
- * resolution, portfolio listing and statement listing stay
- * in a single composition point.
+ * Derives the acting user from the session, lists the portfolios
+ * through the portfolio use case and lists every statement of
+ * those portfolios in a single batched query. Returns null when
+ * there is no active session.
  *
  * @returns The user id, portfolios and statements, or null.
  *
  * @example
  * const BUNDLE = await LoadSessionStatements();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadSessionStatements(): Promise<LoadSessionStatementsOutput | null> {
   const USER = await RequireSessionUser()

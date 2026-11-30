@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Users helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { RequireRole } from "@/lib/authz/require-role"
 import { UserContainer } from "@/presentation/composition/user.container"
@@ -9,22 +18,14 @@ import type { UserRow } from "@/presentation/types/user-row.types"
  * Resolves the session user and the registered users.
  *
  * @remarks
- * Derives the acting user from the session and lists all
- * users of the platform through the use case. Returns null
- * when there is no active session or the user is not a MANAGER.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the user listing stay in a single place.
+ * Derives the acting user from the session and lists all users
+ * of the platform through the use case. Returns null when there
+ * is no active session or the user is not a MANAGER.
  *
  * @returns The user rows, or `null`.
  *
  * @example
  * const USERS = await LoadUsers();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadUsers(): Promise<UserRow[] | null> {
   const USER = await RequireSessionUser()

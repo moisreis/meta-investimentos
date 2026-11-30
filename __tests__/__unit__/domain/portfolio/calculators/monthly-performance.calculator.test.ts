@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Monthly Performance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { calculateMonthlyPerformance } from "@/domain/portfolio/calculators/monthly-performance.calculator"
 

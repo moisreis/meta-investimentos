@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Get Checking Account use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ICheckingAccount } from "@domain/checking-account/interfaces/checking-account.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -13,21 +22,13 @@ export interface GetCheckingAccountInput {
  * Retrieves an existing `CheckingAccount` by its id.
  *
  * @remarks
- * Throws **NotFoundError** when no entry matches the
- * provided id.
- *
- * @explanation
- * Use this use case to fetch a single checking account
- * entry through the service layer.
+ * Throws **NotFoundError** when no entry matches the provided
+ * id.
  *
  * @example
  * const ENTRY = await GET_CHECKING_ACCOUNT_USE_CASE.execute({
  *   checkingAccountId: "entry-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GetCheckingAccountUseCase {
   constructor(
@@ -39,12 +40,8 @@ export class GetCheckingAccountUseCase {
    * Fetches the entry with the provided id.
    *
    * @remarks
-   * Throws **NotFoundError** when no entry matches the
-   * provided id.
-   *
-   * @explanation
-   * Use this method to fetch a single checking account
-   * entry through the service layer.
+   * Throws **NotFoundError** when no entry matches the provided
+   * id.
    *
    * @param input - Payload with the target entry id.
    *
@@ -54,10 +51,6 @@ export class GetCheckingAccountUseCase {
    * const ENTRY = await GET_CHECKING_ACCOUNT_USE_CASE.execute({
    *   checkingAccountId: "entry-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: GetCheckingAccountInput

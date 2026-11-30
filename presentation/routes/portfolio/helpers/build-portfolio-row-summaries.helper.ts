@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Portfolio Row Summaries helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type {
   PortfolioOwner,
   PortfolioRowSummary,
@@ -11,14 +20,10 @@ import type { UserRow } from "@/presentation/types/user-row.types"
  * Composes the derived data of the portfolio rows.
  *
  * @remarks
- * Merges the grouped holdings counts with the display data
- * of the owning user, keyed by portfolio id. The owner is
- * resolved per row from the portfolio user id, so it stays
- * correct even when a list crosses user boundaries.
- *
- * @explanation
- * Use this helper in loaders that need the per-row summary
- * record consumed by the datatable and the KPI hooks.
+ * Merges the grouped holdings counts with the display data of
+ * the owning user, keyed by portfolio id. The owner is resolved
+ * per row from the portfolio user id, so it stays correct even
+ * when a list crosses user boundaries.
  *
  * @param portfolios - The portfolio rows.
  * @param counts - The holdings counts from the service.
@@ -34,10 +39,6 @@ import type { UserRow } from "@/presentation/types/user-row.types"
  *   "user-1",
  *   USER
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildPortfolioRowSummaries(
   portfolios: PortfolioRow[],

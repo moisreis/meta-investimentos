@@ -1,4 +1,13 @@
-﻿import { z } from "zod"
+/**
+ * @summary
+ * Defines the Fund Form validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { z } from "zod"
 
 import { IsValidCnpj } from "@/lib/validation/document.validation"
 import { IsValidPercentage } from "@/lib/validation/percentage.validation"
@@ -6,10 +15,6 @@ import { IsValidPercentage } from "@/lib/validation/percentage.validation"
 /**
  * @summary
  * Validates an optional percentage fee field.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 const OPTIONAL_FEE_SCHEMA = z
   .string()

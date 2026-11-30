@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Quota Row values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { QuotaRow } from "@/presentation/types/quota-row.types"
 import type { QuotaResponseDTO } from "@/services/quota/dto/quota-response.dto"
 
@@ -6,15 +15,8 @@ import type { QuotaResponseDTO } from "@/services/quota/dto/quota-response.dto"
  * Projects a quota read model onto the quota row.
  *
  * @remarks
- * Keeps the 4 fields the screens render
- * and drops 1 that stay in the
- * service layer:
- * `createdAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 4 fields the screens render and drops 1 that stay in
+ * the service layer: `createdAt`.
  *
  * @param dto - The quota read model.
  *
@@ -22,10 +24,6 @@ import type { QuotaResponseDTO } from "@/services/quota/dto/quota-response.dto"
  *
  * @example
  * const ROW = ToQuotaRow(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToQuotaRow(dto: QuotaResponseDTO): QuotaRow {
   return {
@@ -41,15 +39,8 @@ export function ToQuotaRow(dto: QuotaResponseDTO): QuotaRow {
  * Projects the quota read models onto the quota rows.
  *
  * @remarks
- * Keeps the 4 fields the screens render
- * and drops 1 that stay in the
- * service layer:
- * `createdAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 4 fields the screens render and drops 1 that stay in
+ * the service layer: `createdAt`.
  *
  * @param dtos - The quota read models.
  *
@@ -57,10 +48,6 @@ export function ToQuotaRow(dto: QuotaResponseDTO): QuotaRow {
  *
  * @example
  * const ROWS = ToQuotaRows(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToQuotaRows(
   dtos: QuotaResponseDTO[]

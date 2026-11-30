@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List All Withdrawals.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach, vi } from "vitest"
 
 import { ListAllWithdrawalsUseCase } from "@/services/withdrawal/use-cases/list-all-withdrawals.use-case"

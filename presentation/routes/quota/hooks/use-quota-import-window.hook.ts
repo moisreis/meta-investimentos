@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Quota Import Window hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { CvmImportWindow } from "@/lib/quota/cvm-import-window"
@@ -34,20 +43,9 @@ interface UseQuotaImportWindowOptions {
  * because the picker shows a single line here and the
  * description repeats what the label already says.
  *
- * @explanation
- * Use in `QuotaConfirmImportDialog`. Call it once with the
- * dialog's `window` and `onWindowChange` props, and give the
- * picker the `items` it returns.
- *
  * @param options - The current window and the change callback.
- * @param options.window - The window currently chosen.
- * @param options.onWindowChange - Reports the next window.
  *
  * @returns The picker options and the change handler.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useQuotaImportWindow({
   window,

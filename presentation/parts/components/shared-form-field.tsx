@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Form Field UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   Field,
   FieldLabel,

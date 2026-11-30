@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Currency.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 // Maximum lengths for the currency integer and decimal
 // parts.
 const CURRENCY_INTEGER_LENGTH = 12
@@ -9,41 +18,30 @@ const GROUPED_PATTERN = /^\d{1,3}(\.\d{3})+$/
 
 /**
  * @summary
- * Masks a **currency** input by formatting its numeric
- * value as **BRL**.
+ * Masks a **currency** input by formatting its numeric value as
+ * **BRL**.
  *
  * @remarks
- * Renders a signed value with dot thousand separators and
- * comma decimals. While only digits are typed, two decimal
- * places show live (`15000` becomes `15.000,00`). Typing a
- * comma starts the decimals, which stay exactly as typed.
- * During editing every dot is a thousand group; a dot
- * decimal is only honored for seed values. Appending a
- * digit after the automatic `,00` continues the integer
- * part, and backspacing at the automatic `,00` removes
- * the last integer digit directly. The decimals are
- * editable in place: selecting them (`,00` or `,84` in
+ * Renders a signed value with dot thousand separators and comma
+ * decimals. While only digits are typed, two decimal places
+ * show
+ * live (`15000` becomes `15.000,00`). Typing a comma starts the
+ * decimals, which stay exactly as typed. During editing every
+ * dot is a thousand group; a dot decimal is only honored for
+ * seed values. Appending a digit after the automatic `,00`
+ * continues the integer part, and backspacing at the automatic
+ * `,00` removes the last integer digit directly. The decimals
+ * are editable in place: selecting them (`,00` or `,84` in
  * `1.409.325,84`) and typing digits replaces the cents
- * (`700.000,16` results from selecting `,00` and typing
- * `16`).
- *
- * @explanation
- * Use on text input changes to keep a currency field
- * formatted in real time. Pass the previous masked
- * value as `previous` so end appends are interpreted
- * correctly. It returns the formatted string without
- * validation.
+ * (`700.000,16` results from selecting `,00` and typing `16`).
  *
  * @param value - Raw currency input string.
  * @param previous - Previous masked value, if any.
+ *
  * @returns The masked currency string.
  *
  * @example
  * const MASKED = MaskCurrency("1500000", "15.000,00");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function MaskCurrency(value: string, previous = ""): string {
   // Keeps only digits, separators and the sign.
@@ -180,22 +178,15 @@ function MaskCurrency(value: string, previous = ""): string {
  * @remarks
  * Strips the **BRL** dot thousand separators, converts the
  * decimal comma to a dot and parses the value into a plain
- * number string, keeping the sign. Returns an empty string
- * when unparsable.
- *
- * @explanation
- * Use before persisting or validating a currency value. It
- * returns the canonical value without validation.
+ * number string, keeping the sign. Returns an empty string when
+ * unparsable.
  *
  * @param value - Masked currency string.
+ *
  * @returns The plain number string.
  *
  * @example
  * const NUMBER = UnmaskCurrency("-1.234,56");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function UnmaskCurrency(value: string): string {
   const NORMALIZED = value.replace(/\./g, "").replace(",", ".")

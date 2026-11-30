@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Entity Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ComponentType } from "react"
@@ -36,10 +45,6 @@ interface UseEntityKpisInput<TData> {
  *
  * @example
  * const TREND = FormatEntityKpiTrend(0.042);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function FormatEntityKpiTrend(ratio: number): string {
   if (ratio === 0) return "+ 0,00%"
@@ -57,10 +62,6 @@ export function FormatEntityKpiTrend(ratio: number): string {
  *
  * @example
  * const TREND = ResolveEntityKpiTrend(RATIO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function ResolveEntityKpiTrend(ratio: number | null): {
   trend: string | undefined
@@ -91,9 +92,9 @@ export function ResolveEntityKpiTrend(ratio: number | null): {
  *
  * @remarks
  * The entity-specific computation lives in the `compute`
- * callback, which receives the rows and returns the card
- * props. The hook memoizes the result against the rows and
- * the callback identity.
+ * callback, which receives the rows and returns the card props.
+ * The hook memoizes the result against the rows and the callback
+ * identity.
  *
  * @param input - The rows and the compute callback.
  *
@@ -104,10 +105,6 @@ export function ResolveEntityKpiTrend(ratio: number | null): {
  *   items: PORTFOLIOS,
  *   compute: buildPortfolioKpis,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useEntityKpis<TData>({
   items,

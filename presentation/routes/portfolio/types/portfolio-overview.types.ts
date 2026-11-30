@@ -1,11 +1,20 @@
+/**
+ * @summary
+ * Defines the Portfolio Overview view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { PortfolioPerformanceResponseDTO } from "@/services/portfolio-performance/dto/portfolio-performance-response.dto"
 import type { CheckingAccountResponseDTO } from "@/services/checking-account/dto/checking-account-response.dto"
 
 import type { ApplicationAddOptions } from "@/presentation/routes/application/types/application-add.types"
 import type { WithdrawalAddOptions } from "@/presentation/routes/withdrawal/types/withdrawal-add.types"
 import type { PortfolioActivityRow } from "@/presentation/types/portfolio-activity-row.types"
-import type { PortfolioBankAccountView } from "@/presentation/types/portfolio-checking.types"
-import type { PortfolioHolding } from "@/presentation/types/portfolio-holding.types"
+import type { PortfolioBankAccountView } from "@/presentation/types/portfolio-bank-account.types"
+import type { PortfolioHolding } from "@/services/portfolio/dto/portfolio-holding.dto"
 import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
 import type { NormPortfolioAllocation } from "@/presentation/types/norms-portfolio.types"
 import type { UserIdentity } from "@/presentation/types/user-identity.types"
@@ -13,10 +22,6 @@ import type { UserIdentity } from "@/presentation/types/user-identity.types"
 /**
  * @summary
  * Data resolved by the portfolio detail loader.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export interface PortfolioOverviewData {
   // Id of the resolved portfolio, empty while it cannot

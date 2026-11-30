@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Position Activity Rows helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { ApplicationResponseDTO } from "@/services/application/dto/application-response.dto"
 import type { WithdrawalResponseDTO } from "@/services/withdrawal/dto/withdrawal-response.dto"
 import type {
@@ -8,10 +17,6 @@ import type {
 /**
  * @summary
  * Identity of a position, enough to label its movements.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export interface PositionActivityIdentity {
   // Id of the position the movements went through.
@@ -75,41 +80,31 @@ function SortNewestFirst(
 
 /**
  * @summary
- * Resolves the activity rows of a position from its
- * identity and its movements.
+ * Resolves the activity rows of a position from its identity
+ * and
+ * its movements.
  *
  * @remarks
- * Joins every application and withdrawal with the
- * identity of its position, which already carries the fund
- * name and the custodian bank name, so a row renders with
- * the two lines a user expects without loading the fund and
- * bank registries a second time. Reversed movements remain
- * listed and carry `reversedAt`. The rows come out newest
- * first, which is the order a recent activity table should
- * open in.
- *
- * @explanation
- * Use this helper from the position detail loader. The
- * filtering by the selected window is applied later, over
- * these rows, so re-picking the dates never re-queries the
- * database.
+ * Joins every application and withdrawal with the identity of
+ * its position, which already carries the fund name and the
+ * custodian bank name, so a row renders with the two lines a
+ * user expects without loading the fund and bank registries a
+ * second time. Reversed movements remain listed and carry
+ * `reversedAt`. The rows come out newest first, which is the
+ * order a recent activity table should open in.
  *
  * @param identity - The resolved identity of the position,
- *   carrying the fund and bank labels.
+ *                   carrying the fund and bank labels.
  * @param applications - The applications of the position,
- *   reversed or not.
+ *                       reversed or not.
  * @param withdrawals - The withdrawals of the position,
- *   reversed or not.
+ *                      reversed or not.
  *
  * @returns The activity rows, newest first.
  *
  * @example
  * const ROWS = BuildPositionActivityRows(
  *   IDENTITY, APPLICATIONS, WITHDRAWALS);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-21
  */
 export function BuildPositionActivityRows(
   identity: PositionActivityIdentity,

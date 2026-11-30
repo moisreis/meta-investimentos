@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Category Combobox UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityCombobox } from "@/presentation/parts/components/entity-combobox"
@@ -22,19 +31,10 @@ interface NormCategoryComboboxProps {
  * Renders the category picker of the norm forms.
  *
  * @remarks
- * A controlled searchable combobox backed by Base UI.
- * The selected option is synced to the form as a
- * string id. The options are the registered categories
- * resolved by the route loader.
- *
- * @explanation
- * Use for the category field of the norm add and edit
- * forms. Pass the display options through `items` and
- * read the selection through `onValueChange`.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
+ * A controlled searchable combobox backed by Base UI. The
+ * selected option is synced to the form as a string id. The
+ * options are the registered categories resolved by the route
+ * loader.
  */
 function NormCategoryCombobox({
   id,

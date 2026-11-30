@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Card UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import * as React from "react"
 import { cn } from "cn"
 

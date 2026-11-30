@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Record Checking Account use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { CheckingAccount } from "@domain/checking-account/entities/checking-account.entity"
 import { ICheckingAccount } from "@domain/checking-account/interfaces/checking-account.interface"
 import { NotFoundError } from "@errors/not-found.error"
@@ -20,13 +29,9 @@ export interface RecordCheckingAccountInput {
  * Records a `CheckingAccount` entry and persists it.
  *
  * @remarks
- * Verifies the target bank account exists, builds
- * entity props through the create mapper, and saves
- * the entry with the checking account repository.
- *
- * @explanation
- * Use this use case to register a checking account
- * entry through the service layer.
+ * Verifies the target bank account exists, builds entity props
+ * through the create mapper, and saves the entry with the
+ * checking account repository.
  *
  * @example
  * const ENTRY = await RECORD_CHECKING_ACCOUNT_USE_CASE.execute({
@@ -34,10 +39,6 @@ export interface RecordCheckingAccountInput {
  *   date: "2026-03-01T00:00:00.000Z",
  *   value: "15000",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class RecordCheckingAccountUseCase {
   constructor(
@@ -50,13 +51,9 @@ export class RecordCheckingAccountUseCase {
    * Records and persists the checking account entry.
    *
    * @remarks
-   * Verifies the target bank account exists, builds
-   * entity props through the create mapper, and saves
-   * the entry with the checking account repository.
-   *
-   * @explanation
-   * Use this method to register a checking account
-   * entry through the service layer.
+   * Verifies the target bank account exists, builds entity props
+   * through the create mapper, and saves the entry with the
+   * checking account repository.
    *
    * @param input - The entry creation payload.
    *
@@ -69,10 +66,6 @@ export class RecordCheckingAccountUseCase {
    *     date: "2026-03-01T00:00:00.000Z",
    *     value: "15000",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: RecordCheckingAccountInput

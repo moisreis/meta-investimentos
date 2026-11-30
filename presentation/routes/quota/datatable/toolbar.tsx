@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Toolbar UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityDatatableToolbar } from "@/presentation/parts/components/entity-datatable-toolbar"
@@ -14,19 +23,13 @@ interface QuotaDatatableToolbarProps {
  * Renders the quota datatable toolbar.
  *
  * @remarks
- * Composes the shared datatable toolbar with the import
- * button on the actions slot, replacing the add-item
- * button since quotas are imported instead of created.
+ * Composes the shared datatable toolbar with the import button
+ * on the actions slot, replacing the add-item button since
+ * quotas are imported instead of created.
  *
  * @param props - The toolbar callbacks and slots.
- * @param props.onImport - Opens the confirm dialog.
- * @param props.filters - The left-side filter group.
  *
  * @returns The quota datatable toolbar.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function QuotaDatatableToolbar({
   onImport,

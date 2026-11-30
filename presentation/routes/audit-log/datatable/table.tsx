@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityDatatable } from "@/presentation/parts/datatable/layout/entity-datatable"
@@ -19,14 +28,8 @@ interface AuditLogDatatableTableProps {
  * flows. Audit logs are immutable, read-only entries.
  *
  * @param props - The table instance.
- * @param props.table - The shared table instance.
  *
- * @param props.pending - Renders placeholder rows.
  * @returns The audit log datatable.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function AuditLogDatatableTable({
   table,

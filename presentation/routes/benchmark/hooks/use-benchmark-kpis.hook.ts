@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Benchmark Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -14,16 +23,12 @@ import { BENCHMARK_KPI } from "../settings/labels.settings"
  * Builds the data-driven KPI cards of the benchmark list.
  *
  * @remarks
- * Tallies the registered benchmarks. The value is
- * formatted through the count presenter.
+ * Tallies the registered benchmarks. The value is formatted
+ * through the count presenter.
  *
  * @param benchmarks - The rows of the benchmark list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function BuildBenchmarkKpis(
   benchmarks: readonly BenchmarkRow[]
@@ -49,10 +54,6 @@ function BuildBenchmarkKpis(
  * @param benchmarks - The rows of the benchmark list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useBenchmarkKpis(
   benchmarks: BenchmarkRow[]

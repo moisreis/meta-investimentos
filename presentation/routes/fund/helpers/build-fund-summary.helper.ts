@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Fund Summary helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { EntitySummary } from "@/presentation/parts/components/entity-detail-summary"
 import { FormatCnpj } from "@/presentation/presenters/cnpj.presenter"
 import { FormatCount } from "@/presentation/presenters/count.presenter"
@@ -18,21 +27,12 @@ import type { FundOverviewData } from "../types/fund-overview.types"
  * links to as the ledger entries below. Every figure arrives
  * already formatted, so the block only decides where it sits.
  *
- * @explanation
- * Use this helper from the fund detail page. The shared
- * summary owns the markup, so the page composes it and never
- * repeats the ledger.
- *
  * @param data - The fund registry resolved by the loader.
  *
  * @returns The headline block of the fund detail screen.
  *
  * @example
  * const SUMMARY = BuildFundSummary(DATA);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export function BuildFundSummary(
   data: FundOverviewData

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -14,9 +23,6 @@ import { BENCHMARK_FORM } from "@/presentation/routes/benchmark/settings/labels.
 
 import type { BenchmarkRow } from "@/presentation/types/benchmark-row.types"
 
-/**
- * Props for the edit benchmark form.
- */
 export interface EditBenchmarkFormProps {
   benchmark: BenchmarkRow
   onStatusChange?: (
@@ -30,28 +36,16 @@ export interface EditBenchmarkFormProps {
  * Renders the edit benchmark form.
  *
  * @remarks
- * Seeds the fields from the provided benchmark.
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the benchmark to the update server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
- *
- * @explanation
- * Use as the edit component of the benchmark dialog flow.
- * The parent renders the result toast and closes on
- * success based on the reported status.
+ * Seeds the fields from the provided benchmark. Validates fields
+ * with **Zod** and shows human-readable error messages. Submits
+ * the benchmark to the update server action. Shows loading state
+ * while submitting and reports the submit status through
+ * `onStatusChange` so the parent dialog can react to the
+ * outcome.
  *
  * @param props - Props of the edit benchmark form.
- * @param props.benchmark - Benchmark being edited.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The edit benchmark form.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function EditBenchmarkForm({
   benchmark,

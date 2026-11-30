@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List All Quotas.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import type { IQuota } from "@domain/quota/interfaces/quota.interface"

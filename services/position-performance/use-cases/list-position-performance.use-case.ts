@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Position Performance use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { EntityId } from "@/value-objects"
 import { IPositionPerformance } from "@domain/position-performance/interfaces/position-performance.interface"
 import type { PositionPerformanceResponseDTO } from "../dto/position-performance-response.dto"
@@ -12,21 +21,13 @@ export interface ListPositionPerformanceInput {
  * Lists the performance snapshots of a position.
  *
  * @remarks
- * Fetches all daily records for the provided position
- * and maps each one to the response DTO in order.
- *
- * @explanation
- * Use this use case to retrieve the performance history
- * of a single position from the service layer.
+ * Fetches all daily records for the provided position and maps
+ * each one to the response DTO in order.
  *
  * @example
  * const RESULT = await USE_CASE.execute({
  *   positionId: "position-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class ListPositionPerformanceUseCase {
   constructor(
@@ -38,12 +39,8 @@ export class ListPositionPerformanceUseCase {
    * Lists and maps the position performances.
    *
    * @remarks
-   * Fetches all daily records for the provided position
-   * and maps each one to the response DTO in order.
-   *
-   * @explanation
-   * Use this method to retrieve the performance history
-   * of a single position from the service layer.
+   * Fetches all daily records for the provided position and maps
+   * each one to the response DTO in order.
    *
    * @param input - The position identifier.
    *
@@ -53,10 +50,6 @@ export class ListPositionPerformanceUseCase {
    * const RESULT = await USE_CASE.execute({
    *   positionId: "position-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: ListPositionPerformanceInput

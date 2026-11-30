@@ -1,4 +1,13 @@
-﻿import {
+/**
+ * @summary
+ * Defines the Fund domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import {
   type CNPJ,
   EntityId,
   type SignedPercentage,
@@ -23,16 +32,8 @@ export interface FundProps {
  * Represents an investment fund.
  *
  * @remarks
- * Must have **CNPJ**, name, bankId.
- * Instances immutable after creation.
- *
- * @explanation
- * Core fund entity with fees, bank, benchmark, category
- * links. Supports profile updates.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have **CNPJ**, name, bankId. Instances immutable after
+ * creation.
  */
 export class Fund {
   private readonly _id?: EntityId
@@ -49,15 +50,7 @@ export class Fund {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare funds.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -70,14 +63,7 @@ export class Fund {
    * @remarks
    * Valid **CNPJ** value object.
    *
-   * @explanation
-   * Legal identifier used for regulatory compliance.
-   *
    * @returns The **CNPJ**.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get cnpj(): CNPJ {
     return this.props.cnpj
@@ -90,14 +76,7 @@ export class Fund {
    * @remarks
    * Required string.
    *
-   * @explanation
-   * Human-readable name shown in lists and reports.
-   *
    * @returns Name string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get name(): string {
     return this.props.name
@@ -110,14 +89,7 @@ export class Fund {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Fee charged annually as a percentage of assets.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get administrationFee(): SignedPercentage | null {
     return this.props.administrationFee
@@ -130,14 +102,7 @@ export class Fund {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Fee charged on gains above the benchmark.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get performanceFee(): SignedPercentage | null {
     return this.props.performanceFee
@@ -150,14 +115,7 @@ export class Fund {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the custodian bank of the fund.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get bankId(): EntityId {
     return this.props.bankId
@@ -170,14 +128,7 @@ export class Fund {
    * @remarks
    * Nullable EntityId.
    *
-   * @explanation
-   * Reference index for measuring fund performance.
-   *
    * @returns EntityId or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get benchmarkId(): EntityId | null {
     return this.props.benchmarkId
@@ -190,14 +141,7 @@ export class Fund {
    * @remarks
    * Nullable EntityId.
    *
-   * @explanation
-   * Regulatory norm that constrains the fund allocation.
-   *
    * @returns EntityId or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-14
    */
   get normId(): EntityId | null {
     return this.props.normId
@@ -210,14 +154,7 @@ export class Fund {
    * @remarks
    * Nullable EntityId.
    *
-   * @explanation
-   * Groups the fund for classification and norms.
-   *
    * @returns EntityId or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get categoryId(): EntityId | null {
     return this.props.categoryId
@@ -230,14 +167,7 @@ export class Fund {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -250,14 +180,7 @@ export class Fund {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the fund last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -274,15 +197,8 @@ export class Fund {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Fund.create instead.
-   *
    * @param props - Required fund properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(props: Required<FundProps>, id?: string) {
     this._id = id ? EntityId.create(id) : undefined
@@ -302,13 +218,8 @@ export class Fund {
    * Creates a valid Fund from the provided properties.
    *
    * @remarks
-   * Validates **CNPJ**, name, bankId.
-   * Optional fields default to null.
-   * Timestamps default to current time.
-   *
-   * @explanation
-   * Factory method to construct a valid Fund.
-   * Throws ValidationError if validation fails.
+   * Validates **CNPJ**, name, bankId. Optional fields default to
+   * null. Timestamps default to current time.
    *
    * @param props - Properties required to create the fund.
    * @param id - Optional unique identifier.
@@ -323,10 +234,6 @@ export class Fund {
    *     "ba57ad33-3d94-4a4a-9a6f-b3f916f7b4a2"
    *   ),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(props: FundProps, id?: string): Fund {
     if (!props.cnpj) {
@@ -364,12 +271,8 @@ export class Fund {
    * Updates the mutable profile fields of this fund.
    *
    * @remarks
-   * Only provided fields changed. Undefined keeps the
-   * current value; null clears the field.
-   *
-   * @explanation
-   * Returns new Fund instance with updated fields.
-   * Original unchanged.
+   * Only provided fields changed. Undefined keeps the current
+   * value; null clears the field.
    *
    * @param options - Fields to update.
    * @param now - Update timestamp (optional, defaults to now).
@@ -382,10 +285,6 @@ export class Fund {
    *   administrationFee: SignedPercentage.create("1.5"),
    *   benchmarkId: null,
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public update(
     options: {
@@ -448,9 +347,6 @@ export class Fund {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two funds by their persisted identity.
-   *
    * @param object - The Fund to compare against.
    *
    * @returns True when both IDs match.
@@ -459,10 +355,6 @@ export class Fund {
    * const A = Fund.create(PROPS, ID);
    * const B = Fund.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Fund | null): boolean {
     if (object == null || object === undefined) {

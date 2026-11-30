@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Application.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { ApplicationRepository } from "@/infrastructure/application/repositories/application.repository"
 import { FundRepository } from "@/infrastructure/fund/repositories/fund.repository"
@@ -36,30 +45,22 @@ interface ApplicationUseCases {
  * Wires the application use cases to the repositories.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot.
  *
  * The add use case is money-moving: it owns the position
- * creation, the portfolio redistribution and the quota
- * lookup, so the number of quotas is derived from the quota
- * price of the chosen date and never comes from the client.
- * Its three nested use cases are wired here as well.
- *
- * @explanation
- * Use this container from any server module that needs an
- * application use case.
+ * creation, the portfolio redistribution and the quota lookup,
+ * so the number of quotas is derived from the quota price of the
+ * chosen date and never comes from the client. Its three nested
+ * use cases are wired here as well.
  *
  * @returns The wired application use cases.
  *
  * @example
  * const { add: ADD_APPLICATION } = ApplicationContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function ApplicationContainer(): ApplicationUseCases {
   const APPLICATION_REPOSITORY = new ApplicationRepository(db)

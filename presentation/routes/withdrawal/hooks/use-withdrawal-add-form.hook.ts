@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Withdrawal Add Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useState } from "react"
@@ -13,28 +22,21 @@ import { WITHDRAWAL_FORM_SCHEMA } from "@/presentation/routes/withdrawal/validat
  * submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the withdrawal schema
- * and the add withdrawal server action. The amount is
- * unmasked before it leaves the browser; the quotas are
- * never part of the payload because the server derives
- * them from the quota price of the chosen date.
+ * Wraps `useEntityForm` with the withdrawal schema and the add
+ * withdrawal server action. The amount is unmasked before it
+ * leaves the browser; the quotas are never part of the payload
+ * because the server derives them from the quota price of the
+ * chosen date.
  *
- * The portfolio is deliberately **not** part of the
- * submitted values: it only narrows the position picker,
- * and the position already identifies its own portfolio on
- * the server. Keeping it out of the schema also keeps the
- * client payload and the action schema from drifting apart.
+ * The portfolio is deliberately **not** part of the submitted
+ * values: it only narrows the position picker, and the position
+ * already identifies its own portfolio on the server. Keeping it
+ * out of the schema also keeps the client payload and the action
+ * schema from drifting apart.
  *
- * Changing the portfolio clears the selected position,
- * because a position of the previous portfolio is not a
- * valid choice under the new one.
- *
- * @explanation
- * Use inside the add withdrawal form to keep the
- * component presentational. Wire the returned inputs into
- * controlled fields and call `handleSubmit` on submit.
- * Render `fieldErrors` per field to show readable
- * messages. Use `status` to trigger result toasts.
+ * Changing the portfolio clears the selected position, because a
+ * position of the previous portfolio is not a valid choice under
+ * the new one.
  *
  * @param defaultPortfolioId - Portfolio preselected in the
  * form. The portfolio detail screen passes its own id so
@@ -48,10 +50,6 @@ import { WITHDRAWAL_FORM_SCHEMA } from "@/presentation/routes/withdrawal/validat
  *   updatePositionId, date, updateDate, amount,
  *   updateAmount, fieldErrors, status,
  *   handleSubmit } = useWithdrawalAddForm();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useWithdrawalAddForm(defaultPortfolioId?: string) {
   const [PORTFOLIO_ID, setPortfolioId] = useState(

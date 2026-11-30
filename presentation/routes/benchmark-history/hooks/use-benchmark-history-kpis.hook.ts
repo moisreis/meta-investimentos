@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Benchmark History Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -16,16 +25,12 @@ import { BENCHMARK_HISTORY_KPI } from "../settings/labels.settings"
  * list.
  *
  * @remarks
- * Tallies the total entries, the distinct benchmarks
- * covered and the date range (min/max).
+ * Tallies the total entries, the distinct benchmarks covered and
+ * the date range (min/max).
  *
  * @param history - The rows of the benchmark history list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function BuildBenchmarkHistoryKpis(
   history: readonly BenchmarkHistoryRow[]
@@ -79,10 +84,6 @@ function BuildBenchmarkHistoryKpis(
  * @param history - The rows of the benchmark history list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useBenchmarkHistoryKpis(
   history: BenchmarkHistoryRow[]

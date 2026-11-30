@@ -1,6 +1,14 @@
+/**
+ * @summary
+ * Describes _seeds.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { drizzle } from "drizzle-orm/neon-http"
 
-import { AccountRepository } from "@/infrastructure/account/repositories/account.repository"
 import { ApplicationRepository } from "@/infrastructure/application/repositories/application.repository"
 import { AuditLogRepository } from "@/infrastructure/audit-log/repositories/audit-log.repository"
 import { BankRepository } from "@/infrastructure/bank/repositories/bank.repository"
@@ -13,12 +21,9 @@ import { NormsPortfoliosRepository } from "@/infrastructure/norms-portfolio/repo
 import { PortfolioRepository } from "@/infrastructure/portfolio/repositories/portfolio.repository"
 import { PositionRepository } from "@/infrastructure/position/repositories/position.repository"
 import { QuotaRepository } from "@/infrastructure/quota/repositories/quota.repository"
-import { SessionRepository } from "@/infrastructure/session/repositories/session.repository"
 import { UserRepository } from "@/infrastructure/user/repositories/user.repository"
-import { VerificationRepository } from "@/infrastructure/verification/repositories/verification.repository"
 import { WithdrawalRepository } from "@/infrastructure/withdrawal/repositories/withdrawal.repository"
 
-import type { Account } from "@/domain/account/entities/account.entity"
 import type { Application } from "@/domain/application/entities/application.entity"
 import type { AuditLog } from "@/domain/audit-log/entities/audit-log.entity"
 import type { Bank } from "@/domain/bank/entities/bank.entity"
@@ -31,14 +36,11 @@ import type { NormsPortfolios } from "@/domain/norms-portfolio/entities/norms-po
 import type { Portfolio } from "@/domain/portfolio/entities/portfolio.entity"
 import type { Position } from "@/domain/position/entities/position.entity"
 import type { Quota } from "@/domain/quota/entities/quota.entity"
-import type { Session } from "@/domain/session/entities/session.entity"
 import type { User } from "@/domain/user/entities/user.entity"
-import type { Verification } from "@/domain/verification/entities/verification.entity"
 import type { Withdrawal } from "@/domain/withdrawal/entities/withdrawal.entity"
 import type { EntityId } from "@/value-objects"
 
 import {
-  buildAccount,
   buildApplication,
   buildAuditLog,
   buildBank,
@@ -51,35 +53,31 @@ import {
   buildPortfolio,
   buildPosition,
   buildQuota,
-  buildSession,
   buildUniqueCnpj,
   buildUniqueCpf,
   buildUser,
-  buildVerification,
   buildWithdrawal,
 } from "__tests__/__setup__/_factories.setup"
 
 type TestDb = ReturnType<typeof drizzle>
 
 /**
- * Narrows an entity returned by a repository `save` to one guaranteed to carry
- * an id.
- *
  * @remarks
- * Entities expose `id` as `EntityId | undefined` because a freshly built
- * instance has not been persisted yet. Every seeder writes to the database
- * first, so the id is always present and callers should not have to reach for
- * a non-null assertion.
+ * Entities expose `id` as `EntityId | undefined` because a
+ * freshly built instance has not been persisted yet. Every
+ * seeder writes to the database first, so the id is always
+ * present and callers should not have to reach for a non-null
+ * assertion.
  */
 export type Persisted<T extends { id?: EntityId }> = T & {
   readonly id: EntityId
 }
 
 /**
- * Asserts that a persisted entity carries an id.
- *
  * @param entity - Entity returned by a repository `save`.
+ *
  * @returns The same entity with a non-optional id.
+ *
  * @throws Error when the database did not assign an id.
  */
 function asPersisted<T extends { id?: EntityId }>(
@@ -93,28 +91,27 @@ function asPersisted<T extends { id?: EntityId }>(
 }
 
 /**
- * Persists the prerequisite rows required by a repository test.
- *
  * @remarks
- * Foreign keys are enforced by the database, so every repository test that
- * exercises a child table must first persist its parents. Each seeder below
- * resolves its own prerequisites recursively and returns the persisted
- * parent, keeping the test bodies focused on the repository under test.
+ * Foreign keys are enforced by the database, so every repository
+ * test that exercises a child table must first persist its
+ * parents. Each seeder below resolves its own prerequisites
+ * recursively and returns the persisted parent, keeping the test
+ * bodies focused on the repository under test.
  *
- * All unique columns (`user.email`, `user.cpf`, `bank.code`, `category.name`,
- * `fund.cnpj`) receive distinct deterministic values per call so repeated
- * calls inside a single test never collide.
+ * All unique columns (`user.email`, `user.cpf`, `bank.code`,
+ * `category.name`, `fund.cnpj`) receive distinct deterministic
+ * values per call so repeated calls inside a single test never
+ * collide.
  */
 
 let uniqueCounter = 0
 
 /**
- * Returns a monotonically increasing suffix for unique columns.
- *
  * @remarks
- * The counter lives for the duration of a test file, so every value handed
- * out inside a file is distinct. `resetDatabase()` in `beforeEach` empties the
- * tables, which keeps the growing suffix from ever colliding.
+ * The counter lives for the duration of a test file, so every
+ * value handed out inside a file is distinct. `resetDatabase()`
+ * in `beforeEach` empties the tables, which keeps the growing
+ * suffix from ever colliding.
  *
  * @returns Zero-padded counter value.
  */
@@ -125,10 +122,9 @@ function nextSuffix(): string {
 }
 
 /**
- * Persists a **User**.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted User.
  */
 export async function seedUser(
@@ -149,10 +145,9 @@ export async function seedUser(
 }
 
 /**
- * Persists a **Bank**.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted Bank.
  */
 export async function seedBank(
@@ -167,10 +162,9 @@ export async function seedBank(
 }
 
 /**
- * Persists a **Category**.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted Category.
  */
 export async function seedCategory(
@@ -188,10 +182,9 @@ export async function seedCategory(
 }
 
 /**
- * Persists a **Benchmark**.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted Benchmark.
  */
 export async function seedBenchmark(
@@ -210,10 +203,9 @@ export async function seedBenchmark(
 }
 
 /**
- * Persists a **Fund** together with its bank, benchmark, norm and category.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted Fund.
  */
 export async function seedFund(
@@ -240,10 +232,9 @@ export async function seedFund(
 }
 
 /**
- * Persists a **Portfolio** together with its owner.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted Portfolio.
  */
 export async function seedPortfolio(
@@ -264,10 +255,9 @@ export async function seedPortfolio(
 }
 
 /**
- * Persists a **Position** together with its portfolio and fund.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted Position.
  */
 export async function seedPosition(
@@ -289,10 +279,9 @@ export async function seedPosition(
 }
 
 /**
- * Persists a **Quota** together with its fund.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted Quota.
  */
 export async function seedQuota(
@@ -309,10 +298,9 @@ export async function seedQuota(
 }
 
 /**
- * Persists a **BankAccount** together with its portfolio and bank.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted BankAccount.
  */
 export async function seedBankAccount(
@@ -336,10 +324,9 @@ export async function seedBankAccount(
 }
 
 /**
- * Persists a **Norm** together with its category.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted Norm.
  */
 export async function seedNorm(
@@ -360,17 +347,16 @@ export async function seedNorm(
 }
 
 /**
- * Persists a **NormsPortfolios** link together with its norm and portfolio.
- *
  * @remarks
- * The `norms_portfolios` table carries no surrogate id: the composite
- * `(normId, portfolioId)` key is the identity, so a saved row always
- * hydrates with an undefined `id`. This seeder therefore returns the
- * plain entity instead of a `Persisted` one, and callers key the row by
- * the pair.
+ * The `norms_portfolios` table carries no surrogate id: the
+ * composite `(normId, portfolioId)` key is the identity, so a
+ * saved row always hydrates with an undefined `id`. This seeder
+ * therefore returns the plain entity instead of a `Persisted`
+ * one, and callers key the row by the pair.
  *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns The persisted NormsPortfolios.
  */
 export async function seedNormsPortfolios(
@@ -390,79 +376,9 @@ export async function seedNormsPortfolios(
 }
 
 /**
- * Persists a **Session** together with its owner.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
- * @returns Persisted Session.
- */
-export async function seedSession(
-  db: TestDb,
-  overrides: Parameters<typeof buildSession>[0] = {}
-): Promise<Persisted<Session>> {
-  const OWNER = await seedUser(db)
-
-  return asPersisted(
-    await new SessionRepository(db).save(
-      buildSession({
-        token: `token-${nextSuffix()}`,
-        userId: OWNER.id,
-        ...overrides,
-      })
-    )
-  )
-}
-
-/**
- * Persists an **Account** together with its owner.
  *
- * @param db - Drizzle client.
- * @param overrides - Optional entity overrides.
- * @returns Persisted Account.
- */
-export async function seedAccount(
-  db: TestDb,
-  overrides: Parameters<typeof buildAccount>[0] = {}
-): Promise<Persisted<Account>> {
-  const OWNER = await seedUser(db)
-
-  return asPersisted(
-    await new AccountRepository(db).save(
-      buildAccount({
-        accountId: `${nextSuffix()}@example.com`,
-        userId: OWNER.id,
-        ...overrides,
-      })
-    )
-  )
-}
-
-/**
- * Persists a **Verification**.
- *
- * @param db - Drizzle client.
- * @param overrides - Optional entity overrides.
- * @returns Persisted Verification.
- */
-export async function seedVerification(
-  db: TestDb,
-  overrides: Parameters<typeof buildVerification>[0] = {}
-): Promise<Persisted<Verification>> {
-  return asPersisted(
-    await new VerificationRepository(db).save(
-      buildVerification({
-        identifier: `${nextSuffix()}@example.com`,
-        ...overrides,
-      })
-    )
-  )
-}
-
-/**
- * Persists an **AuditLog** together with its acting user.
- *
- * @param db - Drizzle client.
- * @param overrides - Optional entity overrides.
  * @returns Persisted AuditLog.
  */
 export async function seedAuditLog(
@@ -479,10 +395,9 @@ export async function seedAuditLog(
 }
 
 /**
- * Persists an **Application** together with its position.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted Application.
  */
 export async function seedApplication(
@@ -499,10 +414,9 @@ export async function seedApplication(
 }
 
 /**
- * Persists a **Withdrawal** together with its position.
- *
  * @param db - Drizzle client.
  * @param overrides - Optional entity overrides.
+ *
  * @returns Persisted Withdrawal.
  */
 export async function seedWithdrawal(
@@ -517,8 +431,3 @@ export async function seedWithdrawal(
     )
   )
 }
-
-/**
- * Type-safe alias used when a test only needs the parent identifier.
- */
-export type SeededId = EntityId

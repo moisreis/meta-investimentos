@@ -1,5 +1,15 @@
+/**
+ * @summary
+ * Tests Month Key.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import {
+  BuildStatementPeriod,
   BuildYearMonthKeys,
   ToMonthKey,
 } from "@/lib/date/month-key"
@@ -15,6 +25,21 @@ describe("lib/date/month-key", () => {
     it("should pad the month number", () => {
       expect(ToMonthKey("2026-01-15T00:00:00.000Z")).toBe(
         "2026-01"
+      )
+    })
+  })
+
+  describe("BuildStatementPeriod", () => {
+    it("should span the whole UTC month", () => {
+      expect(BuildStatementPeriod("2026-01")).toEqual({
+        periodStart: "2026-01-01T00:00:00.000Z",
+        periodEnd: "2026-01-31T23:59:59.999Z",
+      })
+    })
+
+    it("should respect a leap year", () => {
+      expect(BuildStatementPeriod("2024-02").periodEnd).toBe(
+        "2024-02-29T23:59:59.999Z"
       )
     })
   })

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Calculate Portfolio Performance use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 import { PortfolioPerformance } from "@domain/portfolio-performance/entities/portfolio-performance.entity"
@@ -61,23 +70,15 @@ export interface CalculatePortfolioPerformanceInput {
  * Calculates the daily performance of a portfolio.
  *
  * @remarks
- * Orchestrates positions, quotas, applications, withdrawals
- * and previous snapshots to produce a fresh daily portfolio
+ * Orchestrates positions, quotas, applications, withdrawals and
+ * previous snapshots to produce a fresh daily portfolio
  * performance record using the domain calculators.
  *
  * Each position is valued for the target day before the
- * portfolio is aggregated, so the opening balance this use
- * case carries forward is always present. That makes the
- * calculation self-contained: it does not require the
- * position performance route to have been run over the same
- * period first.
- *
- * @explanation
- * Patrimony aggregates the position values for the date.
- * The target reads the inflation index from the benchmark
- * series it owns, so it no longer depends on a caller
- * passing one. The two spread rates stay optional and
- * remain null when not provided.
+ * portfolio is aggregated, so the opening balance this use case
+ * carries forward is always present. That makes the calculation
+ * self-contained: it does not require the position performance
+ * route to have been run over the same period first.
  *
  * @example
  * const RESULT = await USE_CASE.execute({
@@ -85,10 +86,6 @@ export interface CalculatePortfolioPerformanceInput {
  *   date: "2026-09-15T00:00:00.000Z",
  *   inflationRate: "0.44",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CalculatePortfolioPerformanceUseCase {
   // The recorded inflation readings, read once per
@@ -116,25 +113,9 @@ export class CalculatePortfolioPerformanceUseCase {
    * Calculates and persists the portfolio performance.
    *
    * @remarks
-   * Orchestrates positions, quotas, applications, withdrawals
-   * and previous snapshots to produce a fresh daily portfolio
+   * Orchestrates positions, quotas, applications, withdrawals and
+   * previous snapshots to produce a fresh daily portfolio
    * performance record using the domain calculators.
-   *
-   * @explanation
-   * Patrimony aggregates the position values for the date.
-   * The optional rates feed the benchmark spreads and
-   * remain null when not provided. The target does not
-   * need one any more: it reads the inflation index from
-   * the benchmark series the use case owns.
-   *
-   * A day on which no fund of the portfolio publishes a
-   * quota is a non-trading day, not a failure: there is no
-   * price to value the portfolio against, so the day is
-   * skipped and `null` is returned. A day that prices *some*
-   * funds but not a fund whose position actually holds
-   * quotas is a genuine data gap and still throws. A day on
-   * which the portfolio holds nothing is skipped too, rather
-   * than stored as a zero snapshot.
    *
    * @param input - Portfolio id, target date and optional rates.
    *
@@ -148,10 +129,6 @@ export class CalculatePortfolioPerformanceUseCase {
    *   date: "2026-09-15T00:00:00.000Z",
    *   inflationRate: "0.44",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CalculatePortfolioPerformanceInput
@@ -486,34 +463,19 @@ export class CalculatePortfolioPerformanceUseCase {
    * Values the portfolio on the target date.
    *
    * @remarks
-   * Loads every fund quote of the day in a single query
-   * instead of one query per position, then sums the quote
-   * price times the held quotas.
+   * Loads every fund quote of the day in a single query instead of
+   * one query per position, then sums the quote price times the
+   * held quotas.
    *
-   * A position holding nothing is skipped: it contributes
-   * zero to the patrimony, so it has no business demanding a
-   * price. That is what lets a portfolio keep calculating on
-   * days when only some of its funds are quoted.
-   *
-   * @explanation
-   * Returns `null` when no fund of the portfolio has a quote
-   * on the target date, which marks the day as a non-trading
-   * day for the caller to skip. Also returns `null` when the
-   * portfolio holds no quotas at all, because a snapshot of
-   * an empty portfolio carries no information and would leave
-   * the next day with a zero opening balance. Throws when a
-   * fund whose position *does* hold quotas is missing its
-   * quote, since that is a gap in the price series rather
-   * than a holiday.
+   * A position holding nothing is skipped: it contributes zero to
+   * the patrimony, so it has no business demanding a price. That
+   * is what lets a portfolio keep calculating on days when only
+   * some of its funds are quoted.
    *
    * @param input - The positions, their balances and the day.
    *
    * @returns The portfolio patrimony, or `null` when the day
    * has no quotes or the portfolio holds nothing.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-28
    */
   private async calculatePatrimony(input: {
     positions: {
@@ -664,29 +626,19 @@ export class CalculatePortfolioPerformanceUseCase {
    * Resolves the target return of the day.
    *
    * @remarks
-   * The accumulated target chains January through the
-   * target month, so it grows through the year instead of
-   * repeating the month. It stays null while any month of
-   * that run has no recorded index, because a chain is only
-   * as honest as the weakest link in it.
-   *
-   * @explanation
-   * `input.inflationRate` overrides the recorded index of
-   * the target month only. The months before it always come
-   * from the series, since the override says nothing about
-   * them.
+   * The accumulated target chains January through the target
+   * month, so it grows through the year instead of repeating the
+   * month. It stays null while any month of that run has no
+   * recorded index, because a chain is only as honest as the
+   * weakest link in it.
    *
    * @param input - The day being calculated and the optional
-   *   override of its inflation index.
-   * @param annualInterestRate - The annual rate of the
-   *   portfolio the target belongs to.
+   *                        override of its inflation index.
+   * @param annualInterestRate - The annual rate of the portfolio
+   *                                     the target belongs to.
    *
-   * @returns The monthly and accumulated target, each `null`
-   *   when no inflation index resolves for it.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-06
+   * @returns The monthly and accumulated target, each `null` when
+   * no inflation index resolves for it.
    */
   private async resolveTargets(
     input: CalculatePortfolioPerformanceInput,
@@ -728,22 +680,13 @@ export class CalculatePortfolioPerformanceUseCase {
    * Reads the recorded inflation readings once per run.
    *
    * @remarks
-   * Caches the result on the instance, because a calculation
-   * run walks a whole date range against the same benchmark
-   * and the answer cannot change mid-run. An empty series is
-   * a cached answer too: a portfolio whose operator never
-   * recorded the index must not query for it on every day.
-   *
-   * @explanation
-   * Returns an empty series when no benchmark carries the
-   * inflation acronym, which leaves the target null instead
-   * of failing the calculation.
+   * Caches the result on the instance, because a calculation run
+   * walks a whole date range against the same benchmark and the
+   * answer cannot change mid-run. An empty series is a cached
+   * answer too: a portfolio whose operator never recorded the
+   * index must not query for it on every day.
    *
    * @returns The readings of the inflation benchmark.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-06
    */
   private async loadInflationEntries(): Promise<
     MonthlyInflationEntry[]
@@ -779,26 +722,22 @@ export class CalculatePortfolioPerformanceUseCase {
 
 /**
  * @summary
- * Chains a monthly inflation series into an accumulated
- * target.
+ * Chains a monthly inflation series into an accumulated target.
  *
  * @remarks
- * Returns null as soon as one month of the series is
- * missing. A chain that silently skipped a month would
- * understate the target the portfolio is measured against,
- * which is worse than showing no target at all.
+ * Returns null as soon as one month of the series is missing. A
+ * chain that silently skipped a month would understate the
+ * target the portfolio is measured against, which is worse than
+ * showing no target at all.
  *
  * @param rates - The inflation index of January through the
- *   target month, in order.
+ *                target month, in order.
  * @param annualInterestRate - The annual rate the portfolio
- *   compounds against each of those months.
+ *                             compounds against each of those
+ *                             months.
  *
- * @returns The accumulated target, or `null` while the
- *   series is incomplete.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
+ * @returns The accumulated target, or `null` while the series
+ * is incomplete.
  */
 function resolveCumulativeTarget(
   rates: (SignedPercentage | null)[],

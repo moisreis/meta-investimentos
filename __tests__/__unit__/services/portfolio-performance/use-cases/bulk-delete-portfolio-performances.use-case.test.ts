@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Bulk Delete Portfolio Performances.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { BulkDeletePortfolioPerformancesUseCase } from "@/services/portfolio-performance/use-cases/bulk-delete-portfolio-performances.use-case"

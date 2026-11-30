@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Search UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconSearch } from "@tabler/icons-react"
@@ -21,30 +30,22 @@ export interface EntitySearchFilterProps {
  * Renders an entity-agnostic text search filter.
  *
  * @remarks
- * Composes the shared input group with a leading search
- * icon. The leading addon focuses the input when clicked
- * and the input reports every change up to the caller.
+ * Composes the shared input group with a leading search icon.
+ * The leading addon focuses the input when clicked and the input
+ * reports every change up to the caller.
  *
- * The icon states its own size rather than inheriting the
- * one `InputGroupText` would give it. The group is as tall
- * as a default button, and a default button draws its icon
- * at `size-3.5`; the inherited `size-4` would put a 16px
- * glyph next to the 14px glyphs of the toolbar actions and
- * leave one row carrying two icon scales. Naming the size
- * also opts the icon out of the group rule, which is written
- * to stand aside whenever an icon states a size of its own.
+ * The icon states its own size rather than inheriting the one
+ * `InputGroupText` would give it. The group is as tall as a
+ * default button, and a default button draws its icon at
+ * `size-3.5`; the inherited `size-4` would put a 16px glyph next
+ * to the 14px glyphs of the toolbar actions and leave one row
+ * carrying two icon scales. Naming the size also opts the icon
+ * out of the group rule, which is written to stand aside
+ * whenever an icon states a size of its own.
  *
  * @param props - The filter contract.
- * @param props.value - The current query.
- * @param props.onChange - Reports the next query.
- * @param props.placeholder - Input placeholder text.
- * @param props.label - Accessible input label.
  *
  * @returns The search filter.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EntitySearchFilter({
   value,

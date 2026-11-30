@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Audit Log Row Summaries helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type {
   AuditLogActor,
   AuditLogRowSummary,
@@ -10,13 +19,10 @@ import type { UserRow } from "@/presentation/types/user-row.types"
  * Composes the derived data of the audit log rows.
  *
  * @remarks
- * Resolves the acting user display data per log through
- * the user id column. Logs without an actor resolve to
- * `null` for the summary. Summaries are keyed by log id.
- *
- * @explanation
- * Use this helper in the page loader to build the summary
- * record consumed by the datatable.
+ * Resolves the acting user display data per log through the
+ * user
+ * id column. Logs without an actor resolve to `null` for the
+ * summary. Summaries are keyed by log id.
  *
  * @param auditLogs - The audit log rows.
  * @param users - The acting users used for lookups.
@@ -28,10 +34,6 @@ import type { UserRow } from "@/presentation/types/user-row.types"
  *   LOGS,
  *   USERS
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildAuditLogRowSummaries(
   auditLogs: AuditLogRow[],

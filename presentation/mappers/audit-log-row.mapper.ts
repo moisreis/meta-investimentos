@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Audit Log Row values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { AuditLogRow } from "@/presentation/types/audit-log-row.types"
 import type { AuditLogResponseDTO } from "@/services/audit-log/dto/audit-log-response.dto"
 
@@ -6,14 +15,9 @@ import type { AuditLogResponseDTO } from "@/services/audit-log/dto/audit-log-res
  * Projects a audit log read model onto the audit log row.
  *
  * @remarks
- * Copies the 7 fields the screens
- * render. The shapes match today, so the copy only
- * exists to keep the boundary explicit and uniform.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Copies the 7 fields the screens render. The shapes match
+ * today, so the copy only exists to keep the boundary explicit
+ * and uniform.
  *
  * @param dto - The audit log read model.
  *
@@ -21,10 +25,6 @@ import type { AuditLogResponseDTO } from "@/services/audit-log/dto/audit-log-res
  *
  * @example
  * const ROW = ToAuditLogRow(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToAuditLogRow(
   dto: AuditLogResponseDTO
@@ -45,14 +45,9 @@ export function ToAuditLogRow(
  * Projects the audit log read models onto the audit log rows.
  *
  * @remarks
- * Copies the 7 fields the screens
- * render. The shapes match today, so the copy only
- * exists to keep the boundary explicit and uniform.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Copies the 7 fields the screens render. The shapes match
+ * today, so the copy only exists to keep the boundary explicit
+ * and uniform.
  *
  * @param dtos - The audit log read models.
  *
@@ -60,10 +55,6 @@ export function ToAuditLogRow(
  *
  * @example
  * const ROWS = ToAuditLogRows(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToAuditLogRows(
   dtos: AuditLogResponseDTO[]

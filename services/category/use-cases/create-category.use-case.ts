@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create Category use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Category } from "@domain/category/entities/category.entity"
 import { ICategory } from "@domain/category/interfaces/category.interface"
 import type { CategoryResponseDTO } from "../dto/category-response.dto"
@@ -15,21 +24,13 @@ export interface CreateCategoryInput {
  * Creates a new `Category` and persists it.
  *
  * @remarks
- * Builds entity props through the create mapper and
- * saves the category with the category repository.
- *
- * @explanation
- * Use this use case to register a new category through
- * the service layer.
+ * Builds entity props through the create mapper and saves the
+ * category with the category repository.
  *
  * @example
  * const CATEGORY = await CREATE_CATEGORY_USE_CASE.execute({
  *   name: "Renda Fixa",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CreateCategoryUseCase {
   constructor(private categoryRepository: ICategory) {}
@@ -39,12 +40,8 @@ export class CreateCategoryUseCase {
    * Creates and persists a new category.
    *
    * @remarks
-   * Builds entity props through the create mapper and
-   * saves the category with the category repository.
-   *
-   * @explanation
-   * Use this method to register a new category through
-   * the service layer.
+   * Builds entity props through the create mapper and saves the
+   * category with the category repository.
    *
    * @param input - The category creation payload.
    *
@@ -54,10 +51,6 @@ export class CreateCategoryUseCase {
    * const CATEGORY = await CREATE_CATEGORY_USE_CASE.execute({
    *   name: "Renda Fixa",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CreateCategoryInput

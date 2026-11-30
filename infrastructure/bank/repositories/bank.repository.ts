@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Bank repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { asc, eq, inArray } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -22,20 +31,11 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the bank persistence contract.
  *
  * @remarks
- * Maps `bank` rows to `Bank` entities and back. Lookups
- * rely on the primary key and the code unique constraint.
- *
- * @explanation
- * Use this repository for all bank data access in the
- * infrastructure layer. It translates rows into domain
- * entities and persists entity changes.
+ * Maps `bank` rows to `Bank` entities and back. Lookups rely on
+ * the primary key and the code unique constraint.
  *
  * @example
  * const REPO = new BankRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class BankRepository implements IBank {
   private readonly db: DbClient
@@ -47,18 +47,10 @@ export class BankRepository implements IBank {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new BankRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -71,20 +63,12 @@ export class BankRepository implements IBank {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a bank by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the bank.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const BANK = await BANK_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<Bank | null> {
     const [ROW] = await this.db
@@ -103,20 +87,12 @@ export class BankRepository implements IBank {
    * @remarks
    * Returns null when no row matches the code.
    *
-   * @explanation
-   * Use this method to load a bank by its unique code.
-   * Callers must handle the null result.
-   *
    * @param code - The unique code of the bank.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const BANK = await BANK_REPO.findByCode("001");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByCode(code: string): Promise<Bank | null> {
     const [ROW] = await this.db
@@ -133,12 +109,8 @@ export class BankRepository implements IBank {
    * Retrieves all banks, optionally paginated.
    *
    * @remarks
-   * Results are sorted by `code` ascending. Every row is
-   * returned unless `limit` is provided.
-   *
-   * @explanation
-   * Use this method to list all banks. Pass pagination
-   * options to control the window of results.
+   * Results are sorted by `code` ascending. Every row is returned
+   * unless `limit` is provided.
    *
    * @param options - Optional pagination parameters.
    *
@@ -149,10 +121,6 @@ export class BankRepository implements IBank {
    *   limit: 10,
    *   offset: 0,
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAll(options?: {
     limit?: number
@@ -181,12 +149,8 @@ export class BankRepository implements IBank {
    * Retrieves all banks with any of the provided ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate many banks in one query
-   * instead of one query per id.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no ids match.
    *
    * @param ids - The ids of the banks to retrieve.
    *
@@ -194,10 +158,6 @@ export class BankRepository implements IBank {
    *
    * @example
    * const BANKS = await BANK_REPO.findAllByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByIds(ids: EntityId[]): Promise<Bank[]> {
     if (ids.length === 0) {
@@ -217,12 +177,8 @@ export class BankRepository implements IBank {
    * Persists the provided bank.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row otherwise.
-   *
-   * @explanation
-   * Use this method to create or update a bank. Returns
-   * the persisted entity with its id.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row otherwise.
    *
    * @param persisted - The bank to persist.
    *
@@ -230,10 +186,6 @@ export class BankRepository implements IBank {
    *
    * @example
    * const SAVED = await BANK_REPO.save(BANK);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: Bank): Promise<Bank> {
     if (persisted.id) {
@@ -267,17 +219,10 @@ export class BankRepository implements IBank {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a bank by its primary key.
-   *
    * @param id - The unique identifier of the bank.
    *
    * @example
    * await BANK_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db.delete(bank).where(eq(bank.id, id))
@@ -288,20 +233,13 @@ export class BankRepository implements IBank {
    * Removes the banks with the provided ids.
    *
    * @remarks
-   * A batched delete avoids an N+1 query pattern. Resolves
-   * when the rows are removed; a no-op for an empty input.
-   *
-   * @explanation
-   * Use this method to delete many banks in one query.
+   * A batched delete avoids an N+1 query pattern. Resolves when
+   * the rows are removed; a no-op for an empty input.
    *
    * @param ids - The ids of the banks to remove.
    *
    * @example
    * await BANK_REPO.deleteByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async deleteByIds(ids: EntityId[]): Promise<void> {
     if (ids.length === 0) {

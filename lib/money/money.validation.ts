@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Money validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { IsValidMoney, NormalizeMoney } from "./money.validator"

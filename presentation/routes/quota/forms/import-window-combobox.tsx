@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Import Window Combobox UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 import { EntityCombobox } from "@/presentation/parts/components/entity-combobox"
 
@@ -17,22 +26,12 @@ interface QuotaImportWindowComboboxProps {
 }
 /**
  * @summary
- * Renders the import window picker of the quota confirm
- * import dialog.
+ * Renders the import window picker of the quota confirm import
+ * dialog.
  *
  * @remarks
- * A controlled searchable combobox backed by Base UI.
- * The selected window is synced to the form as a
- * string id.
- *
- * @explanation
- * Use for the window field of the quota confirm import
- * dialog. Pass the display options through `items` and
- * read the selection through `onValueChange`.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
+ * A controlled searchable combobox backed by Base UI. The
+ * selected window is synced to the form as a string id.
  */
 function QuotaImportWindowCombobox({
   id,

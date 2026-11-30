@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Quota Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   BuildQuotaFundLookups,
   EMPTY_QUOTA_FUND_LOOKUPS,
@@ -17,10 +26,6 @@ import type { QuotaListProps } from "../pages/list"
  *
  * @example
  * const PROPS = await LoadQuotaPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadQuotaPageProps(): Promise<QuotaListProps> {
   const LOADED = await LoadQuotas()

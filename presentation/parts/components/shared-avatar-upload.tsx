@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Avatar Upload UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -34,10 +43,6 @@ import { Spinner } from "@/presentation/ui/spinner"
 import { useSharedAvatarUpload } from "@/presentation/parts/hooks/use-shared-avatar-upload.hook"
 import { AVATAR_UPLOAD_ACCEPT } from "@/presentation/parts/settings/shared-avatar-upload.settings"
 
-/**
- * The copy the avatar upload shows, in the order the card
- * reads top to bottom.
- */
 export interface SharedAvatarUploadLabels {
   // Title shown before a file is picked.
   emptyTitle: string
@@ -98,39 +103,21 @@ interface SharedAvatarUploadProps {
  * Renders an image picker that reads as an attachment.
  *
  * @remarks
- * The card is an `Attachment` rather than a bare file input,
- * so a picked image is previewed with its type and size and a
- * read in flight shows a spinner instead of a blank box. The
- * whole card is the target: a label laid over it opens the
- * picker, while the remove action sits above it, so replacing
- * and removing are one click away from each other and cannot
- * be confused.
+ * The card is an `Attachment` rather than a bare file input, so
+ * a picked image is previewed with its type and size and a read
+ * in flight shows a spinner instead of a blank box. The whole
+ * card is the target: a label laid over it opens the picker,
+ * while the remove action sits above it, so replacing and
+ * removing are one click away from each other and cannot be
+ * confused.
  *
  * The picked file is stored as a data URL, which is why the
  * preview can come from a record that was saved earlier: both
  * are just a source an `img` can read.
  *
- * @explanation
- * Use for any field that takes a single image. Wire `value`
- * and `onValueChange` to the form state and let the part own
- * the pick, so the screen never handles a `File`.
- *
  * @param props - Props of the avatar upload.
- * @param props.id - Id of the file input.
- * @param props.name - Form name of the value.
- * @param props.value - The persisted image.
- * @param props.onValueChange - Reports the next image.
- * @param props.label - Label of the field.
- * @param props.description - Hint shown under the card.
- * @param props.error - Message reported for this field.
- * @param props.disabled - Blocks interaction.
- * @param props.labels - Copy the card renders.
  *
  * @returns The avatar upload field.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function SharedAvatarUpload({
   id,

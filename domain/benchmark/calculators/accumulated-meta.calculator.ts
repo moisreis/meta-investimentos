@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates accumulated Meta.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 import { ValidationError } from "@/errors"
@@ -14,32 +23,23 @@ interface CalculateAccumulatedMetaProps {
 
 /**
  * @summary
- * Resolves the accumulated meta of a Portfolio over the
- * elapsed months of a window.
+ * Resolves the accumulated meta of a Portfolio over the elapsed
+ * months of a window.
  *
  * @remarks
- * The meta of a month is the monthly portfolio rate
- * `i_m = (1 + i_a)^(1/12) - 1` plus the month **IPCA**
- * reading, added and never compounded against each other.
- * The accumulation compounds the monthly metas at full
- * precision and rounds the final figure only, because
- * compounding the two-decimal display of each month drifts
- * the year away from the statement. A month without a
- * reading is skipped, so a thin history still resolves a
- * figure, and no reading at all resolves to `null` instead
- * of a fabricated zero. Throws when the annual interest
- * rate is below -100%.
- *
- * @explanation
- * Use this function to resolve the meta the statement
- * report measures the year against: the dashboard gauge,
- * the dashboard index comparison and the accumulated
- * indices section all read it. The report computes it from
- * the annual rate and the **IPCA** series instead of the
- * stored snapshot figures, which carry the meta the
- * portfolio was registered with when the calculation ran.
+ * The meta of a month is the monthly portfolio rate `i_m = (1 +
+ * i_a)^(1/12) - 1` plus the month **IPCA** reading, added and
+ * never compounded against each other. The accumulation
+ * compounds the monthly metas at full precision and rounds the
+ * final figure only, because compounding the two-decimal display
+ * of each month drifts the year away from the statement. A month
+ * without a reading is skipped, so a thin history still resolves
+ * a figure, and no reading at all resolves to `null` instead of
+ * a fabricated zero. Throws when the annual interest rate is
+ * below -100%.
  *
  * @param props - The annual rate and the monthly readings.
+ *
  * @returns The accumulated meta, or `null`.
  *
  * @example
@@ -47,10 +47,6 @@ interface CalculateAccumulatedMetaProps {
  *   annualInterestRate: "5.19",
  *   inflationRates: [null, "0.33", "0.82"],
  * }); // "2.00"
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export function calculateAccumulatedMeta({
   annualInterestRate,
@@ -77,22 +73,20 @@ export function calculateAccumulatedMeta({
 
 /**
  * @summary
- * The meta of one month, as a decimal fraction, kept
- * unrounded so the accumulation never compounds a figure
- * the display already rounded.
+ * The meta of one month, as a decimal fraction, kept unrounded
+ * so the accumulation never compounds a figure the display
+ * already rounded.
  *
  * @remarks
  * Applies the same rule the daily performance calculation
- * stores on each snapshot: the monthly portfolio rate
- * `i_m = (1 + i_a)^(1/12) - 1` plus the month **IPCA**.
+ * stores
+ * on each snapshot: the monthly portfolio rate `i_m = (1 +
+ * i_a)^(1/12) - 1` plus the month **IPCA**.
  *
  * @param annualRate - The annual rate, in percent.
  * @param inflationRate - The month **IPCA**, in percent.
+ *
  * @returns The monthly meta, as a fraction.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 function MonthlyMeta(
   annualRate: Decimal,
@@ -116,15 +110,12 @@ function MonthlyMeta(
  * Parses a rate string into a finite **Decimal**.
  *
  * @remarks
- * Throws a `ValidationError` on a malformed reading, so a
- * single bad **IPCA** row never resolves to `NaN`.
+ * Throws a `ValidationError` on a malformed reading, so a single
+ * bad **IPCA** row never resolves to `NaN`.
  *
  * @param value - The rate, in percent, as a string.
+ *
  * @returns The parsed rate.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 function ToRate(value: string): Decimal {
   try {

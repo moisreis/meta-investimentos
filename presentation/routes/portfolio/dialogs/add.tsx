@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useRouter } from "next/navigation"
@@ -15,9 +24,6 @@ import type { PortfolioResponseDTO } from "@/services/portfolio/dto/portfolio-re
 
 import { PortfolioAddAnotherDialog } from "./add-another"
 
-/**
- * Props for the portfolio add dialog.
- */
 export interface PortfolioAddDialogProps {
   dialog: EntityAddDialogModel
   norms: NormOptionRegistry | null
@@ -28,22 +34,15 @@ export interface PortfolioAddDialogProps {
  * Renders the portfolio add dialog flow.
  *
  * @remarks
- * Composes the shared add dialog with the add form and
- * the add-another prompt. On success the add-another
- * prompt opens so the user can return to the table or
- * add another portfolio. The result toast fires on both
- * outcomes and carries a view action that opens the page
- * of the created portfolio.
+ * Composes the shared add dialog with the add form and the
+ * add-another prompt. On success the add-another prompt opens so
+ * the user can return to the table or add another portfolio. The
+ * result toast fires on both outcomes and carries a view action
+ * that opens the page of the created portfolio.
  *
  * @param props - Props of the portfolio add dialog.
- * @param props.dialog - The add dialog flow state.
- * @param props.norms - The norms the form may attach.
  *
  * @returns The portfolio add dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function PortfolioAddDialog({
   dialog,

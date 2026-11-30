@@ -1,12 +1,14 @@
-import { describe, it, expect } from "vitest"
-import {
-  SumDecimals,
-  SumMoney,
-  SumQuotas,
-  MONEY_SCALE,
-} from "@/lib/money/sum-money"
+/**
+ * @summary
+ * Tests Sum Money.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
 
-const PRECISE_SCALE = 6
+import { describe, it, expect } from "vitest"
+import { SumMoney, SumQuotas } from "@/lib/money/sum-money"
 
 describe("lib/money/sum-money", () => {
   describe("SumMoney", () => {
@@ -73,65 +75,6 @@ describe("lib/money/sum-money", () => {
       const result = SumQuotas(["100,000000", "-30,500000"])
 
       expect(result).toBe("69.500000")
-    })
-  })
-
-  describe("SumDecimals", () => {
-    it("should sum at money scale", () => {
-      const result = SumDecimals(["10,10", "0,20"], MONEY_SCALE)
-
-      expect(result).toBe("10.30")
-    })
-
-    it("should sum at precise scale", () => {
-      const result = SumDecimals(
-        ["10,123456", "5,123456"],
-        PRECISE_SCALE
-      )
-
-      expect(result).toBe("15.246912")
-    })
-
-    it("should skip null and undefined", () => {
-      const result = SumDecimals(
-        ["10,00", null, "5,00", undefined],
-        MONEY_SCALE
-      )
-
-      expect(result).toBe("15.00")
-    })
-
-    it("should skip invalid entries", () => {
-      const result = SumDecimals(
-        ["10,00", "abc", "5,00"],
-        MONEY_SCALE
-      )
-
-      expect(result).toBe("15.00")
-    })
-
-    it("should return 0 for empty array", () => {
-      const result = SumDecimals([], MONEY_SCALE)
-
-      expect(result).toBe("0.00")
-    })
-
-    it("should return 0 for all invalid", () => {
-      const result = SumDecimals(
-        ["abc", null, undefined],
-        MONEY_SCALE
-      )
-
-      expect(result).toBe("0.00")
-    })
-
-    it("should sum negative and positive", () => {
-      const result = SumDecimals(
-        ["100,00", "-30,50"],
-        MONEY_SCALE
-      )
-
-      expect(result).toBe("69.50")
     })
   })
 })

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconCoin } from "@tabler/icons-react"
@@ -32,22 +41,14 @@ export interface ApplicationListProps {
  * Renders the application list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar with the portfolio,
- * fund and period filters, the empty state and the
- * datatable with add flow. The add dialog renders at the
- * page level above the table.
+ * Composes the KPI group, the toolbar with the portfolio, fund
+ * and period filters, the empty state and the datatable with add
+ * flow. The add dialog renders at the page level above the
+ * table.
  *
  * @param props - Props of the application list page.
- * @param props.data - The application rows, or `null`
- *                     while loading.
- * @param props.lookups - The application lookups.
- * @param props.options - The fund options for the add form.
  *
  * @returns The application list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function ApplicationList({
   data,

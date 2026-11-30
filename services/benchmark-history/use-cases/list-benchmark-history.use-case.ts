@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Benchmark History use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBenchmarkHistory } from "@domain/benchmark-history/interfaces/benchmark-history.interface"
 import { EntityId } from "@/value-objects"
 import type { BenchmarkHistoryResponseDTO } from "../dto/benchmark-history-response.dto"
@@ -14,19 +23,11 @@ export interface ListBenchmarkHistoryInput {
  * @remarks
  * Uses the benchmark id to scope the entry query.
  *
- * @explanation
- * Use this use case to list the history of a given
- * benchmark through the service layer.
- *
  * @example
  * const ENTRIES = await LIST_BENCHMARK_HISTORY_USE_CASE
  *   .execute({
  *     benchmarkId: "benchmark-1",
  *   });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class ListBenchmarkHistoryUseCase {
   constructor(
@@ -40,10 +41,6 @@ export class ListBenchmarkHistoryUseCase {
    * @remarks
    * Uses the benchmark id to scope the entry query.
    *
-   * @explanation
-   * Use this method to list the history of a given
-   * benchmark through the service layer.
-   *
    * @param input - Payload with the target benchmark id.
    *
    * @returns The matching entries.
@@ -53,10 +50,6 @@ export class ListBenchmarkHistoryUseCase {
    *   .execute({
    *     benchmarkId: "benchmark-1",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: ListBenchmarkHistoryInput

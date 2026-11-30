@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Portfolio Performance values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { PortfolioPerformance } from "@domain/portfolio-performance/entities/portfolio-performance.entity"
 import {
   EntityId,
@@ -10,18 +19,12 @@ import { portfolioPerformance } from "@db-schemas/portfolio-performance.schema"
 
 /**
  * @summary
- * Maps a portfolio performance persistence row into a
- * domain entity.
+ * Maps a portfolio performance persistence row into a domain
+ * entity.
  *
  * @remarks
  * Reconstructs domain value objects from their persisted
  * primitive representations.
- *
- * @explanation
- * Use this function in the repository layer to build the
- * `PortfolioPerformance` entity from a row of the
- * `portfolio_performance` table.
- * It keeps database details out of the domain layer.
  *
  * @param row - Database row returned by **Drizzle**.
  *
@@ -29,10 +32,6 @@ import { portfolioPerformance } from "@db-schemas/portfolio-performance.schema"
  *
  * @example
  * const SNAP = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(
   row: typeof portfolioPerformance.$inferSelect
@@ -82,17 +81,12 @@ export function ToDomain(
 
 /**
  * @summary
- * Maps a portfolio performance domain entity into
- * persistence data.
+ * Maps a portfolio performance domain entity into persistence
+ * data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `portfolio_performance` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - Portfolio performance domain entity.
  *
@@ -100,10 +94,6 @@ export function ToDomain(
  *
  * @example
  * const SNAP = ToInsert(SNAP);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: PortfolioPerformance
@@ -141,15 +131,9 @@ export function ToInsert(
  *
  * @remarks
  * Omits `createdAt`, which is set once at insertion and never
- * mutated. The `portfolioId` and `date` columns are included
- * so the result also serves as the `set` clause of an
- * upsert, where they are the conflict target.
- *
- * @explanation
- * `createdAt` is set once at insertion and never mutated, so
- * passing it explicitly is unnecessary. `portfolioId` and
- * `date` are omitted from neither clause: they identify the
- * row on update and are the conflict target on insert.
+ * mutated. The `portfolioId` and `date` columns are included so
+ * the result also serves as the `set` clause of an upsert, where
+ * they are the conflict target.
  *
  * @param entity - Portfolio performance domain entity.
  *
@@ -157,10 +141,6 @@ export function ToInsert(
  *
  * @example
  * const SNAP = ToUpdate(SNAP);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export function ToUpdate(
   entity: PortfolioPerformance

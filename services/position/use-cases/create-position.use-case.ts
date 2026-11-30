@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create Position use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Position } from "@domain/position/entities/position.entity"
 import { IPosition } from "@domain/position/interfaces/position.interface"
 import type { PositionResponseDTO } from "../dto/position-response.dto"
@@ -19,12 +28,8 @@ export interface CreatePositionInput {
  * Creates a new `Position` and persists it.
  *
  * @remarks
- * Builds entity props through the create mapper and
- * saves the position with the position repository.
- *
- * @explanation
- * Use this use case to register a new position through
- * the service layer.
+ * Builds entity props through the create mapper and saves the
+ * position with the position repository.
  *
  * @example
  * const POSITION = await CREATE_POSITION_USE_CASE.execute({
@@ -33,10 +38,6 @@ export interface CreatePositionInput {
  *   initialBalance: "1000",
  *   initialBalanceDate: "2026-01-01T00:00:00.000Z",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CreatePositionUseCase {
   constructor(private positionRepository: IPosition) {}
@@ -46,12 +47,8 @@ export class CreatePositionUseCase {
    * Creates and persists a new position.
    *
    * @remarks
-   * Builds entity props through the create mapper and
-   * saves the position with the position repository.
-   *
-   * @explanation
-   * Use this method to register a new position through
-   * the service layer.
+   * Builds entity props through the create mapper and saves the
+   * position with the position repository.
    *
    * @param input - The position creation payload.
    *
@@ -64,10 +61,6 @@ export class CreatePositionUseCase {
    *   initialBalance: "1000",
    *   initialBalanceDate: "2026-01-01T00:00:00.000Z",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CreatePositionInput

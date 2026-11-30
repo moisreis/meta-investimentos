@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -31,28 +40,27 @@ export interface PortfolioTableColumnOptions {
  * Builds the column definitions of the portfolio datatable.
  *
  * @remarks
- * Pins the selection and acronym columns to the start and
- * the actions column to the end. Data columns are fluid:
- * they grow or shrink to fit the available width and their
- * overflow is truncated instead of spilling into the
- * neighbor columns. Count columns render through the count
- * presenter, rate columns through the percentage presenter
- * and money columns through the currency presenter, all
- * aligned to the end. Counting and owner columns resolve
- * their derived data per row through `summaryFor`, while
- * performance columns resolve the snapshot of the selected
- * range through `performanceFor`. The owner column renders
- * the owning user through the user avatar presenter, which
- * falls back to initials when no image is registered.
+ * Pins the selection and acronym columns to the start and the
+ * actions column to the end. Data columns are fluid: they grow
+ * or shrink to fit the available width and their overflow is
+ * truncated instead of spilling into the neighbor columns.
+ * Count
+ * columns render through the count presenter, rate columns
+ * through the percentage presenter and money columns through
+ * the
+ * currency presenter, all aligned to the end. Counting and
+ * owner
+ * columns resolve their derived data per row through
+ * `summaryFor`, while performance columns resolve the snapshot
+ * of the selected range through `performanceFor`. The owner
+ * column renders the owning user through the user avatar
+ * presenter, which falls back to initials when no image is
+ * registered.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row action callbacks.
  *
  * @returns The portfolio column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function CreatePortfolioTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, PortfolioRow>,

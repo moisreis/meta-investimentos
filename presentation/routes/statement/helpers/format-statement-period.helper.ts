@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Format Statement Period helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 // Portuguese month abbreviations shown on the table rows.
 const STATEMENT_MONTH_ABBREVIATIONS = [
   "JAN",
@@ -20,8 +29,8 @@ const STATEMENT_MONTH_ABBREVIATIONS = [
  *
  * @remarks
  * Parses the `YYYY-MM` prefix of the ISO period start and
- * renders it as `MES/AAAA`, e.g. `JAN/2026`. Falls back to
- * the raw value when the prefix is not a valid month.
+ * renders it as `MES/AAAA`, e.g. `JAN/2026`. Falls back to the
+ * raw value when the prefix is not a valid month.
  *
  * @param periodStart - ISO date string of the period start.
  *
@@ -30,10 +39,6 @@ const STATEMENT_MONTH_ABBREVIATIONS = [
  * @example
  * const LABEL = FormatStatementPeriod("2026-01-15T00:00:00Z");
  * // returns "JAN/2026"
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function FormatStatementPeriod(
   periodStart: string
@@ -65,10 +70,6 @@ export function FormatStatementPeriod(
  * @example
  * const KEY = GetStatementMonthKey("2026-01-05T00:00:00Z");
  * // returns "2026-01"
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function GetStatementMonthKey(
   periodStart: string

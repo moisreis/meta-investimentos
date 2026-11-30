@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Better Auth.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import "dotenv/config"
 import { betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
@@ -17,22 +26,12 @@ import { db } from "@/clients/database.client"
  * Better Auth falls back to a development default when the
  * secret is missing, which would make production cookies
  * forgeable. The instance refuses to start instead, so a
- * misconfigured deploy fails loudly on the first request
- * rather than serving insecure sessions.
- *
- * @explanation
- * Generate the value once with `openssl rand -hex 32`, set it
- * in the deploy environment and keep it stable: rotating it
- * signs every user out. The lookup runs at construction time,
- * not at import time, so the production build never needs it.
+ * misconfigured deploy fails loudly on the first request rather
+ * than serving insecure sessions.
  *
  * @returns The configured signing secret.
  *
  * @throws Error when `BETTER_AUTH_SECRET` is not set.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-26
  */
 function ResolveAuthSecret(): string {
   const SECRET = process.env.BETTER_AUTH_SECRET
@@ -49,24 +48,15 @@ function ResolveAuthSecret(): string {
 
 /**
  * @summary
- * Builds the **Better-Auth** instance configured for the application.
+ * Builds the **Better-Auth** instance configured for the
+ * application.
  *
  * @remarks
  * Uses the Drizzle adapter with PostgreSQL and the shared
  * database client. Enables email/password authentication and
  * extends the user model with custom fields.
  *
- * @explanation
- * Central authentication service instance. It connects to the
- * database via Drizzle ORM, defines the user schema with
- * required firstName, lastName, and CPF fields, and enables
- * email/password sign-in.
- *
  * @returns The configured **Better-Auth** instance.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 function createAuth() {
   const baseURL =
@@ -107,22 +97,12 @@ let _auth: ReturnType<typeof createAuth> | null = null
  * **Better-Auth** instance configured for the application.
  *
  * @remarks
- * Lazy instance. The real object is built on the first
- * property access, so importing this module never touches
- * the database. That keeps module evaluation safe during
- * the production build, when `DATABASE_URL` is not present.
- * At request time the environment variable is set and the
- * instance connects on demand.
- *
- * @explanation
- * The adapter needs the database client at construction time.
- * Constructing it eagerly at import time made the build fail
- * where the database host is unreachable or the variable is
- * unset, so the instance is deferred until a handler uses it.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-07
+ * Lazy instance. The real object is built on the first property
+ * access, so importing this module never touches the database.
+ * That keeps module evaluation safe during the production build,
+ * when `DATABASE_URL` is not present. At request time the
+ * environment variable is set and the instance connects on
+ * demand.
  */
 export const auth = new Proxy(
   {} as ReturnType<typeof createAuth>,

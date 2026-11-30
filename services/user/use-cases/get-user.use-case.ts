@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Get User use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IUser } from "@domain/user/interfaces/user.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -13,21 +22,12 @@ export interface GetUserInput {
  * Retrieves an existing `User` by its id.
  *
  * @remarks
- * Throws **NotFoundError** when no user matches the
- * provided id.
- *
- * @explanation
- * Use this use case to fetch a single user through
- * the service layer.
+ * Throws **NotFoundError** when no user matches the provided id.
  *
  * @example
  * const USER = await GET_USER_USE_CASE.execute({
  *   userId: "user-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GetUserUseCase {
   constructor(private userRepository: IUser) {}
@@ -37,12 +37,7 @@ export class GetUserUseCase {
    * Fetches the user with the provided id.
    *
    * @remarks
-   * Throws **NotFoundError** when no user matches the
-   * provided id.
-   *
-   * @explanation
-   * Use this method to fetch a single user through
-   * the service layer.
+   * Throws **NotFoundError** when no user matches the provided id.
    *
    * @param input - Payload with the target user id.
    *
@@ -52,10 +47,6 @@ export class GetUserUseCase {
    * const USER = await GET_USER_USE_CASE.execute({
    *   userId: "user-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(input: GetUserInput): Promise<UserResponseDTO> {
     const ID = EntityId.create(input.userId)

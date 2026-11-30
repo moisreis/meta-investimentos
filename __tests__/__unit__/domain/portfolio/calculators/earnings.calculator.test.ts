@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Earnings.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { calculatePortfolioEarnings } from "@/domain/portfolio/calculators/earnings.calculator"
 import { ValidationError } from "@/errors"

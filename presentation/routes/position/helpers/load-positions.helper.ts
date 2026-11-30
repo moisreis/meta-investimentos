@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Positions helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PositionContainer } from "@/presentation/composition/position.container"
 import { ToPositionRows } from "@/presentation/mappers/position-row.mapper"
@@ -16,29 +25,19 @@ export interface LoadedPositionList {
 
 /**
  * @summary
- * Resolves the session user, the user portfolios, the
- * registered funds, and the positions held across those
- * portfolios.
+ * Resolves the session user, the user portfolios, the registered
+ * funds, and the positions held across those portfolios.
  *
  * @remarks
- * Derives the acting user from the session, lists the
- * user portfolios and every fund, and delegates the
- * position query to the bulk lookup use case. Returns
- * null when there is no active session.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the registry listing stay in a single
- * composition point.
+ * Derives the acting user from the session, lists the user
+ * portfolios and every fund, and delegates the position query to
+ * the bulk lookup use case. Returns null when there is no active
+ * session.
  *
  * @returns The loaded position list, or `null`.
  *
  * @example
  * const LOADED = await LoadPositions();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadPositions(): Promise<LoadedPositionList | null> {
   const USER = await RequireSessionUser()

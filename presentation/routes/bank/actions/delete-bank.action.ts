@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Delete Bank server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -17,15 +26,10 @@ import { DELETE_BANK_SCHEMA } from "../validations/bank-actions.validation"
  * Deletes a bank.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the delete use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the single-row delete flow
- * of the bank datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the delete use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted bank id payload.
  *
@@ -33,10 +37,6 @@ import { DELETE_BANK_SCHEMA } from "../validations/bank-actions.validation"
  *
  * @example
  * const RESULT = await deleteBankAction({ bankId: "bank-1" });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function deleteBankAction(
   input: unknown

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Category values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   Category,
   type CategoryProps,
@@ -10,12 +19,8 @@ import type { CategoryResponseDTO } from "../dto/category-response.dto"
  * Maps a create `Category` DTO into entity props.
  *
  * @remarks
- * The name is a plain string already accepted by the
- * entity factory.
- *
- * @explanation
- * Use this function to translate the service payload
- * into valid entity props.
+ * The name is a plain string already accepted by the entity
+ * factory.
  *
  * @param dto - Transport payload from the service layer.
  *
@@ -23,10 +28,6 @@ import type { CategoryResponseDTO } from "../dto/category-response.dto"
  *
  * @example
  * const PROPS = toCreateCategoryProps(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toCreateCategoryProps(
   dto: CreateCategoryDTO
@@ -41,11 +42,8 @@ export function toCreateCategoryProps(
  * Maps a `Category` entity into a response DTO.
  *
  * @remarks
- * Serializes the id to a string and timestamps to
- * ISO 8601 strings.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes the id to a string and timestamps to ISO 8601
+ * strings.
  *
  * @param entity - The category domain entity.
  *
@@ -53,10 +51,6 @@ export function toCreateCategoryProps(
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(
   entity: Category

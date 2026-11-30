@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -17,9 +26,6 @@ import type { NormRow } from "@/presentation/types/norm-row.types"
 import type { NormSelectOptions } from "../types/norm-list.types"
 import { NormCategoryCombobox } from "./category-combobox"
 
-/**
- * Props for the edit norm form.
- */
 export interface EditNormFormProps {
   norm: NormRow
   options: NormSelectOptions
@@ -34,29 +40,16 @@ export interface EditNormFormProps {
  * Renders the edit norm form.
  *
  * @remarks
- * Seeds the fields from the provided norm.
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the norm to the update server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
- *
- * @explanation
- * Use as the edit component of the norm dialog flow.
- * The parent renders the result toast and closes on
- * success based on the reported status.
+ * Seeds the fields from the provided norm. Validates fields with
+ * **Zod** and shows human-readable error messages. Submits the
+ * norm to the update server action. Shows loading state while
+ * submitting and reports the submit status through
+ * `onStatusChange` so the parent dialog can react to the
+ * outcome.
  *
  * @param props - Props of the edit norm form.
- * @param props.norm - Norm being edited.
- * @param props.options - The registry options.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The edit norm form.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function EditNormForm({
   norm,

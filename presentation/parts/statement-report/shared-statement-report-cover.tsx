@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Cover UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View, Image } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 import { readFileSync } from "node:fs"
@@ -16,23 +25,14 @@ import { tw } from "./shared-statement-report-styles.constants"
  * Renders the cover of the institutional report.
  *
  * @remarks
- * Carries the three brand colors of the report as a mark
- * over the title, the institution name centered on a single
- * line, the portfolio identification and the period card
- * that repeats the reference month, the range and the
- * issuance stored in the model. There is no logo asset in
- * the registry, so the mark is built from the brand green,
- * blue and purple only.
- *
- * @explanation
- * Use this component as the first page of the statement
- * document, before the dashboard.
+ * Carries the three brand colors of the report as a mark over
+ * the title, the institution name centered on a single line, the
+ * portfolio identification and the period card that repeats the
+ * reference month, the range and the issuance stored in the
+ * model. There is no logo asset in the registry, so the mark is
+ * built from the brand green, blue and purple only.
  *
  * @param data - The report model to render.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function StatementReportCoverSection(props: {
   data: StatementReportData

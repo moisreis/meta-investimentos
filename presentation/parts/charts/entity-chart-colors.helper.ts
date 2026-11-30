@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Entity Chart Colors helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { ChartConfig } from "@/presentation/ui/chart"
 
 import type { EntityChartSeries } from "./entity-chart.types"
@@ -34,25 +43,24 @@ export const ENTITY_CHART_NEGATIVE_COLOR =
  * @remarks
  * Cycles the `--chart-*` ramp, so the first series of every
  * chart shares the primary color regardless of the key. A
- * series that names its own color keeps it instead, which is
- * what stops a chart with more series than the ramp has steps
- * from painting two of them the same. A `sign` tone series
- * keeps this identity color for its
- * legend swatch and only recolors its columns, so the
- * legend stays readable next to a two-color bar.
+ * series
+ * that names its own color keeps it instead, which is what
+ * stops
+ * a chart with more series than the ramp has steps from
+ * painting
+ * two of them the same. A `sign` tone series keeps this
+ * identity
+ * color for its legend swatch and only recolors its columns, so
+ * the legend stays readable next to a two-color bar.
  *
  * @param index - Zero-based render order of the series.
  * @param series - The series owning the color, when it states
- *   one.
+ *                 one.
  *
  * @returns The CSS color of the series.
  *
  * @example
  * const COLOR = ResolveSeriesColor(0);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function ResolveSeriesColor(
   index: number,
@@ -69,9 +77,9 @@ export function ResolveSeriesColor(
  *
  * @remarks
  * The config is what `ChartContainer` injects as the
- * `--color-<key>` custom properties and what resolves the
- * legend and tooltip labels, so the series key is used as
- * the config key and the series label as its text.
+ * `--color-<key>` custom properties and what resolves the legend
+ * and tooltip labels, so the series key is used as the config
+ * key and the series label as its text.
  *
  * A series that names its own color contributes it here, which
  * is what keeps its legend swatch on the same color as its
@@ -83,10 +91,6 @@ export function ResolveSeriesColor(
  *
  * @example
  * const CONFIG = BuildChartConfig(MODEL.series);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function BuildChartConfig(
   series: readonly EntityChartSeries[]
@@ -105,10 +109,11 @@ export function BuildChartConfig(
  * Resolves the color of a single `sign` tone column.
  *
  * @remarks
- * Zero counts as positive, so a flat day is not painted as
- * a loss. A series that names its own color always keeps it,
- * since an explicit color is a decision and a sign tone is a
- * default. A series without either takes its identity color.
+ * Zero counts as positive, so a flat day is not painted as a
+ * loss. A series that names its own color always keeps it,
+ * since
+ * an explicit color is a decision and a sign tone is a default.
+ * A series without either takes its identity color.
  *
  * @param series - The series owning the column.
  * @param index - Zero-based render order of the series.
@@ -118,10 +123,6 @@ export function BuildChartConfig(
  *
  * @example
  * const FILL = ResolveColumnFill(SERIES, 0, -120.5);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function ResolveColumnFill(
   series: EntityChartSeries,

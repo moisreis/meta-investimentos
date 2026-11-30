@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Filters UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntitySearchFilter } from "@/presentation/parts/filters/entity-search"
@@ -13,18 +22,12 @@ interface UserDatatableFiltersProps {
  * Composes the user datatable filters.
  *
  * @remarks
- * Renders the shared search filter on the toolbar,
- * narrowing the table by the user name or email.
+ * Renders the shared search filter on the toolbar, narrowing the
+ * table by the user name or email.
  *
  * @param props - The filter state and handlers.
- * @param props.query - The current name/email query.
- * @param props.onQueryChange - Reports the next query.
  *
  * @returns The composed user filters.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function UserDatatableFilters({
   query,

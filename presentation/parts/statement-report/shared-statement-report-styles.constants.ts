@@ -1,32 +1,30 @@
+/**
+ * @summary
+ * Describes Shared Statement Report Styles.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { createTw } from "@react-pdf/tailwind"
 
 import { STATEMENT_REPORT_PALETTE } from "./shared-statement-report.settings"
 /**
  * @summary
- * Converts Tailwind utility classes into **react-pdf**
- * styles wired with the light theme palette.
+ * Converts Tailwind utility classes into **react-pdf** styles
+ * wired with the light theme palette.
  *
  * @remarks
- * The converter resolves colors through the first class
- * segment only, so two-part class names like
- * `text-muted-foreground` cannot coexist with their
- * parent token. The palette therefore names each color
- * with a single segment: `surface` mirrors `--muted`,
- * `subdued` mirrors `--muted-foreground` and `onPrimary`
- * mirrors `--primary-foreground`.
- *
- * @explanation
- * Use `tw(...)` for every style in the statement report
- * document. It is the single bridge between the
- * Tailwind class syntax and the **react-pdf** style
- * objects.
+ * The converter resolves colors through the first class segment
+ * only, so two-part class names like `text-muted-foreground`
+ * cannot coexist with their parent token. The palette therefore
+ * names each color with a single segment: `surface` mirrors
+ * `--muted`, `subdued` mirrors `--muted-foreground` and
+ * `onPrimary` mirrors `--primary-foreground`.
  *
  * @example
  * <View style={tw("flex-row gap-2")}>
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export const tw = createTw({
   colors: {

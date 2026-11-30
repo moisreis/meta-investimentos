@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Bulk Delete Withdrawals use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IWithdrawal } from "@domain/withdrawal/interfaces/withdrawal.interface"
 import { EntityId } from "@/value-objects"
 
@@ -10,23 +19,15 @@ export interface BulkDeleteWithdrawalsInput {
  * Deletes multiple `Withdrawal` records.
  *
  * @remarks
- * Hydrates each withdrawal by its id and removes the rows
- * that still exist. Rows that no longer exist are silently
- * skipped. The repository contract exposes single-row
- * deletes, so each removal runs through `delete(id)`.
- *
- * @explanation
- * Use this use case to remove many withdrawals of the
- * registry through the service layer.
+ * Hydrates each withdrawal by its id and removes the rows that
+ * still exist. Rows that no longer exist are silently skipped.
+ * The repository contract exposes single-row deletes, so each
+ * removal runs through `delete(id)`.
  *
  * @example
  * await BULK_DELETE_WITHDRAWALS_USE_CASE.execute({
  *   withdrawalIds: ["withdrawal-1", "withdrawal-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export class BulkDeleteWithdrawalsUseCase {
   constructor(private withdrawalRepository: IWithdrawal) {}
@@ -36,12 +37,8 @@ export class BulkDeleteWithdrawalsUseCase {
    * Removes the withdrawals with the provided ids.
    *
    * @remarks
-   * Skips ids without a matching row. Returns early when
-   * the list is empty.
-   *
-   * @explanation
-   * Use this method to delete the selected withdrawal rows
-   * of the registry in a single flow.
+   * Skips ids without a matching row. Returns early when the list
+   * is empty.
    *
    * @param input - Payload with the target withdrawal ids.
    *
@@ -51,10 +48,6 @@ export class BulkDeleteWithdrawalsUseCase {
    * await BULK_DELETE_WITHDRAWALS_USE_CASE.execute({
    *   withdrawalIds: ["withdrawal-1", "withdrawal-2"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-20
    */
   async execute(
     input: BulkDeleteWithdrawalsInput

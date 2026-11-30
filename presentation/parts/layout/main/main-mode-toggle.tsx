@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Main Mode Toggle UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconMoonStars, IconSun } from "@tabler/icons-react"

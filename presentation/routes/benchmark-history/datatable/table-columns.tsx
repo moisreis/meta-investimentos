@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -7,15 +16,12 @@ import { CreateEntitySelectColumn } from "@/presentation/parts/datatable/pinned-
 import type { EntityColumnDef } from "@/presentation/parts/datatable/settings/entity-table-features.settings"
 import type { EntityTableFeatures } from "@/presentation/parts/datatable/settings/entity-table-features.settings"
 import { FormatEntityLookup } from "@/presentation/presenters/lookup.presenter"
-import { FormatMonthYear } from "@/presentation/presenters/month-year.presenter"
+import { FormatShortMonthYear } from "@/presentation/presenters/short-month-year.presenter"
 import { FormatSignedPercentage } from "@/presentation/presenters/percentage.presenter"
 import type { BenchmarkHistoryRow } from "@/presentation/types/benchmark-history-row.types"
 
 import { BENCHMARK_HISTORY_DATATABLE } from "@/presentation/routes/benchmark-history/settings/labels.settings"
 
-/**
- * Row action callbacks of the benchmark history datatable.
- */
 export interface BenchmarkHistoryTableColumnOptions {
   // Opens the edit dialog on the chosen entry.
   onEdit: (entry: BenchmarkHistoryRow) => void
@@ -29,20 +35,15 @@ export interface BenchmarkHistoryTableColumnOptions {
  * datatable.
  *
  * @remarks
- * Pins the date column to the start with descending sort so
- * the newest rate appears first, and the actions column to the
- * end. The benchmark column resolves its display through the
- * lookup, and the rate column uses the signed percentage
- * presenter.
+ * Pins the date column to the start with descending sort so the
+ * newest rate appears first, and the actions column to the end.
+ * The benchmark column resolves its display through the lookup,
+ * and the rate column uses the signed percentage presenter.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row action callbacks.
  *
  * @returns The benchmark history column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export function CreateBenchmarkHistoryTableColumns(
   columnHelper: ColumnHelper<
@@ -61,7 +62,7 @@ export function CreateBenchmarkHistoryTableColumns(
       minSize: 130,
       maxSize: 130,
       meta: { pinned: "start" },
-      cell: (info) => FormatMonthYear(info.getValue()),
+      cell: (info) => FormatShortMonthYear(info.getValue()),
     }),
 
     columnHelper.accessor(

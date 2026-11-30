@@ -3,12 +3,8 @@
  * Defines the payload for creating a `TransactionAllocation`.
  *
  * @remarks
- * Consumed quotas are a decimal string. Value objects
- * are built in the service mapper.
- *
- * @explanation
- * Use this DTO to allocate consumed quotas through the
- * service layer.
+ * Consumed quotas are a decimal string. Value objects are built
+ * in the service mapper.
  *
  * @example
  * const DTO: CreateTransactionAllocationDTO = {
@@ -19,7 +15,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface CreateTransactionAllocationDTO {
   applicationId: string

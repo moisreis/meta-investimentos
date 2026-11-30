@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -17,9 +26,6 @@ import {
 
 import { UserRoleCombobox } from "./role-combobox"
 
-/**
- * Props for the add user form.
- */
 export interface AddUserFormProps {
   onStatusChange?: (
     status: EntityFormStatus,
@@ -32,26 +38,15 @@ export interface AddUserFormProps {
  * Renders the add user form.
  *
  * @remarks
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the user to the create server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
- *
- * @explanation
- * Use as the add component of the user dialog flow.
- * The parent renders the result toast and the follow-up
- * prompt based on the reported status.
+ * Validates fields with **Zod** and shows human-readable error
+ * messages. Submits the user to the create server action. Shows
+ * loading state while submitting and reports the submit status
+ * through `onStatusChange` so the parent dialog can react to the
+ * outcome.
  *
  * @param props - Props of the add user form.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The add user form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function AddUserForm({ onStatusChange }: AddUserFormProps) {
   const {

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates withdrawal Quotas.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   type PositiveMoney,
   type QuotaPrice,
@@ -16,16 +25,10 @@ interface CalculateWithdrawalQuotasProps {
  *
  * @remarks
  * Divides the withdrawal amount by the current quota price.
- * Throws `ValidationError` when the quota price is zero.
- * The result is normalized to at most 6 decimal places.
- *
- * @explanation
- * Use this function when a withdrawal is made to determine
- * how many quotas the investor redeems. It converts the
- * monetary amount into quota units using the current price.
+ * Throws `ValidationError` when the quota price is zero. The
+ * result is normalized to at most 6 decimal places.
  *
  * @param withdrawal - The monetary amount being withdrawn.
- * @param quota - The current price of a single quota.
  *
  * @returns Withdrawn quota count.
  *
@@ -34,10 +37,6 @@ interface CalculateWithdrawalQuotasProps {
  *   withdrawal: PositiveMoney.create("1000000"),
  *   quota: QuotaPrice.create("4.450869"),
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function calculateWithdrawalQuotas({
   withdrawal,

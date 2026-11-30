@@ -1,17 +1,21 @@
+/**
+ * @summary
+ * Renders the Confirm Delete UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityConfirmDeleteDialog } from "@/presentation/parts/dialogs/entity-confirm-delete"
 import { EntityDeleteToast } from "@/presentation/parts/toasts/entity-delete-toast"
 
+import { FormatDeleteBenchmarkHistoryDescription } from "../helpers/format-benchmark-history-copy.helper"
 import { useBenchmarkHistoryRowActions } from "../hooks/use-benchmark-history-row-actions.hook"
-import {
-  BENCHMARK_HISTORY_DATATABLE,
-  FormatDeleteBenchmarkHistoryDescription,
-} from "../settings/labels.settings"
+import { BENCHMARK_HISTORY_DATATABLE } from "../settings/labels.settings"
 
-/**
- * Props for the index rate confirm-delete dialog.
- */
 export interface BenchmarkHistoryConfirmDeleteDialogProps {
   dialog: ReturnType<typeof useBenchmarkHistoryRowActions>
 }
@@ -27,13 +31,8 @@ export interface BenchmarkHistoryConfirmDeleteDialogProps {
  * that makes an entry unique.
  *
  * @param props - Props of the confirm-delete dialog.
- * @param props.dialog - The row actions flow state.
  *
  * @returns The index rate confirm-delete dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function BenchmarkHistoryConfirmDeleteDialog({
   dialog,

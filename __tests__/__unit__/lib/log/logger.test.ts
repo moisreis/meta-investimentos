@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Logger.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, vi } from "vitest"
 import { LogWarn, LogError } from "@/lib/log/logger"
 

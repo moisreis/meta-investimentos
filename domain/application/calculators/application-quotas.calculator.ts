@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates application Quotas.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   type PositiveMoney,
   type QuotaPrice,
@@ -18,13 +27,7 @@ interface CalculateApplicationQuotasProps {
  * Divides the application amount by the current quota price.
  * Result is normalized to 6 decimal places.
  *
- * @explanation
- * Use this function when a new application is made to determine
- * how many quotas the investor receives. It converts the
- * monetary amount into quota units using the current price.
- *
  * @param application - The monetary amount being invested.
- * @param quota - The current price of a single quota.
  *
  * @returns QuotaQuantity instance.
  *
@@ -33,10 +36,6 @@ interface CalculateApplicationQuotasProps {
  *   application: PositiveMoney.create("1000000"),
  *   quota: QuotaPrice.create("4.428199"),
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculateApplicationQuotas({
   application,

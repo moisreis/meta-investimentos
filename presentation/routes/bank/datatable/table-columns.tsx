@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -23,24 +32,22 @@ export interface BankTableColumnOptions {
  * Builds the column definitions of the bank datatable.
  *
  * @remarks
- * Pins the selection and code columns to the start and
- * the actions column to the end. The pinned columns keep
- * a fixed width through the size clamp while the fluid
- * ones grow or shrink to fit the available width and
- * their overflow is truncated instead of spilling into
- * the neighbor columns. Count columns render through the
- * count presenter and dates through the date presenter,
- * both aligned to the end. The account count column
- * resolves its derived data per row through `summaryFor`.
+ * Pins the selection and code columns to the start and the
+ * actions column to the end. The pinned columns keep a fixed
+ * width through the size clamp while the fluid ones grow or
+ * shrink to fit the available width and their overflow is
+ * truncated instead of spilling into the neighbor columns.
+ * Count
+ * columns render through the count presenter and dates through
+ * the date presenter, both aligned to the end. The account
+ * count
+ * column resolves its derived data per row through
+ * `summaryFor`.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row action callbacks.
  *
  * @returns The bank column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function CreateBankTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, BankRow>,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Portfolio Performances helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { PortfolioPerformanceContainer } from "@/presentation/composition/portfolio-performance.container"
 import { ToPortfolioPerformanceRows } from "@/presentation/mappers/portfolio-performance-row.mapper"
@@ -13,29 +22,18 @@ export interface LoadedPortfolioPerformanceList {
 
 /**
  * @summary
- * Resolves the session user, the user portfolios, and
- * the performance records calculated across those
- * portfolios.
+ * Resolves the session user, the user portfolios, and the
+ * performance records calculated across those portfolios.
  *
  * @remarks
- * Derives the acting user from the session, lists the
- * user portfolios and delegates the performance query to
- * the bulk lookup use case. Returns null when there is no
- * active session.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the registry listing stay in a single
- * composition point.
+ * Derives the acting user from the session, lists the user
+ * portfolios and delegates the performance query to the bulk
+ * lookup use case. Returns null when there is no active session.
  *
  * @returns The loaded performance list, or `null`.
  *
  * @example
  * const LOADED = await LoadPortfolioPerformances();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadPortfolioPerformances(): Promise<LoadedPortfolioPerformanceList | null> {
   const USER = await RequireSessionUser()

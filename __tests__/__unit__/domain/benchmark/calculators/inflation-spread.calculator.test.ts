@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Inflation Spread.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { calculatePortfolioInflationSpread } from "@/domain/benchmark/calculators/inflation-spread.calculator"

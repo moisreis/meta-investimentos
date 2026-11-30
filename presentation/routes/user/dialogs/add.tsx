@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddDialog } from "@/presentation/parts/dialogs/entity-add"
@@ -11,9 +20,6 @@ import {
 
 import { UserAddAnotherDialog } from "./add-another"
 
-/**
- * Props for the user add dialog.
- */
 export interface UserAddDialogProps {
   dialog: EntityAddDialogModel
 }
@@ -23,20 +29,14 @@ export interface UserAddDialogProps {
  * Renders the user add dialog flow.
  *
  * @remarks
- * Composes the shared add dialog with the add form and
- * the add-another prompt. On success the add-another
- * prompt opens so the user can return to the table or
- * add another user. The result toast fires on both
- * outcomes.
+ * Composes the shared add dialog with the add form and the
+ * add-another prompt. On success the add-another prompt opens so
+ * the user can return to the table or add another user. The
+ * result toast fires on both outcomes.
  *
  * @param props - Props of the user add dialog.
- * @param props.dialog - The add dialog flow state.
  *
  * @returns The user add dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function UserAddDialog({ dialog }: UserAddDialogProps) {
   return (

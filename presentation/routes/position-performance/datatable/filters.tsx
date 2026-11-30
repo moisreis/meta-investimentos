@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Filters UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { DateRange } from "react-day-picker"
@@ -22,22 +31,13 @@ interface PositionPerformanceDatatableFiltersProps {
  * Composes the position performance datatable filters.
  *
  * @remarks
- * Renders the shared select and date range filters on
- * the toolbar, narrowing the table by the position and
- * the calculation period.
+ * Renders the shared select and date range filters on the
+ * toolbar, narrowing the table by the position and the
+ * calculation period.
  *
  * @param props - The filter state and handlers.
- * @param props.positionId - The selected position.
- * @param props.dateRange - The selected period.
- * @param props.positionOptions - The position options.
- * @param props.onPositionChange - Reports the position.
- * @param props.onDateRangeChange - Reports the period.
  *
  * @returns The composed position performance filters.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function PositionPerformanceDatatableFilters({
   positionId,

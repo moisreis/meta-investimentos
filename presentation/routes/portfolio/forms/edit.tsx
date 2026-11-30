@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -20,9 +29,6 @@ import {
 import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
 import type { NormOptionRegistry } from "@/presentation/types/norms-portfolio.types"
 
-/**
- * Props for the edit portfolio form.
- */
 export interface EditPortfolioFormProps {
   portfolio: PortfolioRow
   onStatusChange?: (
@@ -38,30 +44,20 @@ export interface EditPortfolioFormProps {
  * Renders the edit portfolio form.
  *
  * @remarks
- * Seeds the fields from the provided portfolio.
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the portfolio to the update server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
+ * Seeds the fields from the provided portfolio. Validates fields
+ * with **Zod** and shows human-readable error messages. Submits
+ * the portfolio to the update server action. Shows loading state
+ * while submitting and reports the submit status through
+ * `onStatusChange` so the parent dialog can react to the
+ * outcome.
  *
  * `norms` carries the norms to offer and, per portfolio, the
- * bounds already stored, so opening the dialog shows what is
- * in effect and submitting without touching them leaves them
- * as they were. A missing registry offers no norm and leaves
- * the stored relations out of the payload.
- *
- * @explanation
- * Use as the edit component of the portfolio dialog flow.
- * The parent renders the result toast and closes on
- * success based on the reported status.
+ * bounds already stored, so opening the dialog shows what is in
+ * effect and submitting without touching them leaves them as
+ * they were. A missing registry offers no norm and leaves the
+ * stored relations out of the payload.
  *
  * @param props - Props of the edit portfolio form.
- * @param props.portfolio - Portfolio being edited.
- * @param props.onStatusChange - Reports submit outcomes.
- * @param props.normRegistry - The norm registry of the
- *   screen.
  *
  * @returns The edit portfolio form.
  *
@@ -69,10 +65,6 @@ export interface EditPortfolioFormProps {
  * <EditPortfolioForm portfolio={portfolio}
  *   onStatusChange={(status, error) => handle(status, error)}
  *   normRegistry={registry} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EditPortfolioForm({
   portfolio,

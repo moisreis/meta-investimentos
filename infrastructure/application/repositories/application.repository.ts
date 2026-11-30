@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Application repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   and,
   asc,
@@ -37,21 +46,12 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the application persistence contract.
  *
  * @remarks
- * Maps `application` rows to `Application` entities and
- * back. Lookups rely on the primary key and the
- * `(position_id, date)` index.
- *
- * @explanation
- * Use this repository for all application data access in
- * the infrastructure layer. It translates rows into domain
- * entities and persists entity changes.
+ * Maps `application` rows to `Application` entities and back.
+ * Lookups rely on the primary key and the `(position_id, date)`
+ * index.
  *
  * @example
  * const REPO = new ApplicationRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class ApplicationRepository implements IApplication {
   private readonly db: DbClient
@@ -63,18 +63,10 @@ export class ApplicationRepository implements IApplication {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new ApplicationRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -87,20 +79,12 @@ export class ApplicationRepository implements IApplication {
    * @remarks
    * Returns `null` when no row matches the id.
    *
-   * @explanation
-   * Use this method to load an application by its primary
-   * key. Callers must handle the null result.
-   *
    * @param id - The unique identifier of the application.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const APP = await APP_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<Application | null> {
     const [ROW] = await this.db
@@ -120,10 +104,6 @@ export class ApplicationRepository implements IApplication {
    * Rows are ordered oldest-first so **FIFO** consumption is
    * deterministic.
    *
-   * @explanation
-   * Use this method to load the full application history of
-   * a position.
-   *
    * @param positionId - The id of the position.
    *
    * @returns The matching entities.
@@ -131,10 +111,6 @@ export class ApplicationRepository implements IApplication {
    * @example
    * const APPS = await APP_REPO
    *   .findAllByPositionId(POSITION_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPositionId(
     positionId: EntityId
@@ -153,16 +129,11 @@ export class ApplicationRepository implements IApplication {
    * Retrieves applications of a position in a period.
    *
    * @remarks
-   * The period is inclusive of both dates. Reversed
-   * applications are excluded, keeping period queries of
-   * active rows consistent with the summed totals. Rows
-   * are ordered oldest-first so **FIFO** consumption is
-   * deterministic.
-   *
-   * @explanation
-   * Use this method to list the active applications of a
-   * position inside a date range for processing or
-   * reporting.
+   * The period is inclusive of both dates. Reversed applications
+   * are excluded, keeping period queries of active rows
+   * consistent
+   * with the summed totals. Rows are ordered oldest-first so
+   * **FIFO** consumption is deterministic.
    *
    * @param positionId - The id of the position.
    * @param startDate - The start of the period, inclusive.
@@ -173,10 +144,6 @@ export class ApplicationRepository implements IApplication {
    * @example
    * const APPS = await APP_REPO
    *   .findAllByPositionIdInPeriod(ID, START, END);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPositionIdInPeriod(
     positionId: EntityId,
@@ -204,18 +171,11 @@ export class ApplicationRepository implements IApplication {
    * Retrieves applications of multiple positions in a period.
    *
    * @remarks
-   * The period is inclusive of both dates. Reversed
-   * applications are excluded, so period queries of active
-   * rows stay consistent with the summed totals. Batched
-   * lookup avoids an N+1 query pattern. Returns an empty
-   * array when no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate active applications across
-   * many positions in one query instead of one per
-   * position. The reversed exclusion keeps performance
-   * calculations from valuing movements that were
-   * reversed.
+   * The period is inclusive of both dates. Reversed applications
+   * are excluded, so period queries of active rows stay
+   * consistent
+   * with the summed totals. Batched lookup avoids an N+1 query
+   * pattern. Returns an empty array when no ids match.
    *
    * @param positionIds - The ids of the positions.
    * @param startDate - The start of the period, inclusive.
@@ -226,10 +186,6 @@ export class ApplicationRepository implements IApplication {
    * @example
    * const APPS = await APP_REPO
    *   .findAllByPositionIdsInPeriod(IDS, START, END);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPositionIdsInPeriod(
     positionIds: EntityId[],
@@ -261,15 +217,9 @@ export class ApplicationRepository implements IApplication {
    * Retrieves all applications of the provided positions.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns an
-   * empty array when no ids are provided or when none
-   * match. Rows are ordered oldest-first so **FIFO**
-   * consumption is deterministic.
-   *
-   * @explanation
-   * Use this method to hydrate the full application
-   * history of many positions in a single query, feeding
-   * registry screens that group rows from every portfolio.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no ids are provided or when none match. Rows are
+   * ordered oldest-first so **FIFO** consumption is deterministic.
    *
    * @param positionIds - The ids of the positions.
    *
@@ -278,10 +228,6 @@ export class ApplicationRepository implements IApplication {
    * @example
    * const APPS = await APP_REPO
    *   .findAllByPositionIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async findAllByPositionIds(
     positionIds: EntityId[]
@@ -304,13 +250,10 @@ export class ApplicationRepository implements IApplication {
    * Sums the amounts and quotas of a position in a period.
    *
    * @remarks
-   * The period is inclusive of both dates. Reversed
-   * applications are excluded from the totals. Null
-   * totals mean no applications exist in the period.
-   *
-   * @explanation
-   * Use this method to compute period totals without loading
-   * every row into the application layer.
+   * The period is inclusive of both dates. Reversed applications
+   * are excluded from the totals. Null totals mean no
+   * applications
+   * exist in the period.
    *
    * @param positionId - The id of the position to total.
    * @param startDate - The start of the period, inclusive.
@@ -321,10 +264,6 @@ export class ApplicationRepository implements IApplication {
    * @example
    * const TOTALS = await APP_REPO
    *   .sumByPositionIdInPeriod(ID, START, END);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async sumByPositionIdInPeriod(
     positionId: EntityId,
@@ -361,15 +300,11 @@ export class ApplicationRepository implements IApplication {
    * Persists the provided application.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row only when the persisted version
-   * matches the stored version, and bumps the version.
-   * Throws `ConcurrencyError` on version mismatch and
-   * `NotFoundError` when the target row is missing.
-   *
-   * @explanation
-   * Use this method to create or update an application
-   * with optimistic locking. Returns the persisted entity.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row only when the persisted version matches the
+   * stored version, and bumps the version. Throws
+   * `ConcurrencyError` on version mismatch and `NotFoundError`
+   * when the target row is missing.
    *
    * @param persisted - The application to persist.
    *
@@ -377,10 +312,6 @@ export class ApplicationRepository implements IApplication {
    *
    * @example
    * const SAVED = await APP_REPO.save(APP);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: Application): Promise<Application> {
     if (persisted.id) {
@@ -434,18 +365,10 @@ export class ApplicationRepository implements IApplication {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete an application by its
-   * primary key.
-   *
    * @param id - The unique identifier of the application.
    *
    * @example
    * await APP_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db

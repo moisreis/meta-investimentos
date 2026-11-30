@@ -1,12 +1,17 @@
+/**
+ * @summary
+ * Defines the Position List view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { EntitySelectFilterOption } from "@/presentation/parts/filters/entity-select-filter"
 
 /**
  * @summary
  * Display data resolved for a position row.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export interface PositionRowLookup {
   // Portfolio name shown as the row title.

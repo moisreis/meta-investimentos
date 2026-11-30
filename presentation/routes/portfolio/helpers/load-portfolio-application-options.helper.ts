@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Portfolio Application Options helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { FundContainer } from "@/presentation/composition/fund.container"
 import { PortfolioContainer } from "@/presentation/composition/portfolio.container"
@@ -13,32 +22,21 @@ import {
  * Resolves the options of the add application flow.
  *
  * @remarks
- * Lists every registered fund and the portfolios of the
- * session user, and derives the display options of the
- * application dialog, ordered by name. The portfolio detail
- * screen preselects its own portfolio, but the list stays
- * complete so the user can send the contribution to another
- * portfolio.
+ * Lists every registered fund and the portfolios of the session
+ * user, and derives the display options of the application
+ * dialog, ordered by name. The portfolio detail screen
+ * preselects its own portfolio, but the list stays complete so
+ * the user can send the contribution to another portfolio.
  *
- * A fund already held by the portfolio stays in the list so
- * the user can apply to it again; funds that are not held
- * yet open a new position through the add application use
- * case.
- *
- * @explanation
- * Use this helper from the portfolio detail loader so
- * the registry listing stays in a single composition
- * point.
+ * A fund already held by the portfolio stays in the list so the
+ * user can apply to it again; funds that are not held yet open a
+ * new position through the add application use case.
  *
  * @returns The application add options, or the empty
  * options when there is no active session.
  *
  * @example
  * const OPTIONS = await LoadPortfolioApplicationOptions();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadPortfolioApplicationOptions(): Promise<ApplicationAddOptions> {
   const USER = await RequireSessionUser()

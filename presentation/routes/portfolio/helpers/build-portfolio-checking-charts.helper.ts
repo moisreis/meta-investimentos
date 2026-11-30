@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Portfolio Checking Charts helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { DateRange } from "react-day-picker"
 
 import { ToDayKey } from "@/lib/date/day-key"
@@ -10,7 +19,7 @@ import {
   FormatCurrency,
 } from "@/presentation/presenters/currency.presenter"
 import type { CheckingAccountResponseDTO } from "@/services/checking-account/dto/checking-account-response.dto"
-import type { PortfolioBankAccountView } from "@/presentation/types/portfolio-checking.types"
+import type { PortfolioBankAccountView } from "@/presentation/types/portfolio-bank-account.types"
 
 import { PORTFOLIO_CHECKING } from "../settings/labels.settings"
 
@@ -53,35 +62,31 @@ function BuildBalanceSeries(): EntityChartSeries[] {
 
 /**
  * @summary
- * Builds the checking balance evolution chart of the
- * portfolio detail screen.
+ * Builds the checking balance evolution chart of the portfolio
+ * detail screen.
  *
  * @remarks
- * Sums the daily balance of every bank account of the
- * portfolio per UTC day and plots the total inside the
- * selected `[from, to]` window, so the reader sees how the
- * cash in the checking accounts moved within the same window
- * the performance charts describe. Only the days that hold a
- * recorded balance are plotted, because a day without an
- * entry has no honest balance to draw.
+ * Sums the daily balance of every bank account of the portfolio
+ * per UTC day and plots the total inside the selected `[from,
+ * to]` window, so the reader sees how the cash in the checking
+ * accounts moved within the same window the performance charts
+ * describe. Only the days that hold a recorded balance are
+ * plotted, because a day without an entry has no honest balance
+ * to draw.
  *
- * @param balances - The daily balance entries of the
- *   portfolio bank accounts, in any order.
- * @param dateRange - The selected window. Days fall back to
- *   the whole series when omitted.
+ * @param balances - The daily balance entries of the portfolio
+ *                   bank accounts, in any order.
+ * @param dateRange - The selected window. Days fall back to the
+ *                    whole series when omitted.
  *
  * @returns The balance evolution model, or `null` when the
- *   window holds no balance entry.
+ * window holds no balance entry.
  *
  * @example
  * const MODEL = BuildCheckingEvolutionChart(
  *   BALANCES,
  *   DATE_RANGE
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function BuildCheckingEvolutionChart(
   balances: readonly CheckingAccountResponseDTO[],
@@ -130,33 +135,29 @@ export function BuildCheckingEvolutionChart(
  *
  * @remarks
  * Plots one slice per bank account, sized by the latest
- * recorded balance of that account, so the reader sees which
- * account holds the cash of the portfolio. Like the position
- * and bank distributions this is not clamped to the selected
- * window: the latest balance is a fact about the portfolio
- * today, so narrowing the date range must not re-slice the
- * money sitting in the accounts. An account with no recorded
- * balance, or with a balance that is not positive, is left
- * out of the ring, because a ring cannot draw either one
- * honestly.
+ * recorded
+ * balance of that account, so the reader sees which account
+ * holds the cash of the portfolio. Like the position and bank
+ * distributions this is not clamped to the selected window: the
+ * latest balance is a fact about the portfolio today, so
+ * narrowing the date range must not re-slice the money sitting
+ * in the accounts. An account with no recorded balance, or with
+ * a balance that is not positive, is left out of the ring,
+ * because a ring cannot draw either one honestly.
  *
  * @param bankAccounts - The resolved bank accounts of the
- *   portfolio.
- * @param balances - The daily balance entries of the
- *   portfolio bank accounts, in any order.
+ *                       portfolio.
+ * @param balances - The daily balance entries of the portfolio
+ *                   bank accounts, in any order.
  *
  * @returns The balance distribution model, or `null` when no
- *   account holds a positive balance.
+ * account holds a positive balance.
  *
  * @example
  * const MODEL = BuildCheckingDistributionChart(
  *   ACCOUNTS,
  *   BALANCES
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function BuildCheckingDistributionChart(
   bankAccounts: readonly PortfolioBankAccountView[],
@@ -228,29 +229,21 @@ function ResolveAccountLabel(
  *
  * @remarks
  * Derives the balance evolution and the balance distribution
- * from the same bank accounts and the same balance entries.
- * The evolution is clamped to the selected window by the
- * overview hook, while the distribution is not: a balance is
- * a fact about the portfolio today. A chart with no honest
- * slice or point is dropped instead of being drawn empty.
+ * from the same bank accounts and the same balance entries. The
+ * evolution is clamped to the selected window by the overview
+ * hook, while the distribution is not: a balance is a fact
+ * about
+ * the portfolio today. A chart with no honest slice or point is
+ * dropped instead of being drawn empty.
  *
- * @explanation
- * Use this helper from the overview hook. It is pure, so the
- * models can be asserted without a browser and a chart can be
- * added later by adding one builder and one entry here.
- *
- * @param balances - The daily balance entries of the
- *   portfolio bank accounts.
+ * @param balances - The daily balance entries of the portfolio
+ *                   bank accounts.
  * @param bankAccounts - The resolved bank accounts of the
- *   portfolio.
+ *                       portfolio.
  * @param dateRange - The selected window, which clamps the
- *   evolution chart.
+ *                    evolution chart.
  *
  * @returns The checking chart models, in render order.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function BuildPortfolioCheckingCharts(
   balances: readonly CheckingAccountResponseDTO[],

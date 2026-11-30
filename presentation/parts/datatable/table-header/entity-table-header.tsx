@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Table Header UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { RowData } from "@tanstack/react-table"
@@ -8,9 +17,6 @@ import { TableHeader, TableRow } from "@/presentation/ui/table"
 import { EntityTableColumn } from "../columns/entity-table-column"
 import type { EntityTable } from "../settings/entity-table-features.settings"
 
-/**
- * Props for the sticky entity table header.
- */
 export interface EntityTableHeaderProps<TData extends RowData> {
   table: EntityTable<TData>
   className?: string
@@ -28,10 +34,6 @@ export interface EntityTableHeaderProps<TData extends RowData> {
  * @param props - The table and an optional wrapper class.
  *
  * @returns The sticky header element.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function EntityTableHeader<TData extends RowData>({
   table,

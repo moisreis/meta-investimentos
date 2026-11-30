@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -16,9 +25,6 @@ import { NORM_FORM } from "@/presentation/routes/norm/settings/labels.settings"
 import type { NormSelectOptions } from "../types/norm-list.types"
 import { NormCategoryCombobox } from "./category-combobox"
 
-/**
- * Props for the add norm form.
- */
 export interface AddNormFormProps {
   options: NormSelectOptions
   onStatusChange?: (
@@ -32,27 +38,15 @@ export interface AddNormFormProps {
  * Renders the add norm form.
  *
  * @remarks
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the norm to the create server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
- *
- * @explanation
- * Use as the add component of the norm dialog flow.
- * The parent renders the result toast and the follow-up
- * prompt based on the reported status.
+ * Validates fields with **Zod** and shows human-readable error
+ * messages. Submits the norm to the create server action. Shows
+ * loading state while submitting and reports the submit status
+ * through `onStatusChange` so the parent dialog can react to the
+ * outcome.
  *
  * @param props - Props of the add norm form.
- * @param props.options - The registry options.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The add norm form.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function AddNormForm({
   options,

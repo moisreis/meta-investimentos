@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Benchmark Datatable hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo } from "react"
@@ -27,22 +36,17 @@ const COLUMN_HELPER: ColumnHelper<
  * Coordinates the benchmark datatable instance.
  *
  * @remarks
- * Creates the shared table instance used by the toolbar,
- * the datatable and the pagination, wiring the row edit
- * action and the add/edit dialogs into the column
- * definitions.
- * The pagination starts at twenty rows per page; it is seeded
+ * Creates the shared table instance used by the toolbar, the
+ * datatable and the pagination, wiring the row edit action and
+ * the add/edit dialogs into the column definitions. The
+ * pagination starts at twenty rows per page; it is seeded
  * through `initialState` so the slice stays mutable — the
- * `state` option would treat it as controlled and ignore
- * every page and page-size change.
+ * `state` option would treat it as controlled and ignore every
+ * page and page-size change.
  *
  * @param benchmarks - The rows rendered by the datatable.
  *
  * @returns The shared table and the dialog flows.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useBenchmarkDatatable(benchmarks: BenchmarkRow[]) {
   const addDialog = useEntityAddDialog()

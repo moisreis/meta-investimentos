@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Bulk Delete Applications.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { BulkDeleteApplicationsUseCase } from "@/services/application/use-cases/bulk-delete-applications.use-case"

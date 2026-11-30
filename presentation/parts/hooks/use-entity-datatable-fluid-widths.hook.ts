@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Entity Datatable Fluid Widths hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useLayoutEffect, useRef } from "react"
@@ -19,20 +28,17 @@ const FLUID_MIN_WIDTH = 96
  * declared as `fluid` and not pinned grow or shrink with the
  * available space. The scroll container is measured through a
  * resize observer and the computed widths are written to the
- * `columnSizing` state, keeping the declared proportions
- * while always fitting the screen. The selection is
- * declarative (visible, `fluid` and unpinned columns), so the
- * pinned and fixed columns keep their exact widths regardless
- * of when the pinning state is applied. The pass runs again
- * when the visible columns change, keeping the layout
- * balanced after columns are hidden.
+ * `columnSizing` state, keeping the declared proportions while
+ * always fitting the screen. The selection is declarative
+ * (visible, `fluid` and unpinned columns), so the pinned and
+ * fixed columns keep their exact widths regardless of when the
+ * pinning state is applied. The pass runs again when the
+ * visible
+ * columns change, keeping the layout balanced after columns are
+ * hidden.
  *
  * @param table - The table instance.
  * @param containerRef - The scroll container element.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useEntityDatatableFluidWidths<TData extends RowData>(
   table: EntityTable<TData>,

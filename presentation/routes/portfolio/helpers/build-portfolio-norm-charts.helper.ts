@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Portfolio Norm Charts helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type {
   EntityChartModel,
   EntityChartPoint,
@@ -50,23 +59,19 @@ const PORTFOLIO_MAXIMUM_KEY = "portfolioMaximum"
  *
  * @remarks
  * The bounds reach the presentation layer masked the way the
- * percentage field of the form shows them, with a decimal
- * comma, so `UnmaskPercentage` turns them back into the plain
- * dot decimals recharts plots. Parsing the masked string
- * directly would silently truncate every bound at the comma,
- * turning 5,50% into 5% and misdrawing the bar.
+ * percentage field of the form shows them, with a decimal comma,
+ * so `UnmaskPercentage` turns them back into the plain dot
+ * decimals recharts plots. Parsing the masked string directly
+ * would silently truncate every bound at the comma, turning
+ * 5,50% into 5% and misdrawing the bar.
  *
- * Both corridors on the row are masked the same way, so this
- * is the only place that has to know it.
+ * Both corridors on the row are masked the same way, so this is
+ * the only place that has to know it.
  *
  * @param value - The masked bound of the allocation.
  *
  * @returns The bound in percent units, or `0` when it cannot
  *   be read.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function ToBound(value: string): number {
   const PARSED = Number.parseFloat(UnmaskPercentage(value))
@@ -82,22 +87,19 @@ function ToBound(value: string): number {
  * The pair is colored by corridor: the norm bar takes its step
  * of the ramp and the portfolio bar takes the chart system's
  * red. Only the norm side needs the index, because only the
- * norm side spends ramp steps.
+ * norm
+ * side spends ramp steps.
  *
  * @param index - Position of the norm bound in the palette,
- *   which is `0` for the minimum, `1` for the target and `2`
- *   for the maximum.
+ *                which is `0` for the minimum, `1` for the
+ *                target and `2` for the maximum.
  * @param normKey - Key of the series holding the norm bound.
  * @param normLabel - Label of the norm bound.
  * @param portfolioKey - Key of the series holding the corridor
- *   the portfolio adopted.
+ *                       the portfolio adopted.
  * @param portfolioLabel - Label of that corridor.
  *
  * @returns The two series of the bound, norm first.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function BuildBoundPair(
   index: number,
@@ -143,17 +145,12 @@ function BuildBoundPair(
  * Every series shares one formatter, because all six are the
  * same unit measured at six points and must be readable against
  * the same axis. The formatter is the unsigned one: a bound
- * carries no direction, so a leading sign would be claiming
- * one.
+ * carries no direction, so a leading sign would be claiming one.
  *
  * @returns The norm and portfolio series of each bound.
  *
  * @example
  * const SERIES = BuildNormComparisonSeries();
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function BuildNormComparisonSeries(): EntityChartSeries[] {
   return [
@@ -186,19 +183,15 @@ function BuildNormComparisonSeries(): EntityChartSeries[] {
  * Orders the allocations by norm name.
  *
  * @remarks
- * A norm carries no natural order of its own, so the axis
- * would otherwise be drawn in whatever order the relation
- * query happened to return. Sorting by name makes the chart
- * read the same way on every load and keeps a norm in a
- * predictable place when a bound is edited.
+ * A norm carries no natural order of its own, so the axis would
+ * otherwise be drawn in whatever order the relation query
+ * happened to return. Sorting by name makes the chart read the
+ * same way on every load and keeps a norm in a predictable place
+ * when a bound is edited.
  *
  * @param allocations - The resolved allocations.
  *
  * @returns The allocations, by ascending norm name.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function ToOrderedPoints(
   allocations: readonly NormPortfolioAllocation[]
@@ -253,13 +246,9 @@ function ToOrderedPoints(
  * Both corridors come off the same row, which is the relation
  * that binds the norm to this portfolio. Nothing here compares
  * the portfolio against a default corridor it may never have
- * adopted, and nothing here compares against the money
- * actually invested: the domain records what a portfolio
- * committed to, not where its money landed on any given day.
- *
- * @explanation
- * Use this helper from the overview hook. It is pure, so both
- * corridors can be asserted without a browser.
+ * adopted, and nothing here compares against the money actually
+ * invested: the domain records what a portfolio committed to,
+ * not where its money landed on any given day.
  *
  * @param allocations - The allocations bound to the portfolio.
  *
@@ -268,10 +257,6 @@ function ToOrderedPoints(
  *
  * @example
  * const MODEL = BuildNormAllocationChart(ALLOCATIONS);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function BuildNormAllocationChart(
   allocations: readonly NormPortfolioAllocation[]
@@ -301,19 +286,12 @@ function BuildNormAllocationChart(
  * yields no chart, and the section that would have held it is
  * dropped rather than rendered with an empty axis.
  *
- * @explanation
- * Use this helper from the overview hook.
- *
  * @param allocations - The allocations bound to the portfolio.
  *
  * @returns The norm models, in render order.
  *
  * @example
  * const MODELS = BuildPortfolioNormCharts(ALLOCATIONS);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export function BuildPortfolioNormCharts(
   allocations: readonly NormPortfolioAllocation[]

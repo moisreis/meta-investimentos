@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Detail UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconCoin } from "@tabler/icons-react"
@@ -22,32 +31,25 @@ interface FundDetailProps {
  *
  * @remarks
  * Opens with the registry profile — the fund name as the
- * headline, its CNPJ under it and the registry links and
- * fee figures in the ledger grid below — then continues
- * with the linked positions section, which lists every
- * position of the session user that holds the fund.
+ * headline, its CNPJ under it and the registry links and fee
+ * figures in the ledger grid below — then continues with the
+ * linked positions section, which lists every position of the
+ * session user that holds the fund.
  *
- * The page composes the blocks and owns no markup: the
- * summary comes from its builder and the shell, the profile
- * block and the linked positions section are the parts and
- * route components that render them.
+ * The page composes the blocks and owns no markup: the summary
+ * comes from its builder and the shell, the profile block and
+ * the linked positions section are the parts and route
+ * components that render them.
  *
- * Without a resolved fund the profile gives way to the
- * shared empty state, because there is no registry to
- * describe.
+ * Without a resolved fund the profile gives way to the shared
+ * empty state, because there is no registry to describe.
  *
  * @param props - Props of the fund detail screen.
- * @param props.data - The overview data, or `null` when
- *   the fund cannot be resolved.
  *
  * @returns The fund detail screen.
  *
  * @example
  * <FundDetail data={DATA} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function FundDetail({ data }: FundDetailProps) {
   const DATA = data ?? EMPTY_FUND_OVERVIEW

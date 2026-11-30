@@ -1,31 +1,47 @@
+/**
+ * @summary
+ * Describes Portfolio Performance Calculate Job.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { CreatePerformanceCalculationJobStore } from "@/presentation/parts/jobs/shared-performance-calculation-job.store"
+
 import type { PortfolioPerformanceCalculationProgress } from "../types/portfolio-performance-list.types"
+
+interface PortfolioCalculationJobInput {
+  portfolioCount: number
+  daysTotal: number
+}
 
 // In-memory portfolio performance calculation jobs
 // shared by the server actions of the performance
-// registry.
-const JOBS = new Map<
-  string,
-  PortfolioPerformanceCalculationProgress
->()
-
-// How long a finished job stays readable before pruning.
-const JOB_TTL_MS = 10 * 60 * 1000
+// registry. The store base owns the snapshot lifecycle.
+const STORE = CreatePerformanceCalculationJobStore<
+  PortfolioPerformanceCalculationProgress,
+  PortfolioCalculationJobInput
+>((id, input) => ({
+  id,
+  status: "running",
+  portfolioCount: input.portfolioCount,
+  daysTotal: input.daysTotal,
+  calculated: 0,
+  skipped: 0,
+  error: null,
+  completedAt: null,
+}))
 
 /**
  * @summary
  * Creates a running performance calculation job.
  *
  * @remarks
- * Registers the job in the in-memory store and prunes
- * the finished jobs that exceed the time-to-live.
- *
- * @explanation
- * Use after building the calculation plan so the client
- * can poll the progress snapshot through its job id.
+ * Registers the job in the in-memory store and prunes the
+ * finished jobs that exceed the time-to-live.
  *
  * @param input - The plan totals.
- * @param input.portfolioCount - The portfolios to process.
- * @param input.daysTotal - The days of the period.
  *
  * @returns The id of the created job.
  *
@@ -34,31 +50,11 @@ const JOB_TTL_MS = 10 * 60 * 1000
  *   portfolioCount: 2,
  *   daysTotal: 30,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
-export function createPortfolioPerformanceCalculationJob(input: {
-  portfolioCount: number
-  daysTotal: number
-}): string {
-  prunePortfolioPerformanceCalculationJobs()
-
-  const ID = crypto.randomUUID()
-
-  JOBS.set(ID, {
-    id: ID,
-    status: "running",
-    portfolioCount: input.portfolioCount,
-    daysTotal: input.daysTotal,
-    calculated: 0,
-    skipped: 0,
-    error: null,
-    completedAt: null,
-  })
-
-  return ID
+export function createPortfolioPerformanceCalculationJob(
+  input: PortfolioCalculationJobInput
+): string {
+  return STORE.create(input)
 }
 
 /**
@@ -71,15 +67,11 @@ export function createPortfolioPerformanceCalculationJob(input: {
  *
  * @example
  * const JOB = getPortfolioPerformanceCalculationJob(JOB_ID);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function getPortfolioPerformanceCalculationJob(
   id: string
 ): PortfolioPerformanceCalculationProgress | null {
-  return JOBS.get(id) ?? null
+  return STORE.get(id)
 }
 
 /**
@@ -94,10 +86,6 @@ export function getPortfolioPerformanceCalculationJob(
  *   calculated: 1,
  *   skipped: 2,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function updatePortfolioPerformanceCalculationJob(
   id: string,
@@ -108,11 +96,7 @@ export function updatePortfolioPerformanceCalculationJob(
     >
   >
 ): void {
-  const JOB = JOBS.get(id)
-
-  if (!JOB) return
-
-  JOBS.set(id, { ...JOB, ...patch })
+  STORE.update(id, patch)
 }
 
 /**
@@ -120,8 +104,8 @@ export function updatePortfolioPerformanceCalculationJob(
  * Marks a performance calculation job as finished.
  *
  * @remarks
- * Writes the terminal status, an optional error message,
- * and the completion timestamp used by the pruner.
+ * Writes the terminal status, an optional error message, and
+ * the completion timestamp used by the pruner.
  *
  * @param id - The id of the job to complete.
  * @param status - The terminal status.
@@ -132,38 +116,11 @@ export function updatePortfolioPerformanceCalculationJob(
  *   JOB_ID,
  *   "success"
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function completePortfolioPerformanceCalculationJob(
   id: string,
   status: "success" | "error",
   error: string | null = null
 ): void {
-  const JOB = JOBS.get(id)
-
-  if (!JOB) return
-
-  JOBS.set(id, {
-    ...JOB,
-    status,
-    error,
-    completedAt: Date.now(),
-  })
-}
-
-// Removes the finished jobs that exceeded the time-to-live.
-function prunePortfolioPerformanceCalculationJobs(): void {
-  const NOW = Date.now()
-
-  for (const [id, job] of JOBS) {
-    if (
-      job.completedAt !== null &&
-      NOW - job.completedAt > JOB_TTL_MS
-    ) {
-      JOBS.delete(id)
-    }
-  }
+  STORE.complete(id, status, error)
 }

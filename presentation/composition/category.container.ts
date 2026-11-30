@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Category.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { CategoryRepository } from "@/infrastructure/category/repositories/category.repository"
 import { FundRepository } from "@/infrastructure/fund/repositories/fund.repository"
@@ -24,24 +33,16 @@ interface CategoryUseCases {
  * Wires the category use cases to the category repository.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot.
- *
- * @explanation
- * Use this container from any server module that needs a
- * category use case.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot.
  *
  * @returns The wired category use cases.
  *
  * @example
  * const { create: CREATE_CATEGORY } = CategoryContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function CategoryContainer(): CategoryUseCases {
   const REPOSITORY = new CategoryRepository(db)

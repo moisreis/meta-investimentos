@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Auth Secondary Link hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { usePathname } from "next/navigation"
@@ -20,16 +29,7 @@ const SIGN_IN_PATH = "/sign-in"
  * the primitive that renders the link is handed a destination
  * rather than working it out for itself.
  *
- * @explanation
- * Use in the auth shell, which renders the link in the card
- * footer. Call it once and pass the three values to
- * `SharedAuthSecondaryLink`.
- *
  * @returns The invitation text, the destination, and the label.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useAuthSecondaryLink() {
   const PATHNAME = usePathname()

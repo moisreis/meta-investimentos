@@ -1,4 +1,13 @@
-﻿import { EntityId, type QuotaPrice } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Quota domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId, type QuotaPrice } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 export interface QuotaProps {
@@ -13,16 +22,8 @@ export interface QuotaProps {
  * Represents the unit price of a fund on a given date.
  *
  * @remarks
- * Must have fundId, date, price.
- * Instances immutable after creation.
- *
- * @explanation
- * Stores daily fund quota prices for valuation and returns.
- * Supports price updates.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have fundId, date, price. Instances immutable after
+ * creation.
  */
 export class Quota {
   private readonly _id?: EntityId
@@ -39,15 +40,7 @@ export class Quota {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare quotas.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -60,14 +53,7 @@ export class Quota {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the fund the quota price belongs to.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get fundId(): EntityId {
     return this.props.fundId
@@ -80,14 +66,7 @@ export class Quota {
    * @remarks
    * Required Date.
    *
-   * @explanation
-   * Fixes the trading day of the quoted price.
-   *
    * @returns Quota Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get date(): Date {
     return new Date(this.props.date)
@@ -100,14 +79,7 @@ export class Quota {
    * @remarks
    * QuotaPrice value.
    *
-   * @explanation
-   * Unit value used for valuation and returns.
-   *
    * @returns QuotaPrice.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get price(): QuotaPrice {
     return this.props.price
@@ -120,14 +92,7 @@ export class Quota {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -144,15 +109,8 @@ export class Quota {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Quota.create instead.
-   *
    * @param props - Required quota properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(props: Required<QuotaProps>, id?: string) {
     this._id = id ? EntityId.create(id) : undefined
@@ -174,10 +132,6 @@ export class Quota {
    * @remarks
    * Validates fundId, date, price. createdAt defaults to now.
    *
-   * @explanation
-   * Factory method to construct a valid Quota.
-   * Throws ValidationError if validation fails.
-   *
    * @param props - Properties required to create the quota.
    * @param id - Optional unique identifier.
    *
@@ -191,10 +145,6 @@ export class Quota {
    *   date: new Date("2026-01-01"),
    *   price: QuotaPrice.create("4.50"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(props: QuotaProps, id?: string): Quota {
     if (!props.fundId || props.fundId.trim() === "") {
@@ -228,10 +178,6 @@ export class Quota {
    * @remarks
    * Returns new Quota instance with updated price.
    *
-   * @explanation
-   * Corrects or updates the quoted unit price.
-   * Original instance unchanged.
-   *
    * @param price - New QuotaPrice.
    *
    * @returns Updated Quota.
@@ -240,10 +186,6 @@ export class Quota {
    * const UPDATED = quota.updatePrice(
    *   QuotaPrice.create("4.55")
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public updatePrice(price: QuotaPrice): Quota {
     if (!price) {
@@ -270,9 +212,6 @@ export class Quota {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two quotas by their persisted identity.
-   *
    * @param object - The Quota to compare against.
    *
    * @returns True when both IDs match.
@@ -281,10 +220,6 @@ export class Quota {
    * const A = Quota.create(PROPS, ID);
    * const B = Quota.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Quota | null): boolean {
     if (object == null || object === undefined) {

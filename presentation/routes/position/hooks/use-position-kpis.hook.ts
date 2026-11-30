@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Position Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -16,19 +25,14 @@ import { POSITION_KPI } from "../settings/labels.settings"
  * Builds the data-driven KPI cards of the position list.
  *
  * @remarks
- * Sums the initial balances of the positions exactly,
- * counts the registered rows and counts the distinct funds
- * holding positions. Amounts are formatted through the
- * currency presenter and the counts through the count
- * presenter.
+ * Sums the initial balances of the positions exactly, counts the
+ * registered rows and counts the distinct funds holding
+ * positions. Amounts are formatted through the currency
+ * presenter and the counts through the count presenter.
  *
  * @param positions - The rows of the position list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildPositionKpis(
   positions: readonly PositionRow[]
@@ -68,16 +72,12 @@ export function BuildPositionKpis(
  * Resolves the KPI cards of the position list.
  *
  * @remarks
- * Delegates the computation to `BuildPositionKpis` and
- * the memoization to the shared entity KPI hook.
+ * Delegates the computation to `BuildPositionKpis` and the
+ * memoization to the shared entity KPI hook.
  *
  * @param input - The position rows.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function usePositionKpis({
   positions,

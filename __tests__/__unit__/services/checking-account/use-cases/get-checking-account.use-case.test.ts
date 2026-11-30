@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Get Checking Account.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { GetCheckingAccountUseCase } from "@/services/checking-account/use-cases/get-checking-account.use-case"

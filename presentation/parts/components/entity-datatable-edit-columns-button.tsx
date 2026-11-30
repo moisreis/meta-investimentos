@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Datatable Edit Columns Button UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ButtonHTMLAttributes, JSX } from "react"
@@ -22,16 +31,10 @@ export interface EntityDatatableEditColumns {
 }
 
 /**
- * Props for the shared edit table button.
- *
  * @remarks
- * Extends the native button HTML attributes. When a `table` instance
- * is provided, the button opens a dropdown that toggles the
- * visibility of the hideable columns.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-18
+ * Extends the native button HTML attributes. When a `table`
+ * instance is provided, the button opens a dropdown that toggles
+ * the visibility of the hideable columns.
  */
 export interface EntityDatatableEditColumnsButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   table?: EntityDatatableEditColumns
@@ -45,14 +48,13 @@ export interface EntityDatatableEditColumnsButtonProps extends ButtonHTMLAttribu
 // ---------------------------------
 
 /**
- * Renders the shared button used to edit a table.
- *
  * @remarks
- * Without a `table`, renders a standalone button. With a `table`,
- * attaches a dropdown listing every hideable column, each toggled
- * through a checkbox item. The last visible column is locked so
- * the table always keeps one fluid column; without it, the fixed
- * table layout would stretch the pinned columns to fill the row.
+ * Without a `table`, renders a standalone button. With a
+ * `table`, attaches a dropdown listing every hideable column,
+ * each toggled through a checkbox item. The last visible column
+ * is locked so the table always keeps one fluid column; without
+ * it, the fixed table layout would stretch the pinned columns to
+ * fill the row.
  *
  * @param props - Native button properties plus the optional table.
  *
@@ -62,10 +64,6 @@ export interface EntityDatatableEditColumnsButtonProps extends ButtonHTMLAttribu
  * ```tsx
  * <EntityDatatableEditColumnsButton table={table} />
  * ```
- *
- * @author Moisés Reis
- *
- * @date 2026-09-18
  */
 export function EntityDatatableEditColumnsButton({
   table,

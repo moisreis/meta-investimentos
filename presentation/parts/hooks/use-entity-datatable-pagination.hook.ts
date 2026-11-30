@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Entity Datatable Pagination hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { RowData } from "@tanstack/react-table"
@@ -5,9 +14,6 @@ import type { RowData } from "@tanstack/react-table"
 import type { EntityTable } from "@/presentation/parts/datatable/settings/entity-table-features.settings"
 import { ENTITY_TABLE_PAGE_SIZES } from "@/presentation/parts/datatable/settings/entity-table-labels.settings"
 
-/**
- * Values consumed by the entity table pagination footer.
- */
 export interface EntityTablePaginationModel {
   rowCount: number
   selectedRowsCount: number
@@ -30,10 +36,6 @@ export interface EntityTablePaginationModel {
  * @param table - The table instance.
  *
  * @returns The pagination view model.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function useEntityDatatablePagination<TData extends RowData>(
   table: EntityTable<TData>

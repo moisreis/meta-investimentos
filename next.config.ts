@@ -1,3 +1,16 @@
+/**
+ * @summary
+ * Configures the Next.js build and runtime for the application.
+ *
+ * @remarks
+ * Keeps the PDF renderer external to the Node bundle and traces
+ * the static assets loaded by the statement PDF route.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { NextConfig } from "next"
 
 // Stores the application configuration.
@@ -18,19 +31,6 @@ const nextConfig: NextConfig = {
 
 /**
  * @summary
- * Exports the **Next.js** application configuration.
- *
- * @remarks
- * The configuration is empty and uses the **NextConfig** type.
- * Add application settings to the configuration object.
- *
- * @explanation
- * This export lets **Next.js** load application settings.
- * It is used in the project root as the main config file.
- * Add settings here when the application needs customization.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Exports the application configuration consumed by Next.js.
  */
 export default nextConfig

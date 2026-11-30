@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Benchmark History Actions validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
@@ -6,13 +15,9 @@ import { BENCHMARK_HISTORY_FORM_SCHEMA } from "./benchmark-history-form.validati
 
 /**
  * @summary
- * The payload accepted by the record rate action. The form
- * and the action share this schema, so the client check and
- * the server check can never drift apart.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
+ * The payload accepted by the record rate action. The form and
+ * the action share this schema, so the client check and the
+ * server check can never drift apart.
  */
 const CREATE_BENCHMARK_HISTORY_SCHEMA =
   BENCHMARK_HISTORY_FORM_SCHEMA
@@ -27,10 +32,6 @@ type CreateBenchmarkHistoryValues = z.infer<
  * The payload accepted by the update rate action. The entry id
  * joins the record rate schema, so a correction is validated by
  * exactly the rules a first registration is.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 const UPDATE_BENCHMARK_HISTORY_SCHEMA =
   BENCHMARK_HISTORY_FORM_SCHEMA.extend({
@@ -44,12 +45,8 @@ type UpdateBenchmarkHistoryValues = z.infer<
 
 /**
  * @summary
- * The payload accepted by the delete rate action. A delete
- * names the row and nothing else.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
+ * The payload accepted by the delete rate action. A delete names
+ * the row and nothing else.
  */
 const DELETE_BENCHMARK_HISTORY_SCHEMA = z.object({
   benchmarkHistoryId: ID_SCHEMA,

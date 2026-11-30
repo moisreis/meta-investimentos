@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Entity Chart Axis helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type {
   EntityChartPoint,
   EntityChartSeries,
@@ -26,10 +35,8 @@ const AXIS_CHARACTER_WIDTH = 7
 const AXIS_LABEL_PADDING = 12
 
 /**
- * Clamps a measured label width into the axis bounds.
- *
- * @param characters - Length of the longest label, or `0`
- *   when there is no label to measure.
+ * @param characters - Length of the longest label, or `0` when
+ *                     there is no label to measure.
  * @param fallback - Width used when nothing is measured.
  * @param max - Upper bound of the axis.
  *
@@ -56,24 +63,22 @@ function ToAxisWidth(
  * Derives the width of a value axis from its tick labels.
  *
  * @remarks
- * Measures the longest label the first series can produce
- * over the plotted values, so a currency axis is not clipped
- * and a percentage axis is not padded. Falls back to the
- * default width when the series exposes no formatter or the
- * first series never plots a value.
+ * Measures the longest label the first series can produce over
+ * the plotted values, so a currency axis is not clipped and a
+ * percentage axis is not padded. Falls back to the default
+ * width
+ * when the series exposes no formatter or the first series
+ * never
+ * plots a value.
  *
- * @param series - The first series of the chart, which owns
- *   the axis labels.
+ * @param series - The first series of the chart, which owns the
+ *                 axis labels.
  * @param points - The points of the chart.
  *
  * @returns The axis width, in pixels.
  *
  * @example
  * const WIDTH = ResolveValueAxisWidth(SERIES[0], POINTS);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function ResolveValueAxisWidth(
   series: EntityChartSeries | undefined,
@@ -102,10 +107,10 @@ export function ResolveValueAxisWidth(
  * @remarks
  * The mirror of `ResolveValueAxisWidth` for the axis that
  * carries the category names rather than the numbers. A
- * horizontal chart measures the longest name its points
- * declare, so a norm called "Resolução CMN 4.993" keeps its
- * full label instead of being truncated to whatever room the
- * tick formatter of a currency series happened to leave.
+ * horizontal chart measures the longest name its points declare,
+ * so a norm called "Resolução CMN 4.993" keeps its full label
+ * instead of being truncated to whatever room the tick formatter
+ * of a currency series happened to leave.
  *
  * @param points - The points of the chart, whose labels are
  *   the categories of the axis.
@@ -114,10 +119,6 @@ export function ResolveValueAxisWidth(
  *
  * @example
  * const WIDTH = ResolveCategoryAxisWidth(MODEL.points);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export function ResolveCategoryAxisWidth(
   points: readonly EntityChartPoint[]

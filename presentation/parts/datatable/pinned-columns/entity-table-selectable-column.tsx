@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Table Selectable Column UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type {
@@ -22,9 +31,6 @@ export const ENTITY_TABLE_SELECT_COLUMN_ID = "select"
 // equal min and max sizes so it never gets resized.
 const ENTITY_TABLE_SELECT_COLUMN_WIDTH = 48
 
-/**
- * Props for the select-all header checkbox.
- */
 export interface EntityTableSelectAllHeaderProps {
   checked: boolean
   indeterminate: boolean
@@ -32,9 +38,6 @@ export interface EntityTableSelectAllHeaderProps {
   label: string
 }
 
-/**
- * Renders the select-all checkbox for the table header.
- */
 export function EntityTableSelectAllHeader({
   checked,
   indeterminate,
@@ -57,18 +60,14 @@ export function EntityTableSelectAllHeader({
  * Builds the selection column for an entity table.
  *
  * @remarks
- * Returns a pinned start display column with a select-all
- * header and a per-row checkbox. The column can never be
- * sorted, hidden or resized: its width is fixed through
- * equal `minSize` and `maxSize` values.
+ * Returns a pinned start display column with a select-all header
+ * and a per-row checkbox. The column can never be sorted, hidden
+ * or resized: its width is fixed through equal `minSize` and
+ * `maxSize` values.
  *
  * @param columnHelper - The column helper of the entity.
  *
  * @returns The selection column definition.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 export function CreateEntitySelectColumn<TData extends RowData>(
   columnHelper: ColumnHelper<EntityTableFeatures, TData>

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Datatable Add Item Button UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IconPlus } from "@tabler/icons-react"
 import type { JSX } from "react"
 

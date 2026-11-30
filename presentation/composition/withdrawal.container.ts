@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Withdrawal.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { FundRepository } from "@/infrastructure/fund/repositories/fund.repository"
 import { PortfolioRepository } from "@/infrastructure/portfolio/repositories/portfolio.repository"
@@ -34,29 +43,21 @@ interface WithdrawalUseCases {
  * Wires the withdrawal use cases to the repositories.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot.
  *
- * The add use case is money-moving: it owns the quota
- * lookup, so the number of quotas is derived from the quota
- * price of the chosen date and never comes from the client.
- * Its nested create use case is wired here as well.
- *
- * @explanation
- * Use this container from any server module that needs a
- * withdrawal use case.
+ * The add use case is money-moving: it owns the quota lookup, so
+ * the number of quotas is derived from the quota price of the
+ * chosen date and never comes from the client. Its nested create
+ * use case is wired here as well.
  *
  * @returns The wired withdrawal use cases.
  *
  * @example
  * const { add: ADD_WITHDRAWAL } = WithdrawalContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function WithdrawalContainer(): WithdrawalUseCases {
   const FUND_REPOSITORY = new FundRepository(db)

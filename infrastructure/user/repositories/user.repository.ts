@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the User repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { asc, eq, inArray } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -22,21 +31,12 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the user persistence contract.
  *
  * @remarks
- * Maps `user` rows to `User` entities and back. Lookups
- * rely on the primary key, the email unique constraint,
- * and the cpf unique constraint.
- *
- * @explanation
- * Use this repository for all user data access in the
- * infrastructure layer. It translates rows into domain
- * entities and persists entity changes.
+ * Maps `user` rows to `User` entities and back. Lookups rely on
+ * the primary key, the email unique constraint, and the cpf
+ * unique constraint.
  *
  * @example
  * const REPO = new UserRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class UserRepository implements IUser {
   private readonly db: DbClient
@@ -46,21 +46,12 @@ export class UserRepository implements IUser {
    * Binds the repository to a database client.
    *
    * @remarks
-   * The client runs every query issued by the
-   * repository.
-   *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
+   * The client runs every query issued by the repository.
    *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new UserRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -73,20 +64,12 @@ export class UserRepository implements IUser {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a user by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the user.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const USER = await USER_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<User | null> {
     const [ROW] = await this.db
@@ -105,21 +88,12 @@ export class UserRepository implements IUser {
    * @remarks
    * Returns null when no row matches the email.
    *
-   * @explanation
-   * Use this method to look up a user by its unique
-   * email address. Callers must handle the null
-   * result.
-   *
    * @param email - The email address to search for.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const USER = await USER_REPO.findByEmail(EMAIL);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByEmail(email: string): Promise<User | null> {
     const [ROW] = await this.db
@@ -138,20 +112,12 @@ export class UserRepository implements IUser {
    * @remarks
    * Returns null when no row matches the cpf.
    *
-   * @explanation
-   * Use this method to look up a user by its unique
-   * cpf. Callers must handle the null result.
-   *
    * @param cpf - The cpf to search for.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const USER = await USER_REPO.findByCpf(CPF);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByCpf(cpf: CPF): Promise<User | null> {
     const [ROW] = await this.db
@@ -168,12 +134,8 @@ export class UserRepository implements IUser {
    * Retrieves all users with any of the provided ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern.
-   * Returns an empty array when no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate many users in one
-   * query instead of one query per id.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no ids match.
    *
    * @param ids - The ids of the users to retrieve.
    *
@@ -181,10 +143,6 @@ export class UserRepository implements IUser {
    *
    * @example
    * const USERS = await USER_REPO.findAllByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByIds(ids: EntityId[]): Promise<User[]> {
     if (ids.length === 0) {
@@ -204,12 +162,8 @@ export class UserRepository implements IUser {
    * Retrieves a paginated collection of users.
    *
    * @remarks
-   * Orders by `createdAt` ascending. Every row is
-   * returned unless `limit` is provided.
-   *
-   * @explanation
-   * Use this method to list users in pages. Adjust
-   * `limit` and `offset` to control pagination.
+   * Orders by `createdAt` ascending. Every row is returned unless
+   * `limit` is provided.
    *
    * @param options - Optional pagination parameters.
    *
@@ -219,10 +173,6 @@ export class UserRepository implements IUser {
    * const USERS = await USER_REPO.findAll({
    *   limit: 20, offset: 0
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAll(options?: {
     limit?: number
@@ -251,12 +201,8 @@ export class UserRepository implements IUser {
    * Persists the provided user.
    *
    * @remarks
-   * Inserts a new row when the entity has no id.
-   * Updates the existing row otherwise.
-   *
-   * @explanation
-   * Use this method to create or update a user.
-   * Returns the persisted entity with its id.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row otherwise.
    *
    * @param persisted - The user to persist.
    *
@@ -264,10 +210,6 @@ export class UserRepository implements IUser {
    *
    * @example
    * const SAVED = await USER_REPO.save(USER);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: User): Promise<User> {
     if (persisted.id) {
@@ -301,18 +243,10 @@ export class UserRepository implements IUser {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a user by its primary
-   * key.
-   *
    * @param id - The unique identifier of the user.
    *
    * @example
    * await USER_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db.delete(user).where(eq(user.id, id))

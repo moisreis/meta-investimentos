@@ -1,11 +1,17 @@
+/**
+ * @summary
+ * Provides the Use Entity Form Toast hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
 import { toast } from "@/presentation/ui/toast"
 
-/**
- * Action button attached to a success toast.
- */
 export interface EntityToastAction {
   label: string
   onClick: () => void
@@ -21,22 +27,12 @@ interface EntityFormToastMessages {
 
 /**
  * @summary
- * Manages success and error toast messages for an
- * entity form.
+ * Manages success and error toast messages for an entity form.
  *
  * @remarks
- * Builds the success and error toasts with
- * human-readable messages. Uses the global toast
- * manager from the toast UI module.
- *
- * @explanation
- * Use as the base for `useSignInToast`/`useSignUpToast`
- * (and any future auth toast hook) to avoid duplicating
- * the toast-building logic. Each caller supplies its own
- * success/error copy. The returned callbacks are stable
- * across renders. A `successAction` attaches an action
- * button to the success toast, such as downloading the
- * generated file or opening the created entity page.
+ * Builds the success and error toasts with human-readable
+ * messages. Uses the global toast manager from the toast UI
+ * module.
  *
  * @param messages - Success/error titles, success
  *   description and the optional success action.
@@ -49,10 +45,6 @@ interface EntityFormToastMessages {
  *   successDescription: "Bem-vindo de volta.",
  *   errorTitle: "Não foi possível entrar",
  * })
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 function useEntityFormToast({
   successTitle,

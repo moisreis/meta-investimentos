@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the CPF value object.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ValidationError } from "@/errors"
 
 // Maximum length for CPF string.
@@ -15,24 +24,12 @@ interface CPFProps {
  * Encapsulates and validates a Brazilian **CPF** identifier.
  *
  * @remarks
- * Implements value object semantics for **CPF** records.
- * Ensures the input passes structural, length, repeated
- * digit, and official checksum validation rules.
- *
- * @explanation
- * Use this domain value object to guarantee that any
- * **CPF** instance in the system represents a valid
- * individual registration number. It strips non-numeric
- * characters upon creation and enforces immutability.
- * Apply it in domain layers where personal identity
- * validation is required.
+ * Implements value object semantics for **CPF** records. Ensures
+ * the input passes structural, length, repeated digit, and
+ * official checksum validation rules.
  *
  * @param props - Object containing the sanitized **CPF**
  *                digits string.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 export class CPF {
   private readonly props: CPFProps
@@ -52,24 +49,15 @@ export class CPF {
    * Creates and validates a new **CPF** value object.
    *
    * @remarks
-   * Removes all non-digit characters before performing
-   * length checks and verifying checksum digits.
-   *
-   * @explanation
-   * Use this factory method to construct a valid **CPF**
-   * instance. Throws a **ValidationError** if the raw
-   * input string fails validation constraints. Call it
-   * when receiving **CPF** data from external sources.
+   * Removes all non-digit characters before performing length
+   * checks and verifying checksum digits.
    *
    * @param value - Raw **CPF** string to parse and validate.
+   *
    * @returns Validated CPF instance.
    *
    * @example
    * const INSTANCE = CPF.create("52998224725");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static create(value: string): CPF {
     if (value === undefined || value === null) {
@@ -110,23 +98,16 @@ export class CPF {
    *
    * @remarks
    * Evaluates equality based on the underlying sanitized
-   * numerical value.
-   *
-   * @explanation
-   * Use this method to check whether two **CPF** value
-   * objects refer to the same individual registration.
-   * Call it when comparing identities in domain logic.
+   * numerical
+   * value.
    *
    * @param a - First **CPF** instance to compare.
    * @param b - Second **CPF** instance to compare.
+   *
    * @returns True if both values match.
    *
    * @example
    * const IS_SAME = CPF.equals(cpfA, cpfB);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static equals(a: CPF, b: CPF): boolean {
     return a.value === b.value
@@ -137,24 +118,15 @@ export class CPF {
    * Validates check digits for an 11-digit **CPF** string.
    *
    * @remarks
-   * Computes expected verification digits using weight
-   * factors and compares them against provided digits.
-   *
-   * @explanation
-   * Internal helper method that executes the standard
-   * Brazilian **CPF** verification algorithm. It uses
-   * decreasing weight factors to compute both check digits
-   * and validates them against the input string.
+   * Computes expected verification digits using weight factors and
+   * compares them against provided digits.
    *
    * @param digits - Sanitized 11-digit **CPF** string.
+   *
    * @returns True if check digits match.
    *
    * @example
    * const VALID = CPF.isValid("52998224725");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   private static isValid(digits: string): boolean {
     // Extracts the first nine digits for initial check computation.
@@ -180,24 +152,16 @@ export class CPF {
    * Calculates a single **CPF** verification digit.
    *
    * @remarks
-   * Multiplies each digit by a decreasing weight factor,
-   * sums the results, and applies modulus 11 logic.
-   *
-   * @explanation
-   * Helper algorithm that returns the expected check
-   * digit character based on partial **CPF** input and
-   * initial weight. Used internally by the validator.
+   * Multiplies each digit by a decreasing weight factor, sums the
+   * results, and applies modulus 11 logic.
    *
    * @param partial - Partial digit string to compute against.
    * @param weight - Starting numerical weight factor.
+   *
    * @returns Computed check digit character.
    *
    * @example
    * const DIGIT = CPF.computeCheckDigit("000000000", 10);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   private static computeCheckDigit(
     partial: string,

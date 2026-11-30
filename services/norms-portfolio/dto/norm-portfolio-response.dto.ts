@@ -3,19 +3,15 @@
  * Represents the shape of the norm-portfolio response.
  *
  * @remarks
- * This DTO is the format of the response for
- * norm-portfolio queries and mutations.
- *
- * @explanation
- * Use this DTO when exposing a norm-portfolio relation
- * to the consumers of the service layer.
+ * This DTO is the format of the response for norm-portfolio
+ * queries and mutations.
  *
  * @example
  * const RESPONSE = TO_RESPONSE_DTO(NORM_RELATION_ENTITY);
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface NormPortfolioResponseDTO {
   id: string

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Statement Generate.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import "dotenv/config"
 
 import { BankAccountContainer } from "@/presentation/composition/bank-account.container"
@@ -10,9 +19,9 @@ import { FundContainer } from "@/presentation/composition/fund.container"
 import { NormContainer } from "@/presentation/composition/norm.container"
 import { PortfolioContainer } from "@/presentation/composition/portfolio.container"
 import { PositionContainer } from "@/presentation/composition/position.container"
-import { BuildPortfolioHoldings } from "@/presentation/mappers/portfolio-holding.mapper"
-import { RenderStatementPdf } from "@/presentation/parts/statement-report/shared-statement-report-pdf.helper"
-import { BuildStatementPeriod } from "@/presentation/routes/statement/helpers/build-statement-period.helper"
+import { BuildPortfolioHoldings } from "@/services/portfolio/mappers/portfolio-holding.mapper"
+import { RenderStatementPdf } from "@/jobs/render-statement-pdf.helper"
+import { BuildStatementPeriod } from "@/lib/date/month-key"
 import { ResolvePeriodWindow } from "@/lib/performance/period-window.calculator"
 import type { BankAccountResponseDTO } from "@/services/bank-account/dto/bank-account-response.dto"
 import type { BankResponseDTO } from "@/services/bank/dto/bank-response.dto"
@@ -23,9 +32,6 @@ import {
   type StatementReportCheckingAccountSource,
 } from "@/services/statement/report/statement-report.data"
 
-/**
- * The inputs of the statement generate job.
- */
 export interface StatementPdfGenerateInput {
   userId: string
   portfolioId: string
@@ -38,22 +44,16 @@ export interface StatementPdfGenerateInput {
  *
  * @remarks
  * Resolves and owns the target portfolio, then composes the
- * report from the same sources the detail screens resolve:
- * the holdings of the portfolio overview (weights resolved
- * through the shared holding mapper), the performance window
- * and chained month return of the shared period calculators
- * and the registries that name the report rows: funds and
- * categories, the norms of their categories, the position
- * performance snapshots and the benchmarks with their
- * readings. The report mapper only projects those shared
- * figures, so the PDF never sums, filters or queries data by
- * itself. Returns `null` when the portfolio is not found or
- * not owned by the acting user.
- *
- * @explanation
- * Use this composition root as the statement generation
- * worker entry, or call it directly from a route handler
- * when the file is produced on demand.
+ * report from the same sources the detail screens resolve: the
+ * holdings of the portfolio overview (weights resolved through
+ * the shared holding mapper), the performance window and chained
+ * month return of the shared period calculators and the
+ * registries that name the report rows: funds and categories,
+ * the norms of their categories, the position performance
+ * snapshots and the benchmarks with their readings. The report
+ * mapper only projects those shared figures, so the PDF never
+ * sums, filters or queries data by itself. Returns `null` when
+ * the portfolio is not found or not owned by the acting user.
  *
  * @param input - The target portfolio and month.
  *
@@ -65,10 +65,6 @@ export interface StatementPdfGenerateInput {
  *   portfolioId: "portfolio-1",
  *   month: "2026-01",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export async function runStatementPdfGenerate(
   input: StatementPdfGenerateInput
@@ -222,9 +218,6 @@ export async function runStatementPdfGenerate(
   return RenderStatementPdf(DATA)
 }
 
-/**
- * Resolves a portfolio owned by the acting user.
- */
 async function ResolveOwnedPortfolio(
   input: StatementPdfGenerateInput
 ): Promise<PortfolioResponseDTO | null> {
@@ -236,9 +229,6 @@ async function ResolveOwnedPortfolio(
   )
 }
 
-/**
- * Lists the portfolios of a user through the container.
- */
 async function ListOwnedPortfolios(
   userId: string
 ): Promise<PortfolioResponseDTO[]> {
@@ -246,13 +236,6 @@ async function ListOwnedPortfolios(
   return LIST_PORTFOLIOS.execute({ userId })
 }
 
-/**
- * Resolves the checking account balance of each bank account
- * of the portfolio on the reference month, joined to the
- * institution name. A bank account without a balance up to
- * the month end stays out, so the table only shows accounts
- * the operator already recorded.
- */
 function BuildCheckingAccountSources(
   accounts: BankAccountResponseDTO[],
   entries: CheckingAccountResponseDTO[],

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Bulk Delete Users.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { BulkDeleteUsersUseCase } from "@/services/user/use-cases/bulk-delete-users.use-case"

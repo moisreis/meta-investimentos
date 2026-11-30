@@ -4,7 +4,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export interface StatementGeneratedBy {
   // First name of the generating user.

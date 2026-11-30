@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Statement Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadSessionStatements } from "../helpers/load-session-statements.helper"
 import { BuildStatementRowSummaries } from "../helpers/build-statement-row-summaries.helper"
 import type { StatementListProps } from "../pages/list"
@@ -15,10 +24,6 @@ import { UserContainer } from "@/presentation/composition/user.container"
  *
  * @example
  * const PROPS = await LoadStatementPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadStatementPageProps(): Promise<StatementListProps> {
   const BUNDLE = await LoadSessionStatements()

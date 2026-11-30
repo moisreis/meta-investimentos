@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Date validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 // A calendar day, matching the `yyyy-MM-dd` contract of the
@@ -8,12 +17,4 @@ const DATE_SCHEMA = z
   .min(1, "Informe a data.")
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Informe uma data válida.")
 
-// A month, matching the `yyyy-MM` contract of the period
-// filters.
-const MONTH_SCHEMA = z
-  .string()
-  .trim()
-  .min(1, "Informe o mês.")
-  .regex(/^\d{4}-\d{2}$/, "Informe um mês válido.")
-
-export { DATE_SCHEMA, MONTH_SCHEMA }
+export { DATE_SCHEMA }

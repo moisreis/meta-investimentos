@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines Labels settings.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { CvmImportWindow } from "@/lib/quota/cvm-import-window"
 
 export interface QuotaImportWindowOption {
@@ -9,12 +18,8 @@ export interface QuotaImportWindowOption {
 // Import windows offered by the confirm dialog.
 /**
  * @summary
- * Import windows offered by the quota import
- * confirm dialog, and the copy of the screen.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
+ * Import windows offered by the quota import confirm dialog, and
+ * the copy of the screen.
  */
 export const QUOTA_IMPORT_WINDOWS: readonly QuotaImportWindowOption[] =
   [
@@ -47,6 +52,11 @@ export const QUOTA_IMPORT_WINDOWS: readonly QuotaImportWindowOption[] =
       value: "last-6-months",
       label: "Últimos 6 meses",
       description: "Seis meses retroativos.",
+    },
+    {
+      value: "last-month-of-previous-year",
+      label: "Último mês do ano anterior",
+      description: "Cotações de dezembro do ano anterior.",
     },
   ] as const
 

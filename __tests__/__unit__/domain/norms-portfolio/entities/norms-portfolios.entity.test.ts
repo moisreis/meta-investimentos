@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Norms Portfolios.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { NormsPortfolios } from "@/domain/norms-portfolio/entities/norms-portfolios.entity"
 import { ValidationError } from "@/errors"

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Date Input UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useState } from "react"
@@ -14,9 +23,6 @@ import {
 } from "@/presentation/ui/popover"
 import { FormatDate } from "@/presentation/presenters/date.presenter"
 
-/**
- * Props for the shared calendar-backed date picker.
- */
 export interface EntityDateInputProps {
   id: string
   name: string
@@ -40,48 +46,24 @@ export interface EntityDateInputProps {
  *
  * @remarks
  * Composes the shared popover and calendar primitives. The
- * trigger displays the selected date through the pt-BR
- * date presenter, or a placeholder when nothing is
- * selected. Picking a day reports the value as a
- * `yyyy-MM-dd` string and closes the popover. When
- * `disabled`, renders only the read-only trigger.
+ * trigger displays the selected date through the pt-BR date
+ * presenter, or a placeholder when nothing is selected. Picking
+ * a day reports the value as a `yyyy-MM-dd` string and closes
+ * the popover. When `disabled`, renders only the read-only
+ * trigger.
  *
  * A calendar day is not always pickable, so `isDateDisabled`
  * lets the owner of the field decide which ones are. While
  * `pending` is set the trigger shows a loading mark, which is
  * the honest answer while the days are still being resolved.
  *
- * @explanation
- * Use for the date field of any form. The string
- * contract is a calendar day, so the same shape flows
- * into the `Zod` validations and into the repository
- * lookups keyed by day.
- *
  * @param props - Props of the date input.
- * @param props.id - Id linked to the field label.
- * @param props.name - Name of the field.
- * @param props.value - The selected day, as a `yyyy-MM-dd`
- * key or a stored UTC ISO value such as one a row DTO
- * carries. The stored-day decoder recovers the same day
- * from either shape.
- * @param props.onValueChange - Reports the next day.
- * @param props.placeholder - Copy while nothing is set.
- * @param props.required - Marks the field as required.
- * @param props.disabled - Blocks the interaction.
- * @param props.aria-invalid - Marks the field as invalid.
- * @param props.isDateDisabled - Blocks a day in the grid.
- * @param props.pending - Shows the loading mark.
- * @param props.gridLabel - Accessible label of the grid.
  *
  * @returns The date picker.
  *
  * @example
  * <EntityDateInput id="date" name="date" value={date}
  *   onValueChange={setDate} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EntityDateInput({
   id,

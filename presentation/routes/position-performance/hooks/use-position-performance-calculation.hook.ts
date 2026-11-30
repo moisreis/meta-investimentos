@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Position Performance Calculation hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
@@ -22,25 +31,16 @@ const CALCULATION_POLL_INTERVAL_MS = 750
  * Coordinates the position performance calculation flow.
  *
  * @remarks
- * Owns the confirm dialog state, the selected position,
- * the selected period, the start action request and the
- * progress polling loop that reads the job snapshot until
- * it reaches a terminal status. The start request announces
- * itself in the header notification as soon as it is
- * accepted, before the long calculation finishes, so the
- * user is told the job started rather than left wondering.
- * Refreshes the router after a successful calculation so the
- * datatable reflects the new rows.
- *
- * @explanation
- * Use as the single source of truth for the calculation
- * dialogs rendered at the list page level.
+ * Owns the confirm dialog state, the selected position, the
+ * selected period, the start action request and the progress
+ * polling loop that reads the job snapshot until it reaches a
+ * terminal status. The start request announces itself in the
+ * header notification as soon as it is accepted, before the long
+ * calculation finishes, so the user is told the job started
+ * rather than left wondering. Refreshes the router after a
+ * successful calculation so the datatable reflects the new rows.
  *
  * @returns The calculation flow state and handlers.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function usePositionPerformanceCalculation() {
   const ROUTER = useRouter()

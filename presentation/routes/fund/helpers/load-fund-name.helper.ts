@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Fund Name helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { FundContainer } from "@/presentation/composition/fund.container"
 
@@ -6,15 +15,10 @@ import { FundContainer } from "@/presentation/composition/fund.container"
  * Resolves the display name of a fund by its id.
  *
  * @remarks
- * Resolves the session user through the shared auth helper
- * and fetches the fund through the container, so the name
- * reads as the registry label the screen shows. Returns
- * null when there is no session or the fund cannot be
- * found.
- *
- * @explanation
- * Use as the resolver of the dynamic metadata title of the
- * fund detail route.
+ * Resolves the session user through the shared auth helper and
+ * fetches the fund through the container, so the name reads as
+ * the registry label the screen shows. Returns null when there
+ * is no session or the fund cannot be found.
  *
  * @param fundId - The fund id to resolve.
  *
@@ -22,10 +26,6 @@ import { FundContainer } from "@/presentation/composition/fund.container"
  *
  * @example
  * const NAME = await LoadFundName("fund-1");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export async function LoadFundName(
   fundId: string

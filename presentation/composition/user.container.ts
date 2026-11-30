@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes User.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { UserRepository } from "@/infrastructure/user/repositories/user.repository"
 import { BulkDeleteUsersUseCase } from "@/services/user/use-cases/bulk-delete-users.use-case"
@@ -22,24 +31,16 @@ interface UserUseCases {
  * Wires the user use cases to the user repository.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot.
- *
- * @explanation
- * Use this container from any server module that needs a
- * user use case.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot.
  *
  * @returns The wired user use cases.
  *
  * @example
  * const { create: CREATE_USER } = UserContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function UserContainer(): UserUseCases {
   const REPOSITORY = new UserRepository(db)

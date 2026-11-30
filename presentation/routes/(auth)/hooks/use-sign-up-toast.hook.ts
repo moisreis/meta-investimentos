@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Sign Up Toast hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -31,22 +40,12 @@ interface UseSignUpToastOptions {
  * validation hint, because the common cause of a rejected
  * sign-up is a field the schema rejected, not a server fault.
  *
- * @explanation
- * Use in the sign-up toast component. Call it once with the
- * status and the error the form hook returned.
- *
  * @param options - The sign-up status and error message.
- * @param options.status - Status reported by the form hook.
- * @param options.errorMessage - Message reported by the form.
  *
  * @returns The toast callbacks, for a caller that wants them.
  *
  * @example
  * useSignUpToast({ status, errorMessage })
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useSignUpToast({
   status,

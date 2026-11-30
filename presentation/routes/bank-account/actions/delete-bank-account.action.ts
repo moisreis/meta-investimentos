@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Delete Bank Account server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { BankAccountContainer } from "@/presentation/composition/bank-account.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertBankAccountAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertBankAccountAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -18,15 +27,10 @@ import { DELETE_BANK_ACCOUNT_SCHEMA } from "../validations/bank-account-actions.
  * Deletes a bank account.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the delete use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the single-row delete
- * flow of the bank account datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the delete use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted bank account id payload.
  *
@@ -36,10 +40,6 @@ import { DELETE_BANK_ACCOUNT_SCHEMA } from "../validations/bank-account-actions.
  * const RESULT = await deleteBankAccountAction({
  *   bankAccountId: "bank-account-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function deleteBankAccountAction(
   input: unknown

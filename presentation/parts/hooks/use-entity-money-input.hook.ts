@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Entity Money Input hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -13,27 +22,16 @@ interface UseEntityMoneyInputParams {
  * Manages the masked **money** input state.
  *
  * @remarks
- * Supports both controlled and uncontrolled modes.
- * Formats input as a signed value with comma decimals.
- *
- * @explanation
- * Use inside the money input to keep the component
- * presentational. Pass `value` and `onChange` for
- * controlled mode.
+ * Supports both controlled and uncontrolled modes. Formats input
+ * as a signed value with comma decimals.
  *
  * @param params - Hook arguments.
- * @param params.value - Controlled masked value.
- * @param params.onChange - Called with masked value on change.
  *
  * @returns Value and change handler.
  *
  * @example
  * const { currentValue, handleChange } =
  *   useEntityMoneyInput({ value, onChange })
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useEntityMoneyInput({
   value,

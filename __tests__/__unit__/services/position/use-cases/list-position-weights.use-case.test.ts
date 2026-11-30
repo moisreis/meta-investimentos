@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List Position Weights.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { ListPositionWeightsUseCase } from "@/services/position/use-cases/list-position-weights.use-case"

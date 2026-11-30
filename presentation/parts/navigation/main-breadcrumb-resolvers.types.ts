@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Main Breadcrumb Resolvers view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 // Contract of the dynamic breadcrumb segments. The
 // resolvers are built where the routes may be imported
 // and handed to the shell, so a part never reaches into

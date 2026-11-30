@@ -1,11 +1,17 @@
+/**
+ * @summary
+ * Renders the Add Another UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddAnotherDialog } from "@/presentation/parts/dialogs/entity-add-another"
 import { PORTFOLIO_DIALOG } from "@/presentation/routes/portfolio/settings/labels.settings"
 
-/**
- * Props for the portfolio add-another dialog.
- */
 export interface PortfolioAddAnotherDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -18,20 +24,12 @@ export interface PortfolioAddAnotherDialogProps {
  * Renders the portfolio add-another prompt dialog.
  *
  * @remarks
- * Wires the shared add-another dialog with the portfolio
- * copy and the back/add-another handlers.
+ * Wires the shared add-another dialog with the portfolio copy
+ * and the back/add-another handlers.
  *
  * @param props - Props of the portfolio add-another dialog.
- * @param props.open - Controls the dialog visibility.
- * @param props.onOpenChange - Reports the open state.
- * @param props.onBack - Back-to-table handler.
- * @param props.onAddAnother - Add-another handler.
  *
  * @returns The portfolio add-another prompt dialog.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function PortfolioAddAnotherDialog({
   open,

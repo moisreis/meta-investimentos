@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Chart UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"

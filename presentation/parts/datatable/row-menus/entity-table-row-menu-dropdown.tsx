@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Table Row Menu Dropdown UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { Fragment } from "react"
@@ -14,9 +23,6 @@ import {
 
 import { EntityTableRowMenuButton } from "./entity-table-row-menu-button"
 
-/**
- * A single action of the entity table row menu.
- */
 export interface EntityTableRowMenuAction {
   key: string
   label: string
@@ -25,9 +31,6 @@ export interface EntityTableRowMenuAction {
   onSelect?: () => void
 }
 
-/**
- * Props for the entity table row actions menu.
- */
 export interface EntityTableRowMenuDropdownProps {
   label: string
   actions: EntityTableRowMenuAction[]
@@ -44,10 +47,6 @@ export interface EntityTableRowMenuDropdownProps {
  * @param props - The menu label and the action list.
  *
  * @returns The row actions dropdown.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function EntityTableRowMenuDropdown({
   label,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes _factories.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { EntityId } from "@/value-objects"
 import { CNPJ } from "@/value-objects/cnpj.vo"
 import { CPF } from "@/value-objects/cpf.vo"
@@ -38,9 +47,8 @@ import type { UserRole } from "@/lib/auth/user-role"
 // -------------------------------------------------------------------
 
 /**
- * Creates a nominal **EntityId** from a raw string.
- *
  * @param value - Raw identifier, defaults to a stable test id.
+ *
  * @returns Branded EntityId.
  */
 export function buildEntityId(
@@ -50,9 +58,8 @@ export function buildEntityId(
 }
 
 /**
- * Creates a valid CNPJ value object.
- *
  * @param value - Raw CNPJ digits.
+ *
  * @returns Validated CNPJ.
  */
 export function buildCnpj(
@@ -62,14 +69,14 @@ export function buildCnpj(
 }
 
 /**
- * Creates a **unique** valid CNPJ value object.
- *
  * @remarks
- * The `fund` table enforces a unique constraint on `cnpj`, so tests that
- * persist several funds need distinct values. Pass a distinct 12-digit base
- * per call and the check digits are derived deterministically.
+ * The `fund` table enforces a unique constraint on `cnpj`, so
+ * tests that persist several funds need distinct values. Pass a
+ * distinct 12-digit base per call and the check digits are
+ * derived deterministically.
  *
  * @param base - First twelve digits of the CNPJ.
+ *
  * @returns Validated CNPJ whose digits are unique to `base`.
  */
 export function buildUniqueCnpj(base: string): CNPJ {
@@ -100,9 +107,8 @@ export function buildUniqueCnpj(base: string): CNPJ {
 }
 
 /**
- * Creates a valid CPF value object.
- *
  * @param value - Raw CPF digits.
+ *
  * @returns Validated CPF.
  */
 export function buildCpf(value: string = "52998224725"): CPF {
@@ -110,14 +116,14 @@ export function buildCpf(value: string = "52998224725"): CPF {
 }
 
 /**
- * Creates a **unique** valid CPF value object.
- *
  * @remarks
- * The `user` table enforces a unique constraint on `cpf`, so tests that
- * persist several users need distinct values. Pass a distinct 9-digit base
- * per call and the check digits are derived deterministically.
+ * The `user` table enforces a unique constraint on `cpf`, so
+ * tests that persist several users need distinct values. Pass a
+ * distinct 9-digit base per call and the check digits are
+ * derived deterministically.
  *
  * @param base - First nine digits of the CPF.
+ *
  * @returns Validated CPF whose digits are unique to `base`.
  */
 export function buildUniqueCpf(base: string): CPF {
@@ -143,9 +149,8 @@ export function buildUniqueCpf(base: string): CPF {
 }
 
 /**
- * Creates a **PositiveMoney** value object.
- *
  * @param value - Raw decimal string.
+ *
  * @returns Validated PositiveMoney.
  */
 export function buildPositiveMoney(
@@ -155,9 +160,8 @@ export function buildPositiveMoney(
 }
 
 /**
- * Creates a **QuotaPrice** value object.
- *
  * @param value - Raw decimal string.
+ *
  * @returns Validated QuotaPrice.
  */
 export function buildQuotaPrice(
@@ -167,9 +171,8 @@ export function buildQuotaPrice(
 }
 
 /**
- * Creates a **QuotaQuantity** value object.
- *
  * @param value - Raw decimal string.
+ *
  * @returns Validated QuotaQuantity.
  */
 export function buildQuotaQuantity(
@@ -179,9 +182,8 @@ export function buildQuotaQuantity(
 }
 
 /**
- * Creates a **SignedMoney** value object.
- *
  * @param value - Raw decimal string, may be negative.
+ *
  * @returns Validated SignedMoney.
  */
 export function buildSignedMoney(
@@ -191,9 +193,8 @@ export function buildSignedMoney(
 }
 
 /**
- * Creates a **SignedPercentage** value object.
- *
  * @param value - Raw decimal string, may be negative.
+ *
  * @returns Validated SignedPercentage.
  */
 export function buildSignedPercentage(
@@ -207,9 +208,8 @@ export function buildSignedPercentage(
 // -------------------------------------------------------------------
 
 /**
- * Builds a **Bank** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Bank instance.
  */
 export function buildBank(
@@ -233,9 +233,8 @@ export function buildBank(
 }
 
 /**
- * Builds a **BankAccount** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready BankAccount instance.
  */
 export function buildBankAccount(
@@ -264,9 +263,8 @@ export function buildBankAccount(
 }
 
 /**
- * Builds a **Category** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Category instance.
  */
 export function buildCategory(
@@ -288,9 +286,8 @@ export function buildCategory(
 }
 
 /**
- * Builds a **Benchmark** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Benchmark instance.
  */
 export function buildBenchmark(
@@ -312,9 +309,8 @@ export function buildBenchmark(
 }
 
 /**
- * Builds a **BenchmarkHistory** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready BenchmarkHistory instance.
  */
 export function buildBenchmarkHistory(
@@ -339,9 +335,8 @@ export function buildBenchmarkHistory(
 }
 
 /**
- * Builds a **CheckingAccount** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready CheckingAccount instance.
  */
 export function buildCheckingAccount(
@@ -365,9 +360,8 @@ export function buildCheckingAccount(
 }
 
 /**
- * Builds a **Fund** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Fund instance.
  */
 export function buildFund(
@@ -418,9 +412,8 @@ export function buildFund(
 }
 
 /**
- * Builds a **Norm** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Norm instance.
  */
 export function buildNorm(
@@ -459,9 +452,8 @@ export function buildNorm(
 }
 
 /**
- * Builds a **NormsPortfolios** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready NormsPortfolios instance.
  */
 export function buildNormsPortfolios(
@@ -496,9 +488,8 @@ export function buildNormsPortfolios(
 }
 
 /**
- * Builds a **Portfolio** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Portfolio instance.
  */
 export function buildPortfolio(
@@ -530,9 +521,8 @@ export function buildPortfolio(
 }
 
 /**
- * Builds a **Position** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Position instance.
  */
 export function buildPosition(
@@ -572,9 +562,8 @@ export function buildPosition(
 }
 
 /**
- * Builds a **Quota** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Quota instance.
  */
 export function buildQuota(
@@ -598,9 +587,8 @@ export function buildQuota(
 }
 
 /**
- * Builds a **Statement** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Statement instance.
  */
 export function buildStatement(
@@ -636,9 +624,8 @@ export function buildStatement(
 }
 
 /**
- * Builds a **TransactionAllocation** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready TransactionAllocation instance.
  */
 export function buildTransactionAllocation(
@@ -668,9 +655,8 @@ export function buildTransactionAllocation(
 }
 
 /**
- * Builds a **User** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready User instance.
  */
 export function buildUser(
@@ -706,9 +692,8 @@ export function buildUser(
 }
 
 /**
- * Builds an **Account** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Account instance.
  */
 export function buildAccount(
@@ -752,9 +737,8 @@ export function buildAccount(
 }
 
 /**
- * Builds a **Session** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Session instance.
  */
 export function buildSession(
@@ -792,9 +776,8 @@ export function buildSession(
 }
 
 /**
- * Builds a **Verification** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Verification instance.
  */
 export function buildVerification(
@@ -822,9 +805,8 @@ export function buildVerification(
 }
 
 /**
- * Builds an **Application** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Application instance.
  */
 export function buildApplication(
@@ -865,9 +847,8 @@ export function buildApplication(
 }
 
 /**
- * Builds a **Withdrawal** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready Withdrawal instance.
  */
 export function buildWithdrawal(
@@ -908,9 +889,8 @@ export function buildWithdrawal(
 }
 
 /**
- * Builds an **AuditLog** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready AuditLog instance.
  */
 export function buildAuditLog(
@@ -940,9 +920,8 @@ export function buildAuditLog(
 }
 
 /**
- * Builds a **PortfolioPerformance** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready PortfolioPerformance instance.
  */
 export function buildPortfolioPerformance(
@@ -1026,9 +1005,8 @@ export function buildPortfolioPerformance(
 }
 
 /**
- * Builds a **PositionPerformance** entity.
- *
  * @param overrides - Optional property overrides.
+ *
  * @returns Persisted-ready PositionPerformance instance.
  */
 export function buildPositionPerformance(

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Get Statement use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IStatement } from "@domain/statement/interfaces/statement.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -16,18 +25,10 @@ export interface GetStatementInput {
  * Throws **NotFoundError** when no statement matches the
  * provided id.
  *
- * @explanation
- * Use this use case to fetch a single statement through
- * the service layer.
- *
  * @example
  * const STATEMENT = await GET_STATEMENT_USE_CASE.execute({
  *   statementId: "statement-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GetStatementUseCase {
   constructor(private statementRepository: IStatement) {}
@@ -40,10 +41,6 @@ export class GetStatementUseCase {
    * Throws **NotFoundError** when no statement matches the
    * provided id.
    *
-   * @explanation
-   * Use this method to fetch a single statement through
-   * the service layer.
-   *
    * @param input - Payload with the target statement id.
    *
    * @returns The matching statement.
@@ -52,10 +49,6 @@ export class GetStatementUseCase {
    * const STATEMENT = await GET_STATEMENT_USE_CASE.execute({
    *   statementId: "statement-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: GetStatementInput

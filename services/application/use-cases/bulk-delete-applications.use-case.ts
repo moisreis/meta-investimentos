@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Bulk Delete Applications use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IApplication } from "@domain/application/interfaces/application.interface"
 import { EntityId } from "@/value-objects"
 
@@ -10,23 +19,15 @@ export interface BulkDeleteApplicationsInput {
  * Deletes multiple `Application` records.
  *
  * @remarks
- * Hydrates each application by its id and removes the rows
- * that still exist. Rows that no longer exist are silently
- * skipped. The repository contract exposes single-row
- * deletes, so each removal runs through `delete(id)`.
- *
- * @explanation
- * Use this use case to remove many applications of the
- * registry through the service layer.
+ * Hydrates each application by its id and removes the rows that
+ * still exist. Rows that no longer exist are silently skipped.
+ * The repository contract exposes single-row deletes, so each
+ * removal runs through `delete(id)`.
  *
  * @example
  * await BULK_DELETE_APPLICATIONS_USE_CASE.execute({
  *   applicationIds: ["application-1", "application-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export class BulkDeleteApplicationsUseCase {
   constructor(private applicationRepository: IApplication) {}
@@ -36,12 +37,8 @@ export class BulkDeleteApplicationsUseCase {
    * Removes the applications with the provided ids.
    *
    * @remarks
-   * Skips ids without a matching row. Returns early when
-   * the list is empty.
-   *
-   * @explanation
-   * Use this method to delete the selected application rows
-   * of the registry in a single flow.
+   * Skips ids without a matching row. Returns early when the list
+   * is empty.
    *
    * @param input - Payload with the target application ids.
    *
@@ -51,10 +48,6 @@ export class BulkDeleteApplicationsUseCase {
    * await BULK_DELETE_APPLICATIONS_USE_CASE.execute({
    *   applicationIds: ["application-1", "application-2"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-20
    */
   async execute(
     input: BulkDeleteApplicationsInput

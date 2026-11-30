@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddDialog } from "@/presentation/parts/dialogs/entity-add"
@@ -13,9 +22,6 @@ import {
 
 import { BenchmarkHistoryAddAnotherDialog } from "./add-another"
 
-/**
- * Props for the record rate dialog.
- */
 export interface BenchmarkHistoryAddDialogProps {
   dialog: EntityAddDialogModel
   benchmarks: BenchmarkRow[]
@@ -27,20 +33,14 @@ export interface BenchmarkHistoryAddDialogProps {
  *
  * @remarks
  * Composes the shared add dialog with the record form and the
- * add-another prompt. On success the add-another prompt opens
- * so the user can return to the table or record the next
- * month, which is how a rate series is usually filled in. The
- * result toast fires on both outcomes.
+ * add-another prompt. On success the add-another prompt opens so
+ * the user can return to the table or record the next month,
+ * which is how a rate series is usually filled in. The result
+ * toast fires on both outcomes.
  *
  * @param props - Props of the record rate dialog.
- * @param props.dialog - The add dialog flow state.
- * @param props.benchmarks - Options of the index field.
  *
  * @returns The record rate dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function BenchmarkHistoryAddDialog({
   dialog,

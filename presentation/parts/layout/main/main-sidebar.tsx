@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Main Sidebar UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { ReactNode } from "react"
 
 import {
@@ -62,16 +71,12 @@ const SIDEBAR_ICONS: Record<string, ReactNode> = {
  * Resolves the sidebar icon of a navigation item.
  *
  * @remarks
- * Falls back to null when the href has no icon so the
- * group item still renders without breaking.
+ * Falls back to null when the href has no icon so the group item
+ * still renders without breaking.
  *
  * @param item - The navigation item.
  *
  * @returns The icon element or `null`.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function SidebarIconFor(item: MainNavigationItem): ReactNode {
   return SIDEBAR_ICONS[item.href] ?? null

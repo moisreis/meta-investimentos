@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load User Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadUsers } from "../helpers/load-users.helper"
 import type { UserListProps } from "../pages/list"
 
@@ -13,10 +22,6 @@ import type { UserListProps } from "../pages/list"
  *
  * @example
  * const PROPS = await LoadUserPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadUserPageProps(): Promise<UserListProps> {
   const LOADED = await LoadUsers()

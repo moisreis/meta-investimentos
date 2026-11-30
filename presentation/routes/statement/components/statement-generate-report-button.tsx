@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Statement Generate Report Button UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconFileText } from "@tabler/icons-react"
@@ -21,19 +30,9 @@ export interface StatementGenerateReportButtonProps {
  * Ghost styled with the report icon and the generation copy,
  * matching the calculate button that sits beside it.
  *
- * @explanation
- * Use wherever a report can be generated: the statement list
- * toolbar, or the portfolio detail toolbar of the portfolio
- * the dialog defaults to.
- *
  * @param props - The click handler.
- * @param props.onClick - Opens the generate dialog.
  *
  * @returns The generate-report button.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
  */
 function StatementGenerateReportButton(
   props: StatementGenerateReportButtonProps

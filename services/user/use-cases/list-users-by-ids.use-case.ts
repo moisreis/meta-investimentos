@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Users By Ids use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IUser } from "@domain/user/interfaces/user.interface"
 import { EntityId } from "@/value-objects"
 import type { UserResponseDTO } from "../dto/user-response.dto"
@@ -12,21 +21,13 @@ export interface ListUsersByIdsInput {
  * Lists the `User` entries with the provided ids.
  *
  * @remarks
- * Batches the lookup so a single repository call resolves
- * every id instead of one query per user.
- *
- * @explanation
- * Use this use case to hydrate many users at once, such as
- * resolving the actors of an audit trail.
+ * Batches the lookup so a single repository call resolves every
+ * id instead of one query per user.
  *
  * @example
  * const USERS = await LIST_USERS_BY_IDS_USE_CASE.execute({
  *   userIds: ["user-1", "user-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class ListUsersByIdsUseCase {
   constructor(private userRepository: IUser) {}
@@ -36,8 +37,8 @@ export class ListUsersByIdsUseCase {
    * Fetches the users matching the provided ids.
    *
    * @remarks
-   * Returns only the users that exist. Callers resolve the
-   * missing ones individually.
+   * Returns only the users that exist. Callers resolve the missing
+   * ones individually.
    *
    * @param input - Payload with the target user ids.
    *
@@ -47,10 +48,6 @@ export class ListUsersByIdsUseCase {
    * const USERS = await LIST_USERS_BY_IDS_USE_CASE.execute({
    *   userIds: ["user-1", "user-2"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: ListUsersByIdsInput

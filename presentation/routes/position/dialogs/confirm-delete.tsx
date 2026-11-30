@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Confirm Delete UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityConfirmDeleteDialog } from "@/presentation/parts/dialogs/entity-confirm-delete"
@@ -7,9 +16,6 @@ import { usePositionRowActions } from "@/presentation/routes/position/hooks/use-
 import { POSITION_DATATABLE } from "@/presentation/routes/position/settings/labels.settings"
 import type { PositionRowLookup } from "@/presentation/routes/position/types/position-list.types"
 
-/**
- * Props for the position confirm-delete dialog.
- */
 export interface PositionConfirmDeleteDialogProps {
   dialog: ReturnType<typeof usePositionRowActions>
   lookups: { rows: Record<string, PositionRowLookup> }
@@ -20,20 +26,14 @@ export interface PositionConfirmDeleteDialogProps {
  * Renders the position confirm-delete dialog flow.
  *
  * @remarks
- * Composes the shared confirm-delete dialog with the
- * position copy and the delete result toast. The title and
- * description come from the datatable settings; the fund
- * name resolves per row through the lookup presenter.
+ * Composes the shared confirm-delete dialog with the position
+ * copy and the delete result toast. The title and description
+ * come from the datatable settings; the fund name resolves per
+ * row through the lookup presenter.
  *
  * @param props - Props of the confirm-delete dialog.
- * @param props.dialog - The row actions flow state.
- * @param props.lookups - The position row lookups.
  *
  * @returns The position confirm-delete dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function PositionConfirmDeleteDialog({
   dialog,

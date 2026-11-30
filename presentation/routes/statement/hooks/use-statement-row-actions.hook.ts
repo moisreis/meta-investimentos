@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Statement Row Actions hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityRowActions } from "@/presentation/parts/hooks/use-entity-row-actions.hook"
@@ -8,23 +17,18 @@ import { useStatementOpenReport } from "./use-statement-open-report.hook"
 
 /**
  * @summary
- * Binds the statement row actions to the shared
- * entity row actions hook.
+ * Binds the statement row actions to the shared entity row
+ * actions hook.
  *
  * @remarks
- * Maps the row id to the route delete server action
- * and wires the open action of the row. Opening is
- * checked first so a report whose month holds no IPCA
- * reading states why in-app instead of opening a blank
- * tab, and the check also owns the notice dialog state
- * the list page renders.
+ * Maps the row id to the route delete server action and wires
+ * the open action of the row. Opening is checked first so a
+ * report whose month holds no IPCA reading states why in-app
+ * instead of opening a blank tab, and the check also owns the
+ * notice dialog state the list page renders.
  *
  * @returns The row actions, the delete dialog state
  *   and the open-report notice state.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function useStatementRowActions() {
   const openReport = useStatementOpenReport()

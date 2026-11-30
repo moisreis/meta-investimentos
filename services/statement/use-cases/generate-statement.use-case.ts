@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Generate Statement use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Statement } from "@domain/statement/entities/statement.entity"
 import { IStatement } from "@domain/statement/interfaces/statement.interface"
 import type { StatementResponseDTO } from "../dto/statement-response.dto"
@@ -19,13 +28,9 @@ export interface GenerateStatementInput {
  * Generates a `Statement` and persists it.
  *
  * @remarks
- * Builds entity props through the create mapper, adds
- * the file url produced downstream, and saves the
- * statement with the statement repository.
- *
- * @explanation
- * Use this use case to register a generated statement
- * through the service layer.
+ * Builds entity props through the create mapper, adds the file
+ * url produced downstream, and saves the statement with the
+ * statement repository.
  *
  * @example
  * const STATEMENT = await GENERATE_STATEMENT_USE_CASE.execute({
@@ -35,10 +40,6 @@ export interface GenerateStatementInput {
  *   generatedByUserId: "user-1",
  *   fileUrl: "https://storage.example.com/s1.pdf",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GenerateStatementUseCase {
   constructor(private statementRepository: IStatement) {}
@@ -48,13 +49,9 @@ export class GenerateStatementUseCase {
    * Generates and persists the statement.
    *
    * @remarks
-   * Builds entity props through the create mapper, adds
-   * the file url produced downstream, and saves the
-   * statement with the statement repository.
-   *
-   * @explanation
-   * Use this method to register a generated statement
-   * through the service layer.
+   * Builds entity props through the create mapper, adds the file
+   * url produced downstream, and saves the statement with the
+   * statement repository.
    *
    * @param input - The statement generation payload.
    *
@@ -69,10 +66,6 @@ export class GenerateStatementUseCase {
    *     generatedByUserId: "user-1",
    *     fileUrl: "https://storage.example.com/s1.pdf",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: GenerateStatementInput

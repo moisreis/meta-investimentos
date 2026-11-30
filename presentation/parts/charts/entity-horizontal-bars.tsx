@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Horizontal Bars UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -42,9 +51,6 @@ const MAX_BAR_SIZE = 16
 // once the layout is horizontal.
 const BAR_RADIUS: [number, number, number, number] = [0, 4, 4, 0]
 
-/**
- * Props of the horizontal bar chart.
- */
 export interface EntityHorizontalBarsProps {
   // The chart resolved by the route.
   model: EntityChartModel
@@ -55,30 +61,25 @@ export interface EntityHorizontalBarsProps {
  * Draws the series of a chart as horizontal bars.
  *
  * @remarks
- * The same model a `bar` chart reads, with the axes swapped:
- * the categories run down the left and the values run across
- * the bottom. Every other kind of this chart system plots a
- * series over time, where the category is a short date and the
- * vertical axis is the cheap one to spend width on. Here the
- * categories are names, so the layout gives them a column of
- * their own and measures it from the longest one, and spends
- * the rest of the card on the values.
+ * The same model a `bar` chart reads, with the axes swapped: the
+ * categories run down the left and the values run across the
+ * bottom. Every other kind of this chart system plots a series
+ * over time, where the category is a short date and the vertical
+ * axis is the cheap one to spend width on. Here the categories
+ * are names, so the layout gives them a column of their own and
+ * measures it from the longest one, and spends the rest of the
+ * card on the values.
  *
  * The category axis renders every label (`interval={0}`) rather
  * than thinning them, because a norm dropped off the axis
  * disappears from the comparison without saying so.
  *
  * @param props - Props of the horizontal bar chart.
- * @param props.model - The chart resolved by the route.
  *
  * @returns The horizontal bar chart.
  *
  * @example
  * <EntityHorizontalBars model={MODEL} />
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function EntityHorizontalBars({
   model,

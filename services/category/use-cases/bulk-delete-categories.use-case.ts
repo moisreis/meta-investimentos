@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Bulk Delete Categories use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ICategory } from "@domain/category/interfaces/category.interface"
 import { EntityId } from "@/value-objects"
 
@@ -10,22 +19,13 @@ export interface BulkDeleteCategoriesInput {
  * Deletes multiple `Category` records.
  *
  * @remarks
- * Hydrates the categories by their ids and removes the
- * rows that still exist. Missing categories are silently
- * skipped.
- *
- * @explanation
- * Use this use case to remove many categories through
- * the service layer.
+ * Hydrates the categories by their ids and removes the rows that
+ * still exist. Missing categories are silently skipped.
  *
  * @example
  * await BULK_DELETE_CATEGORIES_USE_CASE.execute({
  *   categoryIds: ["category-1", "category-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class BulkDeleteCategoriesUseCase {
   constructor(private categoryRepository: ICategory) {}
@@ -35,13 +35,8 @@ export class BulkDeleteCategoriesUseCase {
    * Removes the categories with the provided ids.
    *
    * @remarks
-   * Hydrates the categories by their ids and removes
-   * the rows that still exist. Missing categories are
-   * silently skipped.
-   *
-   * @explanation
-   * Use this method to delete many categories in one
-   * operation.
+   * Hydrates the categories by their ids and removes the rows that
+   * still exist. Missing categories are silently skipped.
    *
    * @param input - Payload with the target category ids.
    *
@@ -52,10 +47,6 @@ export class BulkDeleteCategoriesUseCase {
    * await BULK_DELETE_CATEGORIES_USE_CASE.execute({
    *   categoryIds: ["category-1", "category-2"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: BulkDeleteCategoriesInput

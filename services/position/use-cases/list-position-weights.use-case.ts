@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Position Weights use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 import type { IApplication } from "@domain/application/interfaces/application.interface"
@@ -48,18 +57,14 @@ export interface ListPositionWeightsInput {
  * Groups the amounts of the movements that still count.
  *
  * @remarks
- * Reversed movements never happened, so they are skipped.
- * Every position id maps to the list of amounts that must
- * be summed for it.
+ * Reversed movements never happened, so they are skipped. Every
+ * position id maps to the list of amounts that must be summed
+ * for it.
  *
  * @param movements - The applications or withdrawals to
  * group.
  *
  * @returns The active amounts, keyed by position id.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 function GroupActiveAmounts(
   movements: Movement[]
@@ -86,20 +91,16 @@ function GroupActiveAmounts(
  *
  * @remarks
  * The initial balance of the position is the money it was
- * opened with, and every active movement moves that money
- * in or out of it. The result is signed, because redeeming
- * a position that gained can leave it holding less than
- * what was put into it.
+ * opened
+ * with, and every active movement moves that money in or out of
+ * it. The result is signed, because redeeming a position that
+ * gained can leave it holding less than what was put into it.
  *
  * @param position - The position being measured.
  * @param applications - Active application amounts.
  * @param withdrawals - Active withdrawal amounts.
  *
  * @returns The money invested in the position.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 function CalculateInvestedValue(
   position: Position,
@@ -128,21 +129,15 @@ function CalculateInvestedValue(
 
 /**
  * @summary
- * Sums the invested value of the positions of each
- * portfolio.
+ * Sums the invested value of the positions of each portfolio.
  *
  * @remarks
- * Every position of a portfolio is summed with the same
- * rule, so the reported shares add up to 100% of the
- * portfolio.
+ * Every position of a portfolio is summed with the same rule, so
+ * the reported shares add up to 100% of the portfolio.
  *
  * @param invested - The invested value of each position.
  *
  * @returns The invested value of each portfolio.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 function SumByPortfolio(
   invested: InvestedPosition[]
@@ -167,20 +162,15 @@ function SumByPortfolio(
  * Derives the share a position holds of its portfolio.
  *
  * @remarks
- * A portfolio that holds no money has no share to report,
- * so every position of it weighs nothing instead of
- * dividing by zero. The balance is compared rather than
- * tested for sign, because **Decimal.js** considers zero
- * positive.
+ * A portfolio that holds no money has no share to report, so
+ * every position of it weighs nothing instead of dividing by
+ * zero. The balance is compared rather than tested for sign,
+ * because **Decimal.js** considers zero positive.
  *
  * @param positionBalance - Money invested in the position.
  * @param portfolioBalance - Money invested in the portfolio.
  *
  * @returns The share, in percent units.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 function CalculateWeight(
   positionBalance: SignedMoney,
@@ -201,39 +191,29 @@ function CalculateWeight(
 
 /**
  * @summary
- * Lists the share every position holds of its portfolio,
- * and the money behind each share.
+ * Lists the share every position holds of its portfolio, and the
+ * money behind each share.
  *
  * @remarks
- * The share is driven by the money invested in each
- * position, not by the nominal even split persisted on it,
- * so a position holding R$ 90.000 of a R$ 100.000
- * portfolio weighs 90% while its R$ 10.000 sibling weighs
- * 10%. The whole portfolio is loaded, because the share of
- * a position is a ratio against every sibling position.
+ * The share is driven by the money invested in each position,
+ * not by the nominal even split persisted on it, so a position
+ * holding R$ 90.000 of a R$ 100.000 portfolio weighs 90% while
+ * its R$ 10.000 sibling weighs 10%. The whole portfolio is
+ * loaded, because the share of a position is a ratio against
+ * every sibling position.
  *
- * The invested value travels with the share because both
- * come from the same single pass over the movements, and a
- * caller that has to re-derive the money to size a holding
- * would risk reporting a slice that does not add up to the
- * portfolio. The fund id travels too, so a caller can group
- * the holdings by the bank that custodies their fund without
- * loading the positions a second time.
- *
- * @explanation
- * Use this use case to report how much of a portfolio each
- * position represents, such as the share rendered under the
- * fund name of a position picker or the slice a position
- * takes of a distribution chart.
+ * The invested value travels with the share because both come
+ * from the same single pass over the movements, and a caller
+ * that has to re-derive the money to size a holding would risk
+ * reporting a slice that does not add up to the portfolio. The
+ * fund id travels too, so a caller can group the holdings by the
+ * bank that custodies their fund without loading the positions a
+ * second time.
  *
  * @example
  * const WEIGHTS = await USE_CASE.execute({
  *   portfolioIds: ["portfolio-1"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export class ListPositionWeightsUseCase {
   constructor(
@@ -244,16 +224,12 @@ export class ListPositionWeightsUseCase {
 
   /**
    * @summary
-   * Fetches the share and the invested value of every
-   * position of the provided portfolios.
+   * Fetches the share and the invested value of every position of
+   * the provided portfolios.
    *
    * @remarks
-   * Returns an empty array when no portfolio is provided
-   * or none of them holds a position.
-   *
-   * @explanation
-   * Use this method to list how much of a portfolio each
-   * position holds through the service layer.
+   * Returns an empty array when no portfolio is provided or none
+   * of them holds a position.
    *
    * @param input - Payload with the target portfolio ids.
    *
@@ -264,10 +240,6 @@ export class ListPositionWeightsUseCase {
    * const WEIGHTS = await LIST_WEIGHTS_USE_CASE.execute({
    *   portfolioIds: ["portfolio-1"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-28
    */
   async execute(
     input: ListPositionWeightsInput
@@ -306,22 +278,13 @@ export class ListPositionWeightsUseCase {
    *
    * @remarks
    * Positions are read without an id when they were never
-   * persisted, so they are skipped instead of reported.
-   * The applications and the withdrawals of the remaining
-   * positions are read in a single bulk query each, in
-   * parallel.
-   *
-   * @explanation
-   * Use this method to resolve how much money each
-   * position holds before its share is derived.
+   * persisted, so they are skipped instead of reported. The
+   * applications and the withdrawals of the remaining positions
+   * are read in a single bulk query each, in parallel.
    *
    * @param positions - The positions of the portfolios.
    *
    * @returns The invested value of each persisted position.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-28
    */
   private async loadInvestedValues(
     positions: Position[]

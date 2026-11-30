@@ -3,19 +3,14 @@
  * A position of the session user linked to the fund.
  *
  * @remarks
- * One row shape for the linked positions section of the
- * fund detail screen. The portfolio name is resolved by
- * the overview loader, so the datatable renders names and
- * never reaches into the service layer.
- *
- * @explanation
- * Use this type in the fund detail screen. The overview
- * loader is the only producer, so no view file depends on
+ * One row shape for the linked positions section of the fund
+ * detail screen. The portfolio name is resolved by the overview
+ * loader, so the datatable renders names and never reaches into
  * the service layer.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-30
+ * @date 2026-11-26
  */
 export interface FundLinkedPositionRow {
   // Id of the linked position, used as the navigation
@@ -36,19 +31,9 @@ export interface FundLinkedPositionRow {
  * Data resolved by the fund detail loader.
  *
  * @remarks
- * Carries the fund registry fields the profile block
- * renders, the names of the registries the fund links to
- * and the positions of the session user that hold the
- * fund.
- *
- * @explanation
- * Use this type as the payload of the fund detail screen.
- * The loader maps the registries and the positions onto
- * it, so no view file depends on the service layer.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
+ * Carries the fund registry fields the profile block renders,
+ * the names of the registries the fund links to and the
+ * positions of the session user that hold the fund.
  */
 export interface FundOverviewData {
   // Id of the resolved fund, empty while it cannot be

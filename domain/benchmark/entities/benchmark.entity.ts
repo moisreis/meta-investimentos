@@ -1,4 +1,13 @@
-﻿import { EntityId } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Benchmark domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 export interface BenchmarkProps {
@@ -12,16 +21,8 @@ export interface BenchmarkProps {
  * Represents an investment benchmark.
  *
  * @remarks
- * Must have acronym and name.
- * Instances immutable after creation.
- *
- * @explanation
- * Stores benchmark for performance comparison.
- * Supports renaming and acronym changes.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have acronym and name. Instances immutable after
+ * creation.
  */
 export class Benchmark {
   private readonly _id?: EntityId
@@ -38,15 +39,7 @@ export class Benchmark {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the identity used by the repository
-   * and by `equals` to compare benchmarks.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -59,14 +52,7 @@ export class Benchmark {
    * @remarks
    * Required string.
    *
-   * @explanation
-   * Used as the short label in reports and charts.
-   *
    * @returns Acronym string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get acronym(): string {
     return this.props.acronym
@@ -79,14 +65,7 @@ export class Benchmark {
    * @remarks
    * Required string.
    *
-   * @explanation
-   * Shown as the full benchmark name.
-   *
    * @returns Name string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get name(): string {
     return this.props.name
@@ -99,14 +78,7 @@ export class Benchmark {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -123,15 +95,8 @@ export class Benchmark {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Benchmark.create instead.
-   *
    * @param props - Required benchmark properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<BenchmarkProps>,
@@ -153,12 +118,8 @@ export class Benchmark {
    * Creates a valid Benchmark from the provided properties.
    *
    * @remarks
-   * Validates acronym and name.
-   * createdAt defaults to current time.
-   *
-   * @explanation
-   * Factory method to construct a valid Benchmark.
-   * Throws ValidationError if validation fails.
+   * Validates acronym and name. createdAt defaults to current
+   * time.
    *
    * @param props - Properties required to create the benchmark.
    * @param id - Optional unique identifier.
@@ -170,10 +131,6 @@ export class Benchmark {
    *   acronym: "IBOV",
    *   name: "Ibovespa",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: BenchmarkProps,
@@ -209,20 +166,12 @@ export class Benchmark {
    * @remarks
    * Returns new Benchmark instance with updated name.
    *
-   * @explanation
-   * Use to change benchmark name.
-   * Original instance unchanged.
-   *
    * @param name - New benchmark name.
    *
    * @returns Renamed benchmark.
    *
    * @example
    * const RENAMED = benchmark.rename("Ibovespa Total Return");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public rename(name: string): Benchmark {
     if (!name || name.trim() === "") {
@@ -245,20 +194,12 @@ export class Benchmark {
    * @remarks
    * Returns new Benchmark instance with updated acronym.
    *
-   * @explanation
-   * Use to change benchmark acronym.
-   * Original instance unchanged.
-   *
    * @param acronym - New benchmark acronym.
    *
    * @returns Acronym updated.
    *
    * @example
    * const RECODED = benchmark.changeAcronym("IBX");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public changeAcronym(acronym: string): Benchmark {
     if (!acronym || acronym.trim() === "") {
@@ -287,9 +228,6 @@ export class Benchmark {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two benchmarks by their persisted identity.
-   *
    * @param object - The Benchmark to compare against.
    *
    * @returns True when both IDs match.
@@ -298,10 +236,6 @@ export class Benchmark {
    * const A = Benchmark.create(PROPS, ID);
    * const B = Benchmark.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Benchmark | null): boolean {
     if (object == null || object === undefined) {

@@ -1,14 +1,17 @@
-import type { DateRange } from "react-day-picker"
+/**
+ * @summary
+ * Defines the Position Performance List view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
 
 import type { EntitySelectFilterOption } from "@/presentation/parts/filters/entity-select-filter"
 
 /**
  * @summary
  * Display data resolved for a performance row.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export interface PositionPerformanceRowLookup {
   // Fund name shown as the row title.
@@ -21,18 +24,14 @@ export interface PositionPerformanceRowLookup {
 
 /**
  * @summary
- * Position offered by the position performance calculate
- * confirm dialog.
+ * Position offered by the position performance calculate confirm
+ * dialog.
  *
  * @remarks
- * The portfolio acronym leads the option because the same
- * fund can be held by more than one portfolio: the acronym
- * tells two otherwise identical options apart at a glance,
- * and the fund name below it says which fund is meant.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
+ * The portfolio acronym leads the option because the same fund
+ * can be held by more than one portfolio: the acronym tells two
+ * otherwise identical options apart at a glance, and the fund
+ * name below it says which fund is meant.
  */
 export interface PositionPerformanceCalculationOption {
   // Id of the position, submitted to the form.
@@ -50,12 +49,6 @@ export interface PositionPerformanceLookups {
   // Options offered by the confirm dialog, covering
   // every position of the user.
   calculationOptions: PositionPerformanceCalculationOption[]
-}
-
-// Filters owned by the position performance list.
-export interface PositionPerformanceFilters {
-  positionId: string | undefined
-  dateRange: DateRange | undefined
 }
 
 // Snapshot of an ongoing position performance

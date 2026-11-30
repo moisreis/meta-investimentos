@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Delete Category.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { DeleteCategoryUseCase } from "@/services/category/use-cases/delete-category.use-case"

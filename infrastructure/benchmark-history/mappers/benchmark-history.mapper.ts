@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Benchmark History values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { BenchmarkHistory } from "@domain/benchmark-history/entities/benchmark-history.entity"
 import { EntityId, SignedPercentage } from "@/value-objects"
 import { benchmarkHistory } from "@db-schemas/benchmark-history.schema"
@@ -10,22 +19,12 @@ import { benchmarkHistory } from "@db-schemas/benchmark-history.schema"
  * Reconstructs domain value objects from their persisted
  * primitive representations.
  *
- * @explanation
- * Use this function in the repository layer to build the
- * `BenchmarkHistory` entity from a row of the
- * `benchmark_history` table.
- * It keeps database details out of the domain layer.
- *
  * @param row - Database row returned by **Drizzle**.
  *
  * @returns The hydrated entity.
  *
  * @example
  * const RECORD = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(
   row: typeof benchmarkHistory.$inferSelect
@@ -46,13 +45,8 @@ export function ToDomain(
  * Maps a benchmark history domain entity into persistence data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `benchmark_history` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - Benchmark history domain entity.
  *
@@ -60,10 +54,6 @@ export function ToDomain(
  *
  * @example
  * const RECORD = ToInsert(RECORD);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: BenchmarkHistory
@@ -83,20 +73,12 @@ export function ToInsert(
  * @remarks
  * Omits `createdAt`. It never changes after creation.
  *
- * @explanation
- * Use for updates where **Drizzle** should only touch mutable
- * columns. The timestamp is managed at the database layer.
- *
  * @param entity - Benchmark history domain entity.
  *
  * @returns Row update values.
  *
  * @example
  * const RECORD = ToUpdate(RECORD);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export function ToUpdate(
   entity: BenchmarkHistory

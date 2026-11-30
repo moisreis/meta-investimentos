@@ -6,16 +6,12 @@
  * This DTO is the format of the response for position
  * performance queries.
  *
- * @explanation
- * Use this DTO when exposing a position performance
- * snapshot to the consumers of the service layer.
- *
  * @example
  * const RESPONSE = TO_RESPONSE_DTO(PERFORMANCE_ENTITY);
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface PositionPerformanceResponseDTO {
   id: string

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use User Edit Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityForm } from "@/presentation/parts/hooks/use-entity-form.hook"
@@ -7,21 +16,12 @@ import type { UserRow } from "@/presentation/types/user-row.types"
 
 /**
  * @summary
- * Manages the edit user form state, validation and
- * submission.
+ * Manages the edit user form state, validation and submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the user schema and the
- * update user server action. Seeds the initial values
- * from the provided user.
- *
- * @explanation
- * Use inside the edit user form to keep the component
- * presentational. Pass the user being edited so the
- * fields start with its current values. Wire the
- * returned inputs into controlled fields and call
- * `handleSubmit` on submit. Use `status` to trigger
- * result toasts.
+ * Wraps `useEntityForm` with the user schema and the update user
+ * server action. Seeds the initial values from the provided
+ * user.
  *
  * @param user - User being edited.
  *
@@ -31,10 +31,6 @@ import type { UserRow } from "@/presentation/types/user-row.types"
  * const { name, updateName, firstName, updateFirstName,
  *   lastName, updateLastName, fieldErrors, status,
  *   handleSubmit } = useUserEditForm(user)
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useUserEditForm(user: UserRow) {
   const {

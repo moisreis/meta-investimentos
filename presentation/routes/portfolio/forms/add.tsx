@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -18,9 +27,6 @@ import {
 } from "@/presentation/routes/portfolio/settings/labels.settings"
 import type { NormOption } from "@/presentation/types/norms-portfolio.types"
 
-/**
- * Props for the add portfolio form.
- */
 export interface AddPortfolioFormProps {
   onStatusChange?: (
     status: EntityFormStatus,
@@ -35,25 +41,17 @@ export interface AddPortfolioFormProps {
  * Renders the add portfolio form.
  *
  * @remarks
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the portfolio to the create server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
+ * Validates fields with **Zod** and shows human-readable error
+ * messages. Submits the portfolio to the create server action.
+ * Shows loading state while submitting and reports the submit
+ * status through `onStatusChange` so the parent dialog can react
+ * to the outcome.
  *
  * The norms are not a field of the form but a collection of
  * bounded rows, so they live in their own dialog and are
  * reported back through `updateNorms`.
  *
- * @explanation
- * Use as the add component of the portfolio dialog flow.
- * The parent renders the result toast and the follow-up
- * prompt based on the reported status.
- *
  * @param props - Props of the add portfolio form.
- * @param props.onStatusChange - Reports submit outcomes.
- * @param props.normOptions - The norms to offer.
  *
  * @returns The add portfolio form.
  *
@@ -61,10 +59,6 @@ export interface AddPortfolioFormProps {
  * <AddPortfolioForm
  *   onStatusChange={(status, error) => handle(status, error)}
  *   normOptions={options} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function AddPortfolioForm({
   onStatusChange,

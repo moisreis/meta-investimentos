@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create Norm use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Norm } from "@domain/norm/entities/norm.entity"
 import { INorm } from "@domain/norm/interfaces/norm.interface"
 import type { NormResponseDTO } from "../dto/norm-response.dto"
@@ -20,12 +29,8 @@ export interface CreateNormInput {
  * Creates a new `Norm` and persists it.
  *
  * @remarks
- * Builds entity props through the create mapper and
- * saves the norm with the norm repository.
- *
- * @explanation
- * Use this use case to register a new norm through
- * the service layer.
+ * Builds entity props through the create mapper and saves the
+ * norm with the norm repository.
  *
  * @example
  * const NORM = await CREATE_NORM_USE_CASE.execute({
@@ -36,10 +41,6 @@ export interface CreateNormInput {
  *   maxAllocation: "20",
  *   targetAllocation: "12",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CreateNormUseCase {
   constructor(private normRepository: INorm) {}
@@ -49,12 +50,8 @@ export class CreateNormUseCase {
    * Creates and persists a new norm.
    *
    * @remarks
-   * Builds entity props through the create mapper and
-   * saves the norm with the norm repository.
-   *
-   * @explanation
-   * Use this method to register a new norm through
-   * the service layer.
+   * Builds entity props through the create mapper and saves the
+   * norm with the norm repository.
    *
    * @param input - The norm creation payload.
    *
@@ -69,10 +66,6 @@ export class CreateNormUseCase {
    *   maxAllocation: "20",
    *   targetAllocation: "12",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CreateNormInput

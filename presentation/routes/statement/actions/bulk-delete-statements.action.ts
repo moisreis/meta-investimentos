@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Bulk Delete Statements server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { StatementContainer } from "@/presentation/composition/statement.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertStatementAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertStatementAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -18,15 +27,11 @@ import { BULK_DELETE_STATEMENTS_SCHEMA } from "../validations/statement-actions.
  * Deletes multiple statements.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, including a non-empty cap on the selection,
- * and only then runs the bulk delete use case. The acting
- * user is derived from the session, never from the payload.
- * Returns a human-readable error when anything fails.
- *
- * @explanation
- * Use as the submit target of the bulk delete flow of the
- * statement datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, including a non-empty cap on the selection, and only
+ * then runs the bulk delete use case. The acting user is derived
+ * from the session, never from the payload. Returns a
+ * human-readable error when anything fails.
  *
  * @param input - The untrusted statement ids payload.
  *
@@ -36,10 +41,6 @@ import { BULK_DELETE_STATEMENTS_SCHEMA } from "../validations/statement-actions.
  * const RESULT = await bulkDeleteStatementsAction({
  *   statementIds: ["statement-1", "statement-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function bulkDeleteStatementsAction(
   input: unknown

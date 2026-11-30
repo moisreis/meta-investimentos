@@ -1,4 +1,13 @@
-﻿import {
+/**
+ * @summary
+ * Defines the Withdrawal domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import {
   EntityId,
   type PositiveMoney,
   type QuotaQuantity,
@@ -22,16 +31,8 @@ export interface WithdrawalProps {
  * Represents a fund withdrawal made against a position.
  *
  * @remarks
- * Must have positionId, date, amount, quotas.
- * Instances immutable after creation.
- *
- * @explanation
- * Tracks withdrawal transactions with reversal support.
- * Links to position for **FIFO** allocation.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have positionId, date, amount, quotas. Instances
+ * immutable after creation.
  */
 export class Withdrawal {
   private readonly _id?: EntityId
@@ -48,15 +49,7 @@ export class Withdrawal {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare withdrawals.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -69,14 +62,7 @@ export class Withdrawal {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the position the withdrawal is made against.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get positionId(): EntityId {
     return this.props.positionId
@@ -89,14 +75,7 @@ export class Withdrawal {
    * @remarks
    * Required Date.
    *
-   * @explanation
-   * Fixes the trading day of the withdrawal.
-   *
    * @returns Withdrawal Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get date(): Date {
     return new Date(this.props.date)
@@ -109,14 +88,7 @@ export class Withdrawal {
    * @remarks
    * PositiveMoney value.
    *
-   * @explanation
-   * Cash value paid out by the withdrawal.
-   *
    * @returns PositiveMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get amount(): PositiveMoney {
     return this.props.amount
@@ -129,14 +101,7 @@ export class Withdrawal {
    * @remarks
    * QuotaQuantity value.
    *
-   * @explanation
-   * Quota count drawn for **FIFO** tax lot allocation.
-   *
    * @returns QuotaQuantity.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get quotas(): QuotaQuantity {
     return this.props.quotas
@@ -149,14 +114,7 @@ export class Withdrawal {
    * @remarks
    * Nullable Date.
    *
-   * @explanation
-   * When set, marks the withdrawal as reversed.
-   *
    * @returns Reversal Date or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get reversedAt(): Date | null {
     return this.props.reversedAt
@@ -171,14 +129,7 @@ export class Withdrawal {
    * @remarks
    * Nullable EntityId.
    *
-   * @explanation
-   * Identifies the user who reversed the withdrawal.
-   *
    * @returns EntityId or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get reversedByUserId(): EntityId | null {
     return this.props.reversedByUserId
@@ -191,14 +142,7 @@ export class Withdrawal {
    * @remarks
    * Required number, defaults to zero.
    *
-   * @explanation
-   * Guards concurrent updates in the repository.
-   *
    * @returns Current version number.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   get version(): number {
     return this.props.version
@@ -211,14 +155,7 @@ export class Withdrawal {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -231,14 +168,7 @@ export class Withdrawal {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the withdrawal last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -255,15 +185,8 @@ export class Withdrawal {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Withdrawal.create instead.
-   *
    * @param props - Required withdrawal properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<WithdrawalProps>,
@@ -290,12 +213,8 @@ export class Withdrawal {
    * Creates a valid Withdrawal from the provided properties.
    *
    * @remarks
-   * Validates positionId, date, amount, quotas.
-   * Optional fields default to null; timestamps to now.
-   *
-   * @explanation
-   * Factory method to construct a valid Withdrawal.
-   * Throws ValidationError if validation fails.
+   * Validates positionId, date, amount, quotas. Optional fields
+   * default to null; timestamps to now.
    *
    * @param props - Properties required to create the withdrawal.
    * @param id - Optional unique identifier.
@@ -311,10 +230,6 @@ export class Withdrawal {
    *   amount: PositiveMoney.create("500.00"),
    *   quotas: QuotaQuantity.create("6.123"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: WithdrawalProps,
@@ -360,11 +275,8 @@ export class Withdrawal {
    * Reverses this withdrawal.
    *
    * @remarks
-   * Returns new reversed Withdrawal instance.
-   * Cannot reverse already reversed withdrawal.
-   *
-   * @explanation
-   * Cancels the withdrawal and records who reversed it.
+   * Returns new reversed Withdrawal instance. Cannot reverse
+   * already reversed withdrawal.
    *
    * @param userId - Reversing user EntityId.
    * @param now - Reversal timestamp (optional, defaults to now).
@@ -375,10 +287,6 @@ export class Withdrawal {
    * const REVERSED = withdrawal.reverse(
    *   EntityId.create("user-id")
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public reverse(userId: EntityId, now?: Date): Withdrawal {
     if (this._id === undefined) {
@@ -416,9 +324,6 @@ export class Withdrawal {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two withdrawals by their persisted identity.
-   *
    * @param object - The Withdrawal to compare against.
    *
    * @returns True when both IDs match.
@@ -427,10 +332,6 @@ export class Withdrawal {
    * const A = Withdrawal.create(PROPS, ID);
    * const B = Withdrawal.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Withdrawal | null): boolean {
     if (object == null || object === undefined) {

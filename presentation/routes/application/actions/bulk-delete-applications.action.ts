@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Bulk Delete Applications server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { ApplicationContainer } from "@/presentation/composition/application.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertApplicationAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertApplicationAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -18,15 +27,11 @@ import { BULK_DELETE_APPLICATIONS_SCHEMA } from "../validations/application-acti
  * Deletes multiple applications.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, including a non-empty cap on the selection,
- * and only then runs the bulk delete use case. The acting
- * user is derived from the session, never from the payload.
- * Returns a human-readable error when anything fails.
- *
- * @explanation
- * Use as the submit target of the bulk delete flow of the
- * application datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, including a non-empty cap on the selection, and only
+ * then runs the bulk delete use case. The acting user is derived
+ * from the session, never from the payload. Returns a
+ * human-readable error when anything fails.
  *
  * @param input - The untrusted application ids payload.
  *
@@ -36,10 +41,6 @@ import { BULK_DELETE_APPLICATIONS_SCHEMA } from "../validations/application-acti
  * const RESULT = await bulkDeleteApplicationsAction({
  *   applicationIds: ["application-1", "application-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export async function bulkDeleteApplicationsAction(
   input: unknown

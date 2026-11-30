@@ -3,12 +3,8 @@
  * Defines the payload for creating a `BenchmarkHistory`.
  *
  * @remarks
- * The rate may be positive or negative and is a decimal
- * string; the date is ISO 8601.
- *
- * @explanation
- * Use this DTO to register a benchmark rate for a date
- * through the service layer.
+ * The rate may be positive or negative and is a decimal string;
+ * the date is ISO 8601.
  *
  * @example
  * const DTO: CreateBenchmarkHistoryDTO = {
@@ -19,7 +15,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-15
+ * @date 2026-11-26
  */
 export interface CreateBenchmarkHistoryDTO {
   benchmarkId: string

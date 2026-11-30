@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Checking Accounts By Bank Accounts use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ICheckingAccount } from "@domain/checking-account/interfaces/checking-account.interface"
 import { EntityId } from "@/value-objects"
 import type { CheckingAccountResponseDTO } from "../dto/checking-account-response.dto"
@@ -10,30 +19,19 @@ export interface ListCheckingAccountsByBankAccountsInput {
 
 /**
  * @summary
- * Lists the `CheckingAccount` balances of many bank
- * accounts.
+ * Lists the `CheckingAccount` balances of many bank accounts.
  *
  * @remarks
  * Batches the entries of the provided bank account ids in a
  * single query, so a portfolio detail screen can hydrate the
- * daily balance series of every account it owns without an
- * N+1 pattern. An empty id list resolves to an empty list.
- *
- * @explanation
- * Use this use case to load the balance series of the bank
- * accounts of a portfolio through the service layer. The
- * entries are the raw daily snapshots, so the caller decides
- * which window to clamp them to.
+ * daily balance series of every account it owns without an N+1
+ * pattern. An empty id list resolves to an empty list.
  *
  * @example
  * const ENTRIES = await LIST_CHECKING_BY_ACCOUNTS_USE_CASE
  *   .execute({
  *     bankAccountIds: ["bank-account-1"],
  *   });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export class ListCheckingAccountsByBankAccountsUseCase {
   constructor(
@@ -42,12 +40,11 @@ export class ListCheckingAccountsByBankAccountsUseCase {
 
   /**
    * @summary
-   * Fetches the balance entries of the provided bank
-   * accounts.
+   * Fetches the balance entries of the provided bank accounts.
    *
    * @remarks
-   * Delegates the batched lookup to the repository and maps
-   * every entry to the response DTO.
+   * Delegates the batched lookup to the repository and maps every
+   * entry to the response DTO.
    *
    * @param input - Payload with the target bank account ids.
    *
@@ -58,10 +55,6 @@ export class ListCheckingAccountsByBankAccountsUseCase {
    *   .execute({
    *     bankAccountIds: ["bank-account-1"],
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-28
    */
   async execute(
     input: ListCheckingAccountsByBankAccountsInput

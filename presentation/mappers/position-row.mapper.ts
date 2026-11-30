@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Position Row values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { PositionRow } from "@/presentation/types/position-row.types"
 import type { PositionResponseDTO } from "@/services/position/dto/position-response.dto"
 
@@ -6,15 +15,9 @@ import type { PositionResponseDTO } from "@/services/position/dto/position-respo
  * Projects a position read model onto the position row.
  *
  * @remarks
- * Keeps the 6 fields the screens render
- * and drops 3 that stay in the
- * service layer:
- * `initialBalanceDate`, `version`, `updatedAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 6 fields the screens render and drops 3 that stay in
+ * the service layer: `initialBalanceDate`, `version`,
+ * `updatedAt`.
  *
  * @param dto - The position read model.
  *
@@ -22,10 +25,6 @@ import type { PositionResponseDTO } from "@/services/position/dto/position-respo
  *
  * @example
  * const ROW = ToPositionRow(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToPositionRow(
   dto: PositionResponseDTO
@@ -48,15 +47,9 @@ export function ToPositionRow(
  * Projects the position read models onto the position rows.
  *
  * @remarks
- * Keeps the 6 fields the screens render
- * and drops 3 that stay in the
- * service layer:
- * `initialBalanceDate`, `version`, `updatedAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 6 fields the screens render and drops 3 that stay in
+ * the service layer: `initialBalanceDate`, `version`,
+ * `updatedAt`.
  *
  * @param dtos - The position read models.
  *
@@ -64,10 +57,6 @@ export function ToPositionRow(
  *
  * @example
  * const ROWS = ToPositionRows(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToPositionRows(
   dtos: PositionResponseDTO[]

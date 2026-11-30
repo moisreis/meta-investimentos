@@ -1,6 +1,16 @@
+/**
+ * @summary
+ * Handles the Update Benchmark History server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
+import { BENCHMARK_HISTORY_DUPLICATE_MONTH_MESSAGE } from "../settings/labels.settings"
 import { BenchmarkHistoryContainer } from "@/presentation/composition/benchmark-history.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
 import {
@@ -12,14 +22,8 @@ import {
 import type { BenchmarkHistoryResponseDTO } from "@/services/benchmark-history/dto/benchmark-history-response.dto"
 
 import { BuildBenchmarkHistoryDate } from "../helpers/build-benchmark-history-date.helper"
+import { HasBenchmarkHistoryMonth } from "../helpers/has-benchmark-history-month.helper"
 import { UPDATE_BENCHMARK_HISTORY_SCHEMA } from "../validations/benchmark-history-actions.validation"
-
-// Shown when the index and month the correction lands on are
-// already held by another entry. It is reported on the month
-// field as well as in the form alert, because the month is the
-// field to change.
-const DUPLICATE_MONTH_MESSAGE =
-  "Este índice já possui uma taxa registrada neste mês."
 
 /**
  * @summary
@@ -42,9 +46,6 @@ const DUPLICATE_MONTH_MESSAGE =
  * saving a corrected rate without touching the index and the
  * month is not a duplicate of itself.
  *
- * @explanation
- * Use as the submit target of the edit rate form.
- *
  * @param input - The untrusted entry correction payload.
  *
  * @returns The corrected entry, or a failure result.
@@ -56,10 +57,6 @@ const DUPLICATE_MONTH_MESSAGE =
  *   month: "2026-01",
  *   rate: "-1.88",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export async function updateBenchmarkHistoryAction(
   input: unknown
@@ -95,16 +92,19 @@ export async function updateBenchmarkHistoryAction(
       benchmarkId: BENCHMARK_ID,
     })
 
-    const TAKEN = ENTRIES.some(
-      (entry) =>
-        entry.id !== ENTRY_ID &&
-        Date.parse(entry.date) === Date.parse(DATE)
+    const TAKEN = HasBenchmarkHistoryMonth(
+      ENTRIES,
+      DATE,
+      ENTRY_ID
     )
 
     if (TAKEN) {
-      return ActionFailure(DUPLICATE_MONTH_MESSAGE, {
-        month: [DUPLICATE_MONTH_MESSAGE],
-      })
+      return ActionFailure(
+        BENCHMARK_HISTORY_DUPLICATE_MONTH_MESSAGE,
+        {
+          month: [BENCHMARK_HISTORY_DUPLICATE_MONTH_MESSAGE],
+        }
+      )
     }
 
     const ENTRY = await UPDATE_BENCHMARK_HISTORY.execute({

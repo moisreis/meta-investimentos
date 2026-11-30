@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Datatable Kpi Card UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { ComponentType, JSX } from "react"
 import { Badge } from "@/presentation/ui/badge"
 import { cn } from "cn"
@@ -26,32 +35,21 @@ const DOT_INDICATOR_CLASSES: Record<KpiDotIndicator, string> = {
  * Renders one KPI card of the strip of a list screen.
  *
  * @remarks
- * The card holds a figure and the two lines that explain it:
- * the label that names what the figure measures, and the
- * trend and the comparison that sit under it.
+ * The card holds a figure and the two lines that explain it: the
+ * label that names what the figure measures, and the trend and
+ * the comparison that sit under it.
  *
  * The card keeps a floor of its own width, so a strip that
  * scrolls on a narrow screen never squeezes a figure into a
  * column too thin to read it. The floor is dropped once the
- * screen is wide enough to share the width, which is what
- * lets four cards sit side by side on a desktop.
+ * screen is wide enough to share the width, which is what lets
+ * four cards sit side by side on a desktop.
  *
- * The comparison is the one line that gives way: it is the
- * least load-bearing text on the card, so it truncates
- * instead of pushing the figure off the card.
- *
- * @explanation
- * Use this card inside the KPI group of a list screen. The
- * group owns the strip and the card owns the figure, so a
- * screen with one card and a screen with four read the same.
+ * The comparison is the one line that gives way: it is the least
+ * load-bearing text on the card, so it truncates instead of
+ * pushing the figure off the card.
  *
  * @param props - Props of the KPI card.
- * @param props.title - Label naming what the figure measures.
- * @param props.value - The figure, already formatted.
- * @param props.trend - The signed trend of the figure.
- * @param props.comparison - The qualifier of the figure.
- * @param props.dotIndicator - The state of the figure.
- * @param props.icon - The icon of the trend badge.
  *
  * @returns The KPI card.
  *
@@ -61,10 +59,6 @@ const DOT_INDICATOR_CLASSES: Record<KpiDotIndicator, string> = {
  *   value="R$ 1.234.567,89"
  *   dotIndicator="success"
  * />
- *
- * @author Moisés Reis
- *
- * @date 2026-10-21
  */
 export function EntityDatatableKpiCard({
   title,

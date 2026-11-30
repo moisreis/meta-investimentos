@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Delete Position Performance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { DeletePositionPerformanceUseCase } from "@/services/position-performance/use-cases/delete-position-performance.use-case"

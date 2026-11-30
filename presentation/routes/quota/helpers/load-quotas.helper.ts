@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Quotas helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { QuotaContainer } from "@/presentation/composition/quota.container"
 import { ToQuotaRows } from "@/presentation/mappers/quota-row.mapper"
@@ -13,29 +22,20 @@ export interface LoadedQuotaList {
 
 /**
  * @summary
- * Resolves the session user, the registered funds and
- * the quotas stored across those funds.
+ * Resolves the session user, the registered funds and the quotas
+ * stored across those funds.
  *
  * @remarks
- * Derives the acting user from the session, lists all funds
- * and delegates the quota query to the bulk lookup use
- * case. Every read goes through the container, so the
- * delivery layer never touches a repository. Returns null
- * when there is no active session.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the registry listing stay in a single
- * composition point.
+ * Derives the acting user from the session, lists all funds and
+ * delegates the quota query to the bulk lookup use case. Every
+ * read goes through the container, so the delivery layer never
+ * touches a repository. Returns null when there is no active
+ * session.
  *
  * @returns The loaded quota list, or `null`.
  *
  * @example
  * const LOADED = await LoadQuotas();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function LoadQuotas(): Promise<LoadedQuotaList | null> {
   const USER = await RequireSessionUser()

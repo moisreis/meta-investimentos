@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Reverse Withdrawal use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IWithdrawal } from "@domain/withdrawal/interfaces/withdrawal.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -14,22 +23,14 @@ export interface ReverseWithdrawalInput {
  * Reverses an existing `Withdrawal`.
  *
  * @remarks
- * Fetches the withdrawal and applies `reverse` with
- * the provided user, then persists the updated entity.
- *
- * @explanation
- * Use this use case to cancel a withdrawal through
- * the service layer.
+ * Fetches the withdrawal and applies `reverse` with the provided
+ * user, then persists the updated entity.
  *
  * @example
  * const WITHDRAWAL = await REVERSE_WITHDRAWAL_USE_CASE.execute({
  *   withdrawalId: "withdrawal-1",
  *   reversedByUserId: "user-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class ReverseWithdrawalUseCase {
   constructor(private withdrawalRepository: IWithdrawal) {}
@@ -39,12 +40,8 @@ export class ReverseWithdrawalUseCase {
    * Reverses and persists the withdrawal.
    *
    * @remarks
-   * Fetches the withdrawal and applies `reverse` with
-   * the provided user, then persists the updated entity.
-   *
-   * @explanation
-   * Use this method to cancel a withdrawal through
-   * the service layer.
+   * Fetches the withdrawal and applies `reverse` with the provided
+   * user, then persists the updated entity.
    *
    * @param input - Payload with the target withdrawal id
    *                and the reversing user id.
@@ -57,10 +54,6 @@ export class ReverseWithdrawalUseCase {
    *     withdrawalId: "withdrawal-1",
    *     reversedByUserId: "user-1",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: ReverseWithdrawalInput

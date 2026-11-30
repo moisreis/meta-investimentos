@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Delete User use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IUser } from "@domain/user/interfaces/user.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -11,22 +20,13 @@ export interface DeleteUserInput {
  * Deletes an existing `User`.
  *
  * @remarks
- * Fetches the user and removes it when it exists.
- * Throws **NotFoundError** when no user matches the
- * provided id.
- *
- * @explanation
- * Use this use case to remove a user through the
- * service layer.
+ * Fetches the user and removes it when it exists. Throws
+ * **NotFoundError** when no user matches the provided id.
  *
  * @example
  * await DELETE_USER_USE_CASE.execute({
  *   userId: "user-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class DeleteUserUseCase {
   constructor(private userRepository: IUser) {}
@@ -36,13 +36,8 @@ export class DeleteUserUseCase {
    * Deletes the user with the provided id.
    *
    * @remarks
-   * Fetches the user and removes it when it exists.
-   * Throws **NotFoundError** when no user matches the
-   * provided id.
-   *
-   * @explanation
-   * Use this method to remove a user through the
-   * service layer.
+   * Fetches the user and removes it when it exists. Throws
+   * **NotFoundError** when no user matches the provided id.
    *
    * @param input - Payload with the target user id.
    *
@@ -52,10 +47,6 @@ export class DeleteUserUseCase {
    * await DELETE_USER_USE_CASE.execute({
    *   userId: "user-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(input: DeleteUserInput): Promise<void> {
     const ID = EntityId.create(input.userId)

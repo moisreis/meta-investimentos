@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Spinner UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { cn } from "cn"
 import { IconLoader } from "@tabler/icons-react"
 

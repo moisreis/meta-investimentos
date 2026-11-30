@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddDialog } from "@/presentation/parts/dialogs/entity-add"
@@ -12,9 +21,6 @@ import {
 import type { BankAccountSelectOptions } from "../types/bank-account-list.types"
 import { BankAccountAddAnotherDialog } from "./add-another"
 
-/**
- * Props for the bank account add dialog.
- */
 export interface BankAccountAddDialogProps {
   dialog: EntityAddDialogModel
   options: BankAccountSelectOptions
@@ -25,20 +31,14 @@ export interface BankAccountAddDialogProps {
  * Renders the bank account add dialog flow.
  *
  * @remarks
- * Composes the shared add dialog with the add form and
- * the add-another prompt. The result toast fires on
- * success or error; on success the add dialog swaps for
- * the add-another prompt.
+ * Composes the shared add dialog with the add form and the
+ * add-another prompt. The result toast fires on success or
+ * error; on success the add dialog swaps for the add-another
+ * prompt.
  *
  * @param props - Props of the bank account add dialog.
- * @param props.dialog - The add dialog flow state.
- * @param props.options - The registry options.
  *
  * @returns The bank account add dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function BankAccountAddDialog({
   dialog,

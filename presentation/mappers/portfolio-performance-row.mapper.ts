@@ -1,23 +1,26 @@
+/**
+ * @summary
+ * Maps Portfolio Performance Row values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { PortfolioPerformanceRow } from "@/presentation/types/portfolio-performance-row.types"
 import type { PortfolioPerformanceResponseDTO } from "@/services/portfolio-performance/dto/portfolio-performance-response.dto"
 
 /**
  * @summary
- * Projects a portfolio performance read model onto the portfolio performance row.
+ * Projects a portfolio performance read model onto the portfolio
+ * performance row.
  *
  * @remarks
- * Keeps the 8 fields the screens render
- * and drops 11 that stay in the
- * service layer:
- * `applicationTotal`, `redemptionTotal`, `cashFlowNet`,
- *   `returnYearly`, `returnLast12m`, `target`,
- *   `cumulativeTarget`, `inflationSpread`, `riskFreeSpread`,
- *   `marketSpread`, `createdAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 8 fields the screens render and drops 11 that stay
+ * in the service layer: `applicationTotal`, `redemptionTotal`,
+ * `cashFlowNet`, `returnYearly`, `returnLast12m`, `target`,
+ * `cumulativeTarget`, `inflationSpread`, `riskFreeSpread`,
+ * `marketSpread`, `createdAt`.
  *
  * @param dto - The portfolio performance read model.
  *
@@ -25,10 +28,6 @@ import type { PortfolioPerformanceResponseDTO } from "@/services/portfolio-perfo
  *
  * @example
  * const ROW = ToPortfolioPerformanceRow(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToPortfolioPerformanceRow(
   dto: PortfolioPerformanceResponseDTO
@@ -47,21 +46,15 @@ export function ToPortfolioPerformanceRow(
 
 /**
  * @summary
- * Projects the portfolio performance read models onto the portfolio performance rows.
+ * Projects the portfolio performance read models onto the
+ * portfolio performance rows.
  *
  * @remarks
- * Keeps the 8 fields the screens render
- * and drops 11 that stay in the
- * service layer:
- * `applicationTotal`, `redemptionTotal`, `cashFlowNet`,
- *   `returnYearly`, `returnLast12m`, `target`,
- *   `cumulativeTarget`, `inflationSpread`, `riskFreeSpread`,
- *   `marketSpread`, `createdAt`.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 8 fields the screens render and drops 11 that stay
+ * in the service layer: `applicationTotal`, `redemptionTotal`,
+ * `cashFlowNet`, `returnYearly`, `returnLast12m`, `target`,
+ * `cumulativeTarget`, `inflationSpread`, `riskFreeSpread`,
+ * `marketSpread`, `createdAt`.
  *
  * @param dtos - The portfolio performance read models.
  *
@@ -69,10 +62,6 @@ export function ToPortfolioPerformanceRow(
  *
  * @example
  * const ROWS = ToPortfolioPerformanceRows(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToPortfolioPerformanceRows(
   dtos: PortfolioPerformanceResponseDTO[]

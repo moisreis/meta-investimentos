@@ -3,19 +3,13 @@
  * Audit log row rendered by the presentation layer.
  *
  * @remarks
- * Projects the audit log read model onto the fields
- * the screens actually render. Every money and quota
- * value stays a decimal string so the presenters are
- * the only place that formats it.
- *
- * @explanation
- * Use this type in tables, dialogs, forms and hooks.
- * The route loader maps the response DTO into it, so
- * no view file depends on the service layer.
+ * Projects the audit log read model onto the fields the screens
+ * actually render. Every money and quota value stays a decimal
+ * string so the presenters are the only place that formats it.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export interface AuditLogRow {
   id: string

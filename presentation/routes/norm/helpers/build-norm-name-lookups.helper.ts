@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Norm Name Lookups helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { CategoryRow } from "@/presentation/types/category-row.types"
 
 import type { NormNameLookups } from "../types/norm-list.types"
@@ -12,13 +21,8 @@ export const EMPTY_NORM_NAME_LOOKUPS: NormNameLookups = {
  * Builds the name lookups of the norm datatable.
  *
  * @remarks
- * Maps each category id to its display name so the
- * datatable can resolve the category column without
- * joining tables.
- *
- * @explanation
- * Use this helper in loaders that need the name records
- * consumed by the norm datatable columns.
+ * Maps each category id to its display name so the datatable can
+ * resolve the category column without joining tables.
  *
  * @param categories - The registered categories.
  *
@@ -26,10 +30,6 @@ export const EMPTY_NORM_NAME_LOOKUPS: NormNameLookups = {
  *
  * @example
  * const NAMES = BuildNormNameLookups(CATEGORIES);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export function BuildNormNameLookups(
   categories: CategoryRow[]

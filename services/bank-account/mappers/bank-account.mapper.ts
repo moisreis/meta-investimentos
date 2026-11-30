@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Bank Account values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   BankAccount,
   type BankAccountProps,
@@ -11,12 +20,8 @@ import type { BankAccountResponseDTO } from "../dto/bank-account-response.dto"
  * Maps a create `BankAccount` DTO into entity props.
  *
  * @remarks
- * Parses the primitive DTO values into domain value
- * objects required by the entity factory.
- *
- * @explanation
- * Use this function to translate the service payload
- * into valid entity props.
+ * Parses the primitive DTO values into domain value objects
+ * required by the entity factory.
  *
  * @param dto - Transport payload from the service layer.
  *
@@ -24,10 +29,6 @@ import type { BankAccountResponseDTO } from "../dto/bank-account-response.dto"
  *
  * @example
  * const PROPS = toCreateBankAccountProps(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toCreateBankAccountProps(
   dto: CreateBankAccountDTO
@@ -45,11 +46,7 @@ export function toCreateBankAccountProps(
  * Maps a `BankAccount` entity into a response DTO.
  *
  * @remarks
- * Serializes ids to strings and timestamps to ISO
- * 8601 strings.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes ids to strings and timestamps to ISO 8601 strings.
  *
  * @param entity - The bank account domain entity.
  *
@@ -57,10 +54,6 @@ export function toCreateBankAccountProps(
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(
   entity: BankAccount

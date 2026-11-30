@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Header UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -19,10 +28,6 @@ import { tw } from "./shared-statement-report-styles.constants"
  * @param data - The report model to render.
  *
  * @returns The running header.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-07
  */
 export function RunningHeader(props: {
   data: StatementReportData

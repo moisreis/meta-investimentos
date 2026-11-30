@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Benchmark.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { Benchmark } from "@/domain/benchmark/entities/benchmark.entity"

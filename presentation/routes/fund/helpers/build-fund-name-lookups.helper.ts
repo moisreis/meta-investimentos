@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Fund Name Lookups helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { BankRow } from "@/presentation/types/bank-row.types"
 import type { BenchmarkRow } from "@/presentation/types/benchmark-row.types"
 import type { CategoryRow } from "@/presentation/types/category-row.types"
@@ -18,13 +27,10 @@ export const EMPTY_FUND_NAME_LOOKUPS: FundNameLookups = {
  * Builds the name lookups of the fund datatable.
  *
  * @remarks
- * Maps each registry id to its display name so the
- * datatable can resolve the bank, benchmark, norm, and
- * category columns without joining tables.
- *
- * @explanation
- * Use this helper in loaders that need the name
- * records consumed by the fund datatable columns.
+ * Maps each registry id to its display name so the datatable
+ * can
+ * resolve the bank, benchmark, norm, and category columns
+ * without joining tables.
  *
  * @param banks - The registered banks.
  * @param benchmarks - The registered benchmarks.
@@ -36,10 +42,6 @@ export const EMPTY_FUND_NAME_LOOKUPS: FundNameLookups = {
  * @example
  * const NAMES = BuildFundNameLookups(
  *   BANKS, BENCHMARKS, NORMS, CATEGORIES);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildFundNameLookups(
   banks: BankRow[],

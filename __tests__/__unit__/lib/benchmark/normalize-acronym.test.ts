@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Normalize Acronym.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { NormalizeAcronym } from "@/lib/benchmark/normalize-acronym"

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Portfolio Performance Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -19,18 +28,13 @@ interface UsePortfolioPerformanceDatatableFiltersOutput {
  * Coordinates the performance datatable filters.
  *
  * @remarks
- * Owns the portfolio and period filters and narrows the
- * rows by the performance portfolio and the calculation
- * date before the table receives them. The period is
- * inclusive of both edges.
+ * Owns the portfolio and period filters and narrows the rows by
+ * the performance portfolio and the calculation date before the
+ * table receives them. The period is inclusive of both edges.
  *
  * @param performances - The rows rendered by the table.
  *
  * @returns The filter state and the filtered rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function usePortfolioPerformanceDatatableFilters(
   performances: PortfolioPerformanceRow[]

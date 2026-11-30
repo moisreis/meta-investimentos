@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Table Column UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { RowData } from "@tanstack/react-table"
@@ -14,14 +23,9 @@ import type {
   EntityHeader,
   EntityTable,
 } from "../settings/entity-table-features.settings"
-import {
-  ENTITY_TABLE_HEADER_BG,
-  FormatEntityTableAlignClass,
-} from "../settings/entity-table-labels.settings"
+import { ENTITY_TABLE_HEADER_BG } from "../settings/entity-table-labels.settings"
+import { FormatEntityTableAlignClass } from "../settings/entity-table-labels.presenter"
 
-/**
- * Props for the generic entity table column renderer.
- */
 export interface EntityTableColumnProps<TData extends RowData> {
   table: EntityTable<TData>
   header?: EntityHeader<TData>
@@ -43,10 +47,6 @@ export interface EntityTableColumnProps<TData extends RowData> {
  * @param props - The table plus a header or a cell.
  *
  * @returns The rendered header or data column.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function EntityTableColumn<TData extends RowData>({
   table,

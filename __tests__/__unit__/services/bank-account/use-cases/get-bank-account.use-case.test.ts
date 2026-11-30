@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Get Bank Account.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { GetBankAccountUseCase } from "@/services/bank-account/use-cases/get-bank-account.use-case"

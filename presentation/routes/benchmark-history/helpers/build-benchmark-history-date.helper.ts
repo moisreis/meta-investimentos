@@ -6,11 +6,11 @@
  * The user picks a month, but the entry is stored on a `date`
  * column, so the month is anchored to its first day at UTC
  * midnight. Anchoring matters more than it looks: the column
- * sits under a unique pair of `(benchmark, date)`, so any
- * stable day-of-month choice turns the month into the identity
- * of the entry. Picking the first day keeps the stored date
- * readable in a query and matches the start bound the
- * statement period helper already builds from a month key.
+ * sits under a unique pair of `(benchmark, date)`, so any stable
+ * day-of-month choice turns the month into the identity of the
+ * entry. Picking the first day keeps the stored date readable in
+ * a query and matches the start bound the statement period
+ * helper already builds from a month key.
  *
  * The value is returned as an ISO string because that is what
  * the action hands to the use case.
@@ -25,7 +25,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-10-05
+ * @date 2026-11-26
  */
 export function BuildBenchmarkHistoryDate(
   month: string

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Delete Portfolio server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -17,15 +26,11 @@ import { DELETE_PORTFOLIO_SCHEMA } from "../validations/portfolio-actions.valida
  * Deletes a portfolio owned by the signed-in user.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the delete use case with
- * the user id taken from the session, never from the
- * payload. Ownership is enforced by the use case, so a
- * portfolio of another user is reported as missing.
- *
- * @explanation
- * Use as the submit target of the single-row delete flow
- * of the portfolio datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the delete use case with the user
+ * id taken from the session, never from the payload. Ownership
+ * is enforced by the use case, so a portfolio of another user is
+ * reported as missing.
  *
  * @param input - The untrusted portfolio id payload.
  *
@@ -35,10 +40,6 @@ import { DELETE_PORTFOLIO_SCHEMA } from "../validations/portfolio-actions.valida
  * const RESULT = await deletePortfolioAction({
  *   portfolioId: "portfolio-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 export async function deletePortfolioAction(
   input: unknown

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Norm Edit Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { UnmaskPercentage } from "@/presentation/masks/percentage.mask"
@@ -8,22 +17,13 @@ import type { NormRow } from "@/presentation/types/norm-row.types"
 
 /**
  * @summary
- * Manages the edit norm form state, validation and
- * submission.
+ * Manages the edit norm form state, validation and submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the norm schema and the
- * update norm server action. Seeds the initial values
- * from the provided norm, and the masked percentage
- * fields are unmasked before they reach the action.
- *
- * @explanation
- * Use inside the edit norm form to keep the component
- * presentational. Pass the norm being edited so the
- * fields start with its current values. Wire the
- * returned inputs into controlled fields and call
- * `handleSubmit` on submit. Use `status` to trigger
- * result toasts.
+ * Wraps `useEntityForm` with the norm schema and the update norm
+ * server action. Seeds the initial values from the provided
+ * norm, and the masked percentage fields are unmasked before
+ * they reach the action.
  *
  * @param norm - Norm being edited.
  *
@@ -33,10 +33,6 @@ import type { NormRow } from "@/presentation/types/norm-row.types"
  * const { name, updateName, categoryId, updateCategoryId,
  *   fieldErrors, status, handleSubmit } =
  *   useNormEditForm(norm)
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useNormEditForm(norm: NormRow) {
   const {

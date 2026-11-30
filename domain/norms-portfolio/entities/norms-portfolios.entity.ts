@@ -1,4 +1,13 @@
-﻿import { EntityId, type SignedPercentage } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Norms Portfolios domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId, type SignedPercentage } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 export interface NormsPortfoliosProps {
@@ -16,17 +25,8 @@ export interface NormsPortfoliosProps {
  * Represents norm-portfolio relationship with allocation limits.
  *
  * @remarks
- * Must have normId, portfolioId, and min/max/target
- * allocation percentages.
- * Instances are immutable after creation.
- *
- * @explanation
- * Links a regulatory norm to a portfolio with specific limits.
- * Enforces min <= target <= max.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have normId, portfolioId, and min/max/target allocation
+ * percentages. Instances are immutable after creation.
  */
 export class NormsPortfolios {
   private readonly _id?: EntityId
@@ -43,15 +43,7 @@ export class NormsPortfolios {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare relations.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -64,14 +56,7 @@ export class NormsPortfolios {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the regulatory norm applied to the portfolio.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get normId(): EntityId {
     return this.props.normId
@@ -84,14 +69,7 @@ export class NormsPortfolios {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the portfolio bound by the norm limits.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get portfolioId(): EntityId {
     return this.props.portfolioId
@@ -104,14 +82,7 @@ export class NormsPortfolios {
    * @remarks
    * SignedPercentage value.
    *
-   * @explanation
-   * Lower bound used for allocation compliance checks.
-   *
    * @returns SignedPercentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get minAllocation(): SignedPercentage {
     return this.props.minAllocation
@@ -124,14 +95,7 @@ export class NormsPortfolios {
    * @remarks
    * SignedPercentage value.
    *
-   * @explanation
-   * Upper bound used for allocation compliance checks.
-   *
    * @returns SignedPercentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get maxAllocation(): SignedPercentage {
     return this.props.maxAllocation
@@ -144,14 +108,7 @@ export class NormsPortfolios {
    * @remarks
    * SignedPercentage value.
    *
-   * @explanation
-   * Desired value used for allocation compliance checks.
-   *
    * @returns SignedPercentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get targetAllocation(): SignedPercentage {
     return this.props.targetAllocation
@@ -164,14 +121,7 @@ export class NormsPortfolios {
    * @remarks
    * Required number, defaults to zero.
    *
-   * @explanation
-   * Use to guard concurrent updates in the repository.
-   *
    * @returns Current version number.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   get version(): number {
     return this.props.version
@@ -184,14 +134,7 @@ export class NormsPortfolios {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -208,15 +151,8 @@ export class NormsPortfolios {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use NormsPortfolios.create instead.
-   *
    * @param props - Required relation properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<NormsPortfoliosProps>,
@@ -241,10 +177,6 @@ export class NormsPortfolios {
    * Validates all fields and enforces min <= target <= max.
    * createdAt defaults to current time.
    *
-   * @explanation
-   * Factory method to construct a valid NormsPortfolios.
-   * Throws ValidationError if validation fails.
-   *
    * @param props - Properties required to create the relation.
    * @param id - Optional unique identifier.
    *
@@ -262,10 +194,6 @@ export class NormsPortfolios {
    *   maxAllocation: SignedPercentage.create("20"),
    *   targetAllocation: SignedPercentage.create("12"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: NormsPortfoliosProps,
@@ -328,15 +256,12 @@ export class NormsPortfolios {
 
   /**
    * @summary
-   * Updates the allocation bounds of this norm-portfolio relation.
+   * Updates the allocation bounds of this norm-portfolio
+   * relation.
    *
    * @remarks
-   * Returns new NormsPortfolios with updated bounds.
-   * Enforces min <= target <= max.
-   *
-   * @explanation
-   * Use to change allocation constraints.
-   * Original instance unchanged.
+   * Returns new NormsPortfolios with updated bounds. Enforces min
+   * <= target <= max.
    *
    * @param minAllocation - New minimum SignedPercentage.
    * @param targetAllocation - New target SignedPercentage.
@@ -350,10 +275,6 @@ export class NormsPortfolios {
    *   SignedPercentage.create("10"),
    *   SignedPercentage.create("25"),
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-04
    */
   public updateAllocation(
     minAllocation: SignedPercentage,
@@ -404,10 +325,6 @@ export class NormsPortfolios {
    * @remarks
    * Only provided fields changed; ordering re-validated.
    *
-   * @explanation
-   * Returns new NormsPortfolios instance with updated fields.
-   * Original unchanged.
-   *
    * @param options - Fields to update.
    *
    * @returns Updated NormsPortfolios.
@@ -416,10 +333,6 @@ export class NormsPortfolios {
    * const UPDATED = relation.update({
    *   minAllocation: SignedPercentage.create("3"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-04
    */
   public update(options: {
     minAllocation?: SignedPercentage
@@ -479,9 +392,6 @@ export class NormsPortfolios {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two relations by their persisted identity.
-   *
    * @param object - The NormsPortfolios to compare against.
    *
    * @returns True when both IDs match.
@@ -490,10 +400,6 @@ export class NormsPortfolios {
    * const A = NormsPortfolios.create(PROPS, ID);
    * const B = NormsPortfolios.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: NormsPortfolios | null): boolean {
     if (object == null || object === undefined) {

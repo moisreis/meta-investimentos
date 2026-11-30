@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Portfolio Performance Calculate.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import "dotenv/config"
 
 import { db } from "@/clients/database.client"
@@ -21,9 +30,6 @@ import { CalculatePositionPerformanceUseCase } from "@/services/position-perform
 // TYPES
 // ---------------------------------
 
-/**
- * A single portfolio × date calculation unit.
- */
 export interface PortfolioPerformanceCalculationUnit {
   portfolioId: string
   date: Date
@@ -35,20 +41,16 @@ export interface PortfolioPerformanceCalculationUnit {
 
 /**
  * @summary
- * Builds the calculation plan for the given portfolios
- * and date range.
+ * Builds the calculation plan for the given portfolios and date
+ * range.
  *
  * @remarks
- * Enumerates every calendar day between the inclusive
- * start and end dates for each portfolio. The plan is
- * pure and does not touch any external system.
- *
- * @explanation
- * Use this function in the server action to determine
- * how many calculation units the background job must
- * process. The result feeds the progress totals.
+ * Enumerates every calendar day between the inclusive start and
+ * end dates for each portfolio. The plan is pure and does not
+ * touch any external system.
  *
  * @param input - The portfolios and the date boundaries.
+ *
  * @returns The calculation units.
  *
  * @example
@@ -57,10 +59,6 @@ export interface PortfolioPerformanceCalculationUnit {
  *   from: START_DATE,
  *   to: END_DATE,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function buildPerformanceCalculationPlan(input: {
   portfolioIds: string[]
@@ -84,15 +82,11 @@ export function buildPerformanceCalculationPlan(input: {
  *
  * @remarks
  * Instantiates the repositories and the use cases, then
- * delegates to `execute`. This is the composition root
- * called by the background job.
- *
- * @explanation
- * Use this function to wire dependencies once per
- * invocation. Repositories are created fresh so no state
- * leaks between runs.
+ * delegates to `execute`. This is the composition root called by
+ * the background job.
  *
  * @param input - The portfolio and date to calculate.
+ *
  * @returns The calculated performance snapshot, or `null`
  * when the day has no quotes and was skipped.
  *
@@ -101,10 +95,6 @@ export function buildPerformanceCalculationPlan(input: {
  *   portfolioId: "portfolio-1",
  *   date: TARGET_DATE,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function runPortfolioPerformanceCalculation(
   input: PortfolioPerformanceCalculationUnit

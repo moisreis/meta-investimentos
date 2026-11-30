@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Portfolio Performance Dates use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { EntityId } from "@/value-objects"
 import { IPortfolioPerformance } from "@domain/portfolio-performance/interfaces/portfolio-performance.interface"
 
@@ -10,22 +19,14 @@ export interface ListPortfolioPerformanceDatesInput {
  * Lists the distinct days that hold performance snapshots.
  *
  * @remarks
- * Fetches the unique snapshot dates of the provided
- * portfolios, ordered ascending, and exposes each one as a
- * UTC day key (`YYYY-MM-DD`).
- *
- * @explanation
- * Use this use case to build the day index the date range
- * filter uses to disable the days without registries.
+ * Fetches the unique snapshot dates of the provided portfolios,
+ * ordered ascending, and exposes each one as a UTC day key
+ * (`YYYY-MM-DD`).
  *
  * @example
  * const RESULT = await USE_CASE.execute({
  *   portfolioIds: ["portfolio-1"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class ListPortfolioPerformanceDatesUseCase {
   constructor(
@@ -37,13 +38,9 @@ export class ListPortfolioPerformanceDatesUseCase {
    * Fetches and maps the distinct performance dates.
    *
    * @remarks
-   * Fetches the unique snapshot dates of the provided
-   * portfolios, ordered ascending, and exposes each one as a
-   * UTC day key (`YYYY-MM-DD`).
-   *
-   * @explanation
-   * Use this method to build the day index the date range
-   * filter uses to disable the days without registries.
+   * Fetches the unique snapshot dates of the provided portfolios,
+   * ordered ascending, and exposes each one as a UTC day key
+   * (`YYYY-MM-DD`).
    *
    * @param input - The portfolio identifiers.
    *
@@ -53,10 +50,6 @@ export class ListPortfolioPerformanceDatesUseCase {
    * const RESULT = await USE_CASE.execute({
    *   portfolioIds: ["portfolio-1"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: ListPortfolioPerformanceDatesInput

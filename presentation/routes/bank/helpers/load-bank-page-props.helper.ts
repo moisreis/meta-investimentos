@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Bank Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadBanks } from "../helpers/load-banks.helper"
 import { BuildBankRowSummaries } from "../helpers/build-bank-row-summaries.helper"
 import type { BankListProps } from "../pages/list"
@@ -9,18 +18,14 @@ import { BankAccountContainer } from "@/presentation/composition/bank-account.co
  * Resolves the props for the bank list page.
  *
  * @remarks
- * Loads the session banks and the account count shown on
- * each row.
+ * Loads the session banks and the account count shown on each
+ * row.
  *
  * @returns The bank list props, or empty props when there
  * is no active session.
  *
  * @example
  * const PROPS = await LoadBankPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadBankPageProps(): Promise<BankListProps> {
   const LOADED = await LoadBanks()

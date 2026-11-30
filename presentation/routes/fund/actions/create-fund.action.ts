@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Create Fund server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -18,14 +27,10 @@ import { CREATE_FUND_SCHEMA } from "../validations/fund-actions.validation"
  * Creates a new fund.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the create use case.
- * The acting user is derived from the session, never from
- * the payload. Returns a human-readable error when
- * anything fails.
- *
- * @explanation
- * Use as the submit target of the add fund form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the create use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted fund creation payload.
  *
@@ -37,10 +42,6 @@ import { CREATE_FUND_SCHEMA } from "../validations/fund-actions.validation"
  *   name: "Fundo Multi Mercado",
  *   bankId: "bank-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function createFundAction(
   input: unknown

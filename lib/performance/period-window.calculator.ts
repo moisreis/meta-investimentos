@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates period Window.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   GrowthFactor,
   type SignedPercentage,
@@ -5,18 +14,14 @@ import {
 
 /**
  * @summary
- * The read model of a daily performance snapshot shared by
- * the portfolio and the position performance registries.
+ * The read model of a daily performance snapshot shared by the
+ * portfolio and the position performance registries.
  *
  * @remarks
- * Both response DTOs carry these fields with the same types,
- * so the window calculator, the chained return and the chart
- * builders read either registry without knowing which one
- * they were handed.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
+ * Both response DTOs carry these fields with the same types, so
+ * the window calculator, the chained return and the chart
+ * builders read either registry without knowing which one they
+ * were handed.
  */
 export interface PerformanceSnapshot {
   // Snapshot day, as an ISO 8601 string.
@@ -90,41 +95,29 @@ function TimeOf(snapshot: PerformanceSnapshot): number {
 
 /**
  * @summary
- * Clamps a performance series to a window and derives the
- * year and month horizons that close it.
+ * Clamps a performance series to a window and derives the year
+ * and month horizons that close it.
  *
  * @remarks
  * Sorts the series by date, keeps the snapshots inside the
  * inclusive `[from, to]` window and resolves the snapshot
  * immediately before the window opens as the comparison
- * baseline. The year and month horizons start at the
- * calendar year and calendar month of the closing snapshot,
- * never before the window opens, so a narrow selection can
- * never report a gain earned outside it. Boundaries follow
- * the UTC day key convention of the registry filters.
- *
- * @typeParam T - Snapshot type of the resolved registry.
- *
- * @explanation
- * Use this calculator to agree on which snapshots feed a
- * horizon. The use case chains the returns through it, and
- * the summary and the charts read the same window, so the
- * labels and the values can never drift apart.
+ * baseline. The year and month horizons start at the calendar
+ * year and calendar month of the closing snapshot, never before
+ * the window opens, so a narrow selection can never report a
+ * gain earned outside it. Boundaries follow the UTC day key
+ * convention of the registry filters.
  *
  * @param performances - The daily snapshots, in any order.
- * @param from - The inclusive start of the window. Falls
- *   back to the earliest snapshot when `null`.
- * @param to - The inclusive end of the window. Falls back
- *   to the latest snapshot when `null`.
+ * @param from - The inclusive start of the window. Falls back
+ *               to the earliest snapshot when `null`.
+ * @param to - The inclusive end of the window. Falls back to
+ *             the latest snapshot when `null`.
  *
  * @returns The clamped window and its horizon anchors.
  *
  * @example
  * const WINDOW = ResolvePeriodWindow(PERFORMANCES, FROM, TO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ResolvePeriodWindow<
   T extends PerformanceSnapshot,
@@ -198,12 +191,8 @@ export function ResolvePeriodWindow<
  * Sums the daily earnings of a series.
  *
  * @remarks
- * Adds the `earnings` field of each snapshot as a finite
- * amount, so an empty series sums to zero.
- *
- * @explanation
- * Use this calculator to accumulate the gain of a horizon
- * from the snapshots the window resolved.
+ * Adds the `earnings` field of each snapshot as a finite amount,
+ * so an empty series sums to zero.
  *
  * @param series - The snapshots of the horizon.
  *
@@ -211,10 +200,6 @@ export function ResolvePeriodWindow<
  *
  * @example
  * const GAIN = SumSeriesEarnings(WINDOW.yearSeries);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function SumSeriesEarnings<T extends PerformanceSnapshot>(
   series: readonly T[]
@@ -230,14 +215,9 @@ export function SumSeriesEarnings<T extends PerformanceSnapshot>(
  * The money that entered and left a horizon.
  *
  * @remarks
- * `deposits` sums the positive net cash flows and
- * `withdrawals` sums the negative ones as positive amounts,
- * so both figures read as magnitudes and the caller decides
- * the sign it shows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
+ * `deposits` sums the positive net cash flows and `withdrawals`
+ * sums the negative ones as positive amounts, so both figures
+ * read as magnitudes and the caller decides the sign it shows.
  */
 export interface PeriodCashFlows {
   // Money applied inside the horizon, as an amount.
@@ -251,16 +231,11 @@ export interface PeriodCashFlows {
  * Splits a horizon by the direction of its daily cash flows.
  *
  * @remarks
- * Adds the `cashFlowNet` field of each snapshot by its own
- * sign, so a series with no movement resolves to zero on both
- * sides. A day that applies and redeems on the same day nets
- * out, matching the net flow the registry stores and the
- * net flow chart draws.
- *
- * @explanation
- * Use this calculator to explain how a closing balance came
- * from an opening one, next to the earnings sum of the same
- * horizon.
+ * Adds the `cashFlowNet` field of each snapshot by its own sign,
+ * so a series with no movement resolves to zero on both sides. A
+ * day that applies and redeems on the same day nets out,
+ * matching the net flow the registry stores and the net flow
+ * chart draws.
  *
  * @param series - The snapshots of the horizon.
  *
@@ -268,10 +243,6 @@ export interface PeriodCashFlows {
  *
  * @example
  * const FLOWS = SumSeriesCashFlows(WINDOW.inWindow);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
  */
 export function SumSeriesCashFlows<
   T extends PerformanceSnapshot,
@@ -294,29 +265,20 @@ export function SumSeriesCashFlows<
  * Derives the exact daily growth factors of a horizon.
  *
  * @remarks
- * Rebuilds each day's growth factor from the money the
- * snapshot recorded, never from the pre-rounded
- * `returnDaily`. The factor of a day is the closing balance
- * net of its cash flow over the balance that opened it. The
- * opening balance of the first snapshot is recovered from
- * its own earnings (`patrimony - cashFlowNet - earnings`),
- * which is the exact identity the daily earnings were built
- * with, so a window can chain honestly even when the
- * snapshot before it was not loaded.
+ * Rebuilds each day's growth factor from the money the snapshot
+ * recorded, never from the pre-rounded `returnDaily`. The factor
+ * of a day is the closing balance net of its cash flow over the
+ * balance that opened it. The opening balance of the first
+ * snapshot is recovered from its own earnings (`patrimony -
+ * cashFlowNet - earnings`), which is the exact identity the
+ * daily earnings were built with, so a window can chain honestly
+ * even when the snapshot before it was not loaded.
  *
- * Chaining the stored two-decimal `returnDaily` compounds
- * the rounding of every day, which drifts the period return
- * away from the statement by several basis points over a
- * month. Rebuilding from the balances keeps the compounded
- * return exact to the cent.
- *
- * @typeParam T - Snapshot type of the resolved horizon.
- *
- * @explanation
- * Use this calculator whenever a horizon must be compounded.
- * The formula itself stays in the domain return calculator
- * each route chains through, so no delivery layer ever
- * reimplements the chaining.
+ * Chaining the stored two-decimal `returnDaily` compounds the
+ * rounding of every day, which drifts the period return away
+ * from the statement by several basis points over a month.
+ * Rebuilding from the balances keeps the compounded return exact
+ * to the cent.
  *
  * @param series - The snapshots of the horizon, ascending.
  *
@@ -324,10 +286,6 @@ export function SumSeriesCashFlows<
  *
  * @example
  * const FACTORS = SeriesGrowthFactors(WINDOW.yearSeries);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-19
  */
 export function SeriesGrowthFactors<
   T extends PerformanceSnapshot,
@@ -361,28 +319,21 @@ export function SeriesGrowthFactors<
  * Chains a horizon of daily returns into a period return.
  *
  * @remarks
- * Rebuilds the exact growth factor of every day of the
- * series and hands them to the domain return calculator
- * passed in. A horizon holding fewer than two usable daily
- * factors falls back to the trailing return stored on the
- * closing snapshot, and a horizon with no trailing return to
- * fall back to resolves to `null`.
- *
- * @typeParam T - Snapshot type of the resolved horizon.
- *
- * @explanation
- * Use this calculator from the period return use cases of
- * the portfolio and of the position. The formula itself
- * stays in the domain calculator each route chains through,
- * so no delivery layer ever reimplements the chaining.
+ * Rebuilds the exact growth factor of every day of the series
+ * and hands them to the domain return calculator passed in. A
+ * horizon holding fewer than two usable daily factors falls
+ * back
+ * to the trailing return stored on the closing snapshot, and a
+ * horizon with no trailing return to fall back to resolves to
+ * `null`.
  *
  * @param series - The snapshots of the horizon.
- * @param stored - The trailing return of the closing
- *   snapshot, used as the fallback, or `null` when the
- *   horizon has no stored return to fall back to.
- * @param chain - The domain return calculator of the
- *   registry, which turns the daily growth factors into the
- *   chained signed percentage.
+ * @param stored - The trailing return of the closing snapshot,
+ *                 used as the fallback, or `null` when the
+ *                 horizon has no stored return to fall back to.
+ * @param chain - The domain return calculator of the registry,
+ *                which turns the daily growth factors into the
+ *                chained signed percentage.
  *
  * @returns The chained period return, or `null`.
  *
@@ -392,10 +343,6 @@ export function SeriesGrowthFactors<
  *   END.returnYearly,
  *   calculateReturn
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-29
  */
 export function ChainPeriodReturn<T extends PerformanceSnapshot>(
   series: readonly T[],

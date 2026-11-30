@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Quota Date Input UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
@@ -13,9 +22,6 @@ export type EntityQuotaDatesLoader = (input: {
   fundId: string
 }) => Promise<{ success: boolean; data?: string[] }>
 
-/**
- * Props for the quota-aware date picker.
- */
 export interface EntityQuotaDateInputProps {
   id: string
   name: string
@@ -52,31 +58,19 @@ const COPY = {
  *
  * @remarks
  * Gates the shared date part with the quota dates of the
- * selected fund: every day without a quota entry is
- * **disabled** in the calendar. Until those dates resolve the
- * whole grid is disabled, so the user can never commit a day
- * the fund has no price for. Changing the fund clears a date
- * that is no longer available for it.
+ * selected fund: every day without a quota entry is **disabled**
+ * in the calendar. Until those dates resolve the whole grid is
+ * disabled, so the user can never commit a day the fund has no
+ * price for. Changing the fund clears a date that is no longer
+ * available for it.
  *
- * The quota dates are resolved through the loader the
- * route passes in, so the picker carries no dependency
- * on the route that owns the query.
- *
- * @explanation
- * Use for the date field of the application and withdrawal
- * forms, where the date must have a corresponding quota entry
- * for the selected fund.
+ * The quota dates are resolved through the loader the route
+ * passes in, so the picker carries no dependency on the route
+ * that owns the query.
  *
  * @param props - Props of the date input.
- * @param props.fundId - The fund whose quota dates gate the
- * calendar. Pass `undefined` while no fund is selected.
- * @param props.loadDates - Loads the quota dates of a fund.
  *
  * @returns The date picker with quota-gated disabled dates.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function EntityQuotaDateInput({
   id,

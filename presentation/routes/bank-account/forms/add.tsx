@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -14,9 +23,6 @@ import type { BankAccountSelectOptions } from "../types/bank-account-list.types"
 import { useBankAccountAddForm } from "../hooks/use-bank-account-add-form.hook"
 import { BankAccountRegistryCombobox } from "./registry-combobox"
 
-/**
- * Props for the add bank account form.
- */
 export interface AddBankAccountFormProps {
   options: BankAccountSelectOptions
   onStatusChange?: (
@@ -30,27 +36,15 @@ export interface AddBankAccountFormProps {
  * Renders the add bank account form.
  *
  * @remarks
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the bank account to the create server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
- *
- * @explanation
- * Use as the add component of the bank account dialog
- * flow. The parent renders the result toast and the
- * follow-up prompt based on the reported status.
+ * Validates fields with **Zod** and shows human-readable error
+ * messages. Submits the bank account to the create server
+ * action. Shows loading state while submitting and reports the
+ * submit status through `onStatusChange` so the parent dialog
+ * can react to the outcome.
  *
  * @param props - Props of the add bank account form.
- * @param props.options - The registry options.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The add bank account form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function AddBankAccountForm({
   options,

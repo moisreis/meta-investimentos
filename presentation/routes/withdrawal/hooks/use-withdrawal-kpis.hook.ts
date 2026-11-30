@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Withdrawal Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -14,23 +23,17 @@ import { WITHDRAWAL_KPI } from "../settings/labels.settings"
 
 /**
  * @summary
- * Builds the data-driven KPI cards of the withdrawal
- * list.
+ * Builds the data-driven KPI cards of the withdrawal list.
  *
  * @remarks
- * Totals the amounts and quotas of the non-reversed
- * withdrawals and counts the registered rows. Amounts
- * are formatted through the currency presenter, quotas
- * through the quota quantity presenter and the count
- * through the count presenter.
+ * Totals the amounts and quotas of the non-reversed withdrawals
+ * and counts the registered rows. Amounts are formatted through
+ * the currency presenter, quotas through the quota quantity
+ * presenter and the count through the count presenter.
  *
  * @param withdrawals - The rows of the withdrawal list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildWithdrawalKpis(
   withdrawals: readonly WithdrawalRow[]
@@ -74,16 +77,12 @@ export function BuildWithdrawalKpis(
  * Resolves the KPI cards of the withdrawal list.
  *
  * @remarks
- * Delegates the computation to `BuildWithdrawalKpis`
- * and the memoization to the shared entity KPI hook.
+ * Delegates the computation to `BuildWithdrawalKpis` and the
+ * memoization to the shared entity KPI hook.
  *
  * @param input - The withdrawal rows.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useWithdrawalKpis({
   withdrawals,

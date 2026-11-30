@@ -1,16 +1,20 @@
+/**
+ * @summary
+ * Renders the Confirm Delete UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityConfirmDeleteDialog } from "@/presentation/parts/dialogs/entity-confirm-delete"
 import { EntityDeleteToast } from "@/presentation/parts/toasts/entity-delete-toast"
+import { FormatDeleteCategoryDescription } from "@/presentation/routes/category/helpers/format-category-copy.helper"
 import { useCategoryRowActions } from "@/presentation/routes/category/hooks/use-category-row-actions.hook"
-import {
-  CATEGORY_DATATABLE,
-  FormatDeleteCategoryDescription,
-} from "@/presentation/routes/category/settings/labels.settings"
+import { CATEGORY_DATATABLE } from "@/presentation/routes/category/settings/labels.settings"
 
-/**
- * Props for the category confirm-delete dialog.
- */
 export interface CategoryConfirmDeleteDialogProps {
   dialog: ReturnType<typeof useCategoryRowActions>
 }
@@ -20,18 +24,13 @@ export interface CategoryConfirmDeleteDialogProps {
  * Renders the category confirm-delete dialog flow.
  *
  * @remarks
- * Composes the shared confirm-delete dialog with the
- * category copy and the delete result toast. The title
- * and description come from the datatable settings.
+ * Composes the shared confirm-delete dialog with the category
+ * copy and the delete result toast. The title and description
+ * come from the datatable settings.
  *
  * @param props - Props of the confirm-delete dialog.
- * @param props.dialog - The row actions flow state.
  *
  * @returns The category confirm-delete dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function CategoryConfirmDeleteDialog({
   dialog,

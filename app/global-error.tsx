@@ -1,11 +1,18 @@
+/**
+ * @summary
+ * Renders the Global Error UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEffect } from "react"
 
-import {
-  FormatErrorReference,
-  SHARED_GLOBAL_ERROR,
-} from "@/presentation/parts/feedback/settings/shared-feedback-labels.settings"
+import { SHARED_GLOBAL_ERROR } from "@/presentation/parts/feedback/settings/shared-feedback-labels.settings"
+import { FormatErrorReference } from "@/presentation/parts/feedback/settings/shared-feedback-labels.presenter"
 
 // Inline styles, deliberately: the root error boundary
 // replaces the root layout, so the stylesheet that layout
@@ -74,28 +81,20 @@ const STYLE = {
  * Renders the root error boundary of the application.
  *
  * @remarks
- * This is the boundary of last resort: it catches a failure
- * in the root layout itself, so nothing the application
- * provides is on the page. That is why it carries its own
- * document, its own styles and its own words instead of
- * importing the shared feedback parts.
+ * This is the boundary of last resort: it catches a failure in
+ * the root layout itself, so nothing the application provides is
+ * on the page. That is why it carries its own document, its own
+ * styles and its own words instead of importing the shared
+ * feedback parts.
  *
- * `reset` is offered rather than a reload because the
- * boundary can repair the tree when the failure came from a
- * child render. A reader whose data is gone, though, needs a
- * full reload, which is what the button does after the first
- * attempt fails.
+ * `reset` is offered rather than a reload because the boundary
+ * can repair the tree when the failure came from a child render.
+ * A reader whose data is gone, though, needs a full reload,
+ * which is what the button does after the first attempt fails.
  *
  * @param props - Props of the root boundary.
- * @param props.error - The thrown error, read for its
- *   digest.
- * @param props.reset - Re-renders the root segment.
  *
  * @returns The root error screen.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export default function GlobalError({
   error,

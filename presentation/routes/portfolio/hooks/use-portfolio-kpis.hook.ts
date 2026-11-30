@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Portfolio Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -36,21 +45,17 @@ function ToAmount(value: string | null | undefined): number {
  * Builds the data-driven KPI cards of the portfolio list.
  *
  * @remarks
- * Sums the patrimony and the earnings of the latest
- * snapshot of every portfolio exactly, derives the trend
- * badges from the weighted daily return and the earnings
- * ratio, and tallies the portfolio and fund counts. All
- * values are formatted through the presenter files.
+ * Sums the patrimony and the earnings of the latest snapshot of
+ * every portfolio exactly, derives the trend badges from the
+ * weighted daily return and the earnings ratio, and tallies the
+ * portfolio and fund counts. All values are formatted through
+ * the presenter files.
  *
  * @param portfolios - The rows of the portfolio list.
  * @param performanceFor - Resolves the range snapshot.
  * @param summaries - The derived per-row tallies.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function BuildPortfolioKpis(
   portfolios: readonly PortfolioRow[],
@@ -142,17 +147,13 @@ function BuildPortfolioKpis(
  * Resolves the KPI cards of the portfolio list.
  *
  * @remarks
- * Delegates the computation to `BuildPortfolioKpis` and
- * the memoization to the shared entity KPI hook.
+ * Delegates the computation to `BuildPortfolioKpis` and the
+ * memoization to the shared entity KPI hook.
  *
  * @param input - The rows, the snapshot resolver and the
  * derived per-row tallies.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function usePortfolioKpis({
   portfolios,

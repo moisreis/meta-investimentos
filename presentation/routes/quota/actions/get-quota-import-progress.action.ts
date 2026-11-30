@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Get Quota Import Progress server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -17,17 +26,12 @@ import { getQuotaImportJob } from "../jobs/quota-import-job.store"
  * Returns the current snapshot of a quota import job.
  *
  * @remarks
- * Resolves the session first, then validates the job id
- * with **Zod**, and only then reads the in-memory job. The
- * acting user is derived from the session, never from the
- * payload. The payload is preserved as-is: a successful
- * result carries the job snapshot, and `null` is returned
- * when there is no active session or the job no longer
- * exists.
- *
- * @explanation
- * Use as the polling target of the quota import progress
- * dialog.
+ * Resolves the session first, then validates the job id with
+ * **Zod**, and only then reads the in-memory job. The acting
+ * user is derived from the session, never from the payload. The
+ * payload is preserved as-is: a successful result carries the
+ * job snapshot, and `null` is returned when there is no active
+ * session or the job no longer exists.
  *
  * @param input - The untrusted job id payload.
  *
@@ -37,10 +41,6 @@ import { getQuotaImportJob } from "../jobs/quota-import-job.store"
  * const RESULT = await getQuotaImportProgressAction({
  *   jobId: "job-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function getQuotaImportProgressAction(
   input: unknown

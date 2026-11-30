@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Theme Hotkey UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -11,20 +20,12 @@ import { useTheme } from "next-themes"
  * Editable elements must not trigger the theme shortcut.
  * Non-HTML targets return `false`.
  *
- * @explanation
- * This function prevents shortcuts during text entry.
- * It checks common form elements and editable elements.
- * Use it before handling global keyboard shortcuts.
- *
  * @param target - Event target to check.
+ *
  * @returns `true` for typing targets.
  *
  * @example
  * const CAN_TYPE = IsTypingTarget(event.target);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 function IsTypingTarget(target: EventTarget | null): boolean {
   // Rejects targets that are not HTML elements.
@@ -46,15 +47,8 @@ function IsTypingTarget(target: EventTarget | null): boolean {
  * Toggles the theme with the `D` keyboard shortcut.
  *
  * @remarks
- * The shortcut ignores typing targets and modified keys.
- * It also ignores repeated and already handled keyboard
- * events.
- *
- * @explanation
- * This component provides a fast theme switching shortcut.
- * It listens for keyboard events and updates the active
- * theme. Use it inside **NextThemesProvider** for global
- * theme control.
+ * The shortcut ignores typing targets and modified keys. It also
+ * ignores repeated and already handled keyboard events.
  *
  * @returns No rendered content.
  *
@@ -62,10 +56,6 @@ function IsTypingTarget(target: EventTarget | null): boolean {
  * <NextThemesProvider>
  *   <ThemeHotkey />
  * </NextThemesProvider>
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 function ThemeHotkey() {
   // Stores the currently resolved theme.

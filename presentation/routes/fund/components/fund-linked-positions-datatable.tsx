@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Fund Linked Positions Datatable UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconCoins } from "@tabler/icons-react"
@@ -8,9 +17,6 @@ import { useFundLinkedPositionsTable } from "../hooks/use-fund-linked-positions-
 import { FUND_LINKED_POSITIONS } from "../settings/labels.settings"
 import type { FundLinkedPositionRow } from "../types/fund-overview.types"
 
-/**
- * Props of the linked positions section.
- */
 export interface FundLinkedPositionsDatatableProps {
   // The positions of the session user holding the fund.
   rows: readonly FundLinkedPositionRow[]
@@ -22,24 +28,18 @@ export interface FundLinkedPositionsDatatableProps {
  * screen.
  *
  * @remarks
- * Renders the read-only positions datatable, built from
- * the rows resolved by the loader through the section
- * hook, under one quiet heading. An empty list swaps the
- * datatable for the shared empty state, so a fund without
- * positions of the session user explains itself instead
- * of presenting an empty frame.
+ * Renders the read-only positions datatable, built from the rows
+ * resolved by the loader through the section hook, under one
+ * quiet heading. An empty list swaps the datatable for the
+ * shared empty state, so a fund without positions of the session
+ * user explains itself instead of presenting an empty frame.
  *
  * @param props - Props of the linked positions section.
- * @param props.rows - The positions linked to the fund.
  *
  * @returns The linked positions section.
  *
  * @example
  * <FundLinkedPositionsDatatable rows={ROWS} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function FundLinkedPositionsDatatable({
   rows,

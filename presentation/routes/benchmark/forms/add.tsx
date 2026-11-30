@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -12,9 +21,6 @@ import { useBenchmarkAddForm } from "@/presentation/routes/benchmark/hooks/use-b
 
 import { BENCHMARK_FORM } from "@/presentation/routes/benchmark/settings/labels.settings"
 
-/**
- * Props for the add benchmark form.
- */
 export interface AddBenchmarkFormProps {
   onStatusChange?: (
     status: EntityFormStatus,
@@ -27,26 +33,15 @@ export interface AddBenchmarkFormProps {
  * Renders the add benchmark form.
  *
  * @remarks
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the benchmark to the create server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
- *
- * @explanation
- * Use as the add component of the benchmark dialog flow.
- * The parent renders the result toast and the follow-up
- * prompt based on the reported status.
+ * Validates fields with **Zod** and shows human-readable error
+ * messages. Submits the benchmark to the create server action.
+ * Shows loading state while submitting and reports the submit
+ * status through `onStatusChange` so the parent dialog can react
+ * to the outcome.
  *
  * @param props - Props of the add benchmark form.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The add benchmark form.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function AddBenchmarkForm({
   onStatusChange,

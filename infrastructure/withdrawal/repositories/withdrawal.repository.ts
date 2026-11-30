@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Withdrawal repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   and,
   asc,
@@ -37,23 +46,12 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the withdrawal persistence contract.
  *
  * @remarks
- * Maps `withdrawal` rows to `Withdrawal` entities and
- * back. Lookups rely on the primary key and the
- * `(position_id, date)` composite index.
- *
- * @explanation
- * Use this repository for all withdrawal data access
- * in the infrastructure layer. It translates rows into
- * domain entities and persists entity changes. Amounts
- * and quotas are stored as **PostgreSQL** `numeric`
- * and hydrated into value objects.
+ * Maps `withdrawal` rows to `Withdrawal` entities and back.
+ * Lookups rely on the primary key and the `(position_id, date)`
+ * composite index.
  *
  * @example
  * const REPO = new WithdrawalRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class WithdrawalRepository implements IWithdrawal {
   private readonly db: DbClient
@@ -63,21 +61,12 @@ export class WithdrawalRepository implements IWithdrawal {
    * Binds the repository to a database client.
    *
    * @remarks
-   * The client runs every query issued by the
-   * repository.
-   *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
+   * The client runs every query issued by the repository.
    *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new WithdrawalRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -90,20 +79,12 @@ export class WithdrawalRepository implements IWithdrawal {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a withdrawal by its
-   * primary key. Callers must handle the null result.
-   *
    * @param id - The unique identifier of the withdrawal.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const WD = await WD_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<Withdrawal | null> {
     const [ROW] = await this.db
@@ -122,10 +103,6 @@ export class WithdrawalRepository implements IWithdrawal {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to list every withdrawal of a
-   * position without a date filter.
-   *
    * @param positionId - The id of the position.
    *
    * @returns The matching withdrawals.
@@ -133,10 +110,6 @@ export class WithdrawalRepository implements IWithdrawal {
    * @example
    * const WDS = await WD_REPO
    *   .findAllByPositionId(POSITION_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPositionId(
     positionId: EntityId
@@ -154,14 +127,10 @@ export class WithdrawalRepository implements IWithdrawal {
    * Retrieves withdrawals of a position in a period.
    *
    * @remarks
-   * The period is inclusive of both dates. Reversed
-   * withdrawals are excluded, keeping period queries of
-   * active rows consistent with the summed totals.
-   *
-   * @explanation
-   * Use this method to list the active withdrawals of a
-   * position inside a date range for processing or
-   * reporting.
+   * The period is inclusive of both dates. Reversed withdrawals
+   * are excluded, keeping period queries of active rows
+   * consistent
+   * with the summed totals.
    *
    * @param positionId - The id of the position.
    * @param startDate - The start of the period, inclusive.
@@ -172,10 +141,6 @@ export class WithdrawalRepository implements IWithdrawal {
    * @example
    * const WDS = await WD_REPO
    *   .findAllByPositionIdInPeriod(ID, START, END);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPositionIdInPeriod(
     positionId: EntityId,
@@ -200,21 +165,14 @@ export class WithdrawalRepository implements IWithdrawal {
 
   /**
    * @summary
-   * Retrieves withdrawals for many positions in a
-   * period.
+   * Retrieves withdrawals for many positions in a period.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. The
-   * period is inclusive of both dates. Reversed
-   * withdrawals are excluded, so period queries of active
-   * rows stay consistent with the summed totals.
-   *
-   * @explanation
-   * Use this method to aggregate active withdrawals of
-   * multiple positions inside a date range in a
-   * single query. The reversed exclusion keeps
-   * performance calculations from valuing movements that
-   * were reversed.
+   * Batched lookup avoids an N+1 query pattern. The period is
+   * inclusive of both dates. Reversed withdrawals are excluded,
+   * so
+   * period queries of active rows stay consistent with the summed
+   * totals.
    *
    * @param positionIds - The ids of the positions.
    * @param startDate - The start of the period, inclusive.
@@ -227,10 +185,6 @@ export class WithdrawalRepository implements IWithdrawal {
    *   .findAllByPositionIdsInPeriod(
    *     IDS, START, END
    *   );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPositionIdsInPeriod(
     positionIds: EntityId[],
@@ -262,15 +216,9 @@ export class WithdrawalRepository implements IWithdrawal {
    * Retrieves all withdrawals of the provided positions.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns an
-   * empty array when no ids are provided or when none
-   * match. Rows are ordered oldest-first so **FIFO**
-   * consumption is deterministic.
-   *
-   * @explanation
-   * Use this method to hydrate the full withdrawal history
-   * of many positions in a single query, feeding registry
-   * screens that group rows from every portfolio.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no ids are provided or when none match. Rows are
+   * ordered oldest-first so **FIFO** consumption is deterministic.
    *
    * @param positionIds - The ids of the positions.
    *
@@ -279,10 +227,6 @@ export class WithdrawalRepository implements IWithdrawal {
    * @example
    * const WDS = await WITHDRAWAL_REPO
    *   .findAllByPositionIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async findAllByPositionIds(
     positionIds: EntityId[]
@@ -302,20 +246,12 @@ export class WithdrawalRepository implements IWithdrawal {
 
   /**
    * @summary
-   * Sums amounts and quotas for a position in a
-   * period.
+   * Sums amounts and quotas for a position in a period.
    *
    * @remarks
-   * The period is inclusive of both dates. Reversed
-   * withdrawals are excluded from the totals. Returns
-   * null fields when no active withdrawals exist in the
-   * period.
-   *
-   * @explanation
-   * Use this method to compute aggregate totals of a
-   * position within a date range. The aggregation
-   * runs in the database instead of the application
-   * layer.
+   * The period is inclusive of both dates. Reversed withdrawals
+   * are excluded from the totals. Returns null fields when no
+   * active withdrawals exist in the period.
    *
    * @param positionId - The id of the position.
    * @param startDate - The start of the period, inclusive.
@@ -326,10 +262,6 @@ export class WithdrawalRepository implements IWithdrawal {
    * @example
    * const TOTALS = await WD_REPO
    *   .sumByPositionIdInPeriod(ID, START, END);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async sumByPositionIdInPeriod(
     positionId: EntityId,
@@ -366,15 +298,11 @@ export class WithdrawalRepository implements IWithdrawal {
    * Persists the provided withdrawal.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row only when the persisted version
-   * matches the stored version, and bumps the version.
-   * Throws `ConcurrencyError` on version mismatch and
-   * `NotFoundError` when the target row is missing.
-   *
-   * @explanation
-   * Use this method to create or update a withdrawal
-   * with optimistic locking. Returns the persisted entity.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row only when the persisted version matches the
+   * stored version, and bumps the version. Throws
+   * `ConcurrencyError` on version mismatch and `NotFoundError`
+   * when the target row is missing.
    *
    * @param persisted - The withdrawal to persist.
    *
@@ -382,10 +310,6 @@ export class WithdrawalRepository implements IWithdrawal {
    *
    * @example
    * const SAVED = await WD_REPO.save(WD);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: Withdrawal): Promise<Withdrawal> {
     if (persisted.id) {
@@ -439,18 +363,10 @@ export class WithdrawalRepository implements IWithdrawal {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a withdrawal by its
-   * primary key.
-   *
    * @param id - The unique identifier of the withdrawal.
    *
    * @example
    * await WD_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db.delete(withdrawal).where(eq(withdrawal.id, id))

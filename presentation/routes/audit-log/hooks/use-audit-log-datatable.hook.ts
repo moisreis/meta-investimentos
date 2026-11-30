@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Audit Log Datatable hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useMemo } from "react"
@@ -30,14 +39,10 @@ const COLUMN_HELPER = createColumnHelper<
  * date descending so the newest activity appears first.
  *
  * @param auditLogs - The rows rendered by the datatable.
- * @param summaries - Derived per-row data (acting user
- * display) keyed by audit log id.
+ * @param summaries - Derived per-row data (acting user display)
+ *                    keyed by audit log id.
  *
  * @returns The table instance.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useAuditLogDatatable(
   auditLogs: AuditLogResponseDTO[],

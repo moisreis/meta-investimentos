@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates risk Free Spread.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { SignedPercentage } from "@/value-objects"
 
 interface CalculatePortfolioRiskFreeSpreadProps {
@@ -13,13 +22,7 @@ interface CalculatePortfolioRiskFreeSpreadProps {
  * Subtracts the monthly **CDI** rate from the portfolio return.
  * Result is rounded to 2 decimal places.
  *
- * @explanation
- * Use this function to measure portfolio performance against
- * the risk-free benchmark. Positive means portfolio outperformed
- * the risk-free rate.
- *
  * @param portfolioReturn - Portfolio return for period (%).
- * @param riskFreeRate - Monthly risk-free index **CDI** (%).
  *
  * @returns The risk-free spread.
  *
@@ -28,10 +31,6 @@ interface CalculatePortfolioRiskFreeSpreadProps {
  *   portfolioReturn: SignedPercentage.create("1.04"),
  *   riskFreeRate: SignedPercentage.create("0.95"),
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculatePortfolioRiskFreeSpread({
   portfolioReturn,

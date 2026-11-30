@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Benchmark Add Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityForm } from "@/presentation/parts/hooks/use-entity-form.hook"
@@ -10,15 +19,8 @@ import { BENCHMARK_FORM_SCHEMA } from "@/presentation/routes/benchmark/validatio
  * submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the benchmark schema and the
- * create benchmark server action.
- *
- * @explanation
- * Use inside the add benchmark form to keep the component
- * presentational. Wire the returned inputs into controlled
- * fields and call `handleSubmit` on submit. Render
- * `fieldErrors` per field to show readable messages. Use
- * `status` to trigger result toasts.
+ * Wraps `useEntityForm` with the benchmark schema and the create
+ * benchmark server action.
  *
  * @returns Form state and handlers.
  *
@@ -26,10 +28,6 @@ import { BENCHMARK_FORM_SCHEMA } from "@/presentation/routes/benchmark/validatio
  * const { acronym, updateAcronym, name, updateName,
  *   fieldErrors, status, handleSubmit } =
  *   useBenchmarkAddForm()
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useBenchmarkAddForm() {
   const {

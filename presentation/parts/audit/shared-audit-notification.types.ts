@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Shared Audit Notification view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { AuditActionToken } from "./shared-audit-actions.settings"
 import type { AuditEntityName } from "./shared-audit-entities.settings"
 
@@ -6,24 +15,15 @@ import type { AuditEntityName } from "./shared-audit-entities.settings"
  * What a completed action tells the header notification.
  *
  * @remarks
- * A server action records what it did in the audit log and
- * hands this payload back with its success result, so the
- * browser can raise the notification without a second
- * request to find out what just happened.
+ * A server action records what it did in the audit log and hands
+ * this payload back with its success result, so the browser can
+ * raise the notification without a second request to find out
+ * what just happened.
  *
  * The values are the recorded tokens rather than finished
  * sentences: the notification resolves them through the same
- * tables the audit log screen uses, which is what keeps a
- * single wording for each act.
- *
- * @explanation
- * Use as the `audit` member of a successful action result.
- * It crosses the server boundary, so `at` is an ISO 8601
- * string rather than a `Date`.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
+ * tables the audit log screen uses, which is what keeps a single
+ * wording for each act.
  */
 export interface AuditNotification {
   // Recorded action token, such as `CREATED`.

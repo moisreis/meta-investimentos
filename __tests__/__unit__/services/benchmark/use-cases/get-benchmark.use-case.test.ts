@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Get Benchmark.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { GetBenchmarkUseCase } from "@/services/benchmark/use-cases/get-benchmark.use-case"

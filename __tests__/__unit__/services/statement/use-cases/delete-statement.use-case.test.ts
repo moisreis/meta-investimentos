@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Delete Statement.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { DeleteStatementUseCase } from "@/services/statement/use-cases/delete-statement.use-case"

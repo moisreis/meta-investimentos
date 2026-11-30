@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Page UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { Metadata } from "next"
 
 import { LoadPortfolioAcronym } from "@/presentation/routes/portfolio/helpers/load-portfolio-acronym.helper"
@@ -17,19 +26,13 @@ interface PortfolioIdPageParams {
  * Resolves the metadata of the portfolio detail route.
  *
  * @remarks
- * Uses the portfolio acronym as the page title so the
- * browser tab reflects the resolved portfolio. Falls back
- * to a neutral title when the portfolio cannot be found.
+ * Uses the portfolio acronym as the page title so the browser
+ * tab reflects the resolved portfolio. Falls back to a neutral
+ * title when the portfolio cannot be found.
  *
  * @param props - The route parameters.
- * @param props.params - Promise of the route parameters
- * with the portfolio id.
  *
  * @returns The resolved page metadata.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function generateMetadata({
   params,

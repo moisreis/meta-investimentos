@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Calculate Position Performance use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { calculateApplicationQuotasSum } from "@domain/position/calculators/application-quotas-sum.calculator"
 import { calculateApplicationSum } from "@domain/position/calculators/application-sum.calculator"
 import { calculateCashFlowNet } from "@domain/position/calculators/cash-flow-net.calculator"
@@ -41,25 +50,15 @@ export interface CalculatePositionPerformanceInput {
  * Calculates the daily performance of a position.
  *
  * @remarks
- * Orchestrates quota prices, applications, withdrawals,
- * previous snapshots and norms to produce a fresh daily
- * performance record using the domain calculators.
- *
- * @explanation
- * Patrimony multiplies the held quotas by the quota price
- * of the target date. Earnings track the balance change
- * after inflows and outflows. Longer horizons chain the
- * fund NAV growth factors when enough history exists.
+ * Orchestrates quota prices, applications, withdrawals, previous
+ * snapshots and norms to produce a fresh daily performance
+ * record using the domain calculators.
  *
  * @example
  * const RESULT = await USE_CASE.execute({
  *   positionId: "position-1",
  *   date: "2026-09-15T00:00:00.000Z",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CalculatePositionPerformanceUseCase {
   constructor(
@@ -78,21 +77,9 @@ export class CalculatePositionPerformanceUseCase {
    * Calculates and persists the position performance.
    *
    * @remarks
-   * Orchestrates quota prices, applications, withdrawals,
-   * previous snapshots and norms to produce a fresh daily
-   * performance record using the domain calculators.
-   *
-   * @explanation
-   * Patrimony multiplies the held quotas by the quota price
-   * of the target date. Earnings track the balance change
-   * after inflows and outflows. Longer horizons chain the
-   * fund NAV growth factors when enough history exists.
-   *
-   * A target date with no quota is a non-trading day, not a
-   * failure: the position cannot be valued without a price,
-   * so the day is skipped and `null` is returned. A day on
-   * which the position holds no quotas is skipped as well,
-   * rather than stored as a zero snapshot.
+   * Orchestrates quota prices, applications, withdrawals, previous
+   * snapshots and norms to produce a fresh daily performance
+   * record using the domain calculators.
    *
    * @param input - Position id and target date.
    *
@@ -105,10 +92,6 @@ export class CalculatePositionPerformanceUseCase {
    *   positionId: "position-1",
    *   date: "2026-09-15T00:00:00.000Z",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CalculatePositionPerformanceInput

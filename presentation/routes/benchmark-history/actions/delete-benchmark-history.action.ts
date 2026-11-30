@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Delete Benchmark History server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -22,10 +31,6 @@ import { DELETE_BENCHMARK_HISTORY_SCHEMA } from "../validations/benchmark-histor
  * user is derived from the session, never from the payload.
  * Returns a human-readable error when anything fails.
  *
- * @explanation
- * Use as the submit target of the single-row delete flow of the
- * index history datatable.
- *
  * @param input - The untrusted entry id payload.
  *
  * @returns Nothing on success, or a failure result.
@@ -34,10 +39,6 @@ import { DELETE_BENCHMARK_HISTORY_SCHEMA } from "../validations/benchmark-histor
  * const RESULT = await deleteBenchmarkHistoryAction({
  *   benchmarkHistoryId: "history-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export async function deleteBenchmarkHistoryAction(
   input: unknown

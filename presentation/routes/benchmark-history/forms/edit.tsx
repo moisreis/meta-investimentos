@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { SharedFormWrapper } from "@/presentation/parts/components/shared-form-wrapper"
@@ -12,9 +21,6 @@ import { BENCHMARK_HISTORY_FORM } from "../settings/labels.settings"
 
 import { BenchmarkHistoryFormFields } from "./fields"
 
-/**
- * Props for the edit rate form.
- */
 export interface EditBenchmarkHistoryFormProps {
   // The entry being corrected.
   entry: BenchmarkHistoryRow
@@ -37,20 +43,9 @@ export interface EditBenchmarkHistoryFormProps {
  * corrected in place rather than by deleting the entry and
  * recording it again.
  *
- * @explanation
- * Use as the form of the edit rate dialog flow. The parent
- * renders the result toast based on the reported status.
- *
  * @param props - Props of the edit rate form.
- * @param props.entry - The entry being corrected.
- * @param props.benchmarks - Options of the index field.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The edit rate form.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function EditBenchmarkHistoryForm({
   entry,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Norm Compliance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { calculateNormCompliance } from "@/domain/norm/calculators/norm-compliance.calculator"
 

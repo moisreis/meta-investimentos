@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Statement Generate Dialog hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useState } from "react"
@@ -7,27 +16,17 @@ import type { EntityFormStatus } from "@/presentation/parts/hooks/use-entity-for
 
 /**
  * @summary
- * Coordinates the generate report dialog of the statement
- * route.
+ * Coordinates the generate report dialog of the statement route.
  *
  * @remarks
- * Tracks the dialog open state, the form submit status and
- * the form key. Every open bumps the key, so the form
- * remounts and returns to its initial values instead of
- * keeping whatever the user typed last time. On a
- * successful submit the dialog closes and the server data
- * refreshes so the new statement appears in the table.
- *
- * @explanation
- * Use inside the route generate dialog component to keep the
- * flow state out of the presentational layer. The toolbar
- * generate button triggers `handleOpen`.
+ * Tracks the dialog open state, the form submit status and the
+ * form key. Every open bumps the key, so the form remounts and
+ * returns to its initial values instead of keeping whatever the
+ * user typed last time. On a successful submit the dialog closes
+ * and the server data refreshes so the new statement appears in
+ * the table.
  *
  * @returns The generate dialog flow state and handlers.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useStatementGenerateDialog() {
   const ROUTER = useRouter()

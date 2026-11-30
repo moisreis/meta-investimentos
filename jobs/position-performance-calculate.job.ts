@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Position Performance Calculate.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import "dotenv/config"
 
 import { db } from "@/clients/database.client"
@@ -16,9 +25,6 @@ import { CalculatePositionPerformanceUseCase } from "@/services/position-perform
 // TYPES
 // ---------------------------------
 
-/**
- * A single position × date calculation unit.
- */
 export interface PositionPerformanceCalculationUnit {
   positionId: string
   date: Date
@@ -30,20 +36,16 @@ export interface PositionPerformanceCalculationUnit {
 
 /**
  * @summary
- * Builds the calculation plan for the given positions
- * and date range.
+ * Builds the calculation plan for the given positions and date
+ * range.
  *
  * @remarks
- * Enumerates every calendar day between the inclusive
- * start and end dates for each position. The plan is
- * pure and does not touch any external system.
- *
- * @explanation
- * Use this function in the server action to determine
- * how many calculation units the background job must
- * process. The result feeds the progress totals.
+ * Enumerates every calendar day between the inclusive start and
+ * end dates for each position. The plan is pure and does not
+ * touch any external system.
  *
  * @param input - The positions and the date boundaries.
+ *
  * @returns The calculation units.
  *
  * @example
@@ -52,10 +54,6 @@ export interface PositionPerformanceCalculationUnit {
  *   from: START_DATE,
  *   to: END_DATE,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function buildPositionPerformanceCalculationPlan(input: {
   positionIds: string[]
@@ -78,16 +76,12 @@ export function buildPositionPerformanceCalculationPlan(input: {
  * Runs the performance calculation for a single unit.
  *
  * @remarks
- * Instantiates the eight repositories and the use case,
- * then delegates to `execute`. This is the composition
- * root called by the background job.
- *
- * @explanation
- * Use this function to wire dependencies once per
- * invocation. Repositories are created fresh so no state
- * leaks between runs.
+ * Instantiates the eight repositories and the use case, then
+ * delegates to `execute`. This is the composition root called by
+ * the background job.
  *
  * @param input - The position and date to calculate.
+ *
  * @returns The calculated performance snapshot, or `null`
  * when the day has no quote and was skipped.
  *
@@ -96,10 +90,6 @@ export function buildPositionPerformanceCalculationPlan(input: {
  *   positionId: "position-1",
  *   date: TARGET_DATE,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function runPositionPerformanceCalculation(
   input: PositionPerformanceCalculationUnit

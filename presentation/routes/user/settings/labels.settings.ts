@@ -1,14 +1,19 @@
-﻿import type { UserRole } from "@/lib/auth/user-role"
+/**
+ * @summary
+ * Defines Labels settings.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import type { UserRole } from "@/lib/auth/user-role"
 import type { SharedAvatarUploadLabels } from "@/presentation/parts/components/shared-avatar-upload"
-import { FormatAvatarUploadMaxBytesLabel } from "@/presentation/parts/settings/shared-avatar-upload.settings"
+import { FormatAvatarUploadMaxBytesLabel } from "@/presentation/parts/settings/shared-avatar-upload.presenter"
 
 /**
  * @summary
  * Form copy for the user add/edit screens.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export const USER_FORM = {
   // Add button content.
@@ -201,14 +206,6 @@ export const USER_KPI = {
   PENDING_COUNT_COMPARISON: "usuários sem verificação",
 } as const
 
-// Formats the delete dialog description with the name.
-function FormatDeleteUserDescription(name: string): string {
-  return (
-    `Deseja excluir o usuário "${name}"? ` +
-    "Esta ação não pode ser desfeita."
-  )
-}
-
 // Empty state copy for the user list screen.
 export const USER_EMPTY = {
   TITLE: "Nenhum usuário cadastrado",
@@ -216,5 +213,3 @@ export const USER_EMPTY = {
     "Cadastre o primeiro usuário para gerenciar o acesso ao sistema.",
   PRIMARY_ACTION_LABEL: USER_FORM.ADD_BUTTON,
 } as const
-
-export { FormatDeleteUserDescription }

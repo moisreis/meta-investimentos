@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Filters UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntitySearchFilter } from "@/presentation/parts/filters/entity-search"
@@ -13,18 +22,12 @@ interface CategoryDatatableFiltersProps {
  * Composes the category datatable filters.
  *
  * @remarks
- * Renders the shared search filter on the toolbar,
- * narrowing the table by the category name.
+ * Renders the shared search filter on the toolbar, narrowing the
+ * table by the category name.
  *
  * @param props - The filter state and handlers.
- * @param props.query - The current name query.
- * @param props.onQueryChange - Reports the next query.
  *
  * @returns The composed category filters.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function CategoryDatatableFilters({
   query,

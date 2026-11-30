@@ -1,13 +1,18 @@
+/**
+ * @summary
+ * Defines the Checking Account List view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { BankRow } from "@/presentation/types/bank-row.types"
 import type { BankAccountRow } from "@/presentation/types/bank-account-row.types"
 
 /**
  * @summary
  * Options consumed by the checking account forms.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export interface CheckingAccountSelectOptions {
   bankAccounts: BankAccountRow[]

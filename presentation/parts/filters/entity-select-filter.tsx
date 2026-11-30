@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Select Filter UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { cn } from "cn"
@@ -55,44 +64,31 @@ interface EntitySelectFilterProps {
 
 /**
  * @summary
- * Renders an entity-agnostic single-select combobox
- * filter.
+ * Renders an entity-agnostic single-select combobox filter.
  *
  * @remarks
- * Composes the shared combobox primitives into a
- * searchable list. The selected option label fills the
- * input and the clear button appears while a value is
- * selected, resetting the filter to `undefined`. The
- * list narrows as the user types, matching the label and
- * the description, so an option can also be found by its
- * acronym or its CNPJ.
+ * Composes the shared combobox primitives into a searchable
+ * list. The selected option label fills the input and the clear
+ * button appears while a value is selected, resetting the filter
+ * to `undefined`. The list narrows as the user types, matching
+ * the label and the description, so an option can also be found
+ * by its acronym or its CNPJ.
  *
  * Options that carry a `description` render on two lines,
- * mirroring the relation cells of the datatable columns:
- * the portfolio name above its acronym and the fund name
- * above its formatted CNPJ. The input keeps showing the
- * primary line only, so the toolbar control stays compact.
+ * mirroring the relation cells of the datatable columns: the
+ * portfolio name above its acronym and the fund name above its
+ * formatted CNPJ. The input keeps showing the primary line only,
+ * so the toolbar control stays compact.
  *
- * The control is borderless and wide enough to hold a fund
- * or a portfolio name, matching the search filter beside it
- * on the datatable toolbar. The input group keeps its focus
- * ring, so the control stays reachable by keyboard even
- * without the border.
+ * The control is borderless and wide enough to hold a fund or a
+ * portfolio name, matching the search filter beside it on the
+ * datatable toolbar. The input group keeps its focus ring, so
+ * the control stays reachable by keyboard even without the
+ * border.
  *
  * @param props - The filter contract.
- * @param props.value - The selected option value.
- * @param props.onChange - Reports the next value.
- * @param props.options - The selectable options.
- * @param props.placeholder - Empty input placeholder.
- * @param props.label - Accessible input label.
- * @param props.emptyLabel - Copy of the empty state.
- * @param props.className - Overrides the control width.
  *
  * @returns The select filter.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EntitySelectFilter({
   value,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityDatatable } from "@/presentation/parts/datatable/layout/entity-datatable"
@@ -15,19 +24,12 @@ interface NormDatatableTableProps {
  * Renders the norm datatable.
  *
  * @remarks
- * Composes the shared entity datatable without any delete
- * flow. Norms are reference rows that are edited, not
- * removed.
+ * Composes the shared entity datatable without any delete flow.
+ * Norms are reference rows that are edited, not removed.
  *
  * @param props - The table instance.
- * @param props.table - The shared table instance.
- * @param props.pending - Renders placeholder rows.
  *
  * @returns The norm datatable.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function NormDatatableTable({
   table,

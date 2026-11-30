@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Portfolio Performance values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { PortfolioPerformance } from "@domain/portfolio-performance/entities/portfolio-performance.entity"
 import type { PortfolioPerformanceResponseDTO } from "../dto/portfolio-performance-response.dto"
 
@@ -6,11 +15,8 @@ import type { PortfolioPerformanceResponseDTO } from "../dto/portfolio-performan
  * Maps a `PortfolioPerformance` entity into a response DTO.
  *
  * @remarks
- * Serializes value objects to decimal strings and dates
- * to ISO 8601 strings.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes value objects to decimal strings and dates to ISO
+ * 8601 strings.
  *
  * @param entity - The portfolio performance domain entity.
  *
@@ -18,10 +24,6 @@ import type { PortfolioPerformanceResponseDTO } from "../dto/portfolio-performan
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(
   entity: PortfolioPerformance

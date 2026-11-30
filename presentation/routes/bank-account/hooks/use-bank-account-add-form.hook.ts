@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Bank Account Add Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEntityForm } from "@/presentation/parts/hooks/use-entity-form.hook"
@@ -6,20 +15,12 @@ import { BANK_ACCOUNT_FORM_SCHEMA } from "@/presentation/routes/bank-account/val
 
 /**
  * @summary
- * Manages the add bank account form state, validation
- * and submission.
+ * Manages the add bank account form state, validation and
+ * submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the bank account schema
- * and the create server action.
- *
- * @explanation
- * Use inside the add bank account form to keep the
- * component presentational. Wire the returned inputs
- * into controlled fields and call `handleSubmit` on
- * submit. Render `fieldErrors` per field to show
- * readable messages. Use `status` to trigger result
- * toasts.
+ * Wraps `useEntityForm` with the bank account schema and the
+ * create server action.
  *
  * @returns Form state and handlers.
  *
@@ -28,10 +29,6 @@ import { BANK_ACCOUNT_FORM_SCHEMA } from "@/presentation/routes/bank-account/val
  *   updateBankId, agency, updateAgency,
  *   accountNumber, updateAccountNumber, fieldErrors,
  *   status, handleSubmit } = useBankAccountAddForm()
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useBankAccountAddForm() {
   const {

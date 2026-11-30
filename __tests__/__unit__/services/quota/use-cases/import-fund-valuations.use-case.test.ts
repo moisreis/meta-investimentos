@@ -1,12 +1,21 @@
+/**
+ * @summary
+ * Tests Import Fund Valuations.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 import { zipSync, strToU8 } from "fflate"
 
 import type { IFund } from "@domain/fund/interfaces/fund.interface"
 import type { IQuota } from "@domain/quota/interfaces/quota.interface"
 import type { ICvmClient } from "@domain/quota/interfaces/cvm-client.interface"
-import type { CvmCsvRow } from "@/services/quota/parsers/cvm-csv.parser"
 import {
   ImportFundValuationsUseCase,
+  resolveCvmWindow,
   type ImportMonthInput,
 } from "@/services/quota/use-cases/import-fund-valuations.use-case"
 import {
@@ -32,7 +41,9 @@ const YEAR = 2026
 const MONTH = 0
 
 // Builds a real **CVM** monthly archive so the zip parser can inflate it.
-function buildArchive(rows: CvmCsvRow[]): Buffer {
+function buildArchive(
+  rows: { cnpj: string; date: Date; price: string }[]
+): Buffer {
   const LINES = [
     "CNPJ_FUNDO;DT_COMPTC;VL_QUOTA",
     ...rows.map(
@@ -389,6 +400,28 @@ describe("services/quota/use-cases/import-fund-valuations.use-case", () => {
       expect(result.hasMore).toBe(true)
       expect(result.nextOffset).toBe(3)
       expect(result.rowsImported).toBe(1)
+    })
+  })
+
+  describe("resolveCvmWindow", () => {
+    it("should resolve the previous December for the previous-year window", () => {
+      const NOW = new Date("2026-11-29T12:34:56.789Z")
+
+      expect(
+        resolveCvmWindow("last-month-of-previous-year", NOW)
+      ).toEqual({
+        start: new Date("2025-12-01T00:00:00.000Z"),
+        end: new Date("2025-12-31T23:59:59.999Z"),
+      })
+    })
+
+    it("should keep relative windows clamped to the current year", () => {
+      const NOW = new Date("2026-01-05T12:34:56.789Z")
+
+      expect(resolveCvmWindow("last-6-months", NOW)).toEqual({
+        start: new Date("2026-01-01T00:00:00.000Z"),
+        end: new Date("2026-01-05T23:59:59.999Z"),
+      })
     })
   })
 })

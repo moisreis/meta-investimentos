@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Portfolio Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadSessionPortfolios } from "../helpers/load-session-portfolios.helper"
 import { BuildPortfolioRowSummaries } from "../helpers/build-portfolio-row-summaries.helper"
 import { LoadPortfolioNormRegistry } from "../helpers/load-portfolio-norm-registry.helper"
@@ -11,24 +20,20 @@ import { UserContainer } from "@/presentation/composition/user.container"
  * Resolves the props for the portfolio list page.
  *
  * @remarks
- * Loads the session portfolios and, when there is a
- * session, the performance dates, the row summaries and the
- * owner the KPIs read, all in one pass. The norm registry
- * rides along because the add and edit dialogs need every
- * norm to offer and the bounds already stored per row, so
- * opening an edit dialog cannot drop the relations the user
- * configured earlier. An absent session leaves the screen on
- * its empty state instead of failing, so the chrome still
- * renders while the session is resolving.
+ * Loads the session portfolios and, when there is a session, the
+ * performance dates, the row summaries and the owner the KPIs
+ * read, all in one pass. The norm registry rides along because
+ * the add and edit dialogs need every norm to offer and the
+ * bounds already stored per row, so opening an edit dialog
+ * cannot drop the relations the user configured earlier. An
+ * absent session leaves the screen on its empty state instead of
+ * failing, so the chrome still renders while the session is
+ * resolving.
  *
  * @returns The portfolio list props.
  *
  * @example
  * const PROPS = await LoadPortfolioPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export async function LoadPortfolioPageProps(): Promise<PortfolioListProps> {
   const SESSION_BUNDLE = await LoadSessionPortfolios()

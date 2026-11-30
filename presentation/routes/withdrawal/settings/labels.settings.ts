@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @summary
  * Form copy for the withdrawal add flow.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const WITHDRAWAL_FORM = {
   // Add button content.
@@ -145,13 +145,6 @@ export const WITHDRAWAL_DATATABLE = {
   BULK_DELETE_ERROR_TITLE:
     "Não foi possível excluir os resgates",
 } as const
-
-// Copy used to describe the row before a single reverse.
-export function FormatReverseWithdrawalDescription(
-  movementLabel: string
-): string {
-  return `Deseja reverter o resgate de ${movementLabel}? O lançamento será marcado como estornado.`
-}
 
 // KPI copy for the withdrawal list screen.
 export const WITHDRAWAL_KPI = {

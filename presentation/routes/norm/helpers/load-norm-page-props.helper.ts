@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Norm Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadNorms } from "../helpers/load-norms.helper"
 import {
   BuildNormNameLookups,
@@ -10,19 +19,14 @@ import type { NormListProps } from "../pages/list"
  * Resolves the props for the norm list page.
  *
  * @remarks
- * Loads the session norms, the category options used by
- * the form and the category name lookups used by the
- * datatable.
+ * Loads the session norms, the category options used by the form
+ * and the category name lookups used by the datatable.
  *
  * @returns The norm list props, or empty props when
  * there is no active session.
  *
  * @example
  * const PROPS = await LoadNormPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export async function LoadNormPageProps(): Promise<NormListProps> {
   const LOADED = await LoadNorms()

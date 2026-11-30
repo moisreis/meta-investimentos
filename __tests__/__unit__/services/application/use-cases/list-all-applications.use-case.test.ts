@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List All Applications.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach, vi } from "vitest"
 
 import { ListAllApplicationsUseCase } from "@/services/application/use-cases/list-all-applications.use-case"

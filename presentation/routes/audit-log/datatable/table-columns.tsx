@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -40,30 +49,26 @@ export interface AuditLogTableColumnOptions {
  *
  * @remarks
  * Pins the creation date column to the start and defaults to
- * its raw ISO value when sorting so rows order
- * chronologically. The acting-user column resolves its
- * derived data per row through `summaryFor` and renders
- * through the shared user cell, so the agent reads as an
- * avatar and a full name, as in the portfolio owner column.
+ * its
+ * raw ISO value when sorting so rows order chronologically. The
+ * acting-user column resolves its derived data per row through
+ * `summaryFor` and renders through the shared user cell, so the
+ * agent reads as an avatar and a full name, as in the portfolio
+ * owner column.
  *
- * The changes payload is left out of the columns: it is a
- * diff, and rendering it as a single JSON string in a table
- * cell is unreadable at any useful width. It still feeds the
- * search, unchanged.
+ * The changes payload is left out of the columns: it is a diff,
+ * and rendering it as a single JSON string in a table cell is
+ * unreadable at any useful width. It still feeds the search,
+ * unchanged.
  *
- * The action and entity cells resolve through the shared
- * audit vocabulary rather than a local copy of it, so this
- * table and the header notification say the same words for
- * the same row.
+ * The action and entity cells resolve through the shared audit
+ * vocabulary rather than a local copy of it, so this table and
+ * the header notification say the same words for the same row.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The per-row summary resolver.
  *
  * @returns The audit log column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function CreateAuditLogTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, AuditLogRow>,

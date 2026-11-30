@@ -1,8 +1,19 @@
+/**
+ * @summary
+ * Renders the Portfolio Combobox UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
-import { EntityCombobox } from "@/presentation/parts/components/entity-combobox"
+
+import { SharedEntityCombobox } from "@/presentation/parts/forms/shared-entity-combobox"
+import type { EntityComboboxItem } from "@/presentation/parts/components/entity-combobox"
 
 import { WITHDRAWAL_FORM } from "../settings/labels.settings"
-import type { EntityComboboxItem } from "@/presentation/parts/components/entity-combobox"
+
 interface WithdrawalPortfolioComboboxProps {
   id: string
   name: string
@@ -15,59 +26,22 @@ interface WithdrawalPortfolioComboboxProps {
   clearable?: boolean
   "aria-invalid"?: boolean | "true" | "false"
 }
+
 /**
  * @summary
  * Renders the portfolio picker of the add withdrawal form.
  *
  * @remarks
- * A controlled searchable combobox backed by Base UI.
- * The selected portfolio is synced to the form as a string
- * id. Each option carries the portfolio acronym under its
- * name, so the picker shows the same two-line display of
- * the `Carteira` column of the datatables.
- *
- * @explanation
- * Use for the portfolio field of the add withdrawal form.
- * The selection narrows the position picker down to the
- * positions of that portfolio. Pass the display options
- * through `items` and read the selection through
- * `onValueChange`.
- *
- * @param props - Props of the portfolio combobox.
- * @param props.items - The portfolio options.
- * @param props.onValueChange - Reports the picked portfolio.
- *
- * @returns The portfolio combobox.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
+ * Supplies the route's empty label to the shared combobox and
+ * forwards the controlled field props unchanged.
  */
-function WithdrawalPortfolioCombobox({
-  id,
-  name,
-  value,
-  onValueChange,
-  placeholder,
-  items,
-  required,
-  disabled,
-  "aria-invalid": ariaInvalid,
-  clearable,
-}: WithdrawalPortfolioComboboxProps) {
+function WithdrawalPortfolioCombobox(
+  props: WithdrawalPortfolioComboboxProps
+) {
   return (
-    <EntityCombobox
-      id={id}
-      name={name}
-      value={value}
-      onValueChange={onValueChange}
-      placeholder={placeholder}
-      items={items}
-      required={required}
-      disabled={disabled}
-      clearable={clearable}
+    <SharedEntityCombobox
+      {...props}
       emptyLabel={WITHDRAWAL_FORM.SEARCH_EMPTY_PORTFOLIO}
-      aria-invalid={ariaInvalid}
     />
   )
 }

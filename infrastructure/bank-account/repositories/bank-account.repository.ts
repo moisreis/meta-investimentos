@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Bank Account repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { asc, eq, inArray, sql } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -26,21 +35,12 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the bank account persistence contract.
  *
  * @remarks
- * Maps `bank_account` rows to `BankAccount` entities and
- * back. Lookups rely on the primary key, the portfolio
- * index, and the bank index.
- *
- * @explanation
- * Use this repository for all bank account data access in
- * the infrastructure layer. It translates rows into domain
- * entities and persists entity changes.
+ * Maps `bank_account` rows to `BankAccount` entities and back.
+ * Lookups rely on the primary key, the portfolio index, and the
+ * bank index.
  *
  * @example
  * const REPO = new BankAccountRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class BankAccountRepository implements IBankAccount {
   private readonly db: DbClient
@@ -52,18 +52,10 @@ export class BankAccountRepository implements IBankAccount {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new BankAccountRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -76,20 +68,12 @@ export class BankAccountRepository implements IBankAccount {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a bank account by its primary
-   * key. Callers must handle the null result.
-   *
    * @param id - The unique identifier of the bank account.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const ACCOUNT = await BANK_ACCOUNT_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<BankAccount | null> {
     const [ROW] = await this.db
@@ -106,12 +90,8 @@ export class BankAccountRepository implements IBankAccount {
    * Retrieves all bank accounts.
    *
    * @remarks
-   * Supports optional pagination through limit and
-   * offset. Ordered by creation date ascending.
-   *
-   * @explanation
-   * Use this method to list every bank account through
-   * the repository.
+   * Supports optional pagination through limit and offset. Ordered
+   * by creation date ascending.
    *
    * @param options - Optional pagination parameters.
    *
@@ -119,10 +99,6 @@ export class BankAccountRepository implements IBankAccount {
    *
    * @example
    * const ACCOUNTS = await BANK_ACCOUNT_REPO.findAll();
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async findAll(options?: {
     limit?: number
@@ -153,10 +129,6 @@ export class BankAccountRepository implements IBankAccount {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load all bank accounts that belong
-   * to a given portfolio.
-   *
    * @param portfolioId - The id of the portfolio.
    *
    * @returns The matching entities.
@@ -164,10 +136,6 @@ export class BankAccountRepository implements IBankAccount {
    * @example
    * const ACCOUNTS = await BANK_ACCOUNT_REPO
    *   .findAllByPortfolioId(PORTFOLIO_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPortfolioId(
     portfolioId: EntityId
@@ -185,12 +153,8 @@ export class BankAccountRepository implements IBankAccount {
    * Retrieves all bank accounts for the provided portfolio ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when no rows match.
-   *
-   * @explanation
-   * Use this method to hydrate bank accounts across many
-   * portfolios in one query instead of one per id.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no rows match.
    *
    * @param portfolioIds - The ids of the portfolios.
    *
@@ -199,10 +163,6 @@ export class BankAccountRepository implements IBankAccount {
    * @example
    * const ACCOUNTS = await BANK_ACCOUNT_REPO
    *   .findAllByPortfolioIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPortfolioIds(
     portfolioIds: EntityId[]
@@ -224,12 +184,8 @@ export class BankAccountRepository implements IBankAccount {
    * Counts the bank account rows linked per provided portfolio.
    *
    * @remarks
-   * Runs a grouped query so no rows are hydrated. Returns
-   * an empty array when the input is empty.
-   *
-   * @explanation
-   * Use this method to tally bank accounts across many
-   * portfolios in a single aggregated query.
+   * Runs a grouped query so no rows are hydrated. Returns an empty
+   * array when the input is empty.
    *
    * @param portfolioIds - The ids of the portfolios.
    *
@@ -238,10 +194,6 @@ export class BankAccountRepository implements IBankAccount {
    * @example
    * const COUNTS = await BANK_ACCOUNT_REPO
    *   .countByPortfolioIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async countByPortfolioIds(
     portfolioIds: EntityId[]
@@ -273,10 +225,6 @@ export class BankAccountRepository implements IBankAccount {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load all bank accounts that belong
-   * to a given bank.
-   *
    * @param bankId - The id of the bank.
    *
    * @returns The matching entities.
@@ -284,10 +232,6 @@ export class BankAccountRepository implements IBankAccount {
    * @example
    * const ACCOUNTS = await BANK_ACCOUNT_REPO
    *   .findAllByBankId(BANK_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByBankId(
     bankId: EntityId
@@ -305,12 +249,8 @@ export class BankAccountRepository implements IBankAccount {
    * Retrieves all bank accounts for the provided bank ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when no rows match.
-   *
-   * @explanation
-   * Use this method to hydrate bank accounts across many
-   * banks in one query instead of one per id.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no rows match.
    *
    * @param bankIds - The ids of the banks.
    *
@@ -319,10 +259,6 @@ export class BankAccountRepository implements IBankAccount {
    * @example
    * const ACCOUNTS = await BANK_ACCOUNT_REPO
    *   .findAllByBankIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByBankIds(
     bankIds: EntityId[]
@@ -344,12 +280,8 @@ export class BankAccountRepository implements IBankAccount {
    * Counts the bank account rows linked per provided bank.
    *
    * @remarks
-   * Runs a grouped query so no rows are hydrated. Returns
-   * an empty array when the input is empty.
-   *
-   * @explanation
-   * Use this method to tally bank accounts across many
-   * banks in a single aggregated query.
+   * Runs a grouped query so no rows are hydrated. Returns an empty
+   * array when the input is empty.
    *
    * @param bankIds - The ids of the banks.
    *
@@ -358,10 +290,6 @@ export class BankAccountRepository implements IBankAccount {
    * @example
    * const COUNTS = await BANK_ACCOUNT_REPO
    *   .countByBankIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async countByBankIds(
     bankIds: EntityId[]
@@ -391,12 +319,8 @@ export class BankAccountRepository implements IBankAccount {
    * Persists the provided bank account.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row otherwise.
-   *
-   * @explanation
-   * Use this method to create or update a bank account.
-   * Returns the persisted entity with its id.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row otherwise.
    *
    * @param persisted - The bank account to persist.
    *
@@ -405,10 +329,6 @@ export class BankAccountRepository implements IBankAccount {
    * @example
    * const SAVED = await BANK_ACCOUNT_REPO
    *   .save(ACCOUNT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: BankAccount): Promise<BankAccount> {
     if (persisted.id) {
@@ -442,18 +362,10 @@ export class BankAccountRepository implements IBankAccount {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a bank account by its
-   * primary key.
-   *
    * @param id - The unique identifier of the bank account.
    *
    * @example
    * await BANK_ACCOUNT_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db

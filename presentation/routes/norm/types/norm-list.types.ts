@@ -1,12 +1,17 @@
+/**
+ * @summary
+ * Defines the Norm List view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { CategoryRow } from "@/presentation/types/category-row.types"
 
 /**
  * @summary
  * Options consumed by the norm form selects.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export interface NormSelectOptions {
   categories: CategoryRow[]
@@ -15,10 +20,6 @@ export interface NormSelectOptions {
 /**
  * @summary
  * Name lookups used by the norm datatable.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export interface NormNameLookups {
   categories: Record<string, string>

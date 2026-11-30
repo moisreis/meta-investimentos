@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates position Allocation.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 import { SignedPercentage } from "@/value-objects"
@@ -16,20 +25,11 @@ interface CalculatePositionAllocationProps {
  * Calculates the even allocation of a position.
  *
  * @remarks
- * Splits the whole portfolio evenly between every
- * position, so a single position holds 100% and two
- * positions hold 50% each. Result is normalized by
- * `SignedPercentage`.
- *
- * @explanation
- * Use this function whenever a position joins a
- * portfolio and every allocation must be recomputed.
- * A new position always redistributes the portfolio
- * evenly, so the sum stays at 100%.
+ * Splits the whole portfolio evenly between every position, so a
+ * single position holds 100% and two positions hold 50% each.
+ * Result is normalized by `SignedPercentage`.
  *
  * @param props - The calculation input.
- * @param props.positionsCount - How many positions
- * share the portfolio.
  *
  * @returns The even allocation percentage.
  *
@@ -37,10 +37,6 @@ interface CalculatePositionAllocationProps {
  * const RESULT = calculatePositionAllocation({
  *   positionsCount: 2,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function calculatePositionAllocation({
   positionsCount,

@@ -1,14 +1,19 @@
-import { FormatMonth } from "@/presentation/presenters/date.presenter"
+/**
+ * @summary
+ * Defines Labels settings.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
 
-import { BuildBenchmarkHistoryMonthDate } from "../helpers/build-benchmark-history-month.helper"
+// Shown when an index already holds a rate for the chosen month.
+export const BENCHMARK_HISTORY_DUPLICATE_MONTH_MESSAGE =
+  "Este índice já possui uma taxa registrada neste mês."
 
 /**
  * @summary
  * Copy for the index history list screen.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 
 // Datatable copy for the index history list screen.
@@ -153,40 +158,3 @@ export const BENCHMARK_HISTORY_EMPTY = {
     "As taxas dos índices aparecerão aqui conforme forem registradas.",
   PRIMARY_ACTION_LABEL: BENCHMARK_HISTORY_FORM.ADD_BUTTON,
 } as const
-
-/**
- * @summary
- * Formats the delete dialog description of an entry.
- *
- * @remarks
- * Names the entry by its index and its month, because that pair
- * is what makes an entry unique: a rate on its own says nothing
- * about which row is about to be removed.
- *
- * @param acronym - The acronym of the index of the entry.
- * @param date - The stored date of the entry.
- *
- * @returns The delete dialog description.
- *
- * @example
- * const DESCRIPTION = FormatDeleteBenchmarkHistoryDescription(
- *   "CDI",
- *   "2026-03-01T00:00:00.000Z"
- * );
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
- */
-function FormatDeleteBenchmarkHistoryDescription(
-  acronym: string,
-  date: string
-): string {
-  return (
-    `Deseja excluir a taxa de "${acronym}" em ` +
-    `${FormatMonth(BuildBenchmarkHistoryMonthDate(date))}? ` +
-    "Esta ação não pode ser desfeita."
-  )
-}
-
-export { FormatDeleteBenchmarkHistoryDescription }

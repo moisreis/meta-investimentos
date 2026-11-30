@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Bank Account Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -17,24 +26,18 @@ interface UseBankAccountKpisInput {
 
 /**
  * @summary
- * Builds the data-driven KPI cards of the bank account
- * list.
+ * Builds the data-driven KPI cards of the bank account list.
  *
  * @remarks
- * Tallies the registered bank accounts, the portfolios
- * and banks linked to them and the checking entries
- * across all accounts. All values are formatted
- * through the count presenter.
+ * Tallies the registered bank accounts, the portfolios and
+ * banks
+ * linked to them and the checking entries across all accounts.
+ * All values are formatted through the count presenter.
  *
- * @param bankAccounts - The rows of the bank account
- *                       list.
+ * @param bankAccounts - The rows of the bank account list.
  * @param summaries - The derived per-row entry counts.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildBankAccountKpis(
   bankAccounts: readonly BankAccountRow[],
@@ -86,16 +89,12 @@ export function BuildBankAccountKpis(
  * Resolves the KPI cards of the bank account list.
  *
  * @remarks
- * Delegates the computation to `BuildBankAccountKpis`
- * and the memoization to the shared entity KPI hook.
+ * Delegates the computation to `BuildBankAccountKpis` and the
+ * memoization to the shared entity KPI hook.
  *
  * @param input - The rows and the derived summaries.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useBankAccountKpis({
   bankAccounts,

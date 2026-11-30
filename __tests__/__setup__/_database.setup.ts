@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes _database.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { drizzle } from "drizzle-orm/neon-http"
 import * as fs from "fs"
 import * as path from "path"

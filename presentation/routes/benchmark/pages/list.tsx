@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconChartBar } from "@tabler/icons-react"
@@ -26,21 +35,14 @@ export interface BenchmarkListProps {
  * Renders the benchmark list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar with the search
- * filter, the empty state and the datatable. The page
- * renders no markup of its own, so the blocks above the
- * table stay in the parts and the blocks below it stay
- * in the route components.
+ * Composes the KPI group, the toolbar with the search filter,
+ * the empty state and the datatable. The page renders no markup
+ * of its own, so the blocks above the table stay in the parts
+ * and the blocks below it stay in the route components.
  *
  * @param props - Props of the benchmark list page.
- * @param props.data - The benchmark rows, or `null` while
- *                     loading.
  *
  * @returns The benchmark list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function BenchmarkList({ data }: BenchmarkListProps) {
   const PENDING = data === null

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Growth Factor value object.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 import {
   FACTOR_DECIMAL_PLACES,
@@ -18,18 +27,7 @@ interface GrowthFactorProps {
  * Enforces non-negative constraints and rounds values using
  * **FACTOR_DECIMAL_PLACES**.
  *
- * @explanation
- * Use this domain value object to model compound growth,
- * financial multipliers, or percentage variation bases.
- * It ensures mathematical precision in financial calculations
- * where growth ratios are applied. Apply it in portfolio
- * analytics and performance tracking domains.
- *
  * @param props - Internal properties container.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 export class GrowthFactor {
   private readonly props: GrowthFactorProps
@@ -67,21 +65,12 @@ export class GrowthFactor {
    * Converts the input to a **Decimal** instance and applies
    * system precision and rounding configurations.
    *
-   * @explanation
-   * Factory method to construct a valid **GrowthFactor**.
-   * Throws a **ValidationError** if the provided input is
-   * missing, non-finite, or less than zero. Call it when
-   * converting raw numeric growth data to domain values.
-   *
    * @param value - Numerical value to construct the factor.
+   *
    * @returns Validated GrowthFactor instance.
    *
    * @example
    * const factor = GrowthFactor.create(1.05);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static create(value: Decimal.Value): GrowthFactor {
     if (value === undefined || value === null) {
@@ -127,21 +116,13 @@ export class GrowthFactor {
    * @remarks
    * Performs equality evaluation using **Decimal.js**.
    *
-   * @explanation
-   * Use this method to check whether two growth factors carry
-   * equivalent mathematical values. Call it when comparing
-   * growth rates in domain logic or tests.
-   *
    * @param a - First **GrowthFactor** instance to compare.
    * @param b - Second **GrowthFactor** instance to compare.
+   *
    * @returns True if values are equal.
    *
    * @example
    * const isSame = GrowthFactor.equals(factorA, factorB);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static equals(
     a: GrowthFactor,
@@ -157,20 +138,10 @@ export class GrowthFactor {
    * @remarks
    * Computes `(value - 1) * 100` using **Decimal.js**.
    *
-   * @explanation
-   * Converts the growth factor ratio into a relative percent
-   * change value suitable for display or financial reports.
-   * Use it when presenting growth data to users or external
-   * systems that expect percentage format.
-   *
    * @returns Calculated percentage Decimal value.
    *
    * @example
    * const percent = factor.toPercentage();
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   toPercentage(): Decimal {
     return this.props.value.minus(1).times(100)

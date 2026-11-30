@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates market Spread.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { SignedPercentage } from "@/value-objects"
 
 interface CalculatePortfolioMarketSpreadProps {
@@ -10,17 +19,10 @@ interface CalculatePortfolioMarketSpreadProps {
  * Calculates the market spread for a Portfolio.
  *
  * @remarks
- * Subtracts the monthly **Ibovespa** market index from
- * the portfolio return.
- * Result is rounded to 2 decimal places.
- *
- * @explanation
- * Use this function to measure portfolio performance against
- * the market benchmark. Positive means portfolio outperformed
- * the market index.
+ * Subtracts the monthly **Ibovespa** market index from the
+ * portfolio return. Result is rounded to 2 decimal places.
  *
  * @param portfolioReturn - Portfolio return for period (%).
- * @param marketRate - Monthly market index **Ibovespa** (%).
  *
  * @returns The market spread.
  *
@@ -29,10 +31,6 @@ interface CalculatePortfolioMarketSpreadProps {
  *   portfolioReturn: SignedPercentage.create("1.04"),
  *   marketRate: SignedPercentage.create("1.20"),
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculatePortfolioMarketSpread({
   portfolioReturn,

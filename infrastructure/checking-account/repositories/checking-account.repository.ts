@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Checking Account repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   and,
   asc,
@@ -30,21 +39,12 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the checking account persistence contract.
  *
  * @remarks
- * Maps `checking_account` rows to `CheckingAccount`
- * entities and back. Lookups rely on the primary key and
- * the `(bank_account_id, date)` unique pair.
- *
- * @explanation
- * Use this repository for all checking account data access
- * in the infrastructure layer. It translates rows into
- * domain entities and persists entity changes.
+ * Maps `checking_account` rows to `CheckingAccount` entities and
+ * back. Lookups rely on the primary key and the
+ * `(bank_account_id, date)` unique pair.
  *
  * @example
  * const REPO = new CheckingAccountRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CheckingAccountRepository implements ICheckingAccount {
   private readonly db: DbClient
@@ -56,18 +56,10 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new CheckingAccountRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -80,20 +72,12 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * @remarks
    * Returns `null` when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a checking account balance by its
-   * primary key. Callers must handle the null result.
-   *
    * @param id - The unique identifier of the balance.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const BALANCE = await CHECKING_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<CheckingAccount | null> {
     const [ROW] = await this.db
@@ -110,12 +94,8 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * Retrieves all checking account balances.
    *
    * @remarks
-   * Supports optional pagination through limit and
-   * offset. Ordered by date descending, newest first.
-   *
-   * @explanation
-   * Use this method to list every checking account
-   * balance row through the repository.
+   * Supports optional pagination through limit and offset. Ordered
+   * by date descending, newest first.
    *
    * @param options - Optional pagination parameters.
    *
@@ -123,10 +103,6 @@ export class CheckingAccountRepository implements ICheckingAccount {
    *
    * @example
    * const BALANCES = await CHECKING_REPO.findAll();
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async findAll(options?: {
     limit?: number
@@ -155,12 +131,8 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * Retrieves all balances of a bank account.
    *
    * @remarks
-   * Returns an empty array when no balances exist for the
-   * bank account.
-   *
-   * @explanation
-   * Use this method to load the full balance series of a
-   * single bank account.
+   * Returns an empty array when no balances exist for the bank
+   * account.
    *
    * @param bankAccountId - The id of the bank account.
    *
@@ -169,10 +141,6 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * @example
    * const BALANCES = await CHECKING_REPO
    *   .findAllByBankAccountId(BANK_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByBankAccountId(
     bankAccountId: EntityId
@@ -187,16 +155,12 @@ export class CheckingAccountRepository implements ICheckingAccount {
 
   /**
    * @summary
-   * Retrieves all balances with any of the provided bank
-   * account ids.
+   * Retrieves all balances with any of the provided bank account
+   * ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate the balance series of many
-   * bank accounts in one query instead of one per account.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no ids match.
    *
    * @param bankAccountIds - The ids of the bank accounts.
    *
@@ -205,10 +169,6 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * @example
    * const BALANCES = await CHECKING_REPO
    *   .findAllByBankAccountIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByBankAccountIds(
     bankAccountIds: EntityId[]
@@ -232,14 +192,9 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * Retrieves balances of multiple bank accounts in a period.
    *
    * @remarks
-   * The period is inclusive of both dates. Batched lookup
-   * avoids an N+1 query pattern. Returns an empty array
-   * when no ids match. Rows are ordered oldest-first by date.
-   *
-   * @explanation
-   * Use this method to hydrate the balance series of many
-   * bank accounts inside a date range for processing or
-   * reporting.
+   * The period is inclusive of both dates. Batched lookup avoids
+   * an N+1 query pattern. Returns an empty array when no ids
+   * match. Rows are ordered oldest-first by date.
    *
    * @param bankAccountIds - The ids of the bank accounts.
    * @param startDate - The start of the period, inclusive.
@@ -250,10 +205,6 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * @example
    * const BALANCES = await CHECKING_REPO
    *   .findAllByBankAccountIdsInPeriod(IDS, START, END);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByBankAccountIdsInPeriod(
     bankAccountIds: EntityId[],
@@ -286,11 +237,6 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * @remarks
    * Returns `null` when no row matches the pair.
    *
-   * @explanation
-   * Use this method to load a single balance by its bank
-   * account id and date. Callers must handle the null
-   * result.
-   *
    * @param bankAccountId - The id of the bank account.
    * @param date - The date of the balance.
    *
@@ -299,10 +245,6 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * @example
    * const BALANCE = await CHECKING_REPO
    *   .findByBankAccountIdAndDate(BANK_ID, DATE);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByBankAccountIdAndDate(
     bankAccountId: EntityId,
@@ -329,20 +271,12 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * @remarks
    * Returns an empty array when no ids match.
    *
-   * @explanation
-   * Use this method to hydrate checking account balances
-   * by their ids in a single batched query.
-   *
    * @param ids - The ids of the balances.
    *
    * @returns The matching entities.
    *
    * @example
    * const BALANCES = await CHECKING_REPO.findAllByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async findAllByIds(
     ids: EntityId[]
@@ -364,12 +298,8 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * Persists the provided checking account balance.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row otherwise.
-   *
-   * @explanation
-   * Use this method to create or update a checking account
-   * balance. Returns the persisted entity with its id.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row otherwise.
    *
    * @param persisted - The balance to persist.
    *
@@ -377,10 +307,6 @@ export class CheckingAccountRepository implements ICheckingAccount {
    *
    * @example
    * const SAVED = await CHECKING_REPO.save(BALANCE);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(
     persisted: CheckingAccount
@@ -416,18 +342,10 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a checking account balance by
-   * its primary key.
-   *
    * @param id - The unique identifier of the balance.
    *
    * @example
    * await CHECKING_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db
@@ -442,18 +360,10 @@ export class CheckingAccountRepository implements ICheckingAccount {
    * @remarks
    * Resolves when the rows are removed.
    *
-   * @explanation
-   * Use this method to delete many checking account
-   * balance rows in one batched operation.
-   *
    * @param ids - The unique identifiers of the balances.
    *
    * @example
    * await CHECKING_REPO.deleteByIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async deleteByIds(ids: EntityId[]): Promise<void> {
     if (ids.length === 0) {

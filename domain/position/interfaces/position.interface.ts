@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Position contracts.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { Position } from "@domain/position/entities/position.entity"
 import type { EntityId } from "@/value-objects"
 
@@ -27,16 +36,8 @@ export interface FundRowCount {
  * An `IPosition` persists, retrieves, and removes positions.
  * Supports lookup by id, portfolio id, and fund id.
  *
- * @explanation
- * Use this interface to implement data access for positions.
- * Persistence implementations map rows to `Position` entities.
- *
  * @example
  * const POS = await POSITION_REPO.findById(ID);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export interface IPosition {
   /**
@@ -46,20 +47,12 @@ export interface IPosition {
    * @remarks
    * Returns null when no position matches.
    *
-   * @explanation
-   * Use this method to look up a single position by its
-   * unique identifier. Callers check null for existence.
-   *
    * @param id - The unique identifier of the position.
    *
    * @returns The entry or `null`.
    *
    * @example
    * const POS = await POSITION_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   findById(id: EntityId): Promise<Position | null>
 
@@ -70,10 +63,6 @@ export interface IPosition {
    * @remarks
    * Returns an empty array when no positions match.
    *
-   * @explanation
-   * Use this method to list positions linked to a
-   * portfolio. Returns an empty array for no matches.
-   *
    * @param portfolioId - The unique identifier of the portfolio.
    *
    * @returns The matching entries.
@@ -81,10 +70,6 @@ export interface IPosition {
    * @example
    * const POSS = await POSITION_REPO
    *   .findAllByPortfolioId(PF_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   findAllByPortfolioId(
     portfolioId: EntityId
@@ -97,10 +82,6 @@ export interface IPosition {
    * @remarks
    * Returns an empty array when no positions match.
    *
-   * @explanation
-   * Use this method to list positions linked to several
-   * portfolios. Returns an empty array for no matches.
-   *
    * @param portfolioIds - The identifiers of the portfolios.
    *
    * @returns The matching entries.
@@ -108,10 +89,6 @@ export interface IPosition {
    * @example
    * const POSS = await POSITION_REPO
    *   .findAllByPortfolioIds(PORTFOLIO_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   findAllByPortfolioIds(
     portfolioIds: EntityId[]
@@ -122,14 +99,10 @@ export interface IPosition {
    * Counts the position rows held per provided portfolio.
    *
    * @remarks
-   * Returns an entry per matched portfolio and an empty
-   * array when the input is empty. Because the `(portfolio,
-   * fund)` pair is unique, the count equals the number of
-   * distinct funds held by the portfolio.
-   *
-   * @explanation
-   * Use this method to tally positions through a single
-   * grouped query instead of hydrating every row.
+   * Returns an entry per matched portfolio and an empty array when
+   * the input is empty. Because the `(portfolio, fund)` pair is
+   * unique, the count equals the number of distinct funds held by
+   * the portfolio.
    *
    * @param portfolioIds - The identifiers of the portfolios.
    *
@@ -138,10 +111,6 @@ export interface IPosition {
    * @example
    * const COUNTS = await POSITION_REPO
    *   .countByPortfolioIds(PORTFOLIO_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   countByPortfolioIds(
     portfolioIds: EntityId[]
@@ -152,15 +121,10 @@ export interface IPosition {
    * Counts the position rows held per provided fund.
    *
    * @remarks
-   * Returns an entry per matched fund and an empty
-   * array when the input is empty. Because the
-   * `(portfolio, fund)` pair is unique, the count
-   * equals the number of portfolios holding the fund.
-   *
-   * @explanation
-   * Use this method to tally positions through a
-   * single grouped query instead of hydrating every
-   * row.
+   * Returns an entry per matched fund and an empty array when the
+   * input is empty. Because the `(portfolio, fund)` pair is
+   * unique, the count equals the number of portfolios holding the
+   * fund.
    *
    * @param fundIds - The identifiers of the funds.
    *
@@ -169,10 +133,6 @@ export interface IPosition {
    * @example
    * const COUNTS = await POSITION_REPO
    *   .countByFundIds(FUND_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   countByFundIds(fundIds: EntityId[]): Promise<FundRowCount[]>
 
@@ -183,10 +143,6 @@ export interface IPosition {
    * @remarks
    * Returns an empty array when no positions match.
    *
-   * @explanation
-   * Use this method to list positions holding any of the
-   * given funds. Returns an empty array for no matches.
-   *
    * @param fundIds - The unique identifiers of the funds.
    *
    * @returns The matching entries.
@@ -194,10 +150,6 @@ export interface IPosition {
    * @example
    * const POSS = await POSITION_REPO
    *   .findAllByFundIds(FUND_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   findAllByFundIds(fundIds: EntityId[]): Promise<Position[]>
 
@@ -208,22 +160,13 @@ export interface IPosition {
    * @remarks
    * Returns null when no position matches.
    *
-   * @explanation
-   * Use this method to find the position that holds a
-   * specific fund inside a portfolio. Callers check null.
-   *
    * @param portfolioId - The unique identifier of the portfolio.
-   * @param fundId - The unique identifier of the fund.
    *
    * @returns The entry or `null`.
    *
    * @example
    * const POS = await POSITION_REPO
    *   .findByPortfolioIdAndFundId(PF_ID, FUND_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   findByPortfolioIdAndFundId(
     portfolioId: EntityId,
@@ -235,15 +178,10 @@ export interface IPosition {
    * Persists the provided position.
    *
    * @remarks
-   * Inserts a new record when the position has no id;
-   * otherwise updates the existing record. Updates are
-   * protected by optimistic locking and may throw a
-   * `NotFoundError` or a `ConcurrencyError`.
-   *
-   * @explanation
-   * Use this method to create or update a position. The
-   * persisted entity with its id is returned. The stored
-   * version is bumped on every update.
+   * Inserts a new record when the position has no id; otherwise
+   * updates the existing record. Updates are protected by
+   * optimistic locking and may throw a `NotFoundError` or a
+   * `ConcurrencyError`.
    *
    * @param position - The position to persist.
    *
@@ -251,10 +189,6 @@ export interface IPosition {
    *
    * @example
    * const POS = await POSITION_REPO.save(NEW_POS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   save(position: Position): Promise<Position>
 
@@ -265,20 +199,12 @@ export interface IPosition {
    * @remarks
    * Resolves when the position is removed.
    *
-   * @explanation
-   * Use this method to delete a position record.
-   * The promise resolves once the operation completes.
-   *
    * @param id - The unique identifier of the position.
    *
    * @returns Resolves when removed.
    *
    * @example
    * await POSITION_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   delete(id: EntityId): Promise<void>
 }

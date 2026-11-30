@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Position Performance repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { and, desc, eq, inArray, lt } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -22,26 +31,16 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the position performance persistence contract.
  *
  * @remarks
- * Maps `position_performance` rows to entities and back.
- * Numeric columns return as strings from **PostgreSQL**
- * and hydrate into value objects; persistence uses
- * `.value.toString()`. Lookups rely on the primary key
- * and the `(position_id, date)` unique pair and composite
- * index. The `findLatestByPositionIds` lookup uses
- * `DISTINCT ON (position_id)` to resolve the latest row
- * of each position in a single query.
- *
- * @explanation
- * Use this repository for position performance data access
- * in the infrastructure layer. It translates persisted
- * snapshots into domain entities.
+ * Maps `position_performance` rows to entities and back. Numeric
+ * columns return as strings from **PostgreSQL** and hydrate into
+ * value objects; persistence uses `.value.toString()`. Lookups
+ * rely on the primary key and the `(position_id, date)` unique
+ * pair and composite index. The `findLatestByPositionIds` lookup
+ * uses `DISTINCT ON (position_id)` to resolve the latest row of
+ * each position in a single query.
  *
  * @example
  * const REPO = new PositionPerformanceRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class PositionPerformanceRepository implements IPositionPerformance {
   private readonly db: DbClient
@@ -53,18 +52,10 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL** client
-   * used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new PositionPerformanceRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -77,20 +68,12 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load one snapshot by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the snapshot.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const SNAPSHOT = await POS_PERF_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(
     id: EntityId
@@ -111,10 +94,6 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load the full performance series of
-   * a single position.
-   *
    * @param positionId - The id of the position.
    *
    * @returns The matching snapshots.
@@ -122,10 +101,6 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * @example
    * const SNAPSHOTS = await POS_PERF_REPO
    *   .findAllByPositionId(POSITION_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPositionId(
     positionId: EntityId
@@ -143,13 +118,8 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * Retrieves every snapshot of any provided position id.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns an
-   * empty array when no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate the performance series across
-   * many positions in one query instead of one query per
-   * position.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no ids match.
    *
    * @param positionIds - The ids of the positions.
    *
@@ -158,10 +128,6 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * @example
    * const SNAPSHOTS = await POS_PERF_REPO
    *   .findAllByPositionIds(POSITION_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPositionIds(
     positionIds: EntityId[]
@@ -187,10 +153,6 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * @remarks
    * Returns null when no row matches the pair.
    *
-   * @explanation
-   * Use this method to load one snapshot per position and
-   * date. Callers must handle the null result.
-   *
    * @param positionId - The id of the position.
    * @param date - The snapshot date to match.
    *
@@ -199,10 +161,6 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * @example
    * const SNAPSHOT = await POS_PERF_REPO
    *   .findByPositionIdAndDate(POSITION_ID, DATE);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByPositionIdAndDate(
     positionId: EntityId,
@@ -230,10 +188,6 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * Orders rows by date descending and takes the first one.
    * Returns null when the position has no rows.
    *
-   * @explanation
-   * Use this method to load the most recent snapshot of a
-   * single position in one query.
-   *
    * @param positionId - The id of the position.
    *
    * @returns The entity or `null`.
@@ -241,10 +195,6 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * @example
    * const SNAPSHOT = await POS_PERF_REPO
    *   .findLatestByPositionId(POSITION_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findLatestByPositionId(
     positionId: EntityId,
@@ -270,13 +220,9 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * Retrieves the latest snapshot per position id.
    *
    * @remarks
-   * Uses `DISTINCT ON (position_id)` to resolve the latest
-   * row per position in one query. Returns an empty array
-   * when no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate the latest snapshot across
-   * many positions instead of one query per position.
+   * Uses `DISTINCT ON (position_id)` to resolve the latest row per
+   * position in one query. Returns an empty array when no ids
+   * match.
    *
    * @param positionIds - The ids of the positions.
    *
@@ -285,10 +231,6 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * @example
    * const SNAPSHOTS = await POS_PERF_REPO
    *   .findLatestByPositionIds(POSITION_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findLatestByPositionIds(
     positionIds: EntityId[],
@@ -320,20 +262,10 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * Persists the provided position performance snapshot.
    *
    * @remarks
-   * Inserts a new row when the entity has no id, and
-   * overwrites the existing row for the same
-   * `(position_id, date)` pair. Updates the existing row or
-   * throws `NotFoundError` when missing.
-   *
-   * @explanation
-   * Use this method to create or update a snapshot. Returns
-   * the persisted entity with its id.
-   *
-   * The conflict clause is what makes a recalculation
-   * possible: a `(position_id, date)` unique index rejects a
-   * second insert, so without it, re-running a period that
-   * already has snapshots would fail on the first day that
-   * does.
+   * Inserts a new row when the entity has no id, and overwrites
+   * the existing row for the same `(position_id, date)` pair.
+   * Updates the existing row or throws `NotFoundError` when
+   * missing.
    *
    * @param persisted - The snapshot to persist.
    *
@@ -341,10 +273,6 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    *
    * @example
    * const SAVED = await POS_PERF_REPO.save(SNAPSHOT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(
     persisted: PositionPerformance
@@ -387,17 +315,10 @@ export class PositionPerformanceRepository implements IPositionPerformance {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a snapshot by its primary key.
-   *
    * @param id - The unique identifier of the snapshot.
    *
    * @example
    * await POS_PERF_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db

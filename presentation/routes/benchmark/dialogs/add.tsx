@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddDialog } from "@/presentation/parts/dialogs/entity-add"
@@ -11,9 +20,6 @@ import {
 
 import { BenchmarkAddAnotherDialog } from "./add-another"
 
-/**
- * Props for the benchmark add dialog.
- */
 export interface BenchmarkAddDialogProps {
   dialog: EntityAddDialogModel
 }
@@ -23,20 +29,14 @@ export interface BenchmarkAddDialogProps {
  * Renders the benchmark add dialog flow.
  *
  * @remarks
- * Composes the shared add dialog with the add form and
- * the add-another prompt. On success the add-another
- * prompt opens so the user can return to the table or
- * add another benchmark. The result toast fires on both
- * outcomes.
+ * Composes the shared add dialog with the add form and the
+ * add-another prompt. On success the add-another prompt opens so
+ * the user can return to the table or add another benchmark. The
+ * result toast fires on both outcomes.
  *
  * @param props - Props of the benchmark add dialog.
- * @param props.dialog - The add dialog flow state.
  *
  * @returns The benchmark add dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function BenchmarkAddDialog({
   dialog,

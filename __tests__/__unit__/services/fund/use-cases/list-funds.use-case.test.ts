@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests List Funds.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { ListFundsUseCase } from "@/services/fund/use-cases/list-funds.use-case"

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add Withdrawal Button UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityDatatableAddItemButton } from "@/presentation/parts/components/entity-datatable-add-item-button"
@@ -7,9 +16,6 @@ import { WITHDRAWAL_ADD_BUTTON } from "@/presentation/routes/withdrawal/settings
 
 import type { WithdrawalAddOptions } from "../types/withdrawal-add.types"
 
-/**
- * Props for the add withdrawal button.
- */
 export interface AddWithdrawalButtonProps {
   portfolioId: string
   options: WithdrawalAddOptions
@@ -20,24 +26,12 @@ export interface AddWithdrawalButtonProps {
  * Renders the entry point of the add withdrawal flow.
  *
  * @remarks
- * Owns the withdrawal add dialog flow and renders the
- * toolbar button that opens it. The button is never
- * disabled: when the portfolio holds no position yet the
- * combobox reports it through its own empty copy.
- *
- * @explanation
- * Use on the portfolio detail screen next to the add
- * application button. Pass the positions loaded for the
- * portfolio; the dialog is rendered by this component, so
- * the screen only needs the button.
+ * Owns the withdrawal add dialog flow and renders the toolbar
+ * button that opens it. The button is never disabled: when the
+ * portfolio holds no position yet the combobox reports it
+ * through its own empty copy.
  *
  * @param props - Props of the add withdrawal button.
- * @param props.portfolioId - Portfolio the dialog is locked
- * to. The picker is hidden and the positions offered are
- * already narrowed down to it, because a flow opened from
- * inside a portfolio has no other valid destination.
- * @param props.options - The portfolio and position
- * options.
  *
  * @returns The add withdrawal button and its dialog.
  *
@@ -46,10 +40,6 @@ export interface AddWithdrawalButtonProps {
  *   portfolioId={PORTFOLIO_ID}
  *   options={WITHDRAWAL_OPTIONS}
  * />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function AddWithdrawalButton({
   portfolioId,

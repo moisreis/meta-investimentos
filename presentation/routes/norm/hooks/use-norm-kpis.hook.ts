@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Norm Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -15,18 +24,14 @@ import { NORM_KPI } from "../settings/labels.settings"
  * Builds the data-driven KPI cards of the norm list.
  *
  * @remarks
- * Tallies the registered norms, the distinct categories
- * they cover and the mean target allocation. Counts are
- * formatted through the count presenter and the mean
- * through the percentage presenter.
+ * Tallies the registered norms, the distinct categories they
+ * cover and the mean target allocation. Counts are formatted
+ * through the count presenter and the mean through the
+ * percentage presenter.
  *
  * @param norms - The rows of the norm list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function BuildNormKpis(norms: readonly NormRow[]): EntityKpi[] {
   const CATEGORIES = new Set(
@@ -76,10 +81,6 @@ function BuildNormKpis(norms: readonly NormRow[]): EntityKpi[] {
  * @param norms - The rows of the norm list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function useNormKpis(norms: NormRow[]): EntityKpi[] {
   const compute = useCallback(

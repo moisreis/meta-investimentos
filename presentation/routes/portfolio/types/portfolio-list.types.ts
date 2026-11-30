@@ -4,7 +4,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export interface PortfolioOwner {
   // First name of the owning user.
@@ -22,13 +22,8 @@ export interface PortfolioOwner {
  * Counts of one portfolio row, as resolved by the service.
  *
  * @remarks
- * The raw counts carry the portfolio id, because they
- * arrive keyed by the database row rather than by the
- * screen row.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
+ * The raw counts carry the portfolio id, because they arrive
+ * keyed by the database row rather than by the screen row.
  */
 export interface PortfolioRowSummaryInput {
   portfolioId: string
@@ -43,10 +38,6 @@ export interface PortfolioRowSummaryInput {
 /**
  * @summary
  * Derived data rendered on a portfolio row.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export interface PortfolioRowSummary {
   // Distinct funds held by the portfolio.

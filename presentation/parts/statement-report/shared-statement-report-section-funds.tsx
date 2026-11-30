@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Funds UI
+ * component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -68,18 +78,10 @@ const FUND_COLUMNS: StatementReportColumn<StatementReportFundAssetRow>[] =
  *
  * @remarks
  * Lists every fund the portfolio holds with its CNPJ, the
- * category and the Resolution framing of its norm article,
- * and the administration fee.
- *
- * @explanation
- * Use this component to render the `Fundos e Ativos` section
- * of the statement document.
+ * category and the Resolution framing of its norm article, and
+ * the administration fee.
  *
  * @param rows - The fund rows to render.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function FundsSection(props: {
   rows: StatementReportFundAssetRow[]

@@ -1,4 +1,13 @@
-﻿import {
+/**
+ * @summary
+ * Defines the Position domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import {
   EntityId,
   type PositiveMoney,
   type SignedPercentage,
@@ -25,17 +34,8 @@ export interface PositionProps {
  * Represents the holding of a fund within a portfolio.
  *
  * @remarks
- * Must have portfolioId and fundId.
- * Instances immutable after creation.
- *
- * @explanation
- * Core position entity linking portfolio to fund.
- * Tracks initial balance for performance calc.
- * Supports optimistic locking via version.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have portfolioId and fundId. Instances immutable after
+ * creation.
  */
 export class Position {
   private readonly _id?: EntityId
@@ -52,15 +52,7 @@ export class Position {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare positions.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -73,14 +65,7 @@ export class Position {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the portfolio that holds the fund.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get portfolioId(): EntityId {
     return this.props.portfolioId
@@ -93,14 +78,7 @@ export class Position {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the fund held by the position.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get fundId(): EntityId {
     return this.props.fundId
@@ -113,14 +91,7 @@ export class Position {
    * @remarks
    * Nullable PositiveMoney.
    *
-   * @explanation
-   * Starting value used as the performance baseline.
-   *
    * @returns PositiveMoney or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get initialBalance(): PositiveMoney | null {
     return this.props.initialBalance
@@ -133,14 +104,7 @@ export class Position {
    * @remarks
    * Nullable Date.
    *
-   * @explanation
-   * Marks the start of the performance period.
-   *
    * @returns Initial balance or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get initialBalanceDate(): Date | null {
     return this.props.initialBalanceDate
@@ -155,16 +119,7 @@ export class Position {
    * @remarks
    * SignedPercentage between 0% and 100%.
    *
-   * @explanation
-   * Share of the portfolio the position represents.
-   * A new position starts at 100% and is split evenly
-   * with every other position of the portfolio.
-   *
    * @returns The allocation percentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   get allocation(): SignedPercentage {
     return this.props.allocation
@@ -177,14 +132,7 @@ export class Position {
    * @remarks
    * Number, defaults to 0.
    *
-   * @explanation
-   * Guards concurrent updates in the repository.
-   *
    * @returns Version number.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get version(): number {
     return this.props.version
@@ -197,14 +145,7 @@ export class Position {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -217,14 +158,7 @@ export class Position {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the position last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -241,15 +175,8 @@ export class Position {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Position.create instead.
-   *
    * @param props - Required position properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<PositionProps>,
@@ -275,13 +202,8 @@ export class Position {
    * Creates a valid Position from the provided properties.
    *
    * @remarks
-   * Validates portfolioId and fundId.
-   * Optional fields default; version defaults to 0;
-   * timestamps to now.
-   *
-   * @explanation
-   * Factory method to construct a valid Position.
-   * Throws ValidationError if validation fails.
+   * Validates portfolioId and fundId. Optional fields default;
+   * version defaults to 0; timestamps to now.
    *
    * @param props - Properties required to create the position.
    * @param id - Optional unique identifier.
@@ -297,10 +219,6 @@ export class Position {
    *     "f8d4d5e9-1c2b-4a3b-8c1d-2e4f6a8b0c1d"
    *   ),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: PositionProps,
@@ -351,12 +269,8 @@ export class Position {
    * Sets the initial balance of this position.
    *
    * @remarks
-   * Returns new Position with initial balance and date.
-   * Version unchanged (bumped by repository on persist).
-   *
-   * @explanation
-   * Records the starting balance for performance.
-   * Requires a persisted position (has an ID).
+   * Returns new Position with initial balance and date. Version
+   * unchanged (bumped by repository on persist).
    *
    * @param initialBalance - New initial PositiveMoney.
    * @param date - Effective date of initial balance.
@@ -369,10 +283,6 @@ export class Position {
    *   PositiveMoney.create("10000"),
    *   new Date("2026-01-01"),
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public setInitialBalance(
     initialBalance: PositiveMoney,
@@ -413,15 +323,9 @@ export class Position {
    * Sets the allocation of this position.
    *
    * @remarks
-   * Returns a new Position carrying the provided
-   * allocation. The version is unchanged so the
-   * repository keeps bumping it on persist.
-   *
-   * @explanation
-   * Records the share of the portfolio the position
-   * now represents. Call it after the even split of
-   * `calculatePositionAllocation` is computed for
-   * every position of a portfolio.
+   * Returns a new Position carrying the provided allocation. The
+   * version is unchanged so the repository keeps bumping it on
+   * persist.
    *
    * @param allocation - The new allocation percentage.
    * @param now - Update timestamp, defaults to now.
@@ -432,10 +336,6 @@ export class Position {
    * const UPDATED = position.changeAllocation(
    *   SignedPercentage.create("50"),
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   public changeAllocation(
     allocation: SignedPercentage,
@@ -473,9 +373,6 @@ export class Position {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two positions by their persisted identity.
-   *
    * @param object - The Position to compare against.
    *
    * @returns True when both IDs match.
@@ -484,10 +381,6 @@ export class Position {
    * const A = Position.create(PROPS, ID);
    * const B = Position.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Position | null): boolean {
     if (object == null || object === undefined) {

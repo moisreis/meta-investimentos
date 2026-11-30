@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines Shared Feedback Labels settings.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 // Copy of the feedback surfaces: the pending state, the
 // route error boundary, the root error boundary and the
 // not-found screen.
@@ -8,18 +17,8 @@
 // product, and nothing asks the reader to try again unless
 // trying again is what will actually help.
 
-/**
- * Address a feedback surface sends the reader to when it
- * offers a way out. The portfolio list is the screen the
- * shell lands on, so it is the one address every screen can
- * fall back to.
- */
 export const SHARED_FEEDBACK_HOME_HREF = "/portfolio"
 
-/**
- * Copy of the route error boundary, shown when a screen
- * inside the signed-in shell throws.
- */
 export const SHARED_ROUTE_ERROR = {
   // Title of the failed screen.
   TITLE: "Esta tela não carregou",
@@ -37,10 +36,6 @@ export const SHARED_ROUTE_ERROR = {
   BACK_LABEL: "Ir para as carteiras",
 } as const
 
-/**
- * Copy of the root error boundary, shown when the failure
- * took the document down with it.
- */
 export const SHARED_GLOBAL_ERROR = {
   // Title of the failed application.
   TITLE: "A aplicação parou",
@@ -55,9 +50,6 @@ export const SHARED_GLOBAL_ERROR = {
   RETRY_LABEL: "Tentar de novo",
 } as const
 
-/**
- * Copy of the not-found screen.
- */
 export const SHARED_NOT_FOUND = {
   // Title of the missing screen.
   TITLE: "Endereço não encontrado",
@@ -71,20 +63,3 @@ export const SHARED_NOT_FOUND = {
   // Action that leads back into the application.
   HOME_LABEL: "Ir para as carteiras",
 } as const
-
-// Formats the label of the address that was not found.
-function FormatRequestedPath(path: string): string {
-  return `Endereço pedido: ${path}`
-}
-
-// Formats the reference a support call would quote, shown
-// under the sentence of a failed screen.
-function FormatErrorReference(
-  digest: string | undefined
-): string {
-  return digest
-    ? `Código do erro: ${digest}`
-    : "Código do erro: não informado"
-}
-
-export { FormatErrorReference, FormatRequestedPath }

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Main Shell UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { ReactNode } from "react"
 
 import type { MainBreadcrumbResolvers } from "@/presentation/parts/navigation/main-breadcrumb-resolvers.types"

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Portfolio Performance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { PortfolioPerformance } from "@/domain/portfolio-performance/entities/portfolio-performance.entity"
 import { ValidationError } from "@/errors"

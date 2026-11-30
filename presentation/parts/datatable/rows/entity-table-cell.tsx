@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Table Cell UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { CSSProperties } from "react"
@@ -12,11 +21,8 @@ import type {
   EntityTable,
   EntityTableAlign,
 } from "../settings/entity-table-features.settings"
-import { FormatEntityTableAlignClass } from "../settings/entity-table-labels.settings"
+import { FormatEntityTableAlignClass } from "../settings/entity-table-labels.presenter"
 
-/**
- * Props for the plain entity table data cell.
- */
 export interface EntityTableCellProps<TData extends RowData> {
   table: EntityTable<TData>
   cell: EntityCell<TData>
@@ -30,18 +36,14 @@ export interface EntityTableCellProps<TData extends RowData> {
  * Renders a single, unpinned data cell.
  *
  * @remarks
- * Applies the resolved column width, the declared alignment
- * and the selection highlight. Pinned cells are handled by
- * the pinned column wrapper, and fluid columns render inside
- * a truncating wrapper that keeps the value on one line.
+ * Applies the resolved column width, the declared alignment and
+ * the selection highlight. Pinned cells are handled by the
+ * pinned column wrapper, and fluid columns render inside a
+ * truncating wrapper that keeps the value on one line.
  *
  * @param props - The table, the cell and its layout.
  *
  * @returns The data cell element.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function EntityTableCell<TData extends RowData>({
   table,

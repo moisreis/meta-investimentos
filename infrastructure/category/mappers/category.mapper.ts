@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Category values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Category } from "@domain/category/entities/category.entity"
 import { category } from "@db-schemas/category.schema"
 
@@ -9,21 +18,12 @@ import { category } from "@db-schemas/category.schema"
  * Reconstructs domain value objects from their persisted
  * primitive representations.
  *
- * @explanation
- * Use this function in the repository layer to build the
- * `Category` entity from a row of the `category` table.
- * It keeps database details out of the domain layer.
- *
  * @param row - Database row returned by **Drizzle**.
  *
  * @returns The hydrated entity.
  *
  * @example
  * const CAT = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(
   row: typeof category.$inferSelect
@@ -43,13 +43,8 @@ export function ToDomain(
  * Maps a category domain entity into persistence data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `category` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - Category domain entity.
  *
@@ -57,10 +52,6 @@ export function ToDomain(
  *
  * @example
  * const CAT = ToInsert(CAT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: Category
@@ -77,12 +68,8 @@ export function ToInsert(
  * Maps a category entity into update values.
  *
  * @remarks
- * Omits `createdAt` and `updatedAt`. The first never
- * changes; the second refreshes via `$onUpdate`.
- *
- * @explanation
- * Use for updates where **Drizzle** should only touch mutable
- * columns. Timestamps are managed at the database layer.
+ * Omits `createdAt` and `updatedAt`. The first never changes;
+ * the second refreshes via `$onUpdate`.
  *
  * @param entity - Category domain entity.
  *
@@ -90,10 +77,6 @@ export function ToInsert(
  *
  * @example
  * const CAT = ToUpdate(CAT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export function ToUpdate(
   entity: Category

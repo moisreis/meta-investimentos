@@ -1,4 +1,13 @@
-﻿import {
+/**
+ * @summary
+ * Defines the Portfolio Performance domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import {
   EntityId,
   type PositiveMoney,
   type QuotaQuantity,
@@ -33,17 +42,9 @@ export interface PortfolioPerformanceProps {
  * Represents the performance of a portfolio on a given date.
  *
  * @remarks
- * Must have portfolioId, date, quotasHeld, patrimony,
- * totals, cashFlowNet, earnings, returnDaily.
- * Instances immutable after creation.
- *
- * @explanation
- * Stores daily performance snapshot for a portfolio.
- * Includes returns, targets, and benchmark spreads.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have portfolioId, date, quotasHeld, patrimony, totals,
+ * cashFlowNet, earnings, returnDaily. Instances immutable after
+ * creation.
  */
 export class PortfolioPerformance {
   private readonly _id?: EntityId
@@ -60,15 +61,7 @@ export class PortfolioPerformance {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare snapshots.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -81,14 +74,7 @@ export class PortfolioPerformance {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the portfolio being measured on that day.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get portfolioId(): EntityId {
     return this.props.portfolioId
@@ -101,14 +87,7 @@ export class PortfolioPerformance {
    * @remarks
    * Required Date.
    *
-   * @explanation
-   * Fixes the trading day this snapshot refers to.
-   *
    * @returns Performance Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get date(): Date {
     return new Date(this.props.date)
@@ -121,14 +100,7 @@ export class PortfolioPerformance {
    * @remarks
    * QuotaQuantity value.
    *
-   * @explanation
-   * Defines the total quota count on the snapshot date.
-   *
    * @returns QuotaQuantity.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get quotasHeld(): QuotaQuantity {
     return this.props.quotasHeld
@@ -141,14 +113,7 @@ export class PortfolioPerformance {
    * @remarks
    * PositiveMoney value.
    *
-   * @explanation
-   * Net asset value of the portfolio on that date.
-   *
    * @returns PositiveMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get patrimony(): PositiveMoney {
     return this.props.patrimony
@@ -161,14 +126,7 @@ export class PortfolioPerformance {
    * @remarks
    * PositiveMoney value.
    *
-   * @explanation
-   * Cumulative applications up to the snapshot date.
-   *
    * @returns PositiveMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get applicationTotal(): PositiveMoney {
     return this.props.applicationTotal
@@ -181,14 +139,7 @@ export class PortfolioPerformance {
    * @remarks
    * PositiveMoney value.
    *
-   * @explanation
-   * Cumulative redemptions up to the snapshot date.
-   *
    * @returns PositiveMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get redemptionTotal(): PositiveMoney {
     return this.props.redemptionTotal
@@ -201,14 +152,7 @@ export class PortfolioPerformance {
    * @remarks
    * SignedMoney value.
    *
-   * @explanation
-   * Net applications minus redemptions so far.
-   *
    * @returns SignedMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get cashFlowNet(): SignedMoney {
     return this.props.cashFlowNet
@@ -221,14 +165,7 @@ export class PortfolioPerformance {
    * @remarks
    * SignedMoney value.
    *
-   * @explanation
-   * Cumulative earnings of the portfolio to date.
-   *
    * @returns SignedMoney.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get earnings(): SignedMoney {
     return this.props.earnings
@@ -241,14 +178,7 @@ export class PortfolioPerformance {
    * @remarks
    * SignedPercentage value.
    *
-   * @explanation
-   * Single-day return of the portfolio.
-   *
    * @returns SignedPercentage.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get returnDaily(): SignedPercentage {
     return this.props.returnDaily
@@ -261,14 +191,7 @@ export class PortfolioPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Rolling monthly return of the portfolio.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get returnMonthly(): SignedPercentage | null {
     return this.props.returnMonthly
@@ -281,14 +204,7 @@ export class PortfolioPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Rolling yearly return of the portfolio.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get returnYearly(): SignedPercentage | null {
     return this.props.returnYearly
@@ -301,14 +217,7 @@ export class PortfolioPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Use for trailing 12-month performance.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get returnLast12m(): SignedPercentage | null {
     return this.props.returnLast12m
@@ -321,14 +230,7 @@ export class PortfolioPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Portfolio target return for the period.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get target(): SignedPercentage | null {
     return this.props.target
@@ -341,14 +243,7 @@ export class PortfolioPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Accumulated target return to date.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get cumulativeTarget(): SignedPercentage | null {
     return this.props.cumulativeTarget
@@ -361,14 +256,7 @@ export class PortfolioPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Spread of performance over the inflation index.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get inflationSpread(): SignedPercentage | null {
     return this.props.inflationSpread
@@ -381,14 +269,7 @@ export class PortfolioPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Spread of performance over **CDI**.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get riskFreeSpread(): SignedPercentage | null {
     return this.props.riskFreeSpread
@@ -401,14 +282,7 @@ export class PortfolioPerformance {
    * @remarks
    * Nullable SignedPercentage.
    *
-   * @explanation
-   * Spread of performance over **Ibovespa**.
-   *
    * @returns SignedPercentage or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get marketSpread(): SignedPercentage | null {
     return this.props.marketSpread
@@ -421,14 +295,7 @@ export class PortfolioPerformance {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -445,15 +312,8 @@ export class PortfolioPerformance {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use PortfolioPerformance.create instead.
-   *
    * @param props - Required performance properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<PortfolioPerformanceProps>,
@@ -476,12 +336,8 @@ export class PortfolioPerformance {
    * Creates a valid PortfolioPerformance from the props.
    *
    * @remarks
-   * Validates required fields. Optional fields
-   * default to null. createdAt defaults to current time.
-   *
-   * @explanation
-   * Factory method to construct a valid PortfolioPerformance.
-   * Throws ValidationError if validation fails.
+   * Validates required fields. Optional fields default to null.
+   * createdAt defaults to current time.
    *
    * @param props - Properties for the performance.
    * @param id - Optional unique identifier.
@@ -502,10 +358,6 @@ export class PortfolioPerformance {
    *   earnings: SignedMoney.create("1000"),
    *   returnDaily: SignedPercentage.create("0.5"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: PortfolioPerformanceProps,
@@ -587,9 +439,6 @@ export class PortfolioPerformance {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two snapshots by their persisted identity.
-   *
    * @param object - The PortfolioPerformance to compare against.
    *
    * @returns True when both IDs match.
@@ -598,10 +447,6 @@ export class PortfolioPerformance {
    * const A = PortfolioPerformance.create(PROPS, ID);
    * const B = PortfolioPerformance.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: PortfolioPerformance | null): boolean {
     if (object == null || object === undefined) {

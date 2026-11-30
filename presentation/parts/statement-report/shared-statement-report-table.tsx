@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Table UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -29,27 +38,19 @@ interface StatementReportTableProps<T> {
  * Renders the plain datatable of the statement PDF.
  *
  * @remarks
- * One fixed header row on a neutral-100 background, edged by
- * a 1pt border above and below only, and one row per record
- * with the same top and bottom edge and no background.
- * Columns render their own cells through a callback, so
- * multi-line cells and right-aligned figures stay on the
- * section that owns them. When any column defines a `total`,
- * the table closes with one bold row that repeats the
- * columns: summable columns print their figure and the rest
- * stay blank. The header row is fixed, which keeps the
- * column labels visible when a table breaks across pages.
- *
- * @explanation
- * Use this primitive for every flat table of the statement
- * report, so the column markup stays in one place.
+ * One fixed header row on a neutral-100 background, edged by a
+ * 1pt border above and below only, and one row per record with
+ * the same top and bottom edge and no background. Columns render
+ * their own cells through a callback, so multi-line cells and
+ * right-aligned figures stay on the section that owns them. When
+ * any column defines a `total`, the table closes with one bold
+ * row that repeats the columns: summable columns print their
+ * figure and the rest stay blank. The header row is fixed, which
+ * keeps the column labels visible when a table breaks across
+ * pages.
  *
  * @example
  * <StatementReportTable columns={COLUMNS} rows={ROWS} />
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function StatementReportTable<T>(
   props: StatementReportTableProps<T>

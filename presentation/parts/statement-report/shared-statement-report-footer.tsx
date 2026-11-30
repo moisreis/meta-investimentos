@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Footer UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -36,10 +45,9 @@ export function FormatPageLabel(
  *
  * @remarks
  * Stays pinned to the bottom margin so a printed or archived
- * page is never anonymous: it carries the portfolio, the
- * period and the page number against the total, which
- * **react-pdf** resolves in a second pass once the page
- * count is known.
+ * page is never anonymous: it carries the portfolio, the period
+ * and the page number against the total, which **react-pdf**
+ * resolves in a second pass once the page count is known.
  *
  * @param data - The report model to render.
  *

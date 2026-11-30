@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Main Breadcrumb UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { Fragment } from "react"
@@ -26,22 +35,16 @@ interface MainBreadcrumbProps {
  * Renders the breadcrumb trail of the current route.
  *
  * @remarks
- * Derives the trail from the current pathname through
- * the shared navigation registry. The last crumb is the
- * current page; ancestors link back to their routes.
- * Dynamic detail segments resolve their entity name
- * through the resolvers handed in by the layout, so the
- * shell stays free of the routes it points at.
+ * Derives the trail from the current pathname through the shared
+ * navigation registry. The last crumb is the current page;
+ * ancestors link back to their routes. Dynamic detail segments
+ * resolve their entity name through the resolvers handed in by
+ * the layout, so the shell stays free of the routes it points
+ * at.
  *
  * @param props - Props of the breadcrumb.
- * @param props.resolvers - Name resolvers keyed by the
- * parent href of a dynamic segment.
  *
  * @returns The main breadcrumb trail.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function MainBreadcrumb({ resolvers }: MainBreadcrumbProps) {
   const PATHNAME = usePathname()

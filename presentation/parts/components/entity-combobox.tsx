@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Combobox UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import {
@@ -16,14 +25,12 @@ import {
 } from "@/presentation/ui/item"
 
 /**
- * One option of an entity combobox.
- *
  * @remarks
- * The three fields are the whole contract: `id` is what the
- * form receives, `name` is what the user reads, and
- * `description` is the qualifier under it. Every picker in the
- * app offers the same shape, so the shape belongs here rather
- * than being restated per module.
+ * The three fields are the whole contract: `id` is what the form
+ * receives, `name` is what the user reads, and `description` is
+ * the qualifier under it. Every picker in the app offers the
+ * same shape, so the shape belongs here rather than being
+ * restated per module.
  */
 export interface EntityComboboxItem {
   // Value submitted to the form.
@@ -38,9 +45,6 @@ export interface EntityComboboxItem {
   description?: string
 }
 
-/**
- * Props for the entity combobox.
- */
 export interface EntityComboboxProps {
   // Id of the input, which the field label points at.
   id: string
@@ -86,20 +90,16 @@ export interface EntityComboboxProps {
  * Normalizes a value for the combobox search.
  *
  * @remarks
- * Lowercases the value and drops everything that is not a
- * letter or a digit, so a typed CNPJ matches whether the
- * user includes the mask or not: `12.345.678/0001-99` and
- * `12345678000199` normalize to the same haystack. Spaces
- * are dropped for the same reason, which only merges
- * adjacent words and never hides a substring.
+ * Lowercases the value and drops everything that is not a letter
+ * or a digit, so a typed CNPJ matches whether the user includes
+ * the mask or not: `12.345.678/0001-99` and `12345678000199`
+ * normalize to the same haystack. Spaces are dropped for the
+ * same reason, which only merges adjacent words and never hides
+ * a substring.
  *
  * @param value - The text to normalize.
  *
  * @returns The normalized text.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 function NormalizeSearch(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "")
@@ -107,18 +107,18 @@ function NormalizeSearch(value: string): string {
 
 /**
  * @summary
- * Renders the searchable picker every route form uses to
- * choose one of many.
+ * Renders the searchable picker every route form uses to choose
+ * one of many.
  *
  * @remarks
  * A form that points at another record, a fund, a portfolio, a
  * position, a bank, an account, a role, has to answer the same
  * four questions: how a choice is identified, how it is
- * labelled, how two choices are compared, and what a typed
- * query matches against. Answering them once is what keeps a
- * fund picker and a role picker feeling like the same control,
- * and it is what lets a new picker be written without
- * re-deciding any of it.
+ * labelled, how two choices are compared, and what a typed query
+ * matches against. Answering them once is what keeps a fund
+ * picker and a role picker feeling like the same control, and it
+ * is what lets a new picker be written without re-deciding any
+ * of it.
  *
  * The chosen option is reported to the form as a plain string
  * id, which is the shape the schemas already validate, so
@@ -127,28 +127,11 @@ function NormalizeSearch(value: string): string {
  * rejects.
  *
  * `description` is optional rather than a second variant: a
- * picker without qualifiers simply omits it, and the search
- * then matches the name alone. One picker with one branch is
- * cheaper than two that drift.
- *
- * @explanation
- * Use for any form field that chooses one record out of
- * many. Build the options in the route, pass them as `items`,
- * and read the choice through `onValueChange`.
+ * picker without qualifiers simply omits it, and the search then
+ * matches the name alone. One picker with one branch is cheaper
+ * than two that drift.
  *
  * @param props - Props of the entity combobox.
- * @param props.id - Id of the input.
- * @param props.name - Form name submitted with the value.
- * @param props.value - The selected option's id.
- * @param props.onValueChange - Reports the next selection.
- * @param props.placeholder - Input placeholder.
- * @param props.items - The options offered.
- * @param props.emptyLabel - Copy shown when nothing matches.
- * @param props.required - Marks the field required.
- * @param props.clearable - Shows the control that empties the
- *   field.
- * @param props.disabled - Blocks interaction.
- * @param props.ariaInvalid - Marks the field invalid.
  *
  * @returns The entity combobox.
  *
@@ -162,10 +145,6 @@ function NormalizeSearch(value: string): string {
  *   items={items}
  *   emptyLabel={APPLICATION_FORM.SEARCH_EMPTY}
  * />
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function EntityCombobox({
   id,

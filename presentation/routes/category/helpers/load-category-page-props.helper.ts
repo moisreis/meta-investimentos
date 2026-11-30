@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Category Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadCategories } from "../helpers/load-categories.helper"
 import { BuildCategoryRowSummaries } from "../helpers/build-category-row-summaries.helper"
 import type { CategoryListProps } from "../pages/list"
@@ -15,10 +24,6 @@ import { CategoryContainer } from "@/presentation/composition/category.container
  *
  * @example
  * const PROPS = await LoadCategoryPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadCategoryPageProps(): Promise<CategoryListProps> {
   const LOADED = await LoadCategories()

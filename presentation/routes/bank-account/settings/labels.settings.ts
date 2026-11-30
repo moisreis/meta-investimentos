@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @summary
  * Form copy for the bank account add/edit screens.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const BANK_ACCOUNT_FORM = {
   // Add button content.
@@ -175,13 +175,6 @@ export const BANK_ACCOUNT_DATATABLE_COLUMN_LABELS: Record<
   agency: BANK_ACCOUNT_DATATABLE.COLUMN_AGENCY,
   accountNumber: BANK_ACCOUNT_DATATABLE.COLUMN_ACCOUNT_NUMBER,
   checkingCount: BANK_ACCOUNT_DATATABLE.COLUMN_CHECKING_COUNT,
-}
-
-// Copy used to describe the row before a single delete.
-export function FormatDeleteBankAccountDescription(
-  accountLabel: string
-): string {
-  return `Deseja excluir a conta ${accountLabel}? Esta ação não pode ser desfeita.`
 }
 
 // Empty state copy for the bank account list.

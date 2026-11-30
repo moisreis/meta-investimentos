@@ -1,4 +1,13 @@
-﻿import { z } from "zod"
+/**
+ * @summary
+ * Defines the User Actions validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { z } from "zod"
 
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
 
@@ -13,10 +22,6 @@ import {
  * here keeps a hand-crafted request from granting an arbitrary
  * role, and the message matches the one the form already shows
  * for an empty selection.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 const USER_ROLE_SCHEMA = z.enum(["USER", "MANAGER"], {
   error: "Selecione o perfil.",

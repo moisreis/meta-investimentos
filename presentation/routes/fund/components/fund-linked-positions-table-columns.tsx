@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Fund Linked Positions Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -15,9 +24,6 @@ import {
 } from "../settings/labels.settings"
 import type { FundLinkedPositionRow } from "../types/fund-overview.types"
 
-/**
- * Wiring of the linked positions column definitions.
- */
 export interface FundLinkedPositionColumnOptions {
   // Opens the position detail screen of the row.
   onView: (position: FundLinkedPositionRow) => void
@@ -29,27 +35,22 @@ export interface FundLinkedPositionColumnOptions {
  * positions datatable.
  *
  * @remarks
- * Renders one row per position of the session user that
- * holds the fund: the portfolio column resolves the name
- * through the shared lookup cell and the money columns
- * render the decimal strings aligned to the end. The
- * actions column offers the view menu item, so a row can
- * open the position detail screen it came from.
+ * Renders one row per position of the session user that holds
+ * the fund: the portfolio column resolves the name through the
+ * shared lookup cell and the money columns render the decimal
+ * strings aligned to the end. The actions column offers the
+ * view
+ * menu item, so a row can open the position detail screen it
+ * came from.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The column wiring.
- * @param options.onView - Opens the position detail.
  *
- * @returns The linked positions column definitions. The
- *   broad third generic of `ColumnDef` mirrors the
- *   position activity datatable: TanStack types the
- *   columns option of a table as a list of unknown-valued
- *   defs, and only the framework `any` bridges the
- *   differing accessor value types of a single list.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
+ * @returns The linked positions column definitions. The broad
+ * third generic of `ColumnDef` mirrors the position activity
+ * datatable: TanStack types the columns option of a table as a
+ * list of unknown-valued defs, and only the framework `any`
+ * bridges the differing accessor value types of a single list.
  */
 export function CreateFundLinkedPositionsColumns(
   columnHelper: ColumnHelper<

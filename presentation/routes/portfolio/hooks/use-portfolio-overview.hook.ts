@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Portfolio Overview hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import {
@@ -77,13 +86,13 @@ interface UsePortfolioOverviewOutput {
  * window. The range starts covering the full span of available
  * snapshot days and every change refetches the chained returns
  * through the server action, then rebuilds the summary and the
- * chart models through their pure builders, both clamped to
- * the same window. The returns stay in a request-keyed cache
- * so moving back to a window already seen does not refetch,
- * and a slow response can never overwrite a newer one.
+ * chart models through their pure builders, both clamped to the
+ * same window. The returns stay in a request-keyed cache so
+ * moving back to a window already seen does not refetch, and a
+ * slow response can never overwrite a newer one.
  * `isPerformanceDay` reports whether the portfolio holds a
- * snapshot on the given calendar day, so the date range
- * filter can keep only those days enabled.
+ * snapshot on the given calendar day, so the date range filter
+ * can keep only those days enabled.
  *
  * @param data - The performance series and its day index.
  *
@@ -92,10 +101,6 @@ interface UsePortfolioOverviewOutput {
  *
  * @example
  * const OVERVIEW = usePortfolioOverview(DATA);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function usePortfolioOverview(
   data: PortfolioOverviewData

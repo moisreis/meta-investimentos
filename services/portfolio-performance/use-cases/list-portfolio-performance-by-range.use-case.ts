@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Portfolio Performance By Range use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { EntityId } from "@/value-objects"
 import { IPortfolioPerformance } from "@domain/portfolio-performance/interfaces/portfolio-performance.interface"
 import type { PortfolioPerformanceResponseDTO } from "../dto/portfolio-performance-response.dto"
@@ -11,18 +20,13 @@ export interface ListPortfolioPerformanceByRangeInput {
 
 /**
  * @summary
- * Lists the latest portfolio performance snapshots within a
- * date range.
+ * Lists the latest portfolio performance snapshots within a date
+ * range.
  *
  * @remarks
- * Resolves the latest snapshot of each provided portfolio
- * that falls inside `[from, to]` and maps each one to the
- * response DTO in order.
- *
- * @explanation
- * Use this use case to retrieve the performance state that
- * closes a date range for many portfolios from the service
- * layer.
+ * Resolves the latest snapshot of each provided portfolio that
+ * falls inside `[from, to]` and maps each one to the response
+ * DTO in order.
  *
  * @example
  * const RESULT = await USE_CASE.execute({
@@ -30,10 +34,6 @@ export interface ListPortfolioPerformanceByRangeInput {
  *   from: START_DATE,
  *   to: END_DATE,
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class ListPortfolioPerformanceByRangeUseCase {
   constructor(
@@ -45,13 +45,9 @@ export class ListPortfolioPerformanceByRangeUseCase {
    * Fetches and maps the latest performances in the range.
    *
    * @remarks
-   * Resolves the latest snapshot of each provided portfolio
-   * that falls inside `[from, to]` and maps each one to the
-   * response DTO in order.
-   *
-   * @explanation
-   * Use this method to fetch the snapshot that closes a
-   * date range for many portfolios.
+   * Resolves the latest snapshot of each provided portfolio that
+   * falls inside `[from, to]` and maps each one to the response
+   * DTO in order.
    *
    * @param input - The portfolios and the date boundaries.
    *
@@ -63,10 +59,6 @@ export class ListPortfolioPerformanceByRangeUseCase {
    *   from: START_DATE,
    *   to: END_DATE,
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: ListPortfolioPerformanceByRangeInput

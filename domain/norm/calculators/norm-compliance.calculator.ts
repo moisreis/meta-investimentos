@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates norm Compliance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 export interface NormCompliancePolicy {
@@ -43,20 +52,12 @@ export interface NormComplianceRow {
  * investment policy.
  *
  * @remarks
- * For every policy, reads the current allocation of its
- * category and flags the policy as compliant when the
- * current share sits inside the closed `[minimum,
- * maximum]` range. A category with no position resolves to
- * a current share of `0.00`.
- *
- * @explanation
- * Use this calculator to resolve the compliance table of
- * the statement report. The ranges come from the norm
- * registry and the overrides of the portfolio, never from
- * the report itself.
+ * For every policy, reads the current allocation of its category
+ * and flags the policy as compliant when the current share sits
+ * inside the closed `[minimum, maximum]` range. A category with
+ * no position resolves to a current share of `0.00`.
  *
  * @param policies - The registered policies, in order.
- * @param allocation - The current allocation by category.
  *
  * @returns One compliance row per policy, in order.
  *
@@ -74,10 +75,6 @@ export interface NormComplianceRow {
  *   ],
  *   allocation: [{ categoryName: "Renda Fixa", weight: "100.00" }],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function calculateNormCompliance(props: {
   policies: readonly NormCompliancePolicy[]

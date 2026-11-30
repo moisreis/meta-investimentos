@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityDatatable } from "@/presentation/parts/datatable/layout/entity-datatable"
@@ -15,18 +24,12 @@ interface QuotaDatatableTableProps {
  * Renders the quota datatable.
  *
  * @remarks
- * Composes the shared entity datatable without a bulk
- * delete flow, since the quota list is read-only.
+ * Composes the shared entity datatable without a bulk delete
+ * flow, since the quota list is read-only.
  *
  * @param props - The shared table instance.
- * @param props.table - The shared table instance.
  *
- * @param props.pending - Renders placeholder rows.
  * @returns The quota datatable.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function QuotaDatatableTable({
   table,

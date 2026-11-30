@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Category Datatable hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useMemo } from "react"
@@ -30,23 +39,19 @@ const COLUMN_HELPER: ColumnHelper<
  * Coordinates the category datatable instance.
  *
  * @remarks
- * Creates the shared table instance used by the toolbar,
- * the datatable and the pagination, wiring the row
- * actions, the add/edit dialogs and the bulk delete flow
- * into the column definitions.
- * The pagination starts at twenty rows per page; it is
- * seeded through `initialState` so the slice stays
- * mutable — the `state` option would treat it as
- * controlled and ignore every page and page-size change.
+ * Creates the shared table instance used by the toolbar, the
+ * datatable and the pagination, wiring the row actions, the
+ * add/edit dialogs and the bulk delete flow into the column
+ * definitions. The pagination starts at twenty rows per page;
+ * it
+ * is seeded through `initialState` so the slice stays mutable —
+ * the `state` option would treat it as controlled and ignore
+ * every page and page-size change.
  *
  * @param categories - The rows rendered by the datatable.
  * @param summaries - The derived per-row fund counts.
  *
  * @returns The shared table and the dialog flows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useCategoryDatatable(
   categories: CategoryRow[],

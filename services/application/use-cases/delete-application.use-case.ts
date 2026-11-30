@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Delete Application use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IApplication } from "@domain/application/interfaces/application.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -11,22 +20,13 @@ export interface DeleteApplicationInput {
  * Deletes an existing `Application`.
  *
  * @remarks
- * Fetches the application and removes it when it exists.
- * Throws **NotFoundError** when no application matches the
- * provided id.
- *
- * @explanation
- * Use this use case to remove an application through the
- * service layer.
+ * Fetches the application and removes it when it exists. Throws
+ * **NotFoundError** when no application matches the provided id.
  *
  * @example
  * await DELETE_APPLICATION_USE_CASE.execute({
  *   applicationId: "application-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export class DeleteApplicationUseCase {
   constructor(private applicationRepository: IApplication) {}
@@ -36,13 +36,8 @@ export class DeleteApplicationUseCase {
    * Deletes the application with the provided id.
    *
    * @remarks
-   * Fetches the application and removes it when it exists.
-   * Throws **NotFoundError** when no application matches the
-   * provided id.
-   *
-   * @explanation
-   * Use this method to remove an application through the
-   * service layer.
+   * Fetches the application and removes it when it exists. Throws
+   * **NotFoundError** when no application matches the provided id.
    *
    * @param input - Payload with the target application id.
    *
@@ -52,10 +47,6 @@ export class DeleteApplicationUseCase {
    * await DELETE_APPLICATION_USE_CASE.execute({
    *   applicationId: "application-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-27
    */
   async execute(input: DeleteApplicationInput): Promise<void> {
     const ID = EntityId.create(input.applicationId)

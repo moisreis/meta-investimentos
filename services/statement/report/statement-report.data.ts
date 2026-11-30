@@ -1,10 +1,20 @@
-import type { PortfolioHolding } from "@/presentation/types/portfolio-holding.types"
+/**
+ * @summary
+ * Describes Statement Report.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import type { PortfolioHolding } from "@/services/portfolio/dto/portfolio-holding.dto"
 import {
   ChainPeriodReturn,
   type PeriodWindow,
 } from "@/lib/performance/period-window.calculator"
 import { BuildYearMonthKeys } from "@/lib/date/month-key"
 import { NormalizeAcronym } from "@/lib/benchmark/normalize-acronym"
+import { FindStatementReportIndex } from "@/services/statement/report/statement-report-index.helper"
 import {
   accumulateBenchmarkRates,
   calculateBenchmarkMonthlyRates,
@@ -61,10 +71,6 @@ import type {
   StatementReportPositionRow,
 } from "./statement-report.types"
 
-/**
- * The registered benchmark of the report comparison table,
- * with its monthly readings.
- */
 export interface StatementReportBenchmarkSource {
   id: string
   acronym: string
@@ -73,10 +79,6 @@ export interface StatementReportBenchmarkSource {
   history: { date: string; rate: string }[]
 }
 
-/**
- * A checking account balance of the reference month, already
- * joined to the institution and the account digits.
- */
 export interface StatementReportCheckingAccountSource {
   institution: string
   accountNumber: string
@@ -84,19 +86,16 @@ export interface StatementReportCheckingAccountSource {
 }
 
 /**
- * The shared inputs a finished statement report is built
- * from.
- *
  * @remarks
- * The holdings are the exact read model of the extrato
- * pipeline, resolved from the shared holding mapper that the
- * portfolio overview uses. The window and the month return
- * are the shared period calculators of the portfolio
- * performance registry, and the registries that name the
- * report rows (the funds, the categories, the norms and the
- * benchmarks with their readings) come from the shared list
- * use cases of the screens. Nothing here is summed, filtered
- * or queried again by the report mapper.
+ * The holdings are the exact read model of the extrato pipeline,
+ * resolved from the shared holding mapper that the portfolio
+ * overview uses. The window and the month return are the shared
+ * period calculators of the portfolio performance registry, and
+ * the registries that name the report rows (the funds, the
+ * categories, the norms and the benchmarks with their readings)
+ * come from the shared list use cases of the screens. Nothing
+ * here is summed, filtered or queried again by the report
+ * mapper.
  */
 export interface StatementReportSource {
   portfolio: PortfolioResponseDTO
@@ -142,19 +141,14 @@ export interface StatementReportSource {
  *
  * @remarks
  * Projects the extrato read models onto the report rows: the
- * category and the norm article of each position and fund
- * come from the registries the composition root resolves, the
- * month series and the position figures come from the shared
- * performance snapshots, the distributions come from the
- * shared aggregate calculators and the comparison rates come
- * from the benchmark readings the composition root loads.
- * The mapper never filters, sums or queries anything itself —
- * it only relabels the figures the screens already computed.
- *
- * @explanation
- * Use this mapper to prepare the data that the statement PDF
- * renders. It stays pure and never touches repositories or
- * the document layer.
+ * category and the norm article of each position and fund come
+ * from the registries the composition root resolves, the month
+ * series and the position figures come from the shared
+ * performance snapshots, the distributions come from the shared
+ * aggregate calculators and the comparison rates come from the
+ * benchmark readings the composition root loads. The mapper
+ * never filters, sums or queries anything itself — it only
+ * relabels the figures the screens already computed.
  *
  * @param source - The shared report inputs.
  *
@@ -162,10 +156,6 @@ export interface StatementReportSource {
  *
  * @example
  * const DATA = BuildStatementReportData(SOURCE);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export function BuildStatementReportData(
   source: StatementReportSource
@@ -468,11 +458,6 @@ export function BuildStatementReportData(
   }
 }
 
-/**
- * Projects a holding onto the report position row, joining
- * the category, the norm article and the month figures the
- * position performance registry resolved.
- */
 function ToPositionRow(
   holding: PortfolioHolding,
   funds: Map<string, FundResponseDTO>,
@@ -508,9 +493,6 @@ function ToPositionRow(
   }
 }
 
-/**
- * The month figures of one position, already resolved.
- */
 interface PositionMonthFigures {
   // Sum of the applications of the reference month.
   applications: string
@@ -526,10 +508,6 @@ interface PositionMonthFigures {
   latest: PositionPerformanceResponseDTO
 }
 
-/**
- * Aggregates the position performance snapshots of the
- * reference month into one figure set per position.
- */
 function BuildPositionMonthFigures(
   source: StatementReportSource
 ): Map<string, PositionMonthFigures> {
@@ -580,10 +558,6 @@ function BuildPositionMonthFigures(
   return RESULT
 }
 
-/**
- * Resolves the monthly rate series of every tracked index for
- * the provided months, keyed by the constant key.
- */
 function BuildIndexSeries(
   source: StatementReportSource,
   months: readonly string[]
@@ -593,7 +567,10 @@ function BuildIndexSeries(
   for (const [KEY, ACRONYM] of Object.entries(
     STATEMENT_REPORT_INDEX_ACRONYMS
   )) {
-    const BENCHMARK = FindBenchmark(source.benchmarks, ACRONYM)
+    const BENCHMARK = FindStatementReportIndex(
+      source.benchmarks,
+      ACRONYM
+    )
     const SERIES =
       BENCHMARK === undefined
         ? []
@@ -612,18 +589,14 @@ function BuildIndexSeries(
 }
 
 /**
- * Builds the accumulated index rows: the portfolio and the
- * meta first, then the tracked indexes with a registered
- * reading.
- *
  * @remarks
  * Every rate of the section is the accumulated figure of the
  * elapsed window, so the year reads at a glance. The share
- * printed beside the portfolio row is the year return as a
- * share of the year meta, and the share printed beside every
- * tracked index is the year meta as a share of the index, so
- * a row always states how much of what it was measured
- * against the portfolio captured.
+ * printed beside the portfolio row is the year return as a share
+ * of the year meta, and the share printed beside every tracked
+ * index is the year meta as a share of the index, so a row
+ * always states how much of what it was measured against the
+ * portfolio captured.
  */
 function BuildAccumulatedIndexes(
   months: readonly string[],
@@ -681,16 +654,13 @@ function BuildAccumulatedIndexes(
 }
 
 /**
- * Builds the dashboard comparison rows: the year meta as a
- * share of each comparison index's accumulated rate.
- *
  * @remarks
- * The figure is `accumulatedMeta / accumulatedIndex × 100`,
- * so the row states how much of the index the meta the
- * portfolio compounds against captured over the year. Every
- * comparison index keeps its row even when the elapsed window
- * holds no reading, so the chart always lists the same
- * indexes and only the figure is missing.
+ * The figure is `accumulatedMeta / accumulatedIndex × 100`, so
+ * the row states how much of the index the meta the portfolio
+ * compounds against captured over the year. Every comparison
+ * index keeps its row even when the elapsed window holds no
+ * reading, so the chart always lists the same indexes and only
+ * the figure is missing.
  */
 function BuildIndexComparison(
   months: readonly string[],
@@ -718,11 +688,6 @@ function BuildIndexComparison(
   return ROWS
 }
 
-/**
- * Resolves the monthly meta of one month from the annual rate
- * and the month IPCA reading, or `null` when the month holds
- * no reading.
- */
 function BuildMonthTarget(
   annualInterestRate: string,
   inflationRate: string | null
@@ -737,11 +702,6 @@ function BuildMonthTarget(
   }).value.toFixed(2)
 }
 
-/**
- * Resolves the first-seen position of every label, so the
- * categorical color of a group stays stable no matter the
- * order the aggregation sorts the rows into.
- */
 function BuildLabelOrder(
   entries: { label: string }[]
 ): Map<string, number> {
@@ -756,10 +716,6 @@ function BuildLabelOrder(
   return ORDER
 }
 
-/**
- * Groups the holdings by reference index, summing the money
- * invested and the earnings of the reference month.
- */
 function BuildIndexFigures(
   source: StatementReportSource,
   positionMonth: Map<string, PositionMonthFigures>
@@ -782,11 +738,6 @@ function BuildIndexFigures(
   }))
 }
 
-/**
- * Groups the holdings by asset type (the category of the
- * fund), summing the money invested and the earnings of the
- * reference month.
- */
 function BuildAssetTypes(
   source: StatementReportSource,
   funds: Map<string, FundResponseDTO>,
@@ -821,10 +772,6 @@ function BuildAssetTypes(
   }))
 }
 
-/**
- * Builds the compliance rows of the registered policies
- * against the current category allocation.
- */
 function BuildCompliance(
   source: StatementReportSource,
   allocation: { categoryName: string | null; weight: string }[]
@@ -849,10 +796,6 @@ function BuildCompliance(
   })
 }
 
-/**
- * Builds the checking account rows of the reference month,
- * largest balance first.
- */
 function BuildCheckingAccounts(
   source: StatementReportSource
 ): StatementReportCheckingAccountRow[] {
@@ -865,11 +808,6 @@ function BuildCheckingAccounts(
   )
 }
 
-/**
- * Builds the reference data of the funds the portfolio holds,
- * deduplicated by fund and joined to the norm of its
- * category.
- */
 function BuildFundAssets(
   source: StatementReportSource,
   funds: Map<string, FundResponseDTO>,
@@ -906,10 +844,6 @@ function BuildFundAssets(
   return ROWS
 }
 
-/**
- * Maps a distribution row onto the report distribution row
- * and assigns the categorical color by position.
- */
 function ToDistribution(
   rows: readonly DistributionRow[]
 ): StatementReportDistributionRow[] {
@@ -921,10 +855,6 @@ function ToDistribution(
   }))
 }
 
-/**
- * Projects a portfolio snapshot onto the monthly
- * performance snapshot.
- */
 function ToMonthlySnapshot(
   snapshot: PortfolioPerformanceResponseDTO
 ): MonthlyPerformanceSnapshot {
@@ -941,22 +871,6 @@ function ToMonthlySnapshot(
   }
 }
 
-/**
- * Finds a benchmark by acronym, normalized.
- */
-function FindBenchmark(
-  benchmarks: readonly StatementReportBenchmarkSource[],
-  acronym: string
-): StatementReportBenchmarkSource | undefined {
-  const TARGET = NormalizeAcronym(acronym)
-  return benchmarks.find(
-    (benchmark) => NormalizeAcronym(benchmark.acronym) === TARGET
-  )
-}
-
-/**
- * Maps a canonical comparison acronym to its index series key.
- */
 function AcronymToKey(acronym: string): string {
   for (const [KEY, VALUE] of Object.entries(
     STATEMENT_REPORT_INDEX_ACRONYMS
@@ -968,21 +882,12 @@ function AcronymToKey(acronym: string): string {
   return acronym
 }
 
-/**
- * Picks the categorical color at a position, wrapping when
- * the palette runs out.
- */
 function SeriesColor(index: number): string {
   return STATEMENT_REPORT_SERIES_COLORS[
     index % STATEMENT_REPORT_SERIES_COLORS.length
   ]
 }
 
-/**
- * Resolves the label of a holding in the index distribution:
- * the acronym of the benchmark it tracks, or the untracked
- * label when it tracks none or the registry lost it.
- */
 function BuildIndexDistributionLabel(
   holding: PortfolioHolding,
   acronymById: Map<string, string>
@@ -1004,9 +909,6 @@ function BuildUncategorizedLabel(): string {
   return "Sem categoria"
 }
 
-/**
- * Builds the `MMMM de yyyy` label of a month key.
- */
 function BuildMonthLabel(month: string): string {
   const [YEAR, MONTH_NUMBER] = month.split("-").map(Number)
   const FIRST_DAY = new Date(Date.UTC(YEAR, MONTH_NUMBER - 1, 1))

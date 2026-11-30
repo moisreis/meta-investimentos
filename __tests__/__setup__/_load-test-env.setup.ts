@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes _load Test Env.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { config } from "dotenv"
 import { resolve } from "path"
 

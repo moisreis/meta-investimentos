@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Table Pending Rows UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { RowData } from "@tanstack/react-table"
@@ -16,9 +25,6 @@ import {
   ENTITY_TABLE_PENDING_WIDTHS,
 } from "../settings/entity-table-labels.settings"
 
-/**
- * Props for the pending body of the entity table.
- */
 export interface EntityTablePendingRowsProps<
   TData extends RowData,
 > {
@@ -27,36 +33,25 @@ export interface EntityTablePendingRowsProps<
 
 /**
  * @summary
- * Renders the placeholder body of an entity table that has
- * not resolved its rows yet.
+ * Renders the placeholder body of an entity table that has not
+ * resolved its rows yet.
  *
  * @remarks
  * A pending table and an empty table used to look the same,
  * because both drew a single message row: a reader could not
- * tell "nothing here" from "not here yet", and neither could
- * a screen reader. Drawing placeholder rows instead keeps
- * the distinction visible, and `aria-busy` announces it
- * without the reader having to see it.
+ * tell "nothing here" from "not here yet", and neither could a
+ * screen reader. Drawing placeholder rows instead keeps the
+ * distinction visible, and `aria-busy` announces it without the
+ * reader having to see it.
  *
  * The rows mirror the real body: one cell per visible leaf
- * column, the same height, the same rules. The cell widths
- * cycle through a short set so the placeholder reads as a
- * table rather than a wall of identical bars.
- *
- * @explanation
- * Use as the body of `EntityDatatable` while `pending` is
- * set. The header stays real, so the columns a reader sees
- * while waiting are the columns they will read.
+ * column, the same height, the same rules. The cell widths cycle
+ * through a short set so the placeholder reads as a table rather
+ * than a wall of identical bars.
  *
  * @param props - Props of the pending body.
- * @param props.table - The table instance, read for its
- *   visible column count.
  *
  * @returns The pending body rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function EntityTablePendingRows<TData extends RowData>({
   table,

@@ -1,10 +1,19 @@
+/**
+ * @summary
+ * Handles the Get Position Name server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
 import { FundContainer } from "@/presentation/composition/fund.container"
 import { PositionContainer } from "@/presentation/composition/position.container"
-import { AssertPositionAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertPositionAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   ActionSuccess,
@@ -19,15 +28,11 @@ import {
  *
  * @remarks
  * Validates the id with **Zod**, resolves the session, and
- * fetches the position and the fund it holds through the
- * service use cases, so the segment reads as the fund name.
- * A missing session, a rejected id and a position that
- * cannot be found all resolve to a failed result whose
- * message the breadcrumb renders as a missing segment.
- *
- * @explanation
- * Use as the resolver of the dynamic breadcrumb segment
- * of the position detail route.
+ * fetches the position and the fund it holds through the service
+ * use cases, so the segment reads as the fund name. A missing
+ * session, a rejected id and a position that cannot be found all
+ * resolve to a failed result whose message the breadcrumb
+ * renders as a missing segment.
  *
  * @param input - The untrusted position id.
  *
@@ -36,10 +41,6 @@ import {
  *
  * @example
  * const RESULT = await getPositionNameAction("position-1");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export async function getPositionNameAction(
   input: unknown

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Norm.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { Norm } from "@/domain/norm/entities/norm.entity"

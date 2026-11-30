@@ -4,21 +4,15 @@
  * calculators.
  *
  * @remarks
- * Every key is derived in UTC, from the same day-key
- * convention the performance registry uses, so a snapshot
- * near midnight never falls into the wrong month. The
- * twelve keys of a year always come in order, so a chart of
- * the year keeps a stable axis even when a month holds no
- * snapshot.
- *
- * @explanation
- * Use these helpers to group snapshots by month and to
- * build the twelve month keys of a year for the statement
- * report series.
+ * Every key is derived in UTC, from the same day-key convention
+ * the performance registry uses, so a snapshot near midnight
+ * never falls into the wrong month. The twelve keys of a year
+ * always come in order, so a chart of the year keeps a stable
+ * axis even when a month holds no snapshot.
  *
  * @author Moisés Reis
  *
- * @date 2026-10-06
+ * @date 2026-11-26
  */
 
 // Number of months in a year.
@@ -50,9 +44,9 @@ export function ToMonthKey(instant: string): string {
  * Builds the twelve month keys of a calendar year.
  *
  * @remarks
- * Always returns January to December, in order, even when
- * the year holds no snapshot in a given month, so a chart
- * of the year keeps a stable axis.
+ * Always returns January to December, in order, even when the
+ * year holds no snapshot in a given month, so a chart of the
+ * year keeps a stable axis.
  *
  * @param year - The four digit year.
  *
@@ -67,4 +61,33 @@ export function BuildYearMonthKeys(year: number): string[] {
     const MONTH = String(index + 1).padStart(2, "0")
     return `${year}-${MONTH}`
   })
+}
+
+/**
+ * @summary
+ * Converts a statement month key into a UTC period range.
+ *
+ * @remarks
+ * Starts on the first day of the month and ends on the last day
+ * of the same month at 23:59:59.999 UTC. Statement dates are
+ * serialized through UTC ISO strings.
+ *
+ * @param month - The `YYYY-MM` month key.
+ *
+ * @returns The period start and end ISO strings.
+ */
+export function BuildStatementPeriod(month: string): {
+  periodStart: string
+  periodEnd: string
+} {
+  const [YEAR, MONTH_NUMBER] = month.split("-").map(Number)
+  const START = new Date(Date.UTC(YEAR, MONTH_NUMBER - 1, 1))
+  const END = new Date(
+    Date.UTC(YEAR, MONTH_NUMBER, 0, 23, 59, 59, 999)
+  )
+
+  return {
+    periodStart: START.toISOString(),
+    periodEnd: END.toISOString(),
+  }
 }

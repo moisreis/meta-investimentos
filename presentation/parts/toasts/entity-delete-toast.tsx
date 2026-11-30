@@ -1,18 +1,21 @@
+/**
+ * @summary
+ * Renders the Entity Delete Toast UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
 
 import { useEntityFormToast } from "@/presentation/parts/hooks/use-entity-form-toast.hook"
 
-/**
- * Status of the entity delete flow.
- */
 export type EntityDeleteToastStatus =
   "idle" | "pending" | "success" | "error"
 
-/**
- * Props for the entity delete result toast.
- */
 export interface EntityDeleteToastProps {
   status: EntityDeleteToastStatus
   errorMessage?: string | null
@@ -30,21 +33,11 @@ const DELETE_ERROR_FALLBACK =
  * Shows an entity delete result toast for success or error.
  *
  * @remarks
- * Fires a toast when the status becomes `success` or
- * `error` after the delete runs. Uses the shared auth
- * form toast callbacks with the given copy.
- *
- * @explanation
- * Render next to the entity confirm-delete dialog wiring
- * the delete result status. The component renders no
- * visible output.
+ * Fires a toast when the status becomes `success` or `error`
+ * after the delete runs. Uses the shared auth form toast
+ * callbacks with the given copy.
  *
  * @param props - Props of the entity delete toast.
- * @param props.status - Current delete flow status.
- * @param props.errorMessage - Action error message, if any.
- * @param props.successTitle - Success toast title.
- * @param props.successDescription - Success toast description.
- * @param props.errorTitle - Error toast title.
  *
  * @returns Toast trigger, no output.
  *
@@ -53,10 +46,6 @@ const DELETE_ERROR_FALLBACK =
  *   successTitle="Carteira excluída!"
  *   successDescription="A carteira foi excluída."
  *   errorTitle="Não foi possível excluir" />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EntityDeleteToast({
   status,

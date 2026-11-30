@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconWallet } from "@tabler/icons-react"
@@ -32,30 +41,17 @@ export interface PortfolioListProps {
  * Renders the portfolio list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar with the search
- * filter and the window filter, the empty state and the
- * datatable. The window filter is handed the performance
- * days of the session, so it can hide a day the
- * performance has no entry for instead of querying a
- * range nothing was calculated for. The norm registry
- * travels to the add and edit dialogs, which are the only
- * places that offer a norm or seed its stored bounds.
+ * Composes the KPI group, the toolbar with the search filter and
+ * the window filter, the empty state and the datatable. The
+ * window filter is handed the performance days of the session,
+ * so it can hide a day the performance has no entry for instead
+ * of querying a range nothing was calculated for. The norm
+ * registry travels to the add and edit dialogs, which are the
+ * only places that offer a norm or seed its stored bounds.
  *
  * @param props - Props of the portfolio list page.
- * @param props.data - The portfolio rows, or `null`
- *                     while loading.
- * @param props.availableDates - The days the performance
- *                               has an entry for.
- * @param props.summaries - The portfolio summaries the
- *                          KPIs and the row actions read.
- * @param props.normRegistry - The norms the forms offer and
- *                             the bounds stored per row.
  *
  * @returns The portfolio list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function PortfolioList({
   data,

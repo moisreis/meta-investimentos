@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Portfolio.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { Portfolio } from "@/domain/portfolio/entities/portfolio.entity"
 import { ValidationError } from "@/errors"

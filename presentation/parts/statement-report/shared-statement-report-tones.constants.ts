@@ -1,13 +1,14 @@
 /**
  * @summary
  * The text tone of a figure of the statement PDF.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
  */
 export type StatementReportTone =
   "neutral" | "positive" | "negative"
 
-/**
- * The text class of each figure tone.
- */
 export const STATEMENT_REPORT_TONE: Record<
   StatementReportTone,
   string
@@ -17,9 +18,6 @@ export const STATEMENT_REPORT_TONE: Record<
   negative: "text-negative",
 }
 
-/**
- * Picks the tone of a signed amount figure.
- */
 export function ResultTone(value: string): StatementReportTone {
   const AMOUNT = Number.parseFloat(value)
   if (AMOUNT > 0) return "positive"
@@ -27,9 +25,6 @@ export function ResultTone(value: string): StatementReportTone {
   return "neutral"
 }
 
-/**
- * Picks the text tone of a signed percentage figure.
- */
 export function ReturnTone(value: string): string {
   return Number.parseFloat(value) < 0
     ? "text-negative"

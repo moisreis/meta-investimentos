@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Portfolio Performance Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { LoadPortfolioPerformances } from "../helpers/load-portfolio-performances.helper"
 import { BuildPortfolioPerformanceLookups } from "../helpers/build-portfolio-performance-lookups.helper"
 import type { PortfolioPerformanceListProps } from "../pages/list"
@@ -14,10 +23,6 @@ import type { PortfolioPerformanceListProps } from "../pages/list"
  *
  * @example
  * const PROPS = await LoadPortfolioPerformancePageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadPortfolioPerformancePageProps(): Promise<PortfolioPerformanceListProps> {
   const LOADED = await LoadPortfolioPerformances()

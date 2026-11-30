@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Update Benchmark History use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { BenchmarkHistory } from "@domain/benchmark-history/entities/benchmark-history.entity"
 import { IBenchmarkHistory } from "@domain/benchmark-history/interfaces/benchmark-history.interface"
 import { NotFoundError } from "@errors/not-found.error"
@@ -28,10 +37,6 @@ export interface UpdateBenchmarkHistoryInput {
  * correction, and the foreign key would reject it as a generic
  * failure.
  *
- * @explanation
- * Use this use case to correct a benchmark history entry
- * through the service layer.
- *
  * @example
  * const ENTRY = await UPDATE_BENCHMARK_HISTORY.execute({
  *   benchmarkHistoryId: "history-1",
@@ -39,10 +44,6 @@ export interface UpdateBenchmarkHistoryInput {
  *   date: "2026-03-01T00:00:00.000Z",
  *   rate: "13.65",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export class UpdateBenchmarkHistoryUseCase {
   constructor(
@@ -56,12 +57,8 @@ export class UpdateBenchmarkHistoryUseCase {
    *
    * @remarks
    * Fetches the entry, verifies the target benchmark exists,
-   * rewrites the index, the date and the rate through
-   * `update`, and saves the result.
-   *
-   * @explanation
-   * Use this method to correct a benchmark history entry
-   * through the service layer.
+   * rewrites the index, the date and the rate through `update`,
+   * and saves the result.
    *
    * @param input - The entry correction payload.
    *
@@ -74,10 +71,6 @@ export class UpdateBenchmarkHistoryUseCase {
    *   date: "2026-03-01T00:00:00.000Z",
    *   rate: "13.65",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-05
    */
   async execute(
     input: UpdateBenchmarkHistoryInput

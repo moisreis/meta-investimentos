@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Check Test Structure.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   existsSync,
   readdirSync,
@@ -35,11 +44,6 @@ const MIRROR_RULES: MirrorRule[] = [
     to: "__tests__/__unit__/domain/$1.entity.test.ts",
   },
   {
-    rule: "domain-event",
-    from: /^domain\/(.+)\.event\.ts$/,
-    to: "__tests__/__unit__/domain/$1.event.test.ts",
-  },
-  {
     rule: "domain-calculator",
     from: /^domain\/(.+)\.calculator\.ts$/,
     to: "__tests__/__unit__/domain/$1.calculator.test.ts",
@@ -53,6 +57,11 @@ const MIRROR_RULES: MirrorRule[] = [
     rule: "infrastructure-repository",
     from: /^infrastructure\/(.+)\.repository\.ts$/,
     to: "__tests__/__integration__/infrastructure/$1.repository.test.ts",
+  },
+  {
+    rule: "presentation-mapper",
+    from: /^presentation\/(.+)\.mapper\.ts$/,
+    to: "__tests__/__unit__/presentation/$1.mapper.test.ts",
   },
   {
     rule: "services-mapper",
@@ -80,6 +89,7 @@ const MIRROR_RULES: MirrorRule[] = [
 const MIRRORED_ROOTS = [
   "domain",
   "infrastructure",
+  "presentation",
   "services",
   "lib",
   "value-objects",
@@ -92,9 +102,6 @@ const MIRRORED_ROOTS = [
 // accepts their second suite.
 const INTEGRATION_FLOWS: string[] = [
   "services/application/use-cases/add-application.use-case",
-  "services/portfolio-performance/use-cases/calculate-portfolio-performance.use-case",
-  "services/quota/use-cases/import-fund-valuations.use-case",
-  "services/withdrawal/use-cases/add-withdrawal.use-case",
 ]
 
 // Directories that are not project source.
@@ -137,10 +144,6 @@ const VIOLATIONS: Violation[] = []
  * @param rule - Identifier of the broken rule.
  * @param path - Repository relative path of the offender.
  * @param detail - Human readable explanation.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
  */
 function Report(
   rule: string,
@@ -157,10 +160,6 @@ function Report(
  * @param directory - Absolute path to read.
  *
  * @returns The entry names, or an empty list when absent.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
  */
 function ListEntries(directory: string): string[] {
   if (!existsSync(directory)) {
@@ -178,10 +177,6 @@ function ListEntries(directory: string): string[] {
  * @param root - Absolute path to walk.
  *
  * @returns Absolute paths of the files.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
  */
 function WalkFiles(root: string): string[] {
   const FOUND: string[] = []
@@ -205,16 +200,12 @@ function WalkFiles(root: string): string[] {
 
 /**
  * @summary
- * Turns an absolute path into a repository relative one
- * with forward slashes.
+ * Turns an absolute path into a repository relative one with
+ * forward slashes.
  *
  * @param path - Absolute path to shorten.
  *
  * @returns The path relative to the repository root.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
  */
 function ToRelative(path: string): string {
   return relative(resolve("."), path).split(sep).join("/")
@@ -228,10 +219,6 @@ function ToRelative(path: string): string {
  *
  * @returns The test path the file must have, or `null` when
  * no rule covers it.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
  */
 function ExpectedTestPath(path: string): string | null {
   for (const rule of MIRROR_RULES) {
@@ -253,16 +240,12 @@ function ExpectedTestPath(path: string): string | null {
  * remembers every expected test so a stray suite can be caught.
  *
  * @remarks
- * The suite is uniform by construction rather than by habit:
- * a reviewer can trust that `foo.repository.test.ts` exists
+ * The suite is uniform by construction rather than by habit: a
+ * reviewer can trust that `foo.repository.test.ts` exists
  * because the rule walks `foo.repository.ts`, not because
  * somebody remembered to write it.
  *
  * @returns Every test path the tree is expected to hold.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
  */
 function CheckMirroredCoverage(): Set<string> {
   const EXPECTED = new Set<string>()
@@ -306,10 +289,6 @@ function CheckMirroredCoverage(): Set<string> {
  * @param path - Repository relative test path.
  *
  * @returns True when the suite is a known integration flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
  */
 function IsIntegrationFlow(path: string): boolean {
   return INTEGRATION_FLOWS.some(
@@ -324,10 +303,6 @@ function IsIntegrationFlow(path: string): boolean {
  * never drifts away from the file it claims to cover.
  *
  * @param expected - Every test path the tree is expected to hold.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
  */
 function CheckNoStrayTests(expected: Set<string>): void {
   for (const file of WalkFiles(resolve(TESTS_ROOT))) {
@@ -366,12 +341,8 @@ function CheckNoStrayTests(expected: Set<string>): void {
 /**
  * @summary
  * Reports a helper outside the setup folder, or a setup file
- * that is not marked as one, so a glob never picks a helper
- * up as a suite.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
+ * that is not marked as one, so a glob never picks a helper up
+ * as a suite.
  */
 function CheckSetupNaming(): void {
   for (const file of WalkFiles(resolve(SETUP_ROOT))) {
@@ -396,10 +367,6 @@ function CheckSetupNaming(): void {
  * @summary
  * Reports a file under the test tree that belongs to neither
  * half, so the two suites stay the only shapes a test has.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
  */
 function TestTreeShape(): void {
   for (const entry of ListEntries(resolve(TESTS_ROOT))) {
@@ -420,10 +387,6 @@ function TestTreeShape(): void {
  * Reports a `.spec` file, a suite with no case, a case whose
  * title is not written as a behaviour, and any modifier that
  * parks or focuses a suite.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
  */
 function CheckSuiteBody(): void {
   for (const file of WalkFiles(resolve(TESTS_ROOT))) {
@@ -486,7 +449,7 @@ function CheckSuiteBody(): void {
       Report(
         "case-title",
         PATH,
-        `"${title}" starts with "should"`
+        `"${title}" does not start with "should"`
       )
     }
   }
@@ -494,12 +457,8 @@ function CheckSuiteBody(): void {
 
 /**
  * @summary
- * Prints the findings grouped by rule and fails the process
- * when the contract is broken.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-02
+ * Prints the findings grouped by rule and fails the process when
+ * the contract is broken.
  */
 function Main(): void {
   const EXPECTED = CheckMirroredCoverage()

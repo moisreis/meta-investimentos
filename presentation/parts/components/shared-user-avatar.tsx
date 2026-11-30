@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared User Avatar UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   Avatar,
   AvatarFallback,
@@ -6,9 +15,6 @@ import {
 import type { JSX } from "react"
 import { cn } from "cn"
 
-/**
- * Props of the **SharedUserAvatar** part.
- */
 export interface SharedUserAvatarProps {
   // First name of the user.
   firstName: string
@@ -30,29 +36,16 @@ export interface SharedUserAvatarProps {
  * @remarks
  * Shows the avatar image when available; otherwise initials.
  * Forces a fixed size-5 (20px) avatar with inline dimensions.
- * The name is set in quiet ink at the small size, because a
- * name is a byline and never the subject of the screen that
- * carries it.
- *
- * @explanation
- * Use this component to identify users in lists, headers,
- * or comment sections. It composes the UI avatar with the
- * user's image or initials and renders the full name next
- * to it. The avatar keeps a fixed small size for density.
+ * The name is set in quiet ink at the small size, because a name
+ * is a byline and never the subject of the screen that carries
+ * it.
  *
  * @param props - Props of the component.
- * @param props.firstName - First name of the user.
- * @param props.lastName - Last name of the user.
- * @param props.image - Avatar image URL when present.
- * @param props.className - Extra classes for the root.
+ *
  * @returns Initials avatar with the full name.
  *
  * @example
  * <SharedUserAvatar firstName="Maria" lastName="Silva" />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 export function SharedUserAvatar({
   firstName,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Layout UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { ReactNode } from "react"
 
 import { MainShell } from "@/presentation/parts/layout/main/main-shell"
@@ -24,20 +33,16 @@ const BREADCRUMB_RESOLVERS: MainBreadcrumbResolvers = {
 
 /**
  * @summary
- * Chrome shared by every authenticated screen: the
- * shell that hosts the header and the sidebar.
+ * Chrome shared by every authenticated screen: the shell that
+ * hosts the header and the sidebar.
  *
  * @remarks
- * The layout is the one place every authenticated screen
- * passes through, so it resolves the signed-in user once and
- * hands the identity to the shell. Reading the profile here
- * rather than in the sidebar keeps the account name off the
- * client fetch path: it arrives with the first render, and a
- * screen that opens the account menu never waits for it.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
+ * The layout is the one place every authenticated screen passes
+ * through, so it resolves the signed-in user once and hands the
+ * identity to the shell. Reading the profile here rather than in
+ * the sidebar keeps the account name off the client fetch path:
+ * it arrives with the first render, and a screen that opens the
+ * account menu never waits for it.
  */
 export default async function MainRouteLayout({
   children,

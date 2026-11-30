@@ -1,10 +1,16 @@
+/**
+ * @summary
+ * Renders the Entity Table Selectable Cell UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { Checkbox } from "@/presentation/ui/checkbox"
 
-/**
- * Props for the row-selection checkbox cell.
- */
 export interface EntityTableSelectableCellProps {
   checked: boolean
   onCheckedChange: (checked: boolean) => void
@@ -16,16 +22,12 @@ export interface EntityTableSelectableCellProps {
  * Renders the selection checkbox for a single table row.
  *
  * @remarks
- * Presentational only: the checked state and the change
- * callback come from the selection column definition.
+ * Presentational only: the checked state and the change callback
+ * come from the selection column definition.
  *
  * @param props - The checked state, callback and label.
  *
  * @returns The row checkbox element.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function EntityTableSelectableCell({
   checked,

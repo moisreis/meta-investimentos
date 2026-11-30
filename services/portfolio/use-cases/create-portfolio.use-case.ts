@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create Portfolio use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Portfolio } from "@domain/portfolio/entities/portfolio.entity"
 import { IPortfolio } from "@domain/portfolio/interfaces/portfolio.interface"
 import { INormsPortfolios } from "@domain/norms-portfolio/interfaces/norms-portfolios.interface"
@@ -24,15 +33,11 @@ export interface CreatePortfolioInput {
  * Creates a new `Portfolio` and persists it.
  *
  * @remarks
- * Builds entity props through the create mapper and
- * saves the portfolio with the portfolio repository.
- * The requested norms are then attached to the saved
- * portfolio as norm-portfolio relations, each carrying its
- * own minimum, target and maximum allocation.
- *
- * @explanation
- * Use this use case to register a new portfolio through
- * the service layer.
+ * Builds entity props through the create mapper and saves the
+ * portfolio with the portfolio repository. The requested norms
+ * are then attached to the saved portfolio as norm-portfolio
+ * relations, each carrying its own minimum, target and maximum
+ * allocation.
  *
  * @example
  * const PORTFOLIO = await CREATE_PORTFOLIO_USE_CASE.execute({
@@ -49,10 +54,6 @@ export interface CreatePortfolioInput {
  *     },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CreatePortfolioUseCase {
   constructor(
@@ -65,15 +66,11 @@ export class CreatePortfolioUseCase {
    * Creates and persists a new portfolio.
    *
    * @remarks
-   * Builds entity props through the create mapper and
-   * saves the portfolio with the portfolio repository.
-   * The requested norms are then attached to the saved
-   * portfolio as norm-portfolio relations, each carrying
-   * its own minimum, target and maximum allocation.
-   *
-   * @explanation
-   * Use this method to register a new portfolio through
-   * the service layer.
+   * Builds entity props through the create mapper and saves the
+   * portfolio with the portfolio repository. The requested norms
+   * are then attached to the saved portfolio as norm-portfolio
+   * relations, each carrying its own minimum, target and maximum
+   * allocation.
    *
    * @param input - The portfolio creation payload.
    *
@@ -86,10 +83,6 @@ export class CreatePortfolioUseCase {
    *   userId: "user-1",
    *   annualInterestRate: "12.0",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CreatePortfolioInput
@@ -112,14 +105,12 @@ export class CreatePortfolioUseCase {
    *
    * @remarks
    * A relation that already exists is left untouched, so a
-   * retried create never overwrites the allocation the user
-   * typed. A range the entity rejects aborts the call,
-   * rather than leaving the portfolio with some of the
-   * requested norms and without the others.
-   *
-   * @explanation
-   * Use this method from `execute` once the portfolio row
-   * exists, because a relation is keyed on its portfolio id.
+   * retried
+   * create never overwrites the allocation the user typed. A
+   * range
+   * the entity rejects aborts the call, rather than leaving the
+   * portfolio with some of the requested norms and without the
+   * others.
    *
    * @param norms - The norms of the payload, when any.
    * @param portfolioId - Id of the saved portfolio.
@@ -128,10 +119,6 @@ export class CreatePortfolioUseCase {
    *
    * @example
    * await this.CreateNormRelations(NORMS, PORTFOLIO_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-10-04
    */
   private async CreateNormRelations(
     norms: PortfolioNormAllocationDTO[] | undefined,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Create Audit Log.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { CreateAuditLogUseCase } from "@/services/audit-log/use-cases/create-audit-log.use-case"

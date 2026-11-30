@@ -3,23 +3,18 @@
  * A movement of money in or out of a portfolio.
  *
  * @remarks
- * One row shape for both directions, so an application and
- * a redemption can be listed in a single table sorted by
- * date. The `kind` is what the row is read as, and it is
- * also what decides the badge color and the column order.
+ * One row shape for both directions, so an application and a
+ * redemption can be listed in a single table sorted by date. The
+ * `kind` is what the row is read as, and it is also what decides
+ * the badge color and the column order.
  *
- * Reversed movements remain listed with `reversedAt`
- * populated so the status column can mark them as
- * estornado. Non-reversed movements stay listed as active.
- *
- * @explanation
- * Use this type in the portfolio detail activity datatable.
- * `BuildPortfolioActivityRows` is the only producer, so no
- * view file depends on the service layer.
+ * Reversed movements remain listed with `reversedAt` populated
+ * so the status column can mark them as estornado. Non-reversed
+ * movements stay listed as active.
  *
  * @author Moisés Reis
  *
- * @date 2026-10-21
+ * @date 2026-11-26
  */
 export interface PortfolioActivityRow {
   // Movement id, unique across both directions because an

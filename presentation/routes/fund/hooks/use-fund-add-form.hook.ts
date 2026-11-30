@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Fund Add Form hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { UnmaskCNPJ } from "@/presentation/masks/cnpj.mask"
@@ -8,19 +17,11 @@ import { FUND_FORM_SCHEMA } from "@/presentation/routes/fund/validations/fund-fo
 
 /**
  * @summary
- * Manages the add fund form state, validation and
- * submission.
+ * Manages the add fund form state, validation and submission.
  *
  * @remarks
- * Wraps `useEntityForm` with the fund schema and
- * the create fund server action.
- *
- * @explanation
- * Use inside the add fund form to keep the component
- * presentational. Wire the returned inputs into
- * controlled fields and call `handleSubmit` on submit.
- * Render `fieldErrors` per field to show readable
- * messages. Use `status` to trigger result toasts.
+ * Wraps `useEntityForm` with the fund schema and the create fund
+ * server action.
  *
  * @returns Form state and handlers.
  *
@@ -28,10 +29,6 @@ import { FUND_FORM_SCHEMA } from "@/presentation/routes/fund/validations/fund-fo
  * const { cnpj, updateCnpj, name, updateName, bankId,
  *   updateBankId, fieldErrors, status, handleSubmit } =
  *   useFundAddForm()
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useFundAddForm() {
   const {

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Check Presentation Structure.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   existsSync,
   readdirSync,
@@ -21,6 +30,14 @@ import ts from "typescript"
 
 const ROOT = resolve("presentation")
 
+// Generated and vendor folders are not part of the source tree.
+const SKIP_FOLDERS = new Set([
+  ".git",
+  ".next",
+  "drizzle",
+  "node_modules",
+])
+
 // Suffixes a `.ts` file may end with. A file with none of them
 // has no declared concern, which is how duplicates creep in.
 const FILE_SUFFIXES = [
@@ -31,6 +48,7 @@ const FILE_SUFFIXES = [
   ".hook.ts",
   ".mapper.ts",
   ".mask.ts",
+  ".policy.ts",
   ".presenter.ts",
   ".settings.ts",
   ".store.ts",
@@ -67,9 +85,7 @@ const ENTITY_PREFIXED_FOLDERS = [
   "validations",
 ] as const
 
-// Verbs an action may be named after. `add-` is reserved for
-// the dialog and the form, where the user is adding.
-// The verbs an action may be named after. `add-` is deliberately
+// Verbs an action may be named after. `add-` is deliberately
 // absent: the user is adding, but the action creates. `generate-`
 // is the one extension over CRUD, for the single action that
 // dispatches a report build instead of writing a row.
@@ -117,6 +133,7 @@ function WalkFiles(directory: string): string[] {
   if (!existsSync(directory)) return []
   const found: string[] = []
   for (const entry of readdirSync(directory)) {
+    if (SKIP_FOLDERS.has(entry)) continue
     const full = join(directory, entry)
     if (statSync(full).isDirectory())
       found.push(...WalkFiles(full))
@@ -176,9 +193,6 @@ function ImportSpecifiers(file: string): string[] {
   return out
 }
 
-/**
- * Reports a `.ts` file whose name declares no concern.
- */
 function CheckFileSuffix(files: string[]): void {
   for (const file of files) {
     if (!file.endsWith(".ts") || file.endsWith(".d.ts")) continue
@@ -196,9 +210,6 @@ function CheckFileSuffix(files: string[]): void {
   }
 }
 
-/**
- * Reports a barrel file, which hides where a symbol lives.
- */
 function CheckNoBarrel(files: string[]): void {
   for (const file of files) {
     if (/^index\.tsx?$/.test(basename(file))) {
@@ -211,10 +222,6 @@ function CheckNoBarrel(files: string[]): void {
   }
 }
 
-/**
- * Reports a file no import reaches, so dead code is deleted
- * rather than left to rot.
- */
 function CheckReachable(
   files: string[],
   allProjectFiles: string[]
@@ -240,7 +247,8 @@ function CheckReachable(
 }
 
 /**
- * Reports a presentation file that reaches into an inner layer.
+ * @summary
+ * Checks presentation imports against the layer boundary.
  *
  * @remarks
  * `composition/` is the one wiring point, so it is exempt: a
@@ -275,8 +283,8 @@ function CheckLayering(files: string[]): void {
 }
 
 /**
- * Reports a presentation file that imports a runtime value from
- * the service layer.
+ * @summary
+ * Checks that service values come only from composition.
  *
  * @remarks
  * A screen may name a service shape, because the type of a
@@ -307,7 +315,12 @@ function CheckServiceValueImports(files: string[]): void {
       if (!ts.isImportDeclaration(statement)) continue
       const specifier = statement.moduleSpecifier
       if (!ts.isStringLiteral(specifier)) continue
-      if (!specifier.text.startsWith("@/services/")) continue
+      if (
+        !specifier.text.startsWith("@/services/") &&
+        !specifier.text.startsWith("@services/")
+      ) {
+        continue
+      }
 
       const clause = statement.importClause
       if (clause?.isTypeOnly) continue
@@ -337,13 +350,55 @@ function CheckServiceValueImports(files: string[]): void {
 }
 
 /**
- * Reports a shared part that imports a route.
+ * @summary
+ * Checks that composition files only wire dependencies.
  *
  * @remarks
- * A part is rendered by many screens, so it cannot own a
- * route: whichever screen renders it supplies the server
- * action as a prop, and the dependency points one way, from
- * the route that knows its query to the part that shows it.
+ * A container builds use cases over repositories and calls other
+ * containers. It must not carry a query, a calculation or view
+ * code: those belong to a use case or a shared helper. It may
+ * import the form value types it exposes.
+ */
+function CheckCompositionImports(files: string[]): void {
+  const allowed = (specifier: string): boolean =>
+    specifier.startsWith("@/clients/") ||
+    /^@\/infrastructure\/.+\/repositories\//.test(specifier) ||
+    /^@\/services\/.+\/use-cases\//.test(specifier) ||
+    specifier.startsWith("@/presentation/composition/") ||
+    specifier.startsWith(
+      "@/presentation/routes/(auth)/types/"
+    ) ||
+    specifier ===
+      "@/services/statement/report/statement-report-index.helper" ||
+    specifier ===
+      "@/services/statement/report/statement-report.constants" ||
+    specifier ===
+      "@/services/portfolio/mappers/portfolio-holding.mapper"
+
+  for (const file of files) {
+    const rel = ToRelative(file)
+    if (!rel.startsWith("presentation/composition/")) continue
+
+    for (const specifier of ImportSpecifiers(file)) {
+      if (allowed(specifier)) continue
+      Report(
+        "composition-wiring",
+        rel,
+        `imports ${specifier}, so wire a use case instead`
+      )
+    }
+  }
+}
+
+/**
+ * @summary
+ * Checks that shared parts do not import route modules.
+ *
+ * @remarks
+ * A part is rendered by many screens, so it cannot own a route:
+ * whichever screen renders it supplies the server action as a
+ * prop, and the dependency points one way, from the route that
+ * knows its query to the part that shows it.
  */
 function CheckPartRouteImports(files: string[]): void {
   for (const file of files) {
@@ -371,9 +426,6 @@ function CheckPartRouteImports(files: string[]): void {
   }
 }
 
-/**
- * Reports an action named after a verb outside the vocabulary.
- */
 function CheckActionVerbs(files: string[]): void {
   for (const file of files) {
     if (!ToRelative(file).includes("/routes/")) continue
@@ -401,8 +453,8 @@ function CheckActionVerbs(files: string[]): void {
 }
 
 /**
- * Reports a folder whose file names drop the entity prefix the
- * folder contract asks for.
+ * @summary
+ * Describes the entity naming exceptions.
  *
  * @remarks
  * A file name has to name its entity even out of context, so a
@@ -419,8 +471,8 @@ function CheckActionVerbs(files: string[]): void {
  *
  * An irregular plural is listed rather than guessed, because
  * `category` becomes `categories` and no suffix rule can tell
- * that from a typo. The list is the whole set of exceptions,
- * so a new one is a deliberate edit.
+ * that from a typo. The list is the whole set of exceptions, so
+ * a new one is a deliberate edit.
  */
 const IRREGULAR_PLURALS: Readonly<Record<string, string>> = {
   category: "categories",
@@ -470,10 +522,6 @@ function CheckEntityPrefixes(modules: string[]): void {
   }
 }
 
-/**
- * Tells whether a hyphenated file name carries a hyphenated
- * entity, allowing a plural `s` on the entity's last segment.
- */
 function CarriesEntity(
   parts: string[],
   segments: string[]
@@ -505,19 +553,19 @@ function SameSegments(left: string[], right: string[]): boolean {
 }
 
 /**
- * Reports a `types/` file that exports behaviour, so a reader
- * who opens it to find a shape also finds a derivation.
+ * @summary
+ * Checks that type files stay declarative.
  *
  * @remarks
- * A `types/` file that builds options is a helper with the
- * wrong suffix: the derivation then looks like a declaration
- * because of where it sits, and the folder it belongs in is
- * the one a reader checks first. Splitting it puts the
- * behaviour where the eye already expects it.
+ * A `types/` file that builds options is a helper with the wrong
+ * suffix: the derivation then looks like a declaration because
+ * of where it sits, and the folder it belongs in is the one a
+ * reader checks first. Splitting it puts the behaviour where the
+ * eye already expects it.
  *
- * A constant is allowed, because an empty collection or a
- * frozen table is part of the shape rather than a
- * derivation from other shapes.
+ * A constant is allowed, because an empty collection or a frozen
+ * table is part of the shape rather than a derivation from other
+ * shapes.
  */
 function CheckTypesAreDeclarations(files: string[]): void {
   for (const file of files) {
@@ -576,8 +624,149 @@ function CheckTypesAreDeclarations(files: string[]): void {
 }
 
 /**
- * Reports a file that re-exports another file, which is a
- * barrel with a different name.
+ * @summary
+ * Keeps settings files declarative.
+ *
+ * @remarks
+ * A settings file is a table of labels and constants. A function
+ * in it is behaviour, so it belongs in a presenter or a helper
+ * where a reader looks for code rather than for data.
+ */
+function CheckSettingsHaveNoFunctions(files: string[]): void {
+  for (const file of files) {
+    if (!file.endsWith(".settings.ts")) continue
+
+    const source = Read(file)
+    const sf = ts.createSourceFile(
+      file,
+      source,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TS
+    )
+    const at = (node: ts.Node): number =>
+      sf.getLineAndCharacterOfPosition(node.getStart(sf)).line +
+      1
+
+    const visit = (node: ts.Node): void => {
+      if (ts.isFunctionDeclaration(node)) {
+        Report(
+          "settings-are-data",
+          ToRelative(file),
+          `line ${at(node)} declares a runtime function`
+        )
+      }
+
+      if (ts.isVariableStatement(node)) {
+        for (const declaration of node.declarationList
+          .declarations) {
+          const initializer = declaration.initializer
+          if (
+            initializer &&
+            (ts.isArrowFunction(initializer) ||
+              ts.isFunctionExpression(initializer))
+          ) {
+            Report(
+              "settings-are-data",
+              ToRelative(file),
+              `line ${at(declaration)} declares a runtime function`
+            )
+          }
+        }
+      }
+
+      ts.forEachChild(node, visit)
+    }
+    visit(sf)
+  }
+}
+
+/**
+ * @summary
+ * Checks that exported names are unique in presentation.
+ *
+ * @remarks
+ * A duplicate name makes a symbol ambiguous in stack traces and
+ * editor searches. An owner gets the plain name; every other
+ * module uses a name that says which screen or chart it serves.
+ */
+function CheckDuplicateExports(files: string[]): void {
+  const exportsByName = new Map<string, Set<string>>()
+
+  for (const file of files) {
+    const source = Read(file)
+    const sf = ts.createSourceFile(
+      file,
+      source,
+      ts.ScriptTarget.Latest,
+      true,
+      file.endsWith(".tsx")
+        ? ts.ScriptKind.TSX
+        : ts.ScriptKind.TS
+    )
+
+    const add = (name: string): void => {
+      const owners = exportsByName.get(name) ?? new Set<string>()
+      owners.add(ToRelative(file))
+      exportsByName.set(name, owners)
+    }
+
+    const visit = (node: ts.Node): void => {
+      const exported =
+        ts.canHaveModifiers(node) &&
+        (ts.getModifiers(node) ?? []).some(
+          (modifier) =>
+            modifier.kind === ts.SyntaxKind.ExportKeyword
+        )
+
+      if (
+        exported &&
+        (ts.isFunctionDeclaration(node) ||
+          ts.isClassDeclaration(node) ||
+          ts.isInterfaceDeclaration(node) ||
+          ts.isTypeAliasDeclaration(node) ||
+          ts.isEnumDeclaration(node))
+      ) {
+        if (node.name) add(node.name.text)
+      }
+
+      if (exported && ts.isVariableStatement(node)) {
+        for (const declaration of node.declarationList
+          .declarations) {
+          if (ts.isIdentifier(declaration.name)) {
+            add(declaration.name.text)
+          }
+        }
+      }
+
+      if (
+        ts.isExportDeclaration(node) &&
+        node.exportClause &&
+        ts.isNamedExports(node.exportClause)
+      ) {
+        for (const element of node.exportClause.elements) {
+          add(element.name.text)
+        }
+      }
+
+      ts.forEachChild(node, visit)
+    }
+    visit(sf)
+  }
+
+  for (const [name, owners] of [...exportsByName].sort()) {
+    if (owners.size < 2) continue
+    Report(
+      "duplicate-export",
+      name,
+      `exported by ${[...owners].sort().join(", ")}`
+    )
+  }
+}
+
+/**
+ * @summary
+ * Checks that presentation files do not re-export.
  *
  * @remarks
  * A barrel hides where a symbol lives, so a reader has to open
@@ -619,10 +808,6 @@ function CheckNoReExport(files: string[]): void {
   }
 }
 
-/**
- * Reports the composition breaches of the route contract, over
- * the whole route tree rather than one module at a time.
- */
 function CheckComposition(files: string[]): void {
   const HOOK_NAMES = new Set([
     "useCallback",
@@ -841,11 +1026,6 @@ function CheckComposition(files: string[]): void {
   }
 }
 
-/**
- * Reports a route module that is missing a file its own folders
- * promise: the four datatable files, the list loader, the labels
- * and the hooks behind a list screen.
- */
 function CheckModuleContracts(modules: string[]): void {
   for (const routeDirectory of modules) {
     const route = basename(routeDirectory).replace(
@@ -925,10 +1105,6 @@ function CheckModuleContracts(modules: string[]): void {
   }
 }
 
-/**
- * Reports a page that loads more than one set of props, so the
- * screen keeps exactly one server boundary.
- */
 function CheckPageLoaders(modules: string[]): void {
   for (const routeDirectory of modules) {
     for (const page of WalkFiles(
@@ -961,11 +1137,14 @@ function Main(): void {
   CheckNoBarrel(files)
   CheckLayering(files)
   CheckServiceValueImports(files)
+  CheckCompositionImports(files)
   CheckPartRouteImports(files)
   CheckActionVerbs(files)
   CheckEntityPrefixes(modules)
   CheckNoReExport(files)
   CheckTypesAreDeclarations(files)
+  CheckSettingsHaveNoFunctions(files)
+  CheckDuplicateExports(files)
   CheckComposition(files)
   CheckModuleContracts(modules)
   CheckPageLoaders(modules)

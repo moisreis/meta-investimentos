@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Add Withdrawal use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { calculateWithdrawalQuotas } from "@domain/withdrawal/calculators/withdrawal-quotas.calculator"
 import type { IPosition } from "@domain/position/interfaces/position.interface"
 import type { IQuota } from "@domain/quota/interfaces/quota.interface"
@@ -17,17 +26,10 @@ export interface AddWithdrawalInput {
  * Records a withdrawal with system-calculated quotas.
  *
  * @remarks
- * Loads the quota price of the withdrawal date and
- * delegates the quantity to the domain withdrawal
- * quotas calculator before the withdrawal is
- * created. The number of quotas is never provided
+ * Loads the quota price of the withdrawal date and delegates the
+ * quantity to the domain withdrawal quotas calculator before the
+ * withdrawal is created. The number of quotas is never provided
  * by the caller.
- *
- * @explanation
- * Use this use case to add a withdrawal to a
- * position from the presentation layer. It owns the
- * quota lookup so the server action stays a thin
- * adapter and the form never sends a quota value.
  *
  * @example
  * const WITHDRAWAL = await ADD_WITHDRAWAL_USE_CASE.execute({
@@ -35,10 +37,6 @@ export interface AddWithdrawalInput {
  *   date: "2026-01-10",
  *   amount: "1000",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class AddWithdrawalUseCase {
   constructor(
@@ -52,17 +50,10 @@ export class AddWithdrawalUseCase {
    * Adds the withdrawal to the position.
    *
    * @remarks
-   * Loads the quota price of the withdrawal date and
-   * delegates the quantity to the domain withdrawal
-   * quotas calculator before the withdrawal is
-   * created. The number of quotas is never provided
+   * Loads the quota price of the withdrawal date and delegates the
+   * quantity to the domain withdrawal quotas calculator before the
+   * withdrawal is created. The number of quotas is never provided
    * by the caller.
-   *
-   * @explanation
-   * Use this method to add a withdrawal to a
-   * position. The quotas are always calculated by
-   * the system from the quota price of the given
-   * withdrawal date.
    *
    * @param input - Payload with the position, the
    * withdrawal date and the amount.
@@ -75,10 +66,6 @@ export class AddWithdrawalUseCase {
    *   date: "2026-01-10",
    *   amount: "1000",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: AddWithdrawalInput

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Fund Combobox UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 import { EntityCombobox } from "@/presentation/parts/components/entity-combobox"
 
@@ -20,18 +29,9 @@ interface ApplicationFundComboboxProps {
  * Renders the fund picker of the add application form.
  *
  * @remarks
- * A controlled searchable combobox backed by Base UI.
- * The selected fund is synced to the form as a string
- * id. Each option carries the fund CNPJ under its name.
- *
- * @explanation
- * Use for the fund field of the add application form.
- * Pass the display options through `items` and read the
- * selection through `onValueChange`.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
+ * A controlled searchable combobox backed by Base UI. The
+ * selected fund is synced to the form as a string id. Each
+ * option carries the fund CNPJ under its name.
  */
 function ApplicationFundCombobox({
   id,

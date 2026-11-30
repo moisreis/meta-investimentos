@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Inflation Benchmark.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 // Acronym of the benchmark whose recorded rates supply the
 // monthly inflation index (IPCA) behind the portfolio target.
 //

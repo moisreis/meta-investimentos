@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Job Progress Bar UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import {
@@ -31,28 +40,21 @@ interface EntityJobProgressBarProps {
  * Renders the bar a long-running job reports through.
  *
  * @remarks
- * Every polled job in the app shows the same three figures:
- * how far it has got, how far it has to go, and how much of
- * the total that is. Writing them once means the wording, the
- * order and the rounding are the same whether the job is
- * importing quotas or calculating a performance.
+ * Every polled job in the app shows the same three figures: how
+ * far it has got, how far it has to go, and how much of the
+ * total that is. Writing them once means the wording, the order
+ * and the rounding are the same whether the job is importing
+ * quotas or calculating a performance.
  *
- * The proportion is rounded rather than truncated, because a
- * bar that reads 0% at 49 out of 100 reads as stalled. The bar
- * still fills at the rounded figure, so the two never disagree.
+ * The proportion is rounded rather than truncated, because a bar
+ * that reads 0% at 49 out of 100 reads as stalled. The bar still
+ * fills at the rounded figure, so the two never disagree.
  *
  * The accessible name is a prop because it names the job, not
- * the bar: the figures themselves are announced by the value,
- * so the label only has to say what is being counted.
- *
- * @explanation
- * Use inside the running branch of a job progress dialog. Pass
- * the units already processed and the units expected.
+ * the bar: the figures themselves are announced by the value, so
+ * the label only has to say what is being counted.
  *
  * @param props - Props of the progress bar.
- * @param props.label - Accessible name of the bar.
- * @param props.done - Units finished.
- * @param props.total - Units expected.
  *
  * @returns The progress bar.
  *
@@ -62,10 +64,6 @@ interface EntityJobProgressBarProps {
  *   done={job.monthsDone}
  *   total={job.monthsTotal}
  * />
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function EntityJobProgressBar({
   label,

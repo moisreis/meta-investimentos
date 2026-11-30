@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import * as React from "react"
@@ -20,9 +29,6 @@ import type { WithdrawalAddOptions } from "../types/withdrawal-add.types"
 import { PositionCombobox } from "./position-combobox"
 import { WithdrawalPortfolioCombobox } from "./portfolio-combobox"
 
-/**
- * Props for the add withdrawal form.
- */
 export interface AddWithdrawalFormProps {
   options: WithdrawalAddOptions
   defaultPortfolioId?: string
@@ -38,47 +44,29 @@ export interface AddWithdrawalFormProps {
  * Renders the add withdrawal form.
  *
  * @remarks
- * Validates fields with **Zod** and shows
- * human-readable error messages. Submits the position,
- * the date and the amount to the add withdrawal server
- * action, which derives the quotas from the quota price
- * of the chosen date. The form never sends a quota
- * value.
+ * Validates fields with **Zod** and shows human-readable error
+ * messages. Submits the position, the date and the amount to the
+ * add withdrawal server action, which derives the quotas from
+ * the quota price of the chosen date. The form never sends a
+ * quota value.
  *
  * The portfolio is picked in the form and only narrows the
- * position picker: a withdrawal always targets an
- * existing position, and that position already names its
- * own portfolio, so the portfolio never leaves the
- * browser. The server payload is therefore unchanged.
+ * position picker: a withdrawal always targets an existing
+ * position, and that position already names its own portfolio,
+ * so the portfolio never leaves the browser. The server payload
+ * is therefore unchanged.
  *
- * The portfolio detail screen locks the flow to the
- * portfolio it is showing, so the field is hidden and the
- * picker opens already narrowed down to it.
+ * The portfolio detail screen locks the flow to the portfolio it
+ * is showing, so the field is hidden and the picker opens
+ * already narrowed down to it.
  *
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
- *
- * @explanation
- * Use as the add component of the withdrawal dialog
- * flow. The parent renders the result toast and the
- * follow-up prompt based on the reported status.
+ * Shows loading state while submitting and reports the submit
+ * status through `onStatusChange` so the parent dialog can react
+ * to the outcome.
  *
  * @param props - Props of the add withdrawal form.
- * @param props.options - The portfolio and position
- * options.
- * @param props.defaultPortfolioId - Portfolio preselected
- * in the form.
- * @param props.lockedPortfolioId - Portfolio the flow is
- * locked to. Hides the portfolio field and always narrows
- * the picker to it, and wins over `defaultPortfolioId`.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The add withdrawal form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function AddWithdrawalForm({
   options,

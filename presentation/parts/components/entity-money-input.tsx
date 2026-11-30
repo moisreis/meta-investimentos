@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Entity Money Input UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type * as React from "react"
@@ -17,31 +26,17 @@ const BRL_CURRENCY_SYMBOL = "R$"
  * Renders a **money** input with live masking.
  *
  * @remarks
- * Supports both controlled and uncontrolled modes.
- * Formats input in real time as a signed **BRL**
- * value with dot thousand separators and comma
- * decimals. Prefixes the input with the **BRL**
- * symbol as an addon.
- *
- * @explanation
- * Use as the money field of any portfolio form.
- * Pass `value` and `onChange` for controlled mode.
- * Without them, manages its own state.
+ * Supports both controlled and uncontrolled modes. Formats input
+ * in real time as a signed **BRL** value with dot thousand
+ * separators and comma decimals. Prefixes the input with the
+ * **BRL** symbol as an addon.
  *
  * @param props - Props forwarded to the underlying input.
- * @param props.name - Field name, defaults to `money`.
- * @param props.placeholder - Placeholder text of the field.
- * @param props.value - Controlled masked value.
- * @param props.onChange - Called with masked value on change.
  *
  * @returns The masked **money** input.
  *
  * @example
  * <EntityMoneyInput value={amount} onChange={setAmount} />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EntityMoneyInput({
   name = "money",

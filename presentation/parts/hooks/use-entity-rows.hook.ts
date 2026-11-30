@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Entity Rows hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo } from "react"
@@ -9,18 +18,12 @@ import type {
   EntityTableFeatures,
 } from "@/presentation/parts/datatable/settings/entity-table-features.settings"
 
-/**
- * View model for a single entity table row.
- */
 export interface EntityTableRowModel<TData extends RowData> {
   key: string
   dataState: string | undefined
   cells: EntityCell<TData>[]
 }
 
-/**
- * View model for the entity table row group.
- */
 export interface EntityTableRowsModel<TData extends RowData> {
   empty: boolean
   /** Empty because the filter hid rows that do exist. */
@@ -43,10 +46,6 @@ export interface EntityTableRowsModel<TData extends RowData> {
  * @param table - The table instance.
  *
  * @returns The row view model with an empty flag.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function useEntityRows<TData extends RowData>(
   table: EntityTable<TData>
@@ -86,9 +85,6 @@ function useEntityRows<TData extends RowData>(
   }
 }
 
-/**
- * Converts a table row into its render view model.
- */
 function ToRowModel<TData extends RowData>(
   row: Row<EntityTableFeatures, TData>
 ): EntityTableRowModel<TData> {

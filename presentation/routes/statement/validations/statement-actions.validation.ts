@@ -1,4 +1,13 @@
-﻿import { z } from "zod"
+/**
+ * @summary
+ * Defines the Statement Actions validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { z } from "zod"
 
 import { ID_SCHEMA } from "@/lib/validation/common.validation"
 
@@ -10,16 +19,13 @@ import { GENERATE_STATEMENT_SCHEMA as GENERATE_STATEMENT_FORM_SCHEMA } from "./g
  * the portfolio id are checked the same way on both sides. The
  * generating user is never read from here: it comes from the
  * resolved session.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
-const GENERATE_STATEMENT_SCHEMA = GENERATE_STATEMENT_FORM_SCHEMA
+const GENERATE_STATEMENT_ACTION_SCHEMA =
+  GENERATE_STATEMENT_FORM_SCHEMA
 
 // Values of the generate statement action payload.
 type GenerateStatementValues = z.infer<
-  typeof GENERATE_STATEMENT_SCHEMA
+  typeof GENERATE_STATEMENT_ACTION_SCHEMA
 >
 
 // The payload accepted by the delete statement action.
@@ -48,7 +54,7 @@ type BulkDeleteStatementsValues = z.infer<
 export {
   BULK_DELETE_STATEMENTS_SCHEMA,
   DELETE_STATEMENT_SCHEMA,
-  GENERATE_STATEMENT_SCHEMA,
+  GENERATE_STATEMENT_ACTION_SCHEMA,
   type BulkDeleteStatementsValues,
   type DeleteStatementValues,
   type GenerateStatementValues,

@@ -1,13 +1,23 @@
-import type { EntityNormAllocationsCopy } from "@/presentation/parts/dialogs/entity-norm-allocations"
-import type { NormPortfolioAllocation } from "@/presentation/types/norms-portfolio.types"
+/**
+ * @summary
+ * Defines Labels settings.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import type { EntityNormAllocationsCopy } from "@/presentation/parts/dialogs/entity-norm-allocations.types"
+
+import {
+  FormatAttachedNorms,
+  FormatNormSummaryBounds,
+  FormatNormSummaryTitle,
+} from "../helpers/format-portfolio-copy.helper"
 
 /**
  * @summary
  * Form copy for the portfolio add/edit screens.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export const PORTFOLIO_FORM = {
   // Add button content.
@@ -59,63 +69,6 @@ export const PORTFOLIO_FORM = {
     "Associe uma ou mais normas e defina a alocação " +
     "mínima, alvo e máxima de cada uma.",
 } as const
-
-/**
- * @summary
- * Formats the heading of the attached norms of the dialog.
- *
- * @param count - How many norms are attached.
- *
- * @returns The heading of the attached list.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-04
- */
-function FormatAttachedNorms(count: number): string {
-  return `Normas da carteira (${count})`
-}
-
-/**
- * @summary
- * Formats the heading of the summary under the trigger.
- *
- * @param count - How many norms are attached.
- *
- * @returns The heading of the summary.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-04
- */
-function FormatNormSummaryTitle(count: number): string {
-  const NOUN = count === 1 ? "norma" : "normas"
-  const SUFFIX = count === 1 ? "configurada" : "configuradas"
-
-  return `${count} ${NOUN} ${SUFFIX}`
-}
-
-/**
- * @summary
- * Formats the three bounds of one attached norm.
- *
- * @param row - The allocation the user typed.
- *
- * @returns The bounds of the row, in reading order.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-04
- */
-function FormatNormSummaryBounds(
-  row: NormPortfolioAllocation
-): string {
-  return (
-    `Mín: ${row.minAllocation}% · ` +
-    `Alvo: ${row.targetAllocation}% · ` +
-    `Máx: ${row.maxAllocation}%`
-  )
-}
 
 // Copy of the norm allocations dialog and of the summary the
 // portfolio form shows under its trigger.
@@ -417,21 +370,6 @@ export const PORTFOLIO_ACTIVITY = {
     "assim que houver um lançamento no período selecionado.",
 } as const
 
-// Copy used to describe the row before a single reverse.
-export function FormatReversePortfolioActivityDescription(
-  movementLabel: string
-): string {
-  return `Deseja reverter a movimentação de ${movementLabel}? O lançamento será marcado como estornado.`
-}
-
-// Formats the delete dialog description with the name.
-function FormatDeletePortfolioDescription(name: string): string {
-  return (
-    `Deseja excluir a carteira "${name}"? ` +
-    "Esta ação não pode ser desfeita."
-  )
-}
-
 // Empty state copy for the portfolio list screen.
 export const PORTFOLIO_EMPTY = {
   TITLE: "Nenhuma carteira cadastrada",
@@ -523,4 +461,4 @@ export const PORTFOLIO_POSITIONS = {
     "um fundo aplicado.",
 } as const
 
-export { FormatDeletePortfolioDescription, NORM_ALLOCATIONS }
+export { NORM_ALLOCATIONS }

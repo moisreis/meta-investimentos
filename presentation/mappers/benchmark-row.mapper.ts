@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Benchmark Row values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { BenchmarkRow } from "@/presentation/types/benchmark-row.types"
 import type { BenchmarkResponseDTO } from "@/services/benchmark/dto/benchmark-response.dto"
 
@@ -6,13 +15,8 @@ import type { BenchmarkResponseDTO } from "@/services/benchmark/dto/benchmark-re
  * Projects a benchmark read model onto the benchmark row.
  *
  * @remarks
- * Keeps the 3 fields the screens render and drops
- * `createdAt`, which stays in the service layer.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 3 fields the screens render and drops `createdAt`,
+ * which stays in the service layer.
  *
  * @param dto - The benchmark read model.
  *
@@ -20,10 +24,6 @@ import type { BenchmarkResponseDTO } from "@/services/benchmark/dto/benchmark-re
  *
  * @example
  * const ROW = ToBenchmarkRow(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export function ToBenchmarkRow(
   dto: BenchmarkResponseDTO
@@ -40,13 +40,8 @@ export function ToBenchmarkRow(
  * Projects the benchmark read models onto the rows.
  *
  * @remarks
- * Keeps the 3 fields the screens render and drops
- * `createdAt`, which stays in the service layer.
- *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
+ * Keeps the 3 fields the screens render and drops `createdAt`,
+ * which stays in the service layer.
  *
  * @param dtos - The benchmark read models.
  *
@@ -54,10 +49,6 @@ export function ToBenchmarkRow(
  *
  * @example
  * const ROWS = ToBenchmarkRows(DTOS);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export function ToBenchmarkRows(
   dtos: BenchmarkResponseDTO[]

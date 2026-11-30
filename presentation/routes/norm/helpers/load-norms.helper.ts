@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Norms helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { CategoryContainer } from "@/presentation/composition/category.container"
 import { NormContainer } from "@/presentation/composition/norm.container"
@@ -14,31 +23,21 @@ export interface LoadedNormList {
 
 /**
  * @summary
- * Resolves the session user, the registered categories
- * and the norms they hold.
+ * Resolves the session user, the registered categories and the
+ * norms they hold.
  *
  * @remarks
  * Derives the acting user from the session and lists all
- * categories of the platform. Because the list use case
- * scopes the query to a single category, the loader asks
- * the use case once per category and flattens the groups
- * into one global index. Returns null when there is no
- * active session.
- *
- * @explanation
- * Use this helper from the page loader so the session
- * resolution and the norm listing stay in a single
- * composition point.
+ * categories of the platform. Because the list use case scopes
+ * the query to a single category, the loader asks the use case
+ * once per category and flattens the groups into one global
+ * index. Returns null when there is no active session.
  *
  * @returns The norm rows and the category options,
  *          or `null`.
  *
  * @example
  * const LOADED = await LoadNorms();
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export async function LoadNorms(): Promise<LoadedNormList | null> {
   const USER = await RequireSessionUser()

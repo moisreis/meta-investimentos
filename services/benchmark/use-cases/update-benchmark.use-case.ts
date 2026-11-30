@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Update Benchmark use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBenchmark } from "@domain/benchmark/interfaces/benchmark.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -15,23 +24,14 @@ export interface UpdateBenchmarkInput {
  * Updates an existing `Benchmark`.
  *
  * @remarks
- * Fetches the benchmark, applies `rename` and
- * `changeAcronym` for the provided fields, and persists
- * the updated entity.
- *
- * @explanation
- * Use this use case to edit the editable fields of an
- * existing benchmark through the service layer.
+ * Fetches the benchmark, applies `rename` and `changeAcronym`
+ * for the provided fields, and persists the updated entity.
  *
  * @example
  * const BENCHMARK = await UPDATE_BENCHMARK_USE_CASE.execute({
  *   benchmarkId: "benchmark-1",
  *   name: "Certificado de Depósito Interbancário",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class UpdateBenchmarkUseCase {
   constructor(private benchmarkRepository: IBenchmark) {}
@@ -41,13 +41,8 @@ export class UpdateBenchmarkUseCase {
    * Updates and persists a benchmark.
    *
    * @remarks
-   * Fetches the benchmark, applies `rename` and
-   * `changeAcronym` for the provided fields, and persists
-   * the updated entity.
-   *
-   * @explanation
-   * Use this method to edit the editable fields of an
-   * existing benchmark through the service layer.
+   * Fetches the benchmark, applies `rename` and `changeAcronym`
+   * for the provided fields, and persists the updated entity.
    *
    * @param input - Payload with the target benchmark id
    *                and field updates.
@@ -59,10 +54,6 @@ export class UpdateBenchmarkUseCase {
    *   benchmarkId: "benchmark-1",
    *   name: "Certificado de Depósito Interbancário",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: UpdateBenchmarkInput

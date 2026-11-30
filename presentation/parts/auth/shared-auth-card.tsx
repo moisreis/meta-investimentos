@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Shared Auth Card UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { cn } from "cn"
 
 import {
@@ -33,27 +42,18 @@ interface SharedAuthCardProps {
  * Renders the card that hosts an auth form.
  *
  * @remarks
- * Gives the form its title, its description, a separator,
- * the fields and a footer, so the sign in and the sign up
- * screens share one shape. The footer is a slot rather than a
- * fixed child, because what belongs there is the route's
- * decision, not this card's.
+ * Gives the form its title, its description, a separator, the
+ * fields and a footer, so the sign in and the sign up screens
+ * share one shape. The footer is a slot rather than a fixed
+ * child, because what belongs there is the route's decision, not
+ * this card's.
  *
  * The card sits above the backdrop, which is why it carries a
  * stacking level of its own.
  *
  * @param props - Props of the card.
- * @param props.title - Heading of the card.
- * @param props.description - Sub-heading of the card.
- * @param props.children - The form itself.
- * @param props.footer - Rendered below the fields.
- * @param props.className - Classes merged into the card.
  *
  * @returns The card hosting the auth form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 function SharedAuthCard({
   title,

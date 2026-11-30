@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddDialog } from "@/presentation/parts/dialogs/entity-add"
@@ -9,15 +18,12 @@ import {
   FUND_FORM,
 } from "@/presentation/routes/fund/settings/labels.settings"
 
-import type { FundSelectOptions } from "../types/fund-list.types"
+import type { FundFormSelectOptions } from "../types/fund-list.types"
 import { FundAddAnotherDialog } from "./add-another"
 
-/**
- * Props for the fund add dialog.
- */
 export interface FundAddDialogProps {
   dialog: EntityAddDialogModel
-  options: FundSelectOptions
+  options: FundFormSelectOptions
 }
 
 /**
@@ -25,21 +31,14 @@ export interface FundAddDialogProps {
  * Renders the fund add dialog flow.
  *
  * @remarks
- * Composes the shared add dialog with the add form and
- * the add-another prompt. On success the add-another
- * prompt opens so the user can return to the table or
- * add another fund. The result toast fires on both
- * outcomes.
+ * Composes the shared add dialog with the add form and the
+ * add-another prompt. On success the add-another prompt opens so
+ * the user can return to the table or add another fund. The
+ * result toast fires on both outcomes.
  *
  * @param props - Props of the fund add dialog.
- * @param props.dialog - The add dialog flow state.
- * @param props.options - The registry options.
  *
  * @returns The fund add dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function FundAddDialog({ dialog, options }: FundAddDialogProps) {
   return (

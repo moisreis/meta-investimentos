@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Index Months UI
+ * component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -46,20 +56,12 @@ const INDEX_MONTH_COLUMNS: StatementReportColumn<StatementReportIndexMonthRow>[]
  *
  * @remarks
  * The reference year is split into two tables — January to
- * September and October to December — so the wide row of
- * monthly rates reads on its own block instead of being
- * clipped by the page. The header repeats on both, and a
- * missing reading stays a dash.
- *
- * @explanation
- * Use this component to render the `Índices por Mês`
- * section of the statement document.
+ * September and October to December — so the wide row of monthly
+ * rates reads on its own block instead of being clipped by the
+ * page. The header repeats on both, and a missing reading stays
+ * a dash.
  *
  * @param rows - The month rows of the reference year.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function IndexMonthsSection(props: {
   rows: StatementReportIndexMonthRow[]
@@ -77,9 +79,6 @@ export function IndexMonthsSection(props: {
   )
 }
 
-/**
- * Builds the month label column of the table.
- */
 function MonthColumn(): StatementReportColumn<StatementReportIndexMonthRow> {
   return {
     label: STATEMENT_REPORT_COPY.monthColumn,
@@ -90,9 +89,6 @@ function MonthColumn(): StatementReportColumn<StatementReportIndexMonthRow> {
   }
 }
 
-/**
- * Builds a signed rate column of the table, tone-aware.
- */
 function RateColumn(
   label: string,
   pick: (row: StatementReportIndexMonthRow) => string | null

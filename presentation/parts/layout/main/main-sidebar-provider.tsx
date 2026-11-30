@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Main Sidebar Provider UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { ReactNode } from "react"
 import { SidebarProvider } from "@/presentation/ui/sidebar"
 

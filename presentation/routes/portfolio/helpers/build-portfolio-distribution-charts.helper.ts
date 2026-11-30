@@ -1,10 +1,19 @@
+/**
+ * @summary
+ * Provides the Build Portfolio Distribution Charts helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type {
   EntityChartModel,
   EntityChartPoint,
   EntityChartSeries,
 } from "@/presentation/parts/charts/entity-chart.types"
 import { FormatCurrency } from "@/presentation/presenters/currency.presenter"
-import type { PortfolioHolding } from "@/presentation/types/portfolio-holding.types"
+import type { PortfolioHolding } from "@/services/portfolio/dto/portfolio-holding.dto"
 
 import { PORTFOLIO_DISTRIBUTION } from "../settings/labels.settings"
 
@@ -78,22 +87,21 @@ function ToPoints(
 
 /**
  * @summary
- * Builds the by-position distribution of the portfolio
- * detail screen.
+ * Builds the by-position distribution of the portfolio detail
+ * screen.
  *
  * @remarks
- * Plots one slice per holding, sized by the money invested
- * in it, so the reader sees which fund carries the portfolio
- * instead of having to divide the positions by hand. The
- * slices are read from the biggest share to the smallest, and
- * a holding that is worth nothing or less than nothing is
- * left out of the ring, because a ring cannot draw either one
- * honestly.
+ * Plots one slice per holding, sized by the money invested in
+ * it, so the reader sees which fund carries the portfolio
+ * instead of having to divide the positions by hand. The slices
+ * are read from the biggest share to the smallest, and a holding
+ * that is worth nothing or less than nothing is left out of the
+ * ring, because a ring cannot draw either one honestly.
  *
- * The palette cycles every five slices, so a portfolio
- * holding more funds than that repeats a color. The legend
- * always pairs a color with its name, which is what keeps a
- * repeated color readable rather than ambiguous.
+ * The palette cycles every five slices, so a portfolio holding
+ * more funds than that repeats a color. The legend always pairs
+ * a color with its name, which is what keeps a repeated color
+ * readable rather than ambiguous.
  *
  * @param holdings - The resolved holdings of the portfolio.
  *
@@ -101,10 +109,6 @@ function ToPoints(
  *
  * @example
  * const MODEL = BuildPositionDistributionChart(HOLDINGS);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function BuildPositionDistributionChart(
   holdings: readonly PortfolioHolding[]
@@ -147,18 +151,18 @@ function ResolveBankLabel(
  * screen.
  *
  * @remarks
- * Groups the holdings by the bank that custodies their fund
- * and plots one slice per bank, so the reader sees which
+ * Groups the holdings by the bank that custodies their fund and
+ * plots one slice per bank, so the reader sees which
  * institutions the money sits behind. A portfolio whose funds
- * are all issued by the same bank collapses to a single
- * slice, which is the honest answer rather than a chart with
- * one misleadingly thin arc per fund.
+ * are all issued by the same bank collapses to a single slice,
+ * which is the honest answer rather than a chart with one
+ * misleadingly thin arc per fund.
  *
  * The slices are read from the biggest share to the smallest,
  * and a bank whose total is not positive is left out of the
  * ring, because a ring cannot draw a negative arc. The
- * investment is grouped by the bank of the fund rather than
- * by the bank accounts of the portfolio, so the distribution
+ * investment is grouped by the bank of the fund rather than by
+ * the bank accounts of the portfolio, so the distribution
  * describes where the money is invested and not only where it
  * happens to sit in a checking account.
  *
@@ -168,10 +172,6 @@ function ResolveBankLabel(
  *
  * @example
  * const MODEL = BuildBankDistributionChart(HOLDINGS);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function BuildBankDistributionChart(
   holdings: readonly PortfolioHolding[]
@@ -232,8 +232,8 @@ function ResolveBenchmarkLabel(
 
 /**
  * @summary
- * Builds the by-benchmark distribution of the portfolio
- * detail screen.
+ * Builds the by-benchmark distribution of the portfolio detail
+ * screen.
  *
  * @remarks
  * Groups the holdings by the index their fund is measured
@@ -242,19 +242,18 @@ function ResolveBenchmarkLabel(
  * much of the portfolio is compared against CDI and how much
  * against IBOV.
  *
- * A benchmark in this domain carries no composition of its
- * own — no percentages per asset class — so the ring cannot
- * plot what an index is made of. What it can honestly plot is
- * the split of the money by the yardstick it is measured with,
- * which is why the slices are weighted by the invested value
- * and not by the benchmark.
+ * A benchmark in this domain carries no composition of its own —
+ * no percentages per asset class — so the ring cannot plot what
+ * an index is made of. What it can honestly plot is the split of
+ * the money by the yardstick it is measured with, which is why
+ * the slices are weighted by the invested value and not by the
+ * benchmark.
  *
- * Holdings whose fund tracks no index, or whose index is
- * missing from the registry, fall into a single untracked
- * slice. Dropping them would leave the ring summing to less
- * than the portfolio, which reads as the reader losing money
- * somewhere; naming them says plainly how much is not being
- * measured.
+ * Holdings whose fund tracks no index, or whose index is missing
+ * from the registry, fall into a single untracked slice.
+ * Dropping them would leave the ring summing to less than the
+ * portfolio, which reads as the reader losing money somewhere;
+ * naming them says plainly how much is not being measured.
  *
  * @param holdings - The resolved holdings of the portfolio.
  *
@@ -262,10 +261,6 @@ function ResolveBenchmarkLabel(
  *
  * @example
  * const MODEL = BuildBenchmarkDistributionChart(HOLDINGS);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export function BuildBenchmarkDistributionChart(
   holdings: readonly PortfolioHolding[]
@@ -300,28 +295,20 @@ export function BuildBenchmarkDistributionChart(
 
 /**
  * @summary
- * Builds the distribution charts of the portfolio detail
- * screen.
+ * Builds the distribution charts of the portfolio detail screen.
  *
  * @remarks
  * Derives the by-position, by-bank and by-benchmark
- * distributions from the resolved holdings. All three are
- * read from the same records and the same invested value, so
- * the rings can never disagree about how much money the
- * portfolio holds.
+ * distributions from the resolved holdings. All three are read
+ * from the same records and the same invested value, so the
+ * rings can never disagree about how much money the portfolio
+ * holds.
  *
  * Unlike the performance charts, the distributions are not
- * clamped to the selected window: a holding is a fact about
- * the portfolio today, so narrowing the date range must not
- * change how the money is split. A distribution with no
- * positive slice is dropped instead of being drawn as an
- * empty ring.
- *
- * @explanation
- * Use this helper from the overview hook. It is pure, so the
- * slices can be asserted without a browser and a fourth
- * distribution can be added later by adding one builder and
- * one entry here.
+ * clamped to the selected window: a holding is a fact about the
+ * portfolio today, so narrowing the date range must not change
+ * how the money is split. A distribution with no positive slice
+ * is dropped instead of being drawn as an empty ring.
  *
  * @param holdings - The resolved holdings of the portfolio.
  *
@@ -329,10 +316,6 @@ export function BuildBenchmarkDistributionChart(
  *
  * @example
  * const MODELS = BuildPortfolioDistributionCharts(HOLDINGS);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export function BuildPortfolioDistributionCharts(
   holdings: readonly PortfolioHolding[]

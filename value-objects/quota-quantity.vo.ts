@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Quota Quantity value object.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 import {
   QUANTITY_DECIMAL_PLACES,
@@ -11,24 +20,15 @@ interface QuotaQuantityProps {
 
 /**
  * @summary
- * Encapsulates and validates a non-negative **QuotaQuantity** amount.
+ * Encapsulates and validates a non-negative **QuotaQuantity**
+ * amount.
  *
  * @remarks
  * Uses **Decimal.js** to handle high-precision operations.
  * Enforces non-negative constraints and truncates values using
  * **QUANTITY_DECIMAL_PLACES** and **QUANTITY_ROUNDING_MODE**.
  *
- * @explanation
- * Use this domain value object to model quota quantities in
- * financial calculations. It ensures all quota quantity values
- * are valid and consistently formatted. Apply it in investment
- * domains where quota holdings require specific precision.
- *
  * @param props - Internal properties container.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 export class QuotaQuantity {
   private readonly props: QuotaQuantityProps
@@ -51,21 +51,12 @@ export class QuotaQuantity {
    * Converts the input to a **Decimal** instance and applies
    * system precision and rounding configurations.
    *
-   * @explanation
-   * Factory method to construct a valid **QuotaQuantity**.
-   * Throws a **ValidationError** if the provided input is
-   * missing, non-finite, or less than zero. Call it when
-   * converting raw numeric quantities to domain values.
-   *
    * @param value - Numerical value to construct the quantity.
+   *
    * @returns Validated QuotaQuantity instance.
    *
    * @example
    * const QUANTITY = QuotaQuantity.create("10.123456");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static create(value: Decimal.Value): QuotaQuantity {
     if (value === undefined || value === null) {
@@ -111,21 +102,13 @@ export class QuotaQuantity {
    * @remarks
    * Performs equality evaluation using **Decimal.js**.
    *
-   * @explanation
-   * Use this method to check whether two quota quantities carry
-   * equivalent mathematical values. Call it when comparing
-   * quantities in domain logic or tests.
-   *
    * @param a - First **QuotaQuantity** instance to compare.
    * @param b - Second **QuotaQuantity** instance to compare.
+   *
    * @returns True if values are equal.
    *
    * @example
    * const IS_SAME = QuotaQuantity.equals(quantityA, quantityB);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static equals(
     a: QuotaQuantity,

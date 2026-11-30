@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Create Checking Account server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { CheckingAccountContainer } from "@/presentation/composition/checking-account.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertBankAccountAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertBankAccountAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -19,15 +28,10 @@ import { RECORD_CHECKING_ACCOUNT_SCHEMA } from "../validations/checking-account-
  * Records a new checking account balance.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the record use case.
- * The acting user is derived from the session, never from
- * the payload. Returns a human-readable error when
- * anything fails.
- *
- * @explanation
- * Use as the submit target of the add checking account
- * form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the record use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted balance creation payload.
  *
@@ -39,10 +43,6 @@ import { RECORD_CHECKING_ACCOUNT_SCHEMA } from "../validations/checking-account-
  *   date: "2026-09-25",
  *   value: "15000",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function createCheckingAccountAction(
   input: unknown

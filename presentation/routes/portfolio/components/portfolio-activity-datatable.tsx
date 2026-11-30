@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Portfolio Activity Datatable UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconArrowDownRight } from "@tabler/icons-react"
@@ -9,9 +18,6 @@ import type { PortfolioActivityRowActionsModel } from "../hooks/use-portfolio-ac
 import { usePortfolioActivityTable } from "../hooks/use-portfolio-activity-table.hook"
 import { PORTFOLIO_ACTIVITY } from "../settings/labels.settings"
 
-/**
- * Props of the recent activity section.
- */
 export interface PortfolioActivityDatatableProps {
   // The activity rows inside the selected window.
   rows: readonly PortfolioActivityRow[]
@@ -21,20 +27,17 @@ export interface PortfolioActivityDatatableProps {
 
 /**
  * @summary
- * Renders the recent activity section of the portfolio
- * detail screen.
+ * Renders the recent activity section of the portfolio detail
+ * screen.
  *
  * @remarks
  * Renders the read-only activity datatable, built from the
- * window-filtered rows through the section hook, under one
- * quiet heading. An empty window swaps the datatable for the
- * shared empty state, so a period without movements explains
- * itself instead of presenting an empty frame.
+ * window-filtered rows through the section hook, under one quiet
+ * heading. An empty window swaps the datatable for the shared
+ * empty state, so a period without movements explains itself
+ * instead of presenting an empty frame.
  *
  * @param props - Props of the recent activity section.
- * @param props.rows - The activity rows inside the selected
- *   window.
- * @param props.rowActions - Row actions (reverse) handler.
  *
  * @returns The recent activity section.
  *
@@ -43,10 +46,6 @@ export interface PortfolioActivityDatatableProps {
  *   rows={ROWS}
  *   rowActions={ACTIONS}
  * />
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 function PortfolioActivityDatatable({
   rows,

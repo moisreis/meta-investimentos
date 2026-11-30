@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Update Norm use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { INorm } from "@domain/norm/interfaces/norm.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId, SignedPercentage } from "@/value-objects"
@@ -19,12 +28,8 @@ export interface UpdateNormInput {
  * Updates an existing `Norm`.
  *
  * @remarks
- * Fetches the norm, applies `update` with the provided
- * fields, and persists the updated entity.
- *
- * @explanation
- * Use this use case to edit the editable fields of an
- * existing norm through the service layer.
+ * Fetches the norm, applies `update` with the provided fields,
+ * and persists the updated entity.
  *
  * @example
  * const NORM = await UPDATE_NORM_USE_CASE.execute({
@@ -32,10 +37,6 @@ export interface UpdateNormInput {
  *   name: "Renda Variável",
  *   targetAllocation: "15",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class UpdateNormUseCase {
   constructor(private normRepository: INorm) {}
@@ -45,12 +46,8 @@ export class UpdateNormUseCase {
    * Updates and persists a norm.
    *
    * @remarks
-   * Fetches the norm, applies `update` with the provided
-   * fields, and persists the updated entity.
-   *
-   * @explanation
-   * Use this method to edit the editable fields of an
-   * existing norm through the service layer.
+   * Fetches the norm, applies `update` with the provided fields,
+   * and persists the updated entity.
    *
    * @param input - Payload with the target norm id and
    *                field updates.
@@ -63,10 +60,6 @@ export class UpdateNormUseCase {
    *   name: "Renda Variável",
    *   targetAllocation: "15",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: UpdateNormInput

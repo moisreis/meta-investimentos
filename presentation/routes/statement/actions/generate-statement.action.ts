@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Generate Statement server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { StatementContainer } from "@/presentation/composition/statement.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertPortfolioAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertPortfolioAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -13,24 +22,21 @@ import {
 import type { StatementResponseDTO } from "@/services/statement/dto/statement-response.dto"
 
 import { BuildStatementFileUrl } from "../helpers/build-statement-file-url.helper"
-import { BuildStatementPeriod } from "../helpers/build-statement-period.helper"
-import { GENERATE_STATEMENT_SCHEMA } from "../validations/statement-actions.validation"
+import { BuildStatementPeriod } from "@/lib/date/month-key"
+import { GENERATE_STATEMENT_ACTION_SCHEMA } from "../validations/statement-actions.validation"
 
 /**
  * @summary
  * Generates a statement for the signed-in user.
  *
  * @remarks
- * Resolves the session first, then validates the portfolio
- * id and the month key with **Zod**. The acting user comes
- * from the session, never from the payload, and the same
- * session scopes the portfolio ownership check before the
- * UTC period range and the placeholder file url are built.
- * Only then does the generate use case run. Returns a
- * human-readable error when anything fails.
- *
- * @explanation
- * Use as the submit target of the generate report form.
+ * Resolves the session first, then validates the portfolio id
+ * and the month key with **Zod**. The acting user comes from the
+ * session, never from the payload, and the same session scopes
+ * the portfolio ownership check before the UTC period range and
+ * the placeholder file url are built. Only then does the
+ * generate use case run. Returns a human-readable error when
+ * anything fails.
  *
  * @param input - The untrusted portfolio and month payload.
  *
@@ -41,10 +47,6 @@ import { GENERATE_STATEMENT_SCHEMA } from "../validations/statement-actions.vali
  *   portfolioId: "portfolio-1",
  *   month: "2026-01",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function generateStatementAction(
   input: unknown
@@ -55,7 +57,8 @@ export async function generateStatementAction(
     return ActionFailure("Faça login para continuar.")
   }
 
-  const PARSED = GENERATE_STATEMENT_SCHEMA.safeParse(input)
+  const PARSED =
+    GENERATE_STATEMENT_ACTION_SCHEMA.safeParse(input)
 
   if (!PARSED.success) {
     return RejectInput(PARSED.error)

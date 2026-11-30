@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the Create Benchmark server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -18,14 +27,10 @@ import { CREATE_BENCHMARK_SCHEMA } from "../validations/benchmark-actions.valida
  * Creates a new benchmark.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the create use case.
- * The acting user is derived from the session, never from
- * the payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the add benchmark form.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the create use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted benchmark creation payload.
  *
@@ -36,10 +41,6 @@ import { CREATE_BENCHMARK_SCHEMA } from "../validations/benchmark-actions.valida
  *   acronym: "CDI",
  *   name: "Certificado de Depósito Interbancário",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export async function createBenchmarkAction(
   input: unknown

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Fund Valuation Import.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import "dotenv/config"
 import { db } from "@/clients/database.client"
 import { QuotaRepository } from "@/infrastructure/quota/repositories/quota.repository"
@@ -25,9 +34,6 @@ export const FUND_SLICE_SIZE = 200
 // TYPES
 // ---------------------------------
 
-/**
- * A single month inside an import plan.
- */
 export interface ImportPlanMonth {
   year: number
   month: number
@@ -35,9 +41,6 @@ export interface ImportPlanMonth {
   end: Date
 }
 
-/**
- * The full plan for an import window.
- */
 export interface FundValuationImportPlan {
   months: ImportPlanMonth[]
 }
@@ -51,25 +54,17 @@ export interface FundValuationImportPlan {
  * Builds the import plan for a given window.
  *
  * @remarks
- * Enumerates every covered month between the resolved start
- * and end dates. Each month entry carries the clamped slice
- * of the window that applies to it.
- *
- * @explanation
- * Use this function in the **Inngest** trigger to determine
- * how many month-worker events to fan out. The plan is
- * pure and does not touch any external system.
+ * Enumerates every covered month between the resolved start and
+ * end dates. Each month entry carries the clamped slice of the
+ * window that applies to it.
  *
  * @param window - The window option to plan.
  * @param now - The current reference time.
+ *
  * @returns The import plan with month entries.
  *
  * @example
  * const PLAN = buildImportPlan("last-6-months");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-17
  */
 export function buildImportPlan(
   window: CvmImportWindow,
@@ -90,24 +85,16 @@ export function buildImportPlan(
  * Runs the import for a single month and fund slice.
  *
  * @remarks
- * Instantiates the repositories and the use case, then
- * delegates to `importMonth`. This is the composition root
- * called by the **Inngest** worker.
- *
- * @explanation
- * Use this function to wire dependencies once per
- * invocation. Repositories and the **CVM** client are
- * created fresh so no state leaks between runs.
+ * Instantiates the repositories and the use case, then delegates
+ * to `importMonth`. This is the composition root called by the
+ * **Inngest** worker.
  *
  * @param input - The month, window dates, and slice params.
+ *
  * @returns Aggregated statistics for this slice.
  *
  * @example
  * const RESULT = await runFundValuationMonth(INPUT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-17
  */
 export async function runFundValuationMonth(
   input: ImportMonthInput

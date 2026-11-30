@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Logger.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 // The single seam the codebase logs through. Every line reads
 // `[scope] message`, with an optional detail kept as a second
 // argument so a stack or an error object survives in the
@@ -33,12 +42,8 @@ function Emit(
  * Writes a warning through the shared logging seam.
  *
  * @remarks
- * Use for a state the code recovers from, such as an
- * ownership mismatch that resolves to a missing screen.
- *
- * @explanation
- * Use this instead of `console.warn` so the scope, the message
- * and the detail always keep the same shape.
+ * Use for a state the code recovers from, such as an ownership
+ * mismatch that resolves to a missing screen.
  *
  * @param scope - The origin of the line, shown in brackets.
  * @param message - The sentence stating what happened.
@@ -46,10 +51,6 @@ function Emit(
  *
  * @example
  * LogWarn("LoadPositionOverview", "position is not owned");
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export function LogWarn(
   scope: string,
@@ -66,11 +67,8 @@ export function LogWarn(
  * @remarks
  * Use for a state the code did not recover from but still
  * swallows, so the screen degrades instead of crashing while
- * the real cause stays in the server log.
- *
- * @explanation
- * Use this instead of `console.error` so the scope, the
- * message and the detail always keep the same shape.
+ * the
+ * real cause stays in the server log.
  *
  * @param scope - The origin of the line, shown in brackets.
  * @param message - The sentence stating what happened.
@@ -78,10 +76,6 @@ export function LogWarn(
  *
  * @example
  * LogError("LoadFundOverview", "failed to resolve", cause);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export function LogError(
   scope: string,

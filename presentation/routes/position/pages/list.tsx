@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconChartDonut } from "@tabler/icons-react"
@@ -28,22 +37,14 @@ export interface PositionListProps {
  * Renders the position list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar with the portfolio,
- * fund and opening period filters, the empty state and
- * the selectable datatable with row delete action. The
- * confirm delete dialog renders at the page level above
- * the table.
+ * Composes the KPI group, the toolbar with the portfolio, fund
+ * and opening period filters, the empty state and the selectable
+ * datatable with row delete action. The confirm delete dialog
+ * renders at the page level above the table.
  *
  * @param props - Props of the position list page.
- * @param props.data - The position rows, or `null` while
- *                     loading.
- * @param props.lookups - The position lookups.
  *
  * @returns The position list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 function PositionList({
   data,

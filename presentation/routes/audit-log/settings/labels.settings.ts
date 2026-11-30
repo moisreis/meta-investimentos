@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @summary
  * Datatable copy for the audit log list screen.
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export const AUDIT_LOG_DATATABLE = {
   // Column headers.

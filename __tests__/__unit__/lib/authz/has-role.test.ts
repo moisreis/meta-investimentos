@@ -1,5 +1,14 @@
+/**
+ * @summary
+ * Tests Has Role.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
-import { HasRole, IsManager, IsUser } from "@/lib/authz/has-role"
+import { HasRole } from "@/lib/authz/has-role"
 
 describe("lib/authz/has-role", () => {
   describe("HasRole", () => {
@@ -17,26 +26,6 @@ describe("lib/authz/has-role", () => {
 
     it("should return false when user role is USER and only MANAGER allowed", () => {
       expect(HasRole("MANAGER", ["USER"])).toBe(false)
-    })
-  })
-
-  describe("IsManager", () => {
-    it("should return true when role is MANAGER", () => {
-      expect(IsManager("MANAGER")).toBe(true)
-    })
-
-    it("should return false when role is USER", () => {
-      expect(IsManager("USER")).toBe(false)
-    })
-  })
-
-  describe("IsUser", () => {
-    it("should return true when role is USER", () => {
-      expect(IsUser("USER")).toBe(true)
-    })
-
-    it("should return false when role is MANAGER", () => {
-      expect(IsUser("MANAGER")).toBe(false)
     })
   })
 })

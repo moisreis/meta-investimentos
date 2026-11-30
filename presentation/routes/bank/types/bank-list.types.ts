@@ -4,7 +4,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export interface BankRowSummary {
   // Bank accounts linked to the bank.
@@ -16,12 +16,8 @@ export interface BankRowSummary {
  * Counts of one bank row, as resolved by the service.
  *
  * @remarks
- * The raw count carries the bank id, because it arrives
- * keyed by the database row rather than by the screen row.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
+ * The raw count carries the bank id, because it arrives keyed by
+ * the database row rather than by the screen row.
  */
 export interface BankRowSummaryInput {
   bankId: string

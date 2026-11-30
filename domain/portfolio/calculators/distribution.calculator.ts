@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates distribution.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 export interface DistributionEntry {
@@ -22,16 +31,11 @@ export interface DistributionRow {
  * Aggregates labeled values into distribution rows.
  *
  * @remarks
- * Groups the entries by label, sums the value of each
- * group and derives the share of the total each group
- * holds. Rows are sorted by value, largest first. When the
- * total is zero, every weight is `0.00`, so an empty
- * distribution never divides by zero.
- *
- * @explanation
- * Use this calculator to resolve any labeled share of the
- * statement (by fund, by reference index or by financial
- * institution) before a table or chart renders it.
+ * Groups the entries by label, sums the value of each group and
+ * derives the share of the total each group holds. Rows are
+ * sorted by value, largest first. When the total is zero, every
+ * weight is `0.00`, so an empty distribution never divides by
+ * zero.
  *
  * @param entries - The labeled values to aggregate.
  *
@@ -42,10 +46,6 @@ export interface DistributionRow {
  *   { label: "Fundo A", value: "800.00" },
  *   { label: "Fundo B", value: "200.00" },
  * ]);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function calculateDistribution(
   entries: readonly DistributionEntry[]

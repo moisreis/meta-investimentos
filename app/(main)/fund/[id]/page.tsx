@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Page UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { Metadata } from "next"
 
 import { LoadFundName } from "@/presentation/routes/fund/helpers/load-fund-name.helper"
@@ -17,19 +26,13 @@ interface FundIdPageParams {
  * Resolves the metadata of the fund detail route.
  *
  * @remarks
- * Uses the registered fund name as the page title so the
- * browser tab reflects the resolved fund. Falls back to a
- * neutral title when the fund cannot be found.
+ * Uses the registered fund name as the page title so the browser
+ * tab reflects the resolved fund. Falls back to a neutral title
+ * when the fund cannot be found.
  *
  * @param props - The route parameters.
- * @param props.params - Promise of the route parameters
- *   with the fund id.
  *
  * @returns The resolved page metadata.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export async function generateMetadata({
   params,

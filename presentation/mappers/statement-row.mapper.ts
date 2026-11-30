@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Statement Row values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { StatementRow } from "@/presentation/types/statement-row.types"
 import type { StatementResponseDTO } from "@/services/statement/dto/statement-response.dto"
 
@@ -8,21 +17,12 @@ import type { StatementResponseDTO } from "@/services/statement/dto/statement-re
  * @remarks
  * Maps the fields rendered by the statement screens.
  *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
- *
  * @param dto - The statement read model.
  *
  * @returns The statement row.
  *
  * @example
  * const ROW = ToStatementRow(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToStatementRow(
   dto: StatementResponseDTO
@@ -45,21 +45,12 @@ export function ToStatementRow(
  * @remarks
  * Maps the fields rendered by the statement screens.
  *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so tables,
- * dialogs, forms and hooks never import a DTO.
- *
  * @param dtos - The statement read models.
  *
  * @returns The statement rows.
  *
  * @example
  * const ROWS = ToStatementRows(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function ToStatementRows(
   dtos: StatementResponseDTO[]

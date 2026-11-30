@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Shared Format Audit Action helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   AUDIT_ACTIONS,
   type AuditActionDisplay,
@@ -14,16 +23,10 @@ const NEUTRAL_DISPLAY: AuditActionDisplay = {
  * Resolves the display payload of an audited action.
  *
  * @remarks
- * Matches the action token case-insensitively against the
- * known set. An unknown token keeps its recorded spelling and
- * reads in the neutral badge tone, because a row written by
- * another deployment should still be readable rather than
- * blank.
- *
- * @explanation
- * Use this helper wherever an audit action is rendered, so
- * the action column of the audit log and the header
- * notification cannot drift apart in wording.
+ * Matches the action token case-insensitively against the known
+ * set. An unknown token keeps its recorded spelling and reads in
+ * the neutral badge tone, because a row written by another
+ * deployment should still be readable rather than blank.
  *
  * @param action - The recorded audit action token.
  *
@@ -32,10 +35,6 @@ const NEUTRAL_DISPLAY: AuditActionDisplay = {
  * @example
  * const DISPLAY = FormatAuditAction("CREATED");
  * // returns { label: "Criado", variant: "default" }
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export function FormatAuditAction(
   action: string

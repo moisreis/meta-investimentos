@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Position Performance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { PositionPerformance } from "@/domain/position-performance/entities/position-performance.entity"
@@ -11,9 +20,6 @@ import { buildPositionPerformance } from "__tests__/__setup__/_factories.setup"
 
 const PERSISTED_ID = EntityId.create("position-performance-123")
 
-/**
- * Minimal set of props accepted by `PositionPerformance.create`.
- */
 interface RequiredProps {
   positionId: EntityId
   date: Date
@@ -28,9 +34,8 @@ interface RequiredProps {
 }
 
 /**
- * Builds a full prop bag for `PositionPerformance.create`.
- *
  * @param overrides - Props to override or blank out.
+ *
  * @returns Props object accepted by the factory.
  */
 function createProps(

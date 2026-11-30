@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Entity Datatable Pinning hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEffect } from "react"
@@ -13,15 +22,11 @@ import type { EntityTable } from "@/presentation/parts/datatable/settings/entity
  * Applies the column pinning declared through the column meta.
  *
  * @remarks
- * Reads the `meta.pinned` flag from every leaf column and
- * syncs the table pinning state. Only runs when the computed
- * pinning differs from the current one.
+ * Reads the `meta.pinned` flag from every leaf column and syncs
+ * the table pinning state. Only runs when the computed pinning
+ * differs from the current one.
  *
  * @param table - The table instance.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-24
  */
 function useEntityDatatablePinning<TData extends RowData>(
   table: EntityTable<TData>
@@ -46,9 +51,6 @@ function useEntityDatatablePinning<TData extends RowData>(
   }, [table])
 }
 
-/**
- * Compares two pinning states by region and order.
- */
 function EqualPinning(
   current: ColumnPinningState,
   next: ColumnPinningState
@@ -59,9 +61,6 @@ function EqualPinning(
   )
 }
 
-/**
- * Compares two id arrays preserving order.
- */
 function SameOrder(current: string[], next: string[]): boolean {
   return (
     current.length === next.length &&

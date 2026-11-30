@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Update Category use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { ICategory } from "@domain/category/interfaces/category.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -14,22 +23,14 @@ export interface UpdateCategoryInput {
  * Updates an existing `Category`.
  *
  * @remarks
- * Fetches the category, applies `rename` with the new
- * name, and persists the updated entity.
- *
- * @explanation
- * Use this use case to rename an existing category
- * through the service layer.
+ * Fetches the category, applies `rename` with the new name, and
+ * persists the updated entity.
  *
  * @example
  * const CATEGORY = await UPDATE_CATEGORY_USE_CASE.execute({
  *   categoryId: "category-1",
  *   name: "Renda Variável",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class UpdateCategoryUseCase {
   constructor(private categoryRepository: ICategory) {}
@@ -39,12 +40,8 @@ export class UpdateCategoryUseCase {
    * Updates and persists a category.
    *
    * @remarks
-   * Fetches the category, applies `rename` with the new
-   * name, and persists the updated entity.
-   *
-   * @explanation
-   * Use this method to rename an existing category
-   * through the service layer.
+   * Fetches the category, applies `rename` with the new name, and
+   * persists the updated entity.
    *
    * @param input - Payload with the target category id
    *                and the new name.
@@ -56,10 +53,6 @@ export class UpdateCategoryUseCase {
    *   categoryId: "category-1",
    *   name: "Renda Variável",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: UpdateCategoryInput

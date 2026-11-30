@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Portfolio Performance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { ApplicationRepository } from "@/infrastructure/application/repositories/application.repository"
 import { BenchmarkHistoryRepository } from "@/infrastructure/benchmark-history/repositories/benchmark-history.repository"
@@ -36,32 +45,24 @@ interface PortfolioPerformanceUseCases {
  * repositories.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot. The daily calculation use
- * case spans several repositories, because one snapshot
- * reads positions, quotas, movements and both performance
- * histories. It also takes the position performance use
- * case, so each position is valued for the day before the
- * portfolio aggregates it. The benchmark pair comes from
- * here too, because the target reads the inflation index
- * off the benchmark series rather than off a caller.
- *
- * @explanation
- * Use this container from any server module that needs a
- * portfolio performance use case.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot. The daily calculation use case spans
+ * several repositories, because one snapshot reads positions,
+ * quotas, movements and both performance histories. It also
+ * takes the position performance use case, so each position is
+ * valued for the day before the portfolio aggregates it. The
+ * benchmark pair comes from here too, because the target reads
+ * the inflation index off the benchmark series rather than off a
+ * caller.
  *
  * @returns The wired portfolio performance use cases.
  *
  * @example
  * const { listAll: LIST_PERFORMANCES } =
  *   PortfolioPerformanceContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function PortfolioPerformanceContainer(): PortfolioPerformanceUseCases {
   const PORTFOLIO_REPOSITORY = new PortfolioRepository(db)

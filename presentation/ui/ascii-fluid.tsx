@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Ascii Fluid UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEffect, useRef } from "react"
@@ -7,9 +16,6 @@ import { cn } from "@/lib/utils"
 export type AsciiFluidTheme = "light" | "dark" | "auto"
 
 export type AsciiFluidOptions = {
-  /**
-   * Brightness ramp (sparse → dense). Default is a full letter/symbol map.
-   */
   charset?: string
   /** Glyph cell size in CSS pixels. Default `12` */
   cellSize?: number
@@ -27,10 +33,7 @@ export type AsciiFluidOptions = {
   animate?: boolean
   /** Follow pointer. Default `true` */
   interactive?: boolean
-  /**
-   * Palette mode. Default `auto` follows shadcn / next-themes
-   * (`html.dark` class).
-   */
+
   theme?: AsciiFluidTheme
 }
 
@@ -453,10 +456,6 @@ function buildAtlas(
   return { tex, count }
 }
 
-/**
- * ASCII fluid background — pointer trails leave ink that swirls and
- * quantizes to a clean brightness-mapped glyph field. Zero deps.
- */
 export function createAsciiFluid(
   canvas: HTMLCanvasElement,
   initial: AsciiFluidOptions = {}
@@ -1018,10 +1017,6 @@ export type AsciiFluidProps = AsciiFluidOptions & {
   className?: string
 }
 
-/**
- * ASCII fluid background — pointer trails leave ink that swirls and
- * quantizes to a clean brightness-mapped glyph field. Zero deps.
- */
 export function AsciiFluid({
   className,
   charset = DEFAULT_CHARSET,

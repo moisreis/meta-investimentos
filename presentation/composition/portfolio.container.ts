@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Portfolio.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { BankAccountRepository } from "@/infrastructure/bank-account/repositories/bank-account.repository"
 import { NormsPortfoliosRepository } from "@/infrastructure/norms-portfolio/repositories/norms-portfolios.repository"
@@ -13,11 +22,13 @@ import { ListPortfolioPerformanceDatesUseCase } from "@/services/portfolio-perfo
 import { ListPortfolioPerformanceUseCase } from "@/services/portfolio-performance/use-cases/list-portfolio-performance.use-case"
 import { ListPortfolioRowSummariesUseCase } from "@/services/portfolio/use-cases/list-portfolio-row-summaries.use-case"
 import { ListPortfoliosUseCase } from "@/services/portfolio/use-cases/list-portfolios.use-case"
+import { BuildPortfolioHoldings } from "@/services/portfolio/mappers/portfolio-holding.mapper"
 import { ResolvePortfolioPeriodReturnsUseCase } from "@/services/portfolio-performance/use-cases/resolve-portfolio-period-returns.use-case"
 import { UpdatePortfolioUseCase } from "@/services/portfolio/use-cases/update-portfolio.use-case"
 
 // The portfolio use cases, already wired to the repository.
 interface PortfolioUseCases {
+  buildHoldings: typeof BuildPortfolioHoldings
   bulkDelete: BulkDeletePortfoliosUseCase
   create: CreatePortfolioUseCase
   get: GetPortfolioUseCase
@@ -36,24 +47,16 @@ interface PortfolioUseCases {
  * Wires the portfolio use cases to their repositories.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot.
- *
- * @explanation
- * Use this container from any server module that needs a
- * portfolio use case.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot.
  *
  * @returns The wired portfolio use cases.
  *
  * @example
  * const { create: CREATE_PORTFOLIO } = PortfolioContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function PortfolioContainer(): PortfolioUseCases {
   const REPOSITORY = new PortfolioRepository(db)
@@ -65,6 +68,7 @@ function PortfolioContainer(): PortfolioUseCases {
   const BANK_ACCOUNT_REPOSITORY = new BankAccountRepository(db)
 
   return {
+    buildHoldings: BuildPortfolioHoldings,
     bulkDelete: new BulkDeletePortfoliosUseCase(REPOSITORY),
     create: new CreatePortfolioUseCase(
       REPOSITORY,

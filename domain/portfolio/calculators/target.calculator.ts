@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates target.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 import { SignedPercentage } from "@/value-objects"
@@ -13,21 +22,12 @@ interface CalculatePortfolioTargetProps {
  * Calculates the monthly Target return of a Portfolio.
  *
  * @remarks
- * Adds the monthly inflation index (**IPCA**) to the
- * monthly portfolio interest rate; the two are added and
- * never compounded against each other.
- * Throws if annual interest rate is below -100%.
- *
- * @explanation
- * Use this function to compute the Portfolio's monthly target
- * return. It converts the annual rate to monthly via compound
- * interest, then adds the monthly inflation (**IPCA**). The
- * same rule feeds the accumulated meta of
- * `domain/benchmark/calculators/accumulated-meta.calculator`,
- * which compounds these monthly figures into the year.
+ * Adds the monthly inflation index (**IPCA**) to the monthly
+ * portfolio interest rate; the two are added and never
+ * compounded against each other. Throws if annual interest rate
+ * is below -100%.
  *
  * @param annualInterestRate - Annual interest rate (%).
- * @param inflationRate - Monthly inflation index **IPCA** (%).
  *
  * @returns The monthly target.
  *
@@ -36,10 +36,6 @@ interface CalculatePortfolioTargetProps {
  *   annualInterestRate: SignedPercentage.create("44.30"),
  *   inflationRate: SignedPercentage.create("0.45"),
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 export function calculatePortfolioTarget({
   annualInterestRate,

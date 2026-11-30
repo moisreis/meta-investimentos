@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Position Performance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { PositionPerformance } from "@/domain/position-performance/entities/position-performance.entity"

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Bank Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -20,19 +29,15 @@ interface UseBankKpisInput {
  * Builds the data-driven KPI cards of the bank list.
  *
  * @remarks
- * Tallies the registered banks, the bank accounts linked
- * to them and the number of banks with and without linked
- * accounts. All values are formatted through the count
- * presenter.
+ * Tallies the registered banks, the bank accounts linked to
+ * them
+ * and the number of banks with and without linked accounts. All
+ * values are formatted through the count presenter.
  *
  * @param banks - The rows of the bank list.
  * @param summaries - The derived per-row account counts.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function BuildBankKpis(
   banks: readonly BankRow[],
@@ -86,10 +91,6 @@ function BuildBankKpis(
  * @param input - The rows and the derived per-row counts.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useBankKpis({
   banks,

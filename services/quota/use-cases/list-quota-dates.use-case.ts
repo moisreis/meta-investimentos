@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Quota Dates use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IQuota } from "@domain/quota/interfaces/quota.interface"
 import { EntityId } from "@/value-objects"
 
@@ -7,21 +16,13 @@ import { EntityId } from "@/value-objects"
  *
  * @remarks
  * Returns an array of dates (as strings in `yyyy-MM-dd` format)
- * that have quota entries for the fund. Returns an empty
- * array when the fund has no quotas.
- *
- * @explanation
- * Use this use case to get available dates for a fund when
- * populating a date picker for applications or withdrawals.
+ * that have quota entries for the fund. Returns an empty array
+ * when the fund has no quotas.
  *
  * @example
  * const DATES = await LIST_QUOTA_DATES_USE_CASE.execute(
  *   "fund-1"
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export class ListQuotaDatesUseCase {
   constructor(private quotaRepository: IQuota) {}
@@ -32,12 +33,8 @@ export class ListQuotaDatesUseCase {
    *
    * @remarks
    * Returns an array of dates (as strings in `yyyy-MM-dd` format)
-   * that have quota entries for the fund. Returns an empty
-   * array when the fund has no quotas.
-   *
-   * @explanation
-   * Use this method to get available dates for a fund when
-   * populating a date picker for applications or withdrawals.
+   * that have quota entries for the fund. Returns an empty array
+   * when the fund has no quotas.
    *
    * @param fundId - The unique identifier of the fund.
    *
@@ -47,10 +44,6 @@ export class ListQuotaDatesUseCase {
    * const DATES = await LIST_QUOTA_DATES_USE_CASE.execute(
    *   "fund-1"
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-27
    */
   async execute(fundId: string): Promise<string[]> {
     const ID = EntityId.create(fundId)

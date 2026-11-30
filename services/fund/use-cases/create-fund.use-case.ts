@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create Fund use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Fund } from "@domain/fund/entities/fund.entity"
 import { IFund } from "@domain/fund/interfaces/fund.interface"
 import type { FundResponseDTO } from "../dto/fund-response.dto"
@@ -22,12 +31,8 @@ export interface CreateFundInput {
  * Creates a new `Fund` and persists it.
  *
  * @remarks
- * Builds entity props through the create mapper and
- * saves the fund with the fund repository.
- *
- * @explanation
- * Use this use case to register a new fund through
- * the service layer.
+ * Builds entity props through the create mapper and saves the
+ * fund with the fund repository.
  *
  * @example
  * const FUND = await CREATE_FUND_USE_CASE.execute({
@@ -39,10 +44,6 @@ export interface CreateFundInput {
  *   benchmarkId: "benchmark-1",
  *   categoryId: "category-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CreateFundUseCase {
   constructor(private fundRepository: IFund) {}
@@ -52,12 +53,8 @@ export class CreateFundUseCase {
    * Creates and persists a new fund.
    *
    * @remarks
-   * Builds entity props through the create mapper and
-   * saves the fund with the fund repository.
-   *
-   * @explanation
-   * Use this method to register a new fund through
-   * the service layer.
+   * Builds entity props through the create mapper and saves the
+   * fund with the fund repository.
    *
    * @param input - The fund creation payload.
    *
@@ -73,10 +70,6 @@ export class CreateFundUseCase {
    *   benchmarkId: "benchmark-1",
    *   categoryId: "category-1",
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CreateFundInput

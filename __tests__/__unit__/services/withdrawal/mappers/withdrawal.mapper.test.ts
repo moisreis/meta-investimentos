@@ -1,9 +1,17 @@
+/**
+ * @summary
+ * Tests Withdrawal.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { Withdrawal } from "@/domain/withdrawal/entities/withdrawal.entity"
 import {
   toCreateWithdrawalProps,
-  toReverseWithdrawalProps,
   toResponseDTO,
 } from "@/services/withdrawal/mappers/withdrawal.mapper"
 import {
@@ -120,48 +128,6 @@ describe("services/withdrawal/mappers/withdrawal.mapper", () => {
       })
 
       expect(() => Withdrawal.create(props)).not.toThrow()
-    })
-  })
-
-  describe("toReverseWithdrawalProps", () => {
-    it("should convert the reversing user id into an EntityId when mapping a reverse DTO", () => {
-      const props = toReverseWithdrawalProps({
-        reversedByUserId: "user-1",
-      })
-
-      expect(props.reversedByUserId).toBe("user-1")
-    })
-
-    it("should trim the reversing user id when mapping a padded reverse DTO", () => {
-      const props = toReverseWithdrawalProps({
-        reversedByUserId: "  user-1  ",
-      })
-
-      expect(props.reversedByUserId).toBe("user-1")
-    })
-
-    it("should only carry the reversing user id when mapping a reverse DTO", () => {
-      const props = toReverseWithdrawalProps({
-        reversedByUserId: "user-1",
-      })
-
-      expect(Object.keys(props)).toEqual(["reversedByUserId"])
-    })
-
-    it("should produce reversal props accepted by Withdrawal.create when merged with create props", () => {
-      const createProps = toCreateWithdrawalProps({
-        positionId: "position-1",
-        date: "2026-01-15T00:00:00.000Z",
-        amount: "2500.75",
-        quotas: "120.75",
-      })
-      const reverseProps = toReverseWithdrawalProps({
-        reversedByUserId: "user-1",
-      })
-
-      expect(() =>
-        Withdrawal.create({ ...createProps, ...reverseProps })
-      ).not.toThrow()
     })
   })
 

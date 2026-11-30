@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Benchmark History.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 import { BenchmarkHistory } from "@/domain/benchmark-history/entities/benchmark-history.entity"
 import { ValidationError } from "@/errors"

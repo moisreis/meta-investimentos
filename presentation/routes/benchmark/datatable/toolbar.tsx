@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Toolbar UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { RowData } from "@tanstack/react-table"
@@ -20,24 +29,16 @@ interface BenchmarkDatatableToolbarProps<TData extends RowData> {
  * Renders the benchmark datatable toolbar.
  *
  * @remarks
- * Composes the shared datatable toolbar with the
- * add-item button, a separator and the edit-columns
- * button. The add-item button opens the benchmark add
- * dialog and the edit-columns button toggles the
- * visibility of the hideable columns, resolving each
- * column label through the benchmark settings. The
- * optional `filters` slot renders on the left side.
+ * Composes the shared datatable toolbar with the add-item
+ * button, a separator and the edit-columns button. The add-item
+ * button opens the benchmark add dialog and the edit-columns
+ * button toggles the visibility of the hideable columns,
+ * resolving each column label through the benchmark settings.
+ * The optional `filters` slot renders on the left side.
  *
  * @param props - The shared table instance.
- * @param props.table - The shared table instance.
- * @param props.onAddItem - Opens the add dialog.
- * @param props.filters - The left-side filter group.
  *
  * @returns The benchmark datatable toolbar.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function BenchmarkDatatableToolbar<TData extends RowData>({
   table,

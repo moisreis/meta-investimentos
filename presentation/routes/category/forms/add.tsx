@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -12,9 +21,6 @@ import { useCategoryAddForm } from "@/presentation/routes/category/hooks/use-cat
 
 import { CATEGORY_FORM } from "@/presentation/routes/category/settings/labels.settings"
 
-/**
- * Props for the add category form.
- */
 export interface AddCategoryFormProps {
   onStatusChange?: (
     status: EntityFormStatus,
@@ -27,26 +33,15 @@ export interface AddCategoryFormProps {
  * Renders the add category form.
  *
  * @remarks
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the category to the create server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
- *
- * @explanation
- * Use as the add component of the category dialog flow.
- * The parent renders the result toast and the follow-up
- * prompt based on the reported status.
+ * Validates fields with **Zod** and shows human-readable error
+ * messages. Submits the category to the create server action.
+ * Shows loading state while submitting and reports the submit
+ * status through `onStatusChange` so the parent dialog can react
+ * to the outcome.
  *
  * @param props - Props of the add category form.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The add category form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function AddCategoryForm({
   onStatusChange,

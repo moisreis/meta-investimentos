@@ -1,12 +1,17 @@
-﻿import { z } from "zod"
+/**
+ * @summary
+ * Defines the Bank Account Form validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { z } from "zod"
 
 /**
  * @summary
  * Add form schema: portfolio, bank, agency and account.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export const BANK_ACCOUNT_FORM_SCHEMA = z.object({
   portfolioId: z.string().trim().min(1, "Informe a carteira."),

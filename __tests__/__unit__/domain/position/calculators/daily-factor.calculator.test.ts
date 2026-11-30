@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Daily Factor.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { calculateDailyFactor } from "@/domain/position/calculators/daily-factor.calculator"

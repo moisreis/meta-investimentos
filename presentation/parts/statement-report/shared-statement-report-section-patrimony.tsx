@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Patrimony UI
+ * component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -62,21 +72,13 @@ const PATRIMONY_COLUMNS: StatementReportColumn<StatementReportPatrimonyPoint>[] 
  * Renders the monthly patrimony table of the report.
  *
  * @remarks
- * The table closes every month of the reference year with
- * its return, tone-aware, and its net assets. A month
- * without a snapshot resolves to a dash on the patrimony
- * column, which is the calculator's neutral reading for a
- * month the portfolio did not hold.
- *
- * @explanation
- * Use this component to render the `Patrimônio Líquido por
- * Mês` section of the statement document.
+ * The table closes every month of the reference year with its
+ * return, tone-aware, and its net assets. A month without a
+ * snapshot resolves to a dash on the patrimony column, which is
+ * the calculator's neutral reading for a month the portfolio did
+ * not hold.
  *
  * @param rows - The monthly patrimony rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function PatrimonySection(props: {
   rows: StatementReportPatrimonyPoint[]

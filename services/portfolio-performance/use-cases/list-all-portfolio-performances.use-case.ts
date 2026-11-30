@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List All Portfolio Performances use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IPortfolioPerformance } from "@domain/portfolio-performance/interfaces/portfolio-performance.interface"
 import { EntityId } from "@/value-objects"
 import type { PortfolioPerformanceResponseDTO } from "../dto/portfolio-performance-response.dto"
@@ -9,28 +18,18 @@ export interface ListAllPortfolioPerformancesInput {
 
 /**
  * @summary
- * Lists all `PortfolioPerformance` entries across the
- * provided portfolios.
+ * Lists all `PortfolioPerformance` entries across the provided
+ * portfolios.
  *
  * @remarks
- * Maps the portfolio ids into entity ids, short-circuits
- * when no portfolio is provided, and delegates the query
- * to the performance repository bulk lookup by portfolio
- * ids.
- *
- * @explanation
- * Use this use case to feed the portfolio performance
- * registry screen, where rows come from every portfolio
- * of the session user instead of a single one.
+ * Maps the portfolio ids into entity ids, short-circuits when no
+ * portfolio is provided, and delegates the query to the
+ * performance repository bulk lookup by portfolio ids.
  *
  * @example
  * const PERFORMANCES = await USE_CASE.execute({
  *   portfolioIds: ["portfolio-1", "portfolio-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class ListAllPortfolioPerformancesUseCase {
   constructor(
@@ -42,12 +41,7 @@ export class ListAllPortfolioPerformancesUseCase {
    * Fetches all performances of the provided portfolios.
    *
    * @remarks
-   * Returns an empty array when the portfolio id list is
-   * empty.
-   *
-   * @explanation
-   * Use this method to list the performance records of
-   * many portfolios through the service layer.
+   * Returns an empty array when the portfolio id list is empty.
    *
    * @param input - Payload with the target portfolio ids.
    *
@@ -57,10 +51,6 @@ export class ListAllPortfolioPerformancesUseCase {
    * const PERFORMANCES = await USE_CASE.execute({
    *   portfolioIds: ["portfolio-1"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(
     input: ListAllPortfolioPerformancesInput

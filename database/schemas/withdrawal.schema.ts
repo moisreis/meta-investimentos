@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Withdrawal database schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { sql } from "drizzle-orm"
 import {
   check,

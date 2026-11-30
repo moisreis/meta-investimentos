@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates application Sum.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { PositiveMoney } from "@/value-objects"
 
 interface CalculateApplicationSumProps {
@@ -9,12 +18,8 @@ interface CalculateApplicationSumProps {
  * Calculates the total application amount from multiple entries.
  *
  * @remarks
- * Sums all application amounts in the array.
- * Returns zero if array is empty.
- *
- * @explanation
- * Use this function to aggregate all applications made to a
- * position during a period. Each entry is one application.
+ * Sums all application amounts in the array. Returns zero if
+ * array is empty.
  *
  * @param application - Array of application amounts.
  *
@@ -27,10 +32,6 @@ interface CalculateApplicationSumProps {
  *     { value: PositiveMoney.create("500000") },
  *   ],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
  */
 export function calculateApplicationSum({
   application,

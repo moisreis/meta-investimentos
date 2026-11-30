@@ -1,8 +1,19 @@
+/**
+ * @summary
+ * Renders the Portfolio Combobox UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
-import { EntityCombobox } from "@/presentation/parts/components/entity-combobox"
+
+import { SharedEntityCombobox } from "@/presentation/parts/forms/shared-entity-combobox"
+import type { EntityComboboxItem } from "@/presentation/parts/components/entity-combobox"
 
 import { STATEMENT_DIALOG } from "../settings/labels.settings"
-import type { EntityComboboxItem } from "@/presentation/parts/components/entity-combobox"
+
 interface StatementPortfolioComboboxProps {
   id: string
   name: string
@@ -15,51 +26,22 @@ interface StatementPortfolioComboboxProps {
   clearable?: boolean
   "aria-invalid"?: boolean | "true" | "false"
 }
+
 /**
  * @summary
- * Renders the portfolio picker of the statement generate
- * form.
+ * Renders the portfolio picker of the statement generate form.
  *
  * @remarks
- * A controlled searchable combobox backed by Base UI.
- * The selected portfolio is synced to the form as a
- * string id. Each option carries the portfolio name as the
- * title and the acronym as the description.
- *
- * @explanation
- * Use for the portfolio field of the statement generate
- * form. Pass the display options through `items` and read
- * the selection through `onValueChange`.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
+ * Supplies the route's empty label to the shared combobox and
+ * forwards the controlled field props unchanged.
  */
-function StatementPortfolioCombobox({
-  id,
-  name,
-  value,
-  onValueChange,
-  placeholder,
-  items,
-  required,
-  disabled,
-  "aria-invalid": ariaInvalid,
-  clearable,
-}: StatementPortfolioComboboxProps) {
+function StatementPortfolioCombobox(
+  props: StatementPortfolioComboboxProps
+) {
   return (
-    <EntityCombobox
-      id={id}
-      name={name}
-      value={value}
-      onValueChange={onValueChange}
-      placeholder={placeholder}
-      items={items}
-      required={required}
-      disabled={disabled}
-      clearable={clearable}
+    <SharedEntityCombobox
+      {...props}
       emptyLabel={STATEMENT_DIALOG.FIELD_PORTFOLIO_PLACEHOLDER}
-      aria-invalid={ariaInvalid}
     />
   )
 }

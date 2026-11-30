@@ -3,14 +3,13 @@
  * Copy for the norm screens.
  *
  * @remarks
- * Keeps the field labels, the placeholders, the toasts
- * and the datatable headers out of the components, so
- * a route file never hard-codes a string the checker
- * would reject.
+ * Keeps the field labels, the placeholders, the toasts and the
+ * datatable headers out of the components, so a route file never
+ * hard-codes a string the checker would reject.
  *
  * @author Moisés Reis
  *
- * @date 2026-10-01
+ * @date 2026-11-26
  */
 
 // Form copy for the norm add/edit screens.

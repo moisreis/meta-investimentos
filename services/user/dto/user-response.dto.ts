@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the User Response data transfer shapes.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { UserRole } from "@/lib/auth/user-role"
 
 /**
@@ -5,19 +14,11 @@ import type { UserRole } from "@/lib/auth/user-role"
  * Represents the shape of the user response.
  *
  * @remarks
- * This DTO is the format of the response for user
- * queries and mutations.
- *
- * @explanation
- * Use this DTO when exposing a user to the consumers
- * of the service layer.
+ * This DTO is the format of the response for user queries and
+ * mutations.
  *
  * @example
  * const RESPONSE = TO_RESPONSE_DTO(USER_ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export interface UserResponseDTO {
   id: string

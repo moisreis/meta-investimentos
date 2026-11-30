@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Vitest.config.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { defineConfig } from "vitest/config"
 import { resolve } from "path"
 
@@ -16,28 +25,14 @@ export default defineConfig({
       "@clients/*": resolve(__dirname, "./clients/*"),
       "@database": resolve(__dirname, "./database"),
       "@database/*": resolve(__dirname, "./database/*"),
-      "@db-schemas": resolve(__dirname, "./database/schemas"),
+      "@db-schemas": resolve(
+        __dirname,
+        "./database/schemas/index.ts"
+      ),
       "@db-schemas/*": resolve(
         __dirname,
         "./database/schemas/*"
       ),
-      "@db-relations": resolve(
-        __dirname,
-        "./database/relations"
-      ),
-      "@db-relations/*": resolve(
-        __dirname,
-        "./database/relations/*"
-      ),
-      "@value-objects": resolve(__dirname, "./value-objects"),
-      "@value-objects/*": resolve(
-        __dirname,
-        "./value-objects/*"
-      ),
-      "@lib": resolve(__dirname, "./lib"),
-      "@lib/*": resolve(__dirname, "./lib/*"),
-      "@services": resolve(__dirname, "./services"),
-      "@services/*": resolve(__dirname, "./services/*"),
       "@infrastructure": resolve(__dirname, "./infrastructure"),
       "@infrastructure/*": resolve(
         __dirname,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Session values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Session } from "@domain/session/entities/session.entity"
 import { EntityId } from "@/value-objects"
 import { session } from "@db-schemas/session.schema"
@@ -10,21 +19,12 @@ import { session } from "@db-schemas/session.schema"
  * Reconstructs domain value objects from their persisted
  * primitive representations.
  *
- * @explanation
- * Use this function in the repository layer to build the
- * `Session` entity from a row of the `session` table.
- * It keeps database details out of the domain layer.
- *
  * @param row - Database row returned by **Drizzle**.
  *
  * @returns The hydrated entity.
  *
  * @example
  * const SESSION = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(
   row: typeof session.$inferSelect
@@ -48,13 +48,8 @@ export function ToDomain(
  * Maps a session domain entity into persistence data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `session` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - Session domain entity.
  *
@@ -62,10 +57,6 @@ export function ToDomain(
  *
  * @example
  * const SESSION = ToInsert(SESSION);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: Session
@@ -89,21 +80,12 @@ export function ToInsert(
  * Omits `createdAt` and `updatedAt`. The first never changes;
  * the second refreshes via `$onUpdate`.
  *
- * @explanation
- * `createdAt` is set once at insertion and never mutated.
- * `updatedAt` is auto-refreshed by **Drizzle**'s `$onUpdate`,
- * so passing it explicitly is unnecessary.
- *
  * @param entity - Session domain entity.
  *
  * @returns Row update values.
  *
  * @example
  * const SESSION = ToUpdate(SESSION);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export function ToUpdate(
   entity: Session

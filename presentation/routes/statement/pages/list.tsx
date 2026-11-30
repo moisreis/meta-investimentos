@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconFileText } from "@tabler/icons-react"
@@ -40,15 +49,8 @@ export interface StatementListProps {
  * confirm-delete dialog handles the single-row deletion.
  *
  * @param props - The list data and derived summaries.
- * @param props.data - The statement rows.
- * @param props.portfolios - Options of the generate dialog.
- * @param props.summaries - Per-row derived data keyed by id.
  *
  * @returns The statement list screen.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function StatementList({
   data,

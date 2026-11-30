@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Compliance UI
+ * component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -87,21 +97,12 @@ const COMPLIANCE_COLUMNS: StatementReportColumn<StatementReportComplianceRow>[] 
  * Renders the investment policy compliance table.
  *
  * @remarks
- * Checks the current share of every registered policy
- * against its minimum and maximum allocation, so the reader
- * sees at a glance how far the portfolio sits from the
- * Resolution limits. A policy outside its range reads `Não`
- * in red.
- *
- * @explanation
- * Use this component to render the `Enquadramento da
- * Carteira` section of the statement document.
+ * Checks the current share of every registered policy against
+ * its minimum and maximum allocation, so the reader sees at a
+ * glance how far the portfolio sits from the Resolution limits.
+ * A policy outside its range reads `Não` in red.
  *
  * @param rows - The compliance rows to render.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function ComplianceSection(props: {
   rows: StatementReportComplianceRow[]

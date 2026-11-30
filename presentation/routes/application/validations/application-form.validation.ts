@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Application Form validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { POSITIVE_MONEY_SCHEMA } from "@/lib/money/money.validation"
@@ -8,10 +17,6 @@ import { DATE_SCHEMA } from "@/lib/validation/date.validation"
  * The amount is the only value the user provides: the quotas are
  * always derived from the quota price of the chosen date by the
  * service layer.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 const AMOUNT_SCHEMA = POSITIVE_MONEY_SCHEMA
 
@@ -20,15 +25,10 @@ const AMOUNT_SCHEMA = POSITIVE_MONEY_SCHEMA
  * Validates the add application form fields with **Zod**.
  *
  * @remarks
- * The portfolio is picked inside the dialog, so it is part
- * of the form contract instead of being injected by the
- * parent screen. The create action extends this schema, so
- * the client check and the server check can never drift
- * apart.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
+ * The portfolio is picked inside the dialog, so it is part of
+ * the form contract instead of being injected by the parent
+ * screen. The create action extends this schema, so the client
+ * check and the server check can never drift apart.
  */
 const APPLICATION_FORM_SCHEMA = z.object({
   portfolioId: ID_SCHEMA,

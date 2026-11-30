@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Checking Accounts
+ * UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -13,17 +23,10 @@ import {
   type StatementReportColumn,
 } from "./shared-statement-report-table"
 
-/**
- * Parses a report figure into a number the totals can sum,
- * reading a missing figure as no balance at all.
- */
 function ToNumber(value: string | null): number {
   return Number.parseFloat(value ?? "0")
 }
 
-/**
- * Sums one figure across every checking account row.
- */
 function SumRows(
   rows: readonly StatementReportCheckingAccountRow[],
   figure: (
@@ -36,12 +39,6 @@ function SumRows(
   )
 }
 
-/**
- * The columns of the checking account table.
- *
- * The closing total row sums the balance and the share of the
- * portfolio, and leaves the account number blank.
- */
 const ACCOUNT_COLUMNS: StatementReportColumn<StatementReportCheckingAccountRow>[] =
   [
     {
@@ -95,21 +92,13 @@ const ACCOUNT_COLUMNS: StatementReportColumn<StatementReportCheckingAccountRow>[
  *
  * @remarks
  * Lists the balance of every bank account of the portfolio on
- * the reference month against the institution that custodies
- * it, largest balance first. The table closes with a bold
- * total row that sums the balances and the share each account
- * holds of the total. A bank account without a registered
- * balance up to the month end stays out.
- *
- * @explanation
- * Use this component to render the `Contas Correntes` section
- * of the statement document.
+ * the reference month against the institution that custodies it,
+ * largest balance first. The table closes with a bold total row
+ * that sums the balances and the share each account holds of the
+ * total. A bank account without a registered balance up to the
+ * month end stays out.
  *
  * @param rows - The checking account rows to render.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-09
  */
 export function CheckingAccountsSection(props: {
   rows: StatementReportCheckingAccountRow[]

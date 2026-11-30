@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Create Withdrawal use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Withdrawal } from "@domain/withdrawal/entities/withdrawal.entity"
 import { IWithdrawal } from "@domain/withdrawal/interfaces/withdrawal.interface"
 import { NotFoundError } from "@errors/not-found.error"
@@ -21,13 +30,9 @@ export interface CreateWithdrawalInput {
  * Creates a new `Withdrawal` and persists it.
  *
  * @remarks
- * Verifies the target position exists, builds entity
- * props through the create mapper, and saves the
- * withdrawal with the withdrawal repository.
- *
- * @explanation
- * Use this use case to register a new withdrawal
- * through the service layer.
+ * Verifies the target position exists, builds entity props
+ * through the create mapper, and saves the withdrawal with the
+ * withdrawal repository.
  *
  * @example
  * const WITHDRAWAL = await CREATE_WITHDRAWAL_USE_CASE.execute({
@@ -36,10 +41,6 @@ export interface CreateWithdrawalInput {
  *   amount: "500",
  *   quotas: "40",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class CreateWithdrawalUseCase {
   constructor(
@@ -52,13 +53,9 @@ export class CreateWithdrawalUseCase {
    * Creates and persists a new withdrawal.
    *
    * @remarks
-   * Verifies the target position exists, builds entity
-   * props through the create mapper, and saves the
-   * withdrawal with the withdrawal repository.
-   *
-   * @explanation
-   * Use this method to register a new withdrawal
-   * through the service layer.
+   * Verifies the target position exists, builds entity props
+   * through the create mapper, and saves the withdrawal with the
+   * withdrawal repository.
    *
    * @param input - The withdrawal creation payload.
    *
@@ -72,10 +69,6 @@ export class CreateWithdrawalUseCase {
    *     amount: "500",
    *     quotas: "40",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: CreateWithdrawalInput

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Bank Account.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { db } from "@/clients/database.client"
 import { BankRepository } from "@/infrastructure/bank/repositories/bank.repository"
 import { BankAccountRepository } from "@/infrastructure/bank-account/repositories/bank-account.repository"
@@ -35,27 +44,19 @@ interface BankAccountUseCases {
  * Wires the bank account use cases to their repositories.
  *
  * @remarks
- * This is the only place allowed to know that a use case
- * is built on a Drizzle repository. Actions and loaders ask
- * the container for the use case they need, so the delivery
- * layer never reaches into the infrastructure layer and the
- * wiring lives in a single spot. The bank, portfolio and
- * checking account listings live here too, because the
- * bank account route resolves them from a single loader.
- *
- * @explanation
- * Use this container from any server module that needs a
- * bank account use case.
+ * This is the only place allowed to know that a use case is
+ * built on a Drizzle repository. Actions and loaders ask the
+ * container for the use case they need, so the delivery layer
+ * never reaches into the infrastructure layer and the wiring
+ * lives in a single spot. The bank, portfolio and checking
+ * account listings live here too, because the bank account route
+ * resolves them from a single loader.
  *
  * @returns The wired bank account use cases.
  *
  * @example
  * const { create: CREATE_BANK_ACCOUNT } =
  *   BankAccountContainer();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 function BankAccountContainer(): BankAccountUseCases {
   const REPOSITORY = new BankAccountRepository(db)

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Statement Open Report hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback, useMemo, useState } from "react"
@@ -10,9 +19,6 @@ const MISSING_READING_MESSAGE =
   "Não foi possível abrir o relatório. Os dados de IPCA " +
   "do mês de referência não estão cadastrados."
 
-/**
- * View model of the statement open-report flow.
- */
 export interface StatementOpenReportModel {
   openReport: (fileUrl: string) => Promise<void>
   alertOpen: boolean
@@ -25,25 +31,15 @@ export interface StatementOpenReportModel {
  * Opens a statement pdf after checking it can be rendered.
  *
  * @remarks
- * The report cannot be rendered without the IPCA reading of
- * its reference month, so opening the file blindly would end
- * in an error page in a new tab. This hook asks the server
- * whether the month can be rendered first: an available
- * report opens in a new tab, a missing reading opens the
- * notice dialog instead. The portfolio and month are read
- * from the file url the statement stored, so every caller
- * only passes the url.
- *
- * @explanation
- * Use from both the row open action and the generate success
- * toast action, so a report that cannot render always states
- * why in-app.
+ * The report cannot be rendered without the IPCA reading of its
+ * reference month, so opening the file blindly would end in an
+ * error page in a new tab. This hook asks the server whether the
+ * month can be rendered first: an available report opens in a
+ * new tab, a missing reading opens the notice dialog instead.
+ * The portfolio and month are read from the file url the
+ * statement stored, so every caller only passes the url.
  *
  * @returns The open-report handler and the notice state.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-20
  */
 function useStatementOpenReport(): StatementOpenReportModel {
   const [ALERT_OPEN, setAlertOpen] = useState(false)
@@ -87,10 +83,6 @@ function useStatementOpenReport(): StatementOpenReportModel {
   )
 }
 
-/**
- * Reads the portfolio id and month query parameters of a
- * statement file url.
- */
 function ParseFileUrl(
   fileUrl: string
 ): { portfolioId: string; month: string } | null {

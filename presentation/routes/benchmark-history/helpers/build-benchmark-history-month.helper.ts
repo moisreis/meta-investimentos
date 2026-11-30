@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Benchmark History Month helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 // An ISO 8601 instant always opens with its `YYYY-MM` day,
 // which is the month key as long as the date was anchored to
 // the first day at UTC midnight, as `BuildBenchmarkHistoryDate`
@@ -23,8 +32,8 @@ function ToMonthParts(date: string): number[] {
  * entry was recorded under instead of making the user pick it
  * again.
  *
- * The read is a prefix match rather than date arithmetic
- * because the stored instant is UTC midnight on the first day:
+ * The read is a prefix match rather than date arithmetic because
+ * the stored instant is UTC midnight on the first day:
  * rebuilding a `Date` and reading its local month would report
  * the previous month to any reader west of Greenwich.
  *
@@ -38,10 +47,6 @@ function ToMonthParts(date: string): number[] {
  *   "2026-01-01T00:00:00.000Z"
  * );
  * // returns "2026-01"
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export function BuildBenchmarkHistoryMonth(
   date: string
@@ -73,10 +78,6 @@ export function BuildBenchmarkHistoryMonth(
  *   "2026-01-01T00:00:00.000Z"
  * );
  * // a local first of January 2026, not the 31st of December
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 export function BuildBenchmarkHistoryMonthDate(
   date: string

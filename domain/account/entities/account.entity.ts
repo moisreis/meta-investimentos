@@ -1,4 +1,13 @@
-﻿import { EntityId } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Account domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 interface AccountProps {
@@ -22,16 +31,8 @@ interface AccountProps {
  * Represents an authentication account linked to a user.
  *
  * @remarks
- * Must have issuer, providerId, accountId, userId.
- * Instances are immutable after creation.
- *
- * @explanation
- * Stores **OAuth** and credential accounts for user
- * authentication. Supports multiple providers per user.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have issuer, providerId, accountId, userId. Instances are
+ * immutable after creation.
  */
 export class Account {
   private readonly _id?: EntityId
@@ -48,15 +49,7 @@ export class Account {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare accounts.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -69,15 +62,7 @@ export class Account {
    * @remarks
    * **OAuth** provider name.
    *
-   * @explanation
-   * Identifies the authentication server that issued the
-   * account. The auth client uses it for token renewal.
-   *
    * @returns Issuer string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get issuer(): string {
     return this.props.issuer ?? "better-auth"
@@ -90,14 +75,7 @@ export class Account {
    * @remarks
    * Provider-specific identifier.
    *
-   * @explanation
-   * Maps this account to its identity on the provider.
-   *
    * @returns Provider ID string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get providerId(): string {
     return this.props.providerId
@@ -110,14 +88,7 @@ export class Account {
    * @remarks
    * Unique ID from the **OAuth** provider.
    *
-   * @explanation
-   * Links the account to the provider's user record.
-   *
    * @returns Account ID string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get accountId(): string {
     return this.props.accountId
@@ -130,14 +101,7 @@ export class Account {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Binds the account to the owning application user.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get userId(): EntityId {
     return this.props.userId
@@ -150,14 +114,7 @@ export class Account {
    * @remarks
    * Nullable string.
    *
-   * @explanation
-   * Use for **API** calls that run on behalf of the user.
-   *
    * @returns Access token or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get accessToken(): string | null {
     return this.props.accessToken
@@ -170,14 +127,7 @@ export class Account {
    * @remarks
    * Nullable string.
    *
-   * @explanation
-   * Use to obtain new access tokens.
-   *
    * @returns Refresh token or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get refreshToken(): string | null {
     return this.props.refreshToken
@@ -190,14 +140,7 @@ export class Account {
    * @remarks
    * Nullable string (**OIDC**).
    *
-   * @explanation
-   * Use for identity verification.
-   *
    * @returns ID token or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get idToken(): string | null {
     return this.props.idToken
@@ -210,14 +153,7 @@ export class Account {
    * @remarks
    * Nullable Date.
    *
-   * @explanation
-   * Use to check token validity.
-   *
    * @returns Expiration Date or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get accessTokenExpiresAt(): Date | null {
     return this.props.accessTokenExpiresAt
@@ -232,14 +168,7 @@ export class Account {
    * @remarks
    * Nullable Date.
    *
-   * @explanation
-   * Use to check refresh token validity.
-   *
    * @returns Expiration Date or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get refreshTokenExpiresAt(): Date | null {
     return this.props.refreshTokenExpiresAt
@@ -254,14 +183,7 @@ export class Account {
    * @remarks
    * Nullable string.
    *
-   * @explanation
-   * Use for permission checks.
-   *
    * @returns Scope string or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get scope(): string | null {
     return this.props.scope
@@ -274,14 +196,7 @@ export class Account {
    * @remarks
    * Nullable string (for credentials auth).
    *
-   * @explanation
-   * Use for password-based authentication.
-   *
    * @returns Password hash or null.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get password(): string | null {
     return this.props.password
@@ -294,14 +209,7 @@ export class Account {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -314,14 +222,7 @@ export class Account {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Shows when the account last changed.
-   *
    * @returns Last update Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get updatedAt(): Date {
     return new Date(this.props.updatedAt)
@@ -338,15 +239,8 @@ export class Account {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use Account.create instead.
-   *
    * @param props - Required account properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<AccountProps>,
@@ -375,12 +269,8 @@ export class Account {
    * Creates a valid Account from the provided properties.
    *
    * @remarks
-   * Validates issuer, providerId, accountId, userId.
-   * Defaults for optional fields.
-   *
-   * @explanation
-   * Factory method to construct a valid Account.
-   * Throws ValidationError if validation fails.
+   * Validates issuer, providerId, accountId, userId. Defaults for
+   * optional fields.
    *
    * @param props - Properties required to create the account.
    * @param id - Optional unique identifier.
@@ -396,10 +286,6 @@ export class Account {
    *     "ba57ad33-3d94-4a4a-9a6f-b3f916f7b4a2"
    *   ),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: AccountProps,
@@ -449,9 +335,6 @@ export class Account {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two accounts by their persisted identity.
-   *
    * @param object - The Account to compare against.
    *
    * @returns True when both IDs match.
@@ -460,10 +343,6 @@ export class Account {
    * const A = Account.create(PROPS, ID);
    * const B = Account.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: Account | null): boolean {
     if (object == null || object === undefined) {

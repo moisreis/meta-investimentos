@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the List Banks use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBank } from "@domain/bank/interfaces/bank.interface"
 import type { BankResponseDTO } from "../dto/bank-response.dto"
 import { toResponseDTO } from "../mappers/bank.mapper"
@@ -12,19 +21,10 @@ export interface ListBanksInput {
  * Lists all registered `Bank` entries.
  *
  * @remarks
- * Supports optional pagination through limit and
- * offset.
- *
- * @explanation
- * Use this use case to list banks through the service
- * layer.
+ * Supports optional pagination through limit and offset.
  *
  * @example
  * const BANKS = await LIST_BANKS_USE_CASE.execute({});
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class ListBanksUseCase {
   constructor(private bankRepository: IBank) {}
@@ -34,12 +34,7 @@ export class ListBanksUseCase {
    * Fetches all banks, optionally paginated.
    *
    * @remarks
-   * Supports optional pagination through limit and
-   * offset.
-   *
-   * @explanation
-   * Use this method to list banks through the service
-   * layer.
+   * Supports optional pagination through limit and offset.
    *
    * @param input - Pagination options.
    *
@@ -47,10 +42,6 @@ export class ListBanksUseCase {
    *
    * @example
    * const BANKS = await LIST_BANKS_USE_CASE.execute({});
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: ListBanksInput

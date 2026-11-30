@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Get Bank Account use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IBankAccount } from "@domain/bank-account/interfaces/bank-account.interface"
 import { NotFoundError } from "@errors/not-found.error"
 import { EntityId } from "@/value-objects"
@@ -13,21 +22,13 @@ export interface GetBankAccountInput {
  * Retrieves an existing `BankAccount` by its id.
  *
  * @remarks
- * Throws **NotFoundError** when no bank account matches
- * the provided id.
- *
- * @explanation
- * Use this use case to fetch a single bank account
- * through the service layer.
+ * Throws **NotFoundError** when no bank account matches the
+ * provided id.
  *
  * @example
  * const BANK_ACCOUNT = await GET_BANK_ACCOUNT_USE_CASE.execute({
  *   bankAccountId: "bank-account-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class GetBankAccountUseCase {
   constructor(private bankAccountRepository: IBankAccount) {}
@@ -37,12 +38,8 @@ export class GetBankAccountUseCase {
    * Fetches the bank account with the provided id.
    *
    * @remarks
-   * Throws **NotFoundError** when no bank account matches
-   * the provided id.
-   *
-   * @explanation
-   * Use this method to fetch a single bank account
-   * through the service layer.
+   * Throws **NotFoundError** when no bank account matches the
+   * provided id.
    *
    * @param input - Payload with the target bank account
    *                id.
@@ -54,10 +51,6 @@ export class GetBankAccountUseCase {
    *   .execute({
    *     bankAccountId: "bank-account-1",
    *   });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async execute(
     input: GetBankAccountInput

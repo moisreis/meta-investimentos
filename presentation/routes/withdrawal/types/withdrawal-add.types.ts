@@ -4,7 +4,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-09-26
+ * @date 2026-11-26
  */
 export interface PositionAddOption {
   id: string
@@ -26,10 +26,6 @@ export interface PositionAddOption {
 /**
  * @summary
  * Portfolio offered by the add withdrawal form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-28
  */
 export interface WithdrawalPortfolioOption {
   id: string

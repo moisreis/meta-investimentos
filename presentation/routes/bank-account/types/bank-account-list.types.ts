@@ -1,13 +1,18 @@
+/**
+ * @summary
+ * Defines the Bank Account List view types.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { BankRow } from "@/presentation/types/bank-row.types"
 import type { PortfolioRow } from "@/presentation/types/portfolio-row.types"
 
 /**
  * @summary
  * Options consumed by the bank account forms.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export interface BankAccountSelectOptions {
   portfolios: PortfolioRow[]

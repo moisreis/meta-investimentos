@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Signed Percentage value object.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 import {
   PERCENTAGE_DECIMAL_PLACES,
@@ -18,17 +27,7 @@ interface SignedPercentageProps {
  * Allows positive, negative, or zero values and rounds using
  * **PERCENTAGE_DECIMAL_PLACES**.
  *
- * @explanation
- * Use this domain value object to model signed percentages
- * such as returns, variations, or rates. It ensures all
- * percentage values are valid and consistently formatted. Apply
- * it in financial domains where percentages can be negative.
- *
  * @param props - Internal properties container.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-23
  */
 export class SignedPercentage {
   private readonly props: SignedPercentageProps
@@ -66,24 +65,15 @@ export class SignedPercentage {
    *
    * @remarks
    * Converts the input to a **Decimal** instance and applies
-   * system precision and rounding configurations. Allows
-   * positive, negative, or zero values.
-   *
-   * @explanation
-   * Factory method to construct a valid **SignedPercentage**.
-   * Throws a **ValidationError** if the provided input is
-   * missing or non-finite. Call it when converting raw numeric
-   * percentages to domain values where sign matters.
+   * system precision and rounding configurations. Allows positive,
+   * negative, or zero values.
    *
    * @param value - Numerical value to construct the percentage.
+   *
    * @returns Validated SignedPercentage instance.
    *
    * @example
    * const PERCENTAGE = SignedPercentage.create("12.34");
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static create(value: Decimal.Value): SignedPercentage {
     if (value === undefined || value === null) {
@@ -123,21 +113,13 @@ export class SignedPercentage {
    * @remarks
    * Performs equality evaluation using **Decimal.js**.
    *
-   * @explanation
-   * Use this method to check whether two signed percentages
-   * carry equivalent mathematical values. Call it when comparing
-   * percentages in domain logic or tests.
-   *
    * @param a - First **SignedPercentage** instance to compare.
    * @param b - Second **SignedPercentage** instance to compare.
+   *
    * @returns True if values are equal.
    *
    * @example
    * const IS_SAME = SignedPercentage.equals(percentA, percentB);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-23
    */
   public static equals(
     a: SignedPercentage,

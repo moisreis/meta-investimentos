@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Audit Log Datatable Filters hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -20,13 +29,8 @@ interface UseAuditLogDatatableFiltersInput {
  * payload and the acting user name of each log.
  *
  * @param auditLogs - The rows rendered by the datatable.
- * @param summaries - Derived per-row data keyed by log id.
  *
  * @returns The query state and the filtered rows.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useAuditLogDatatableFilters({
   auditLogs,

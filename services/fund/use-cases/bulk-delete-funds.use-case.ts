@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Executes the Bulk Delete Funds use case.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { IFund } from "@domain/fund/interfaces/fund.interface"
 import { EntityId } from "@/value-objects"
 
@@ -10,22 +19,13 @@ export interface BulkDeleteFundsInput {
  * Deletes multiple `Fund` records.
  *
  * @remarks
- * Hydrates the funds by their ids and removes the
- * rows that still exist. Missing funds are silently
- * skipped.
- *
- * @explanation
- * Use this use case to remove many funds through the
- * service layer.
+ * Hydrates the funds by their ids and removes the rows that
+ * still exist. Missing funds are silently skipped.
  *
  * @example
  * await BULK_DELETE_FUNDS_USE_CASE.execute({
  *   fundIds: ["fund-1", "fund-2"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export class BulkDeleteFundsUseCase {
   constructor(private fundRepository: IFund) {}
@@ -35,13 +35,8 @@ export class BulkDeleteFundsUseCase {
    * Removes the funds with the provided ids.
    *
    * @remarks
-   * Hydrates the funds by their ids and removes the
-   * rows that still exist. Missing funds are silently
-   * skipped.
-   *
-   * @explanation
-   * Use this method to delete many funds in one
-   * operation.
+   * Hydrates the funds by their ids and removes the rows that
+   * still exist. Missing funds are silently skipped.
    *
    * @param input - Payload with the target fund ids.
    *
@@ -52,10 +47,6 @@ export class BulkDeleteFundsUseCase {
    * await BULK_DELETE_FUNDS_USE_CASE.execute({
    *   fundIds: ["fund-1", "fund-2"],
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async execute(input: BulkDeleteFundsInput): Promise<void> {
     if (input.fundIds.length === 0) {

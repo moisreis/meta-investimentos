@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes _environment.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { vi } from "vitest"
 
 // Load test env first (must come before any other env reads)

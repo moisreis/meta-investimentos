@@ -1,4 +1,13 @@
-﻿import { EntityId, type QuotaQuantity } from "@/value-objects"
+/**
+ * @summary
+ * Defines the Transaction Allocation domain entity.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
+import { EntityId, type QuotaQuantity } from "@/value-objects"
 import { ValidationError } from "@/errors"
 
 export interface TransactionAllocationProps {
@@ -14,16 +23,8 @@ export interface TransactionAllocationProps {
  * Represents a quota allocation from application to withdrawal.
  *
  * @remarks
- * Must have applicationId, withdrawId, quotasConsumed.
- * Instances are immutable after creation.
- *
- * @explanation
- * Tracks **FIFO** allocation of quotas for tax purposes.
- * Links applications to withdrawals.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-13
+ * Must have applicationId, withdrawId, quotasConsumed. Instances
+ * are immutable after creation.
  */
 export class TransactionAllocation {
   private readonly _id?: EntityId
@@ -40,15 +41,7 @@ export class TransactionAllocation {
    * @remarks
    * Undefined if not yet persisted.
    *
-   * @explanation
-   * Provides the stable identity used by the repository
-   * and by `equals` to compare allocations.
-   *
    * @returns EntityId or undefined.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get id(): EntityId | undefined {
     return this._id
@@ -61,14 +54,7 @@ export class TransactionAllocation {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the application providing the quotas.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get applicationId(): EntityId {
     return this.props.applicationId
@@ -81,14 +67,7 @@ export class TransactionAllocation {
    * @remarks
    * Valid EntityId.
    *
-   * @explanation
-   * Identifies the withdrawal consuming the quotas.
-   *
    * @returns EntityId.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get withdrawId(): EntityId {
     return this.props.withdrawId
@@ -101,14 +80,7 @@ export class TransactionAllocation {
    * @remarks
    * Valid QuotaQuantity.
    *
-   * @explanation
-   * Number of quotas drawn from the application lot.
-   *
    * @returns QuotaQuantity.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get quotasConsumed(): QuotaQuantity {
     return this.props.quotasConsumed
@@ -121,14 +93,7 @@ export class TransactionAllocation {
    * @remarks
    * Required number, defaults to zero.
    *
-   * @explanation
-   * Guards concurrent updates in the repository.
-   *
    * @returns Current version number.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   get version(): number {
     return this.props.version
@@ -141,14 +106,7 @@ export class TransactionAllocation {
    * @remarks
    * Defaults to current time.
    *
-   * @explanation
-   * Orders records and supports audit trails.
-   *
    * @returns Creation Date.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   get createdAt(): Date {
     return new Date(this.props.createdAt)
@@ -165,15 +123,8 @@ export class TransactionAllocation {
    * @remarks
    * Private constructor enforces factory method usage.
    *
-   * @explanation
-   * Internal use only. Use TransactionAllocation.create instead.
-   *
    * @param props - Required allocation properties.
    * @param id - Optional unique identifier string.
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   private constructor(
     props: Required<TransactionAllocationProps>,
@@ -196,11 +147,8 @@ export class TransactionAllocation {
    *
    * @remarks
    * Validates applicationId, withdrawId, quotasConsumed.
-   * createdAt defaults to current time.
-   *
-   * @explanation
-   * Factory method to construct a valid TransactionAllocation.
-   * Throws ValidationError if validation fails.
+   * createdAt
+   * defaults to current time.
    *
    * @param props - Properties required to create the allocation.
    * @param id - Optional unique identifier.
@@ -217,10 +165,6 @@ export class TransactionAllocation {
    *   ),
    *   quotasConsumed: QuotaQuantity.create("6.123"),
    * });
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public static create(
     props: TransactionAllocationProps,
@@ -268,9 +212,6 @@ export class TransactionAllocation {
    * @remarks
    * Based on referential equality and unique ID.
    *
-   * @explanation
-   * Compares two allocations by their persisted identity.
-   *
    * @param object - The allocation to compare against.
    *
    * @returns True when both IDs match.
@@ -279,10 +220,6 @@ export class TransactionAllocation {
    * const A = TransactionAllocation.create(PROPS, ID);
    * const B = TransactionAllocation.create(PROPS, ID);
    * A.equals(B); // true
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-13
    */
   public equals(object?: TransactionAllocation | null): boolean {
     if (object == null || object === undefined) {

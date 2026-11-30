@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Handles the List Portfolio Performances server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
@@ -26,18 +35,14 @@ const START_OF_DAY = "T00:00:00.000Z"
  * Lists the portfolio performances within a date range.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then lists the portfolios of the
- * acting user and the latest `portfolio_performance`
- * snapshot of each one that falls inside `[from, to]`. The
- * boundaries are UTC day keys (`YYYY-MM-DD`) mapped to UTC
- * midnight and to the last millisecond of the day. The
- * range never crosses user boundaries because the ids come
- * from the session, never from the payload.
- *
- * @explanation
- * Use as the fetch target of the portfolio date range
- * filter.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then lists the portfolios of the acting user
+ * and the latest `portfolio_performance` snapshot of each one
+ * that falls inside `[from, to]`. The boundaries are UTC day
+ * keys (`YYYY-MM-DD`) mapped to UTC midnight and to the last
+ * millisecond of the day. The range never crosses user
+ * boundaries because the ids come from the session, never from
+ * the payload.
  *
  * @param input - The untrusted inclusive day boundaries.
  *
@@ -49,10 +54,6 @@ const START_OF_DAY = "T00:00:00.000Z"
  *   from: "2026-09-01",
  *   to: "2026-09-30",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function listPortfolioPerformancesAction(
   input: unknown

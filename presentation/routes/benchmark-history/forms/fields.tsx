@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Fields UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -14,9 +23,6 @@ import { BENCHMARK_HISTORY_FORM } from "../settings/labels.settings"
 
 import { BenchmarkHistoryIndexCombobox } from "./index-combobox"
 
-/**
- * Props for the fields of an index rate form.
- */
 export interface BenchmarkHistoryFormFieldsProps {
   // Indices the rate can be recorded for.
   benchmarks: BenchmarkRow[]
@@ -40,28 +46,15 @@ export interface BenchmarkHistoryFormFieldsProps {
  * Renders the three fields an index rate entry is made of.
  *
  * @remarks
- * Shared by the record and the edit forms, because a
- * correction is validated by the same rules as a first
- * registration: the same index picker, the same month picker
- * and the same signed rate. Only the submit action and the
- * button copy differ between the two flows, so the fields
- * themselves live here.
- *
- * @explanation
- * Use inside the record and the edit index rate forms.
+ * Shared by the record and the edit forms, because a correction
+ * is validated by the same rules as a first registration: the
+ * same index picker, the same month picker and the same signed
+ * rate. Only the submit action and the button copy differ
+ * between the two flows, so the fields themselves live here.
  *
  * @param props - Props of the fields.
- * @param props.benchmarks - Options of the index field.
- * @param props.values - The current field values.
- * @param props.updateField - Reports the next field value.
- * @param props.fieldErrors - The message of each field.
- * @param props.pending - Blocks interaction while submitting.
  *
  * @returns The fields of an index rate form.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function BenchmarkHistoryFormFields({
   benchmarks,

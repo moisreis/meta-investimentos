@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Application values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Application } from "@domain/application/entities/application.entity"
 import {
   EntityId,
@@ -14,22 +23,12 @@ import { application } from "@db-schemas/application.schema"
  * Reconstructs domain value objects from their persisted
  * primitive representations.
  *
- * @explanation
- * Use this function in the repository layer to build the
- * `Application` entity from a row of the `application`
- * table.
- * It keeps database details out of the domain layer.
- *
  * @param row - Database row returned by **Drizzle**.
  *
  * @returns The hydrated entity.
  *
  * @example
  * const APP = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(
   row: typeof application.$inferSelect
@@ -57,13 +56,8 @@ export function ToDomain(
  * Maps an application domain entity into persistence data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `application` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - Application domain entity.
  *
@@ -71,10 +65,6 @@ export function ToDomain(
  *
  * @example
  * const APP = ToInsert(APP);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: Application
@@ -97,10 +87,9 @@ export function ToInsert(
  * Maps an application entity into update values.
  *
  * @remarks
- * Omits `createdAt`, `updatedAt` and `version`. The first
- * never changes; the second refreshes via `$onUpdate`.
- * `version` is managed by the repository to implement
- * optimistic locking.
+ * Omits `createdAt`, `updatedAt` and `version`. The first never
+ * changes; the second refreshes via `$onUpdate`. `version` is
+ * managed by the repository to implement optimistic locking.
  *
  * @param entity - Application domain entity.
  *

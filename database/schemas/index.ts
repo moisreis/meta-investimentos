@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Index.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 export { account } from "./account.schema"
 export { application } from "./application.schema"
 export { auditLog } from "./audit-log.schema"

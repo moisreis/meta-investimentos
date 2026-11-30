@@ -1,9 +1,18 @@
+/**
+ * @summary
+ * Handles the Delete Withdrawal server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { WithdrawalContainer } from "@/presentation/composition/withdrawal.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
-import { AssertWithdrawalAccess } from "@/presentation/parts/authz/shared-resource-access.helper"
+import { AssertWithdrawalAccess } from "@/presentation/policies/resource-access.policy"
 import {
   ActionFailure,
   RejectInput,
@@ -18,15 +27,10 @@ import { DELETE_WITHDRAWAL_SCHEMA } from "../validations/withdrawal-actions.vali
  * Deletes a withdrawal.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the delete use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the single-row delete
- * flow of the withdrawal datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the delete use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted withdrawal id payload.
  *
@@ -36,10 +40,6 @@ import { DELETE_WITHDRAWAL_SCHEMA } from "../validations/withdrawal-actions.vali
  * const RESULT = await deleteWithdrawalAction({
  *   withdrawalId: "withdrawal-1",
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function deleteWithdrawalAction(
   input: unknown

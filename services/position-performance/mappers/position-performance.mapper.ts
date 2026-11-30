@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Position Performance values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { PositionPerformance } from "@domain/position-performance/entities/position-performance.entity"
 import type { PositionPerformanceResponseDTO } from "../dto/position-performance-response.dto"
 
@@ -6,11 +15,8 @@ import type { PositionPerformanceResponseDTO } from "../dto/position-performance
  * Maps a `PositionPerformance` entity into a response DTO.
  *
  * @remarks
- * Serializes value objects to decimal strings and dates
- * to ISO 8601 strings.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes value objects to decimal strings and dates to ISO
+ * 8601 strings.
  *
  * @param entity - The position performance domain entity.
  *
@@ -18,10 +24,6 @@ import type { PositionPerformanceResponseDTO } from "../dto/position-performance
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(
   entity: PositionPerformance

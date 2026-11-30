@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Error UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useEffect } from "react"
@@ -13,15 +22,8 @@ import { SharedErrorPanel } from "@/presentation/parts/feedback/shared-error-pan
  * renders directly on the document background.
  *
  * @param props - Props of the authentication boundary.
- * @param props.error - The thrown error, read for its
- *   digest.
- * @param props.reset - Re-renders the failed segment.
  *
  * @returns The failed authentication screen.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 export default function AuthError({
   error,

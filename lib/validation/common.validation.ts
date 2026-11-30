@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Common validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 // Identifies a row of any entity. Trimmed, so a padded id
@@ -7,11 +16,4 @@ const ID_SCHEMA = z
   .trim()
   .min(1, "Informe o identificador.")
 
-// An optional free text field, bounded so a request cannot
-// push an unbounded string into the persistence layer.
-const OPTIONAL_TEXT_SCHEMA = z
-  .string()
-  .trim()
-  .max(255, "Texto muito longo.")
-
-export { ID_SCHEMA, OPTIONAL_TEXT_SCHEMA }
+export { ID_SCHEMA }

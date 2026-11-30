@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Bank Account values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { BankAccount } from "@domain/bank-account/entities/bank-account.entity"
 import { EntityId } from "@/value-objects"
 import { bankAccount } from "@db-schemas/bank-account.schema"
@@ -10,22 +19,12 @@ import { bankAccount } from "@db-schemas/bank-account.schema"
  * Reconstructs domain value objects from their persisted
  * primitive representations.
  *
- * @explanation
- * Use this function in the repository layer to build the
- * `BankAccount` entity from a row of the `bank_account`
- * table.
- * It keeps database details out of the domain layer.
- *
  * @param row - Database row returned by **Drizzle**.
  *
  * @returns The hydrated entity.
  *
  * @example
  * const ACCOUNT = ToDomain(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToDomain(
   row: typeof bankAccount.$inferSelect
@@ -48,13 +47,8 @@ export function ToDomain(
  * Maps a bank account domain entity into persistence data.
  *
  * @remarks
- * Unwraps domain value objects into their primitive
- * database representations.
- *
- * @explanation
- * Use this function in the insert path of the repository.
- * It prepares the entity as plain column values for the
- * `bank_account` table.
+ * Unwraps domain value objects into their primitive database
+ * representations.
  *
  * @param entity - Bank account domain entity.
  *
@@ -62,10 +56,6 @@ export function ToDomain(
  *
  * @example
  * const ACCOUNT = ToInsert(ACCOUNT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function ToInsert(
   entity: BankAccount
@@ -85,12 +75,8 @@ export function ToInsert(
  * Maps a bank account entity into update values.
  *
  * @remarks
- * Omits `createdAt` and `updatedAt`. The first never
- * changes; the second refreshes via `$onUpdate`.
- *
- * @explanation
- * Use for updates where **Drizzle** should only touch mutable
- * columns. Timestamps are managed at the database layer.
+ * Omits `createdAt` and `updatedAt`. The first never changes;
+ * the second refreshes via `$onUpdate`.
  *
  * @param entity - Bank account domain entity.
  *
@@ -98,10 +84,6 @@ export function ToInsert(
  *
  * @example
  * const ACCOUNT = ToUpdate(ACCOUNT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export function ToUpdate(
   entity: BankAccount

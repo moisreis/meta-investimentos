@@ -1,7 +1,17 @@
+/**
+ * @summary
+ * Handles the Delete User server action.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use server"
 
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { RequireRole } from "@/lib/authz/require-role"
+import { WouldRemoveLastManager } from "@/presentation/policies/manager-retention.policy"
 import { UserContainer } from "@/presentation/composition/user.container"
 import { ActionAudited } from "@/presentation/parts/audit/shared-log-action.helper"
 import {
@@ -18,15 +28,10 @@ import { DELETE_USER_SCHEMA } from "../validations/user-actions.validation"
  * Deletes a user.
  *
  * @remarks
- * Resolves the session first, then validates the payload
- * with **Zod**, and only then runs the delete use case. The
- * acting user is derived from the session, never from the
- * payload. Returns a human-readable error when anything
- * fails.
- *
- * @explanation
- * Use as the submit target of the single-row delete flow
- * of the user datatable.
+ * Resolves the session first, then validates the payload with
+ * **Zod**, and only then runs the delete use case. The acting
+ * user is derived from the session, never from the payload.
+ * Returns a human-readable error when anything fails.
  *
  * @param input - The untrusted user id payload.
  *
@@ -34,10 +39,6 @@ import { DELETE_USER_SCHEMA } from "../validations/user-actions.validation"
  *
  * @example
  * const RESULT = await deleteUserAction({ userId: "user-1" });
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export async function deleteUserAction(
   input: unknown
@@ -77,10 +78,7 @@ export async function deleteUserAction(
     }
     if (TARGET.role === "MANAGER") {
       const USERS = await LIST_USERS.execute({})
-      const MANAGER_COUNT = USERS.filter(
-        (user) => user.role === "MANAGER"
-      ).length
-      if (MANAGER_COUNT <= 1) {
+      if (WouldRemoveLastManager(USERS, [TARGET.id])) {
         return ActionFailure(
           "Não é possível excluir o último administrador."
         )

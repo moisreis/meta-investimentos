@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Quota repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   and,
   asc,
@@ -36,23 +45,14 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the quota persistence contract.
  *
  * @remarks
- * Maps `quota` rows to entities and back. Lookups rely on
- * the primary key and the `(fund_id, date)` unique pair and
- * the matching composite index. The `price` column returns
- * as a string from **PostgreSQL** and hydrates into a
- * `QuotaPrice` value object.
- *
- * @explanation
- * Use this repository for all quota data access in the
- * infrastructure layer. It translates persisted price rows
- * into domain entities.
+ * Maps `quota` rows to entities and back. Lookups rely on the
+ * primary key and the `(fund_id, date)` unique pair and the
+ * matching composite index. The `price` column returns as a
+ * string from **PostgreSQL** and hydrates into a `QuotaPrice`
+ * value object.
  *
  * @example
  * const REPO = new QuotaRepository(DB_CLIENT);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class QuotaRepository implements IQuota {
   private readonly db: DbClient
@@ -64,18 +64,10 @@ export class QuotaRepository implements IQuota {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL** client
-   * used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const REPO = new QuotaRepository(DB_CLIENT);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -88,20 +80,12 @@ export class QuotaRepository implements IQuota {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a quota by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the quota.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const QUOTA = await QUOTA_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<Quota | null> {
     const [ROW] = await this.db
@@ -120,20 +104,12 @@ export class QuotaRepository implements IQuota {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load the full price series of a
-   * single fund.
-   *
    * @param fundId - The id of the fund.
    *
    * @returns The matching quotas.
    *
    * @example
    * const QUOTAS = await QUOTA_REPO.findAllByFundId(FUND_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByFundId(fundId: EntityId): Promise<Quota[]> {
     const ROWS = await this.db
@@ -149,12 +125,8 @@ export class QuotaRepository implements IQuota {
    * Retrieves every quota of any provided fund id.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns an
-   * empty array when no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate the price series across many
-   * funds in one query instead of one query per fund.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when no ids match.
    *
    * @param fundIds - The ids of the funds.
    *
@@ -162,10 +134,6 @@ export class QuotaRepository implements IQuota {
    *
    * @example
    * const QUOTAS = await QUOTA_REPO.findAllByFundIds(FUND_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByFundIds(fundIds: EntityId[]): Promise<Quota[]> {
     if (fundIds.length === 0) {
@@ -187,10 +155,6 @@ export class QuotaRepository implements IQuota {
    * @remarks
    * Returns null when no row matches the pair.
    *
-   * @explanation
-   * Use this method to load one quota per fund and date.
-   * Callers must handle the null result.
-   *
    * @param fundId - The id of the fund.
    * @param date - The quota date to match.
    *
@@ -199,10 +163,6 @@ export class QuotaRepository implements IQuota {
    * @example
    * const QUOTA = await QUOTA_REPO
    *   .findByFundIdAndDate(FUND_ID, DATE);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByFundIdAndDate(
     fundId: EntityId,
@@ -222,13 +182,10 @@ export class QuotaRepository implements IQuota {
    * Retrieves quotas of the funds within a period.
    *
    * @remarks
-   * The period is inclusive on both ends. Batched lookup
-   * avoids an N+1 query pattern. Rows are ordered
-   * oldest-first by date then createdAt.
-   *
-   * @explanation
-   * Use this method to load the price series of many funds
-   * inside a date window in one query.
+   * The period is inclusive on both ends. Batched lookup avoids
+   * an
+   * N+1 query pattern. Rows are ordered oldest-first by date then
+   * createdAt.
    *
    * @param fundIds - The ids of the funds.
    * @param startDate - The start of the period.
@@ -239,10 +196,6 @@ export class QuotaRepository implements IQuota {
    * @example
    * const QUOTAS = await QUOTA_REPO
    *   .findAllByFundIdsInPeriod(FUND_IDS, START, END);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByFundIdsInPeriod(
     fundIds: EntityId[],
@@ -276,10 +229,6 @@ export class QuotaRepository implements IQuota {
    * Orders rows by date descending and takes the first one.
    * Returns null when the fund has no rows.
    *
-   * @explanation
-   * Use this method to load the most recent quota of a
-   * single fund in one query.
-   *
    * @param fundId - The id of the fund.
    *
    * @returns The entity or `null`.
@@ -287,10 +236,6 @@ export class QuotaRepository implements IQuota {
    * @example
    * const QUOTA = await QUOTA_REPO
    *   .findLatestByFundId(FUND_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findLatestByFundId(
     fundId: EntityId
@@ -310,13 +255,8 @@ export class QuotaRepository implements IQuota {
    * Retrieves the latest quota per fund id.
    *
    * @remarks
-   * Uses `DISTINCT ON (fund_id)` to resolve the latest
-   * row per fund in one query. Returns an empty array when
-   * no ids match.
-   *
-   * @explanation
-   * Use this method to hydrate the latest quota across many
-   * funds instead of one query per fund.
+   * Uses `DISTINCT ON (fund_id)` to resolve the latest row per
+   * fund in one query. Returns an empty array when no ids match.
    *
    * @param fundIds - The ids of the funds.
    *
@@ -325,10 +265,6 @@ export class QuotaRepository implements IQuota {
    * @example
    * const QUOTAS = await QUOTA_REPO
    *   .findLatestByFundIds(FUND_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findLatestByFundIds(
     fundIds: EntityId[]
@@ -352,12 +288,8 @@ export class QuotaRepository implements IQuota {
    *
    * @remarks
    * Returns an array of dates (as strings in `yyyy-MM-dd` format)
-   * that have quota entries for the fund. Returns an empty
-   * array when no quotas match.
-   *
-   * @explanation
-   * Use this method to get available dates for a fund when
-   * populating a date picker for applications or withdrawals.
+   * that have quota entries for the fund. Returns an empty array
+   * when no quotas match.
    *
    * @param fundId - The unique identifier of the fund.
    *
@@ -366,10 +298,6 @@ export class QuotaRepository implements IQuota {
    * @example
    * const DATES = await QUOTA_REPO
    *   .findAllDatesByFundId(FUND_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-27
    */
   async findAllDatesByFundId(
     fundId: EntityId
@@ -390,14 +318,9 @@ export class QuotaRepository implements IQuota {
    * Upserts a batch of quota rows in bulk.
    *
    * @remarks
-   * First queries the existing `(fundId, date)` pairs. Then
-   * runs one `INSERT ... ON CONFLICT DO UPDATE` statement and
-   * reports the action taken for each record.
-   *
-   * @explanation
-   * Use this method to create or update many quotas in one
-   * round trip. Result actions are either `INSERT` or
-   * `UPDATE`.
+   * First queries the existing `(fundId, date)` pairs. Then runs
+   * one `INSERT ... ON CONFLICT DO UPDATE` statement and reports
+   * the action taken for each record.
    *
    * @param records - The quotas to upsert.
    *
@@ -405,10 +328,6 @@ export class QuotaRepository implements IQuota {
    *
    * @example
    * const RESULTS = await QUOTA_REPO.upsertMany(RECORDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async upsertMany(
     records: UpsertQuota[]
@@ -459,12 +378,8 @@ export class QuotaRepository implements IQuota {
    * Persists the provided quota.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row or throws `NotFoundError` when missing.
-   *
-   * @explanation
-   * Use this method to create or update a quota. Returns the
-   * persisted entity with its id.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row or throws `NotFoundError` when missing.
    *
    * @param persisted - The quota to persist.
    *
@@ -472,10 +387,6 @@ export class QuotaRepository implements IQuota {
    *
    * @example
    * const SAVED = await QUOTA_REPO.save(QUOTA);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: Quota): Promise<Quota> {
     if (persisted.id) {
@@ -509,17 +420,10 @@ export class QuotaRepository implements IQuota {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a quota by its primary key.
-   *
    * @param id - The unique identifier of the quota.
    *
    * @example
    * await QUOTA_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db.delete(quota).where(eq(quota.id, id))

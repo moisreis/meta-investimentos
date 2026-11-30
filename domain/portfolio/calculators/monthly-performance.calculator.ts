@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Calculates monthly Performance.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 import { ToMonthKey } from "@/lib/date/month-key"
@@ -63,21 +72,16 @@ function ToAmount(value: string | null | undefined): string {
  * month.
  *
  * @remarks
- * Groups the snapshots by UTC month, chains the daily
- * returns of each group into a month return and sums the
- * earnings, the applications and the redemptions of the
- * group. The closing patrimony and the target are the
- * values of the last snapshot of the month. A month with a
- * single snapshot falls back to its stored month return.
- * The rows follow the provided month keys, so a month with
- * no snapshot still renders as a null row instead of
- * shifting the axis.
- *
- * @explanation
- * Use this calculator to feed the month series of the
- * statement report: the performance chart, the earnings
- * chart, the patrimony table and the movements table all
- * read the same rows.
+ * Groups the snapshots by UTC month, chains the daily returns
+ * of
+ * each group into a month return and sums the earnings, the
+ * applications and the redemptions of the group. The closing
+ * patrimony and the target are the values of the last snapshot
+ * of the month. A month with a single snapshot falls back to
+ * its
+ * stored month return. The rows follow the provided month keys,
+ * so a month with no snapshot still renders as a null row
+ * instead of shifting the axis.
  *
  * @param snapshots - The daily snapshots, in any order.
  * @param months - The `YYYY-MM` keys to resolve, in order.
@@ -89,10 +93,6 @@ function ToAmount(value: string | null | undefined): string {
  *   "2026-01",
  *   "2026-02",
  * ]);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function calculateMonthlyPerformance(
   snapshots: readonly MonthlyPerformanceSnapshot[],

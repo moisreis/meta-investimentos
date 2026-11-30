@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Describes Require Role.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   ActionFailure,
   type ActionResult,
@@ -10,18 +19,15 @@ import { HasRole } from "./has-role"
  * Ensures the user role is in the allowed set.
  *
  * @remarks
- * Returns an ActionFailure when the user role is not
- * permitted. Use in server actions to stay consistent
- * with the ActionResult contract.
+ * Returns an ActionFailure when the user role is not permitted.
+ * Use in server actions to stay consistent with the
+ * ActionResult
+ * contract.
  *
  * @param userRole - The role of the acting user.
  * @param allowed - The roles allowed to proceed.
  *
  * @returns An ActionResult indicating success or failure.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-26
  */
 export function RequireRole(
   userRole: UserRole,

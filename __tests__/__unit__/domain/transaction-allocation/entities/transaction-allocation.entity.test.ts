@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Transaction Allocation.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { TransactionAllocation } from "@/domain/transaction-allocation/entities/transaction-allocation.entity"

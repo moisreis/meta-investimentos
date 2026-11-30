@@ -1,3 +1,13 @@
+/**
+ * @summary
+ * Renders the Shared Statement Report Section Distribution
+ * Donuts UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { Text, View } from "@react-pdf/renderer"
 import type { ReactElement } from "react"
 
@@ -8,7 +18,7 @@ import {
   STATEMENT_REPORT_CHART_CATEGORY_STYLE,
   STATEMENT_REPORT_CHART_VALUE_STYLE,
 } from "./shared-statement-report-chart-labels.constants"
-import { StatementReportDonut } from "./shared-statement-report-charts"
+import { StatementReportDonut } from "./shared-statement-report-donut"
 import { STATEMENT_REPORT_SECTION_TITLE_STYLE } from "./shared-statement-report-section-title.constants"
 import { STATEMENT_REPORT_COPY } from "./shared-statement-report.settings"
 import { tw } from "./shared-statement-report-styles.constants"
@@ -22,17 +32,7 @@ import { tw } from "./shared-statement-report-styles.constants"
  * institution as donuts, where the number of groups is small.
  * Every legend carries the share of the group.
  *
- * @explanation
- * Use this component to render the `Distribuição por Índice
- * de Referência` and `Distribuição por Instituição` sections
- * of the statement document.
- *
  * @param indexes - The share of the portfolio per index.
- * @param institutions - The share per institution.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function DistributionDonutsSection(props: {
   indexes: StatementReportDistributionRow[]
@@ -57,9 +57,6 @@ export function DistributionDonutsSection(props: {
   )
 }
 
-/**
- * Renders one donut chart next to its legend.
- */
 function DistributionDonutBlock(props: {
   title: string
   rows: StatementReportDistributionRow[]
@@ -114,10 +111,6 @@ function DistributionDonutBlock(props: {
   )
 }
 
-/**
- * Sums the share of every row, so the center of the donut
- * reads the total the slices represent.
- */
 function SumWeights(
   rows: readonly StatementReportDistributionRow[]
 ): number {
@@ -127,9 +120,6 @@ function SumWeights(
   }, 0)
 }
 
-/**
- * Parses a distribution value into a chart number.
- */
 function ToNumber(value: string): number {
   const PARSED = Number.parseFloat(value)
   return Number.isFinite(PARSED) ? Math.max(PARSED, 0) : 0

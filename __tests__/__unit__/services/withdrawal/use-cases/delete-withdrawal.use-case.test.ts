@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Delete Withdrawal.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { DeleteWithdrawalUseCase } from "@/services/withdrawal/use-cases/delete-withdrawal.use-case"

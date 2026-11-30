@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Benchmark History Form validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { IsValidSignedPercentage } from "@/lib/validation/percentage.validation"
@@ -7,15 +16,11 @@ import { IsValidSignedPercentage } from "@/lib/validation/percentage.validation"
  * Matches a `YYYY-MM` month key accepted by the form.
  *
  * @remarks
- * An entry is a reference month rather than a day, so the key
- * is the whole value the user picks. The month becomes the
- * first day of that month when the action records it, which is
- * what lets the `(benchmark, date)` unique pair hold one rate
- * per month.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
+ * An entry is a reference month rather than a day, so the key is
+ * the whole value the user picks. The month becomes the first
+ * day of that month when the action records it, which is what
+ * lets the `(benchmark, date)` unique pair hold one rate per
+ * month.
  */
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
 
@@ -29,8 +34,8 @@ const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
  * accepted: a month-to-date figure is a real figure.
  *
  * The comparison is made against **UTC** because that is the
- * clock the stored date is anchored to, which keeps the rule
- * and the storage speaking the same calendar. The consequence is
+ * clock the stored date is anchored to, which keeps the rule and
+ * the storage speaking the same calendar. The consequence is
  * that within a few hours of a month boundary the form is
  * slightly conservative for a reader far from UTC, which is the
  * price of a check the server can repeat without knowing the
@@ -46,10 +51,6 @@ const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
  * @example
  * const ARRIVED = IsArrivedBenchmarkHistoryMonth("2099-01");
  * // returns false
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 function IsArrivedBenchmarkHistoryMonth(month: string): boolean {
   const NOW = new Date()
@@ -76,10 +77,6 @@ function IsArrivedBenchmarkHistoryMonth(month: string): boolean {
  * keeps out a month that has not arrived. The edit flow shares
  * this schema, so a dated-forward rate cannot be created and
  * cannot be left in place either.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-05
  */
 const BENCHMARK_HISTORY_FORM_SCHEMA = z.object({
   benchmarkId: z.string().trim().min(1, "Selecione um índice."),

@@ -1,10 +1,16 @@
+/**
+ * @summary
+ * Calculates benchmark Monthly Series.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import Decimal from "decimal.js"
 
 import { ToMonthKey } from "@/lib/date/month-key"
 
-/**
- * One monthly reading of a benchmark series.
- */
 export interface BenchmarkRateEntry {
   // Date of the monthly reading, as an ISO 8601 string.
   date: string
@@ -23,22 +29,16 @@ export interface BenchmarkMonthlyRateRow {
 
 /**
  * @summary
- * Resolves the monthly rate of a benchmark for each month
- * of a series.
+ * Resolves the monthly rate of a benchmark for each month of a
+ * series.
  *
  * @remarks
- * Buckets every reading into the calendar month of its own
- * date and takes the latest reading of each month. A reading
- * never spills into a later month, so a sparse registry
- * cannot compound the same figure several times. The result
- * follows the order of the requested months, so a month
- * without a reading stays `null` instead of shifting the
- * axis.
- *
- * @explanation
- * Use this calculator to feed the index series of the
- * statement report: the accumulated indices and the
- * indices-by-month table both read these rows.
+ * Buckets every reading into the calendar month of its own date
+ * and takes the latest reading of each month. A reading never
+ * spills into a later month, so a sparse registry cannot
+ * compound the same figure several times. The result follows the
+ * order of the requested months, so a month without a reading
+ * stays `null` instead of shifting the axis.
  *
  * @param props - The readings and the month keys.
  *
@@ -51,10 +51,6 @@ export interface BenchmarkMonthlyRateRow {
  *   ],
  *   months: ["2026-07", "2026-08"],
  * });
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function calculateBenchmarkMonthlyRates(props: {
   entries: readonly BenchmarkRateEntry[]
@@ -78,19 +74,13 @@ export function calculateBenchmarkMonthlyRates(props: {
 
 /**
  * @summary
- * Chains a series of monthly rates into an accumulated
- * rate.
+ * Chains a series of monthly rates into an accumulated rate.
  *
  * @remarks
- * Compounds the monthly factors in order and ignores the
- * months without a reading. Returns `null` when no month
- * holds a reading, so an unregistered index never resolves
- * to a fabricated zero.
- *
- * @explanation
- * Use this calculator to resolve the accumulated figure of
- * a benchmark for the statement's accumulated indices
- * section.
+ * Compounds the monthly factors in order and ignores the months
+ * without a reading. Returns `null` when no month holds a
+ * reading, so an unregistered index never resolves to a
+ * fabricated zero.
  *
  * @param rates - The monthly rates, in percent, in order.
  *
@@ -98,10 +88,6 @@ export function calculateBenchmarkMonthlyRates(props: {
  *
  * @example
  * accumulateBenchmarkRates(["1.00", "2.00"]); // "3.02"
- *
- * @author Moisés Reis
- *
- * @date 2026-10-06
  */
 export function accumulateBenchmarkRates(
   rates: readonly (string | null)[]

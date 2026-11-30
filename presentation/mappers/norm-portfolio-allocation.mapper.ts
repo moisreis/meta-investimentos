@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Norm Portfolio Allocation values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   MaskPercentage,
   UnmaskPercentage,
@@ -15,11 +24,12 @@ import type { PortfolioNormAllocationDTO } from "@/services/portfolio/dto/portfo
  *
  * @remarks
  * A relation stores the norm id and the corridor the portfolio
- * adopted, so the name, the article number and the corridor
- * the norm itself imposes come from the registry. A relation
- * whose norm is missing from the registry is dropped rather
- * than rendered with a blank name, because a row the user
- * cannot name is a row they cannot recognise.
+ * adopted, so the name, the article number and the corridor the
+ * norm itself imposes come from the registry. A relation whose
+ * norm is missing from the registry is dropped rather than
+ * rendered with a blank name, because a row the user cannot
+ * name
+ * is a row they cannot recognise.
  *
  * Both corridors come off the database as dot decimals, while
  * the field the user edits carries a comma, so both are masked
@@ -29,23 +39,13 @@ import type { PortfolioNormAllocationDTO } from "@/services/portfolio/dto/portfo
  * corridors off one row without checking which shape each is
  * in.
  *
- * @explanation
- * Use this mapper in the route loaders, the only place
- * allowed to read the service layer, so forms and dialogs
- * never import a DTO.
- *
  * @param relations - The norm-portfolio relations.
  * @param options - The norm registry to name them from.
  *
- * @returns One masked allocation row per resolvable
- *          relation.
+ * @returns One masked allocation row per resolvable relation.
  *
  * @example
  * const ROWS = ToNormPortfolioAllocationRows(RELATIONS, OPTIONS);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-04
  */
 function ToNormPortfolioAllocationRows(
   relations: NormPortfolioResponseDTO[],
@@ -85,17 +85,12 @@ function ToNormPortfolioAllocationRows(
  * Projects a form row onto the service allocation input.
  *
  * @remarks
- * The row also carries the name and the article number so
- * the summary under the trigger can be rendered, but the
- * service stores neither: both are read from the norm
- * registry, so a portfolio never keeps a copy that can go
- * stale. The three bounds are unmasked here, because a
- * masked comma would reach `SignedPercentage.create` as
- * NaN.
- *
- * @explanation
- * Use this mapper on submit, so the form and the action
- * agree on the payload and the masking lives in one place.
+ * The row also carries the name and the article number so the
+ * summary under the trigger can be rendered, but the service
+ * stores neither: both are read from the norm registry, so a
+ * portfolio never keeps a copy that can go stale. The three
+ * bounds are unmasked here, because a masked comma would reach
+ * `SignedPercentage.create` as NaN.
  *
  * @param row - The allocation row held by the form.
  *
@@ -103,10 +98,6 @@ function ToNormPortfolioAllocationRows(
  *
  * @example
  * const INPUT = ToNormAllocationInput(ROW);
- *
- * @author Moisés Reis
- *
- * @date 2026-10-04
  */
 function ToNormAllocationInput(
   row: PortfolioNormAllocationDTO

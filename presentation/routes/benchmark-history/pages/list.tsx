@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the List UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { IconHistory } from "@tabler/icons-react"
@@ -23,24 +32,15 @@ import type { BenchmarkHistoryListProps } from "../types/benchmark-history-list.
  * Renders the benchmark history list page.
  *
  * @remarks
- * Composes the KPI group, the toolbar with the search
- * filter, the empty state, the datatable and the three dialog
- * flows of the screen: record, correct and delete. The page
- * renders no markup of its own, so the blocks above the table
- * stay in the parts and the blocks below it stay in the route
- * components.
+ * Composes the KPI group, the toolbar with the search filter,
+ * the empty state, the datatable and the three dialog flows of
+ * the screen: record, correct and delete. The page renders no
+ * markup of its own, so the blocks above the table stay in the
+ * parts and the blocks below it stay in the route components.
  *
  * @param props - Props of the benchmark history list page.
- * @param props.data - The benchmark history rows, or `null`
- *                     while loading.
- * @param props.benchmarks - Indices the record and the edit
- *                          dialogs offer.
  *
  * @returns The benchmark history list page.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function BenchmarkHistoryList({
   data,

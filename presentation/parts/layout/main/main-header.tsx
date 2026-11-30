@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Main Header UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { SidebarTrigger } from "@/presentation/ui/sidebar"

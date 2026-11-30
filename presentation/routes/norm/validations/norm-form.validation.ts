@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Defines the Norm Form validation schema.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { z } from "zod"
 
 import { IsValidPercentage } from "@/lib/validation/percentage.validation"
@@ -5,10 +14,6 @@ import { IsValidPercentage } from "@/lib/validation/percentage.validation"
 /**
  * @summary
  * Validates a required allocation percentage field.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 const ALLOCATION_SCHEMA = z
   .string()
@@ -27,7 +32,4 @@ const NORM_FORM_SCHEMA = z.object({
   targetAllocation: ALLOCATION_SCHEMA,
 })
 
-// Values of the norm form fields.
-type NormFormValues = z.infer<typeof NORM_FORM_SCHEMA>
-
-export { NORM_FORM_SCHEMA, type NormFormValues }
+export { NORM_FORM_SCHEMA }

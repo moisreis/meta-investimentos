@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Add UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityAddDialog } from "@/presentation/parts/dialogs/entity-add"
@@ -11,9 +20,6 @@ import {
 
 import { CategoryAddAnotherDialog } from "./add-another"
 
-/**
- * Props for the category add dialog.
- */
 export interface CategoryAddDialogProps {
   dialog: EntityAddDialogModel
 }
@@ -23,20 +29,14 @@ export interface CategoryAddDialogProps {
  * Renders the category add dialog flow.
  *
  * @remarks
- * Composes the shared add dialog with the add form and
- * the add-another prompt. On success the add-another
- * prompt opens so the user can return to the table or
- * add another category. The result toast fires on both
- * outcomes.
+ * Composes the shared add dialog with the add form and the
+ * add-another prompt. On success the add-another prompt opens so
+ * the user can return to the table or add another category. The
+ * result toast fires on both outcomes.
  *
  * @param props - Props of the category add dialog.
- * @param props.dialog - The add dialog flow state.
  *
  * @returns The category add dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function CategoryAddDialog({ dialog }: CategoryAddDialogProps) {
   return (

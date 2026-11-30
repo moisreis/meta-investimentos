@@ -3,29 +3,18 @@
  * Period returns resolved for a position.
  *
  * @remarks
- * The calendar-year, calendar-month and selected-window
- * returns of the chosen position, as chained decimal
- * strings.
- *
- * @explanation
- * Use this type in the position overview KPI cards.
- * The action and the KPI helper share it so the
- * presentation layer never names the use case output.
+ * The calendar-year, calendar-month and selected-window returns
+ * of the chosen position, as chained decimal strings. The shape
+ * itself is shared with the portfolio overview.
  *
  * @author Moisés Reis
  *
- * @date 2026-10-01
+ * @date 2026-11-26
  */
-export interface PositionPeriodReturns {
-  // Chained year return. Null when the horizon cannot be
-  // resolved.
-  yearReturn: string | null
 
-  // Chained month return. Null when the horizon cannot be
-  // resolved.
-  monthReturn: string | null
+import type { PeriodReturns } from "@/presentation/types/period-returns.types"
 
-  // Chained return of the selected window. Null when the
-  // window holds fewer than two usable daily returns.
-  periodReturn: string | null
-}
+// A position uses the shared period returns shape unchanged.
+type PositionPeriodReturns = PeriodReturns
+
+export { type PositionPeriodReturns }

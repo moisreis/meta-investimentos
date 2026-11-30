@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Maps Benchmark values between layers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import {
   Benchmark,
   type BenchmarkProps,
@@ -10,12 +19,8 @@ import type { BenchmarkResponseDTO } from "../dto/benchmark-response.dto"
  * Maps a create `Benchmark` DTO into entity props.
  *
  * @remarks
- * Both acronym and name are plain strings, so the DTO
- * values are carried over unchanged.
- *
- * @explanation
- * Use this function to translate the service payload
- * into valid entity props.
+ * Both acronym and name are plain strings, so the DTO values are
+ * carried over unchanged.
  *
  * @param dto - Transport payload from the service layer.
  *
@@ -23,10 +28,6 @@ import type { BenchmarkResponseDTO } from "../dto/benchmark-response.dto"
  *
  * @example
  * const PROPS = toCreateBenchmarkProps(DTO);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toCreateBenchmarkProps(
   dto: CreateBenchmarkDTO
@@ -42,11 +43,8 @@ export function toCreateBenchmarkProps(
  * Maps a `Benchmark` entity into a response DTO.
  *
  * @remarks
- * Serializes the id to a string and the creation date
- * to an ISO 8601 string.
- *
- * @explanation
- * Use this function to expose an entity as the response DTO.
+ * Serializes the id to a string and the creation date to an ISO
+ * 8601 string.
  *
  * @param entity - The benchmark domain entity.
  *
@@ -54,10 +52,6 @@ export function toCreateBenchmarkProps(
  *
  * @example
  * const RESPONSE = toResponseDTO(ENTITY);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-22
  */
 export function toResponseDTO(
   entity: Benchmark

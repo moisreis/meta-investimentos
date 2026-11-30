@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Withdrawal Page Props helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { WithdrawalRow } from "@/presentation/types/withdrawal-row.types"
 
 import { EMPTY_WITHDRAWAL_LOOKUPS } from "../helpers/build-withdrawal-lookups.helper"
@@ -17,21 +26,17 @@ import type { WithdrawalLookups } from "../types/withdrawal-list.types"
  * Resolves the props for the withdrawal list page.
  *
  * @remarks
- * Loads the session withdrawals, their lookups and the
- * add flow options. The portfolio and position options are
- * derived from the portfolios, positions, weights and funds
- * the loader already read, so the add dialog can pick a
- * portfolio and a position without a second round trip.
+ * Loads the session withdrawals, their lookups and the add flow
+ * options. The portfolio and position options are derived from
+ * the portfolios, positions, weights and funds the loader
+ * already read, so the add dialog can pick a portfolio and a
+ * position without a second round trip.
  *
  * @returns The withdrawal list props, or empty props when
  * there is no active session.
  *
  * @example
  * const PROPS = await LoadWithdrawalPageProps();
- *
- * @author Moisés Reis
- *
- * @date 2026-09-27
  */
 export async function LoadWithdrawalPageProps(): Promise<WithdrawalListProps> {
   let data: WithdrawalRow[] | null = null

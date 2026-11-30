@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Use Checking Account Kpis hook.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { useCallback } from "react"
@@ -19,24 +28,18 @@ interface UseCheckingAccountKpisInput {
 
 /**
  * @summary
- * Builds the data-driven KPI cards of the checking
- * account list.
+ * Builds the data-driven KPI cards of the checking account list.
  *
  * @remarks
- * Tallies the registered balances, the bank accounts
- * linked to them and the number of positive and
- * negative balances. The direction of a balance is read
- * from the digits of the amount, so no binary float
- * touches a monetary value. All counts are formatted
- * through the count presenter.
+ * Tallies the registered balances, the bank accounts linked to
+ * them and the number of positive and negative balances. The
+ * direction of a balance is read from the digits of the amount,
+ * so no binary float touches a monetary value. All counts are
+ * formatted through the count presenter.
  *
  * @param entries - The rows of the checking account list.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildCheckingAccountKpis(
   entries: readonly CheckingAccountRow[]
@@ -86,16 +89,12 @@ export function BuildCheckingAccountKpis(
  * Resolves the KPI cards of the checking account list.
  *
  * @remarks
- * Delegates the computation to `BuildCheckingAccountKpis`
- * and the memoization to the shared entity KPI hook.
+ * Delegates the computation to `BuildCheckingAccountKpis` and
+ * the memoization to the shared entity KPI hook.
  *
  * @param input - The rows rendered by the datatable.
  *
  * @returns The KPI card props.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function useCheckingAccountKpis({
   entries,

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Get Statement.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { GetStatementUseCase } from "@/services/statement/use-cases/get-statement.use-case"

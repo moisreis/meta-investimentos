@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Build Fund Row Summaries helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import type { FundRow } from "@/presentation/types/fund-row.types"
 import type {
   FundRowSummary,
@@ -9,14 +18,9 @@ import type {
  * Composes the derived data of the fund rows.
  *
  * @remarks
- * Merges the grouped position counts with the fund
- * rows, keyed by fund id. Funds without any linked
- * position fall back to a zero count.
- *
- * @explanation
- * Use this helper in loaders that need the per-row
- * summary record consumed by the datatable and the
- * KPI hooks.
+ * Merges the grouped position counts with the fund rows, keyed
+ * by fund id. Funds without any linked position fall back to a
+ * zero count.
  *
  * @param funds - The fund rows.
  * @param counts - The position counts from the service.
@@ -25,10 +29,6 @@ import type {
  *
  * @example
  * const SUMMARIES = BuildFundRowSummaries(FUNDS, COUNTS);
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function BuildFundRowSummaries(
   funds: FundRow[],

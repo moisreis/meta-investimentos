@@ -1,9 +1,17 @@
+/**
+ * @summary
+ * Tests Application.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { Application } from "@/domain/application/entities/application.entity"
 import {
   toCreateApplicationProps,
-  toReverseApplicationProps,
   toResponseDTO,
 } from "@/services/application/mappers/application.mapper"
 import {
@@ -109,40 +117,6 @@ describe("services/application/mappers/application.mapper", () => {
       })
 
       expect(() => Application.create(props)).not.toThrow()
-    })
-  })
-
-  describe("toReverseApplicationProps", () => {
-    it("should convert the reversing user id into an EntityId when mapping a reverse DTO", () => {
-      const props = toReverseApplicationProps({
-        reversedByUserId: "user-1",
-      })
-
-      expect(props.reversedByUserId).toBe("user-1")
-    })
-
-    it("should only carry the reversing user id when mapping a reverse DTO", () => {
-      const props = toReverseApplicationProps({
-        reversedByUserId: "user-1",
-      })
-
-      expect(Object.keys(props)).toEqual(["reversedByUserId"])
-    })
-
-    it("should produce reversal props accepted by Application.create when merged with create props", () => {
-      const createProps = toCreateApplicationProps({
-        positionId: "position-1",
-        date: "2026-01-15T00:00:00.000Z",
-        amount: "2500.75",
-        quotas: "120.75",
-      })
-      const reverseProps = toReverseApplicationProps({
-        reversedByUserId: "user-1",
-      })
-
-      expect(() =>
-        Application.create({ ...createProps, ...reverseProps })
-      ).not.toThrow()
     })
   })
 

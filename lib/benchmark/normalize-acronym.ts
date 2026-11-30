@@ -3,16 +3,12 @@
  * Normalizes a benchmark acronym for comparison.
  *
  * @remarks
- * Trims the value, uppercases it and drops every space,
- * dash and underscore, so `IMA-Geral`, `IMA GERAL` and
- * `imagerl` all resolve to the same key. Both the statement
- * report and the statement availability check match their
- * tracked indexes through this helper, so an acronym never
- * resolves on one side and misses on the other.
- *
- * @explanation
- * Use to match a registered benchmark against the canonical
- * index acronyms of the report.
+ * Trims the value, uppercases it and drops every space, dash and
+ * underscore, so `IMA-Geral`, `IMA GERAL` and `imagerl` all
+ * resolve to the same key. Both the statement report and the
+ * statement availability check match their tracked indexes
+ * through this helper, so an acronym never resolves on one side
+ * and misses on the other.
  *
  * @param value - The acronym to normalize.
  *
@@ -23,7 +19,7 @@
  *
  * @author Moisés Reis
  *
- * @date 2026-10-20
+ * @date 2026-11-26
  */
 export function NormalizeAcronym(value: string): string {
   return value

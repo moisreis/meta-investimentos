@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Implements the Position repository.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { and, eq, inArray, sql } from "drizzle-orm"
 import type {
   PgAsyncDatabase,
@@ -27,30 +36,18 @@ export type DbClient = PgAsyncDatabase<PgQueryResultHKT>
  * Implements the position persistence contract.
  *
  * @remarks
- * Maps `position` rows to `Position` entities and back.
- * Lookups rely on the primary key, the portfolio index,
- * and the unique `(portfolio_id, fund_id)` pair. The
- * `initialBalance` column is stored as `numeric` and
- * hydrated into a `PositiveMoney` value object. Updates
- * use optimistic locking: the update only applies when
- * the persisted version matches the stored one, and the
- * version is bumped on success.
- *
- * @explanation
- * Use this repository for all position data access in the
- * infrastructure layer. It translates rows into domain
- * entities and persists entity changes. Updates omit
- * `updatedAt` so the `$onUpdate` hook keeps the timestamp
- * in sync with the mutation.
+ * Maps `position` rows to `Position` entities and back. Lookups
+ * rely on the primary key, the portfolio index, and the unique
+ * `(portfolio_id, fund_id)` pair. The `initialBalance` column is
+ * stored as `numeric` and hydrated into a `PositiveMoney` value
+ * object. Updates use optimistic locking: the update only
+ * applies when the persisted version matches the stored one, and
+ * the version is bumped on success.
  *
  * @example
  * const POSITION_REPO = new PositionRepository(
  *   DB_CLIENT,
  * );
- *
- * @author Moisés Reis
- *
- * @date 2026-09-15
  */
 export class PositionRepository implements IPosition {
   private readonly db: DbClient
@@ -62,20 +59,12 @@ export class PositionRepository implements IPosition {
    * @remarks
    * The client runs every query issued by the repository.
    *
-   * @explanation
-   * Use this constructor to provide the **PostgreSQL**
-   * client used by all repository operations.
-   *
    * @param db - The **Drizzle** database client.
    *
    * @example
    * const POSITION_REPO = new PositionRepository(
    *   DB_CLIENT,
    * );
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   constructor(db: DbClient) {
     this.db = db
@@ -88,20 +77,12 @@ export class PositionRepository implements IPosition {
    * @remarks
    * Returns null when no row matches the id.
    *
-   * @explanation
-   * Use this method to load a position by its primary key.
-   * Callers must handle the null result.
-   *
    * @param id - The unique identifier of the position.
    *
    * @returns The entity or `null`.
    *
    * @example
    * const POS = await POSITION_REPO.findById(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findById(id: EntityId): Promise<Position | null> {
     const [ROW] = await this.db
@@ -120,10 +101,6 @@ export class PositionRepository implements IPosition {
    * @remarks
    * Returns an empty array when no rows match.
    *
-   * @explanation
-   * Use this method to load every position that belongs
-   * to a single portfolio.
-   *
    * @param portfolioId - The portfolio to filter by.
    *
    * @returns The matching positions.
@@ -131,10 +108,6 @@ export class PositionRepository implements IPosition {
    * @example
    * const POSITIONS = await POSITION_REPO
    *   .findAllByPortfolioId(PORT_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPortfolioId(
     portfolioId: EntityId
@@ -152,12 +125,8 @@ export class PositionRepository implements IPosition {
    * Retrieves all positions for the provided portfolio ids.
    *
    * @remarks
-   * Batched lookup avoids an N+1 query pattern. Returns
-   * an empty array when the input is empty.
-   *
-   * @explanation
-   * Use this method to hydrate many positions across
-   * multiple portfolios in a single query.
+   * Batched lookup avoids an N+1 query pattern. Returns an empty
+   * array when the input is empty.
    *
    * @param portfolioIds - The ids of the portfolios.
    *
@@ -166,10 +135,6 @@ export class PositionRepository implements IPosition {
    * @example
    * const POSITIONS = await POSITION_REPO
    *   .findAllByPortfolioIds(PORT_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByPortfolioIds(
     portfolioIds: EntityId[]
@@ -191,14 +156,10 @@ export class PositionRepository implements IPosition {
    * Counts the position rows held per provided portfolio.
    *
    * @remarks
-   * Runs a grouped query so no rows are hydrated. Returns
-   * an empty array when the input is empty. Because the
-   * `(portfolio, fund)` pair is unique, the count equals
-   * the number of distinct funds held by the portfolio.
-   *
-   * @explanation
-   * Use this method to tally positions across many
-   * portfolios in a single aggregated query.
+   * Runs a grouped query so no rows are hydrated. Returns an empty
+   * array when the input is empty. Because the `(portfolio, fund)`
+   * pair is unique, the count equals the number of distinct funds
+   * held by the portfolio.
    *
    * @param portfolioIds - The ids of the portfolios.
    *
@@ -207,10 +168,6 @@ export class PositionRepository implements IPosition {
    * @example
    * const COUNTS = await POSITION_REPO
    *   .countByPortfolioIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async countByPortfolioIds(
     portfolioIds: EntityId[]
@@ -240,15 +197,10 @@ export class PositionRepository implements IPosition {
    * Counts the position rows held per provided fund.
    *
    * @remarks
-   * Runs a grouped query so no rows are hydrated.
-   * Returns an empty array when the input is empty.
-   * Because the `(portfolio, fund)` pair is unique,
-   * the count equals the number of portfolios that
+   * Runs a grouped query so no rows are hydrated. Returns an empty
+   * array when the input is empty. Because the `(portfolio, fund)`
+   * pair is unique, the count equals the number of portfolios that
    * hold the fund.
-   *
-   * @explanation
-   * Use this method to tally positions across many
-   * funds in a single aggregated query.
    *
    * @param fundIds - The ids of the funds.
    *
@@ -257,10 +209,6 @@ export class PositionRepository implements IPosition {
    * @example
    * const COUNTS = await POSITION_REPO
    *   .countByFundIds(IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-25
    */
   async countByFundIds(
     fundIds: EntityId[]
@@ -292,10 +240,6 @@ export class PositionRepository implements IPosition {
    * @remarks
    * Returns an empty array when the input is empty.
    *
-   * @explanation
-   * Use this method to find every position that holds one
-   * of the given fund ids, across all portfolios.
-   *
    * @param fundIds - The fund ids to search for.
    *
    * @returns The matching positions.
@@ -303,10 +247,6 @@ export class PositionRepository implements IPosition {
    * @example
    * const POSITIONS = await POSITION_REPO
    *   .findAllByFundIds(FUND_IDS);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findAllByFundIds(
     fundIds: EntityId[]
@@ -330,10 +270,6 @@ export class PositionRepository implements IPosition {
    * @remarks
    * Returns null when no row matches the pair.
    *
-   * @explanation
-   * Use this method to load a single position by its
-   * composite `(portfolio_id, fund_id)` key.
-   *
    * @param portfolioId - The portfolio identifier.
    * @param fundId - The fund identifier.
    *
@@ -342,10 +278,6 @@ export class PositionRepository implements IPosition {
    * @example
    * const POS = await POSITION_REPO
    *   .findByPortfolioIdAndFundId(PORT_ID, FUND_ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async findByPortfolioIdAndFundId(
     portfolioId: EntityId,
@@ -370,15 +302,11 @@ export class PositionRepository implements IPosition {
    * Persists the provided position.
    *
    * @remarks
-   * Inserts a new row when the entity has no id. Updates
-   * the existing row only when the persisted version
-   * matches the stored version, and bumps the version.
-   * Throws `ConcurrencyError` on version mismatch and
-   * `NotFoundError` when the target row is missing.
-   *
-   * @explanation
-   * Use this method to create or update a position with
-   * optimistic locking. Returns the persisted entity.
+   * Inserts a new row when the entity has no id. Updates the
+   * existing row only when the persisted version matches the
+   * stored version, and bumps the version. Throws
+   * `ConcurrencyError` on version mismatch and `NotFoundError`
+   * when the target row is missing.
    *
    * @param persisted - The position to persist.
    *
@@ -387,10 +315,6 @@ export class PositionRepository implements IPosition {
    * @example
    * const SAVED = await POSITION_REPO
    *   .save(POSITION);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async save(persisted: Position): Promise<Position> {
     if (persisted.id) {
@@ -444,18 +368,10 @@ export class PositionRepository implements IPosition {
    * @remarks
    * Resolves when the row is removed.
    *
-   * @explanation
-   * Use this method to delete a position by its
-   * primary key.
-   *
    * @param id - The unique identifier of the position.
    *
    * @example
    * await POSITION_REPO.delete(ID);
-   *
-   * @author Moisés Reis
-   *
-   * @date 2026-09-15
    */
   async delete(id: EntityId): Promise<void> {
     await this.db.delete(position).where(eq(position.id, id))

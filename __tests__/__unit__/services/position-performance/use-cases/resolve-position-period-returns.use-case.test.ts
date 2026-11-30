@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Resolve Position Period Returns.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect, beforeEach } from "vitest"
 
 import { ResolvePositionPeriodReturnsUseCase } from "@/services/position-performance/use-cases/resolve-position-period-returns.use-case"

@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Tests Market Spread.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { describe, it, expect } from "vitest"
 
 import { calculatePortfolioMarketSpread } from "@/domain/benchmark/calculators/market-spread.calculator"

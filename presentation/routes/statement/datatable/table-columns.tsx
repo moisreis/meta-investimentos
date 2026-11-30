@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Table Columns UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { ColumnHelper } from "@tanstack/react-table"
@@ -27,22 +36,19 @@ export interface StatementTableColumnOptions {
  *
  * @remarks
  * Pins the selection and the period columns to the start and
- * the actions column to the end. The period column sorts by
- * the raw ISO value so rows order chronologically. The
- * portfolio column renders the resolved name through the
- * shared lookup cell, with the portfolio acronym below the
- * name, and the generating-user column resolves its derived
- * data per row through `summaryFor` and renders it through
- * the user avatar presenter.
+ * the
+ * actions column to the end. The period column sorts by the raw
+ * ISO value so rows order chronologically. The portfolio column
+ * renders the resolved name through the shared lookup cell,
+ * with
+ * the portfolio acronym below the name, and the generating-user
+ * column resolves its derived data per row through `summaryFor`
+ * and renders it through the user avatar presenter.
  *
  * @param columnHelper - The entity column helper.
  * @param options - The row action callbacks.
  *
  * @returns The statement column definitions.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 export function CreateStatementTableColumns(
   columnHelper: ColumnHelper<EntityTableFeatures, StatementRow>,

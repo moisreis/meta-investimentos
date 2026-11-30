@@ -1,16 +1,20 @@
+/**
+ * @summary
+ * Renders the Confirm Delete UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityConfirmDeleteDialog } from "@/presentation/parts/dialogs/entity-confirm-delete"
 import { EntityDeleteToast } from "@/presentation/parts/toasts/entity-delete-toast"
+import { FormatDeleteUserDescription } from "@/presentation/routes/user/helpers/format-user-copy.helper"
 import { useUserRowActions } from "@/presentation/routes/user/hooks/use-user-row-actions.hook"
-import {
-  FormatDeleteUserDescription,
-  USER_DATATABLE,
-} from "@/presentation/routes/user/settings/labels.settings"
+import { USER_DATATABLE } from "@/presentation/routes/user/settings/labels.settings"
 
-/**
- * Props for the user confirm-delete dialog.
- */
 export interface UserConfirmDeleteDialogProps {
   dialog: ReturnType<typeof useUserRowActions>
 }
@@ -20,18 +24,13 @@ export interface UserConfirmDeleteDialogProps {
  * Renders the user confirm-delete dialog flow.
  *
  * @remarks
- * Composes the shared confirm-delete dialog with the
- * user copy and the delete result toast. The title
- * and description come from the datatable settings.
+ * Composes the shared confirm-delete dialog with the user copy
+ * and the delete result toast. The title and description come
+ * from the datatable settings.
  *
  * @param props - Props of the confirm-delete dialog.
- * @param props.dialog - The row actions flow state.
  *
  * @returns The user confirm-delete dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function UserConfirmDeleteDialog({
   dialog,

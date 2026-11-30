@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Main Content Area UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { cn } from "cn"
 
 interface MainContentAreaProps {

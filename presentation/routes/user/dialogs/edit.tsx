@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { EntityEditDialog } from "@/presentation/parts/dialogs/entity-edit"
@@ -10,9 +19,6 @@ import {
   USER_FORM,
 } from "@/presentation/routes/user/settings/labels.settings"
 
-/**
- * Props for the user edit dialog.
- */
 export interface UserEditDialogProps {
   dialog: EntityEditDialogModel<UserRow>
 }
@@ -22,19 +28,13 @@ export interface UserEditDialogProps {
  * Renders the user edit dialog flow.
  *
  * @remarks
- * Composes the shared edit dialog with the edit form
- * seeded from the target row. The result toast fires on
- * success or error; on success the dialog closes and the
- * server data refreshes.
+ * Composes the shared edit dialog with the edit form seeded from
+ * the target row. The result toast fires on success or error; on
+ * success the dialog closes and the server data refreshes.
  *
  * @param props - Props of the user edit dialog.
- * @param props.dialog - The edit dialog flow state.
  *
  * @returns The user edit dialog flow.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function UserEditDialog({ dialog }: UserEditDialogProps) {
   return (

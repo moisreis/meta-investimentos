@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Provides the Load Position Name helpers.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 import { RequireSessionUser } from "@/lib/auth/require-session"
 import { FundContainer } from "@/presentation/composition/fund.container"
 import { PositionContainer } from "@/presentation/composition/position.container"
@@ -8,14 +17,10 @@ import { PositionContainer } from "@/presentation/composition/position.container
  *
  * @remarks
  * Resolves the session user through the shared auth helper,
- * fetches the position and then the fund it holds through
- * the containers, so the name reads as the fund label the
- * screen shows. Returns null when there is no session, the
- * position cannot be found or the fund cannot be resolved.
- *
- * @explanation
- * Use as the resolver of the dynamic metadata title and of
- * the breadcrumb segment of the position detail route.
+ * fetches the position and then the fund it holds through the
+ * containers, so the name reads as the fund label the screen
+ * shows. Returns null when there is no session, the position
+ * cannot be found or the fund cannot be resolved.
  *
  * @param positionId - The position id to resolve.
  *
@@ -23,10 +28,6 @@ import { PositionContainer } from "@/presentation/composition/position.container
  *
  * @example
  * const NAME = await LoadPositionName("position-1");
- *
- * @author Moisés Reis
- *
- * @date 2026-09-30
  */
 export async function LoadPositionName(
   positionId: string

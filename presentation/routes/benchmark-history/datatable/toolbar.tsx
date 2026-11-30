@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Toolbar UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import type { RowData } from "@tanstack/react-table"
@@ -26,20 +35,13 @@ interface BenchmarkHistoryDatatableToolbarProps<
  * @remarks
  * Composes the shared datatable toolbar with the add-item
  * button, the edit-columns button and the separator between
- * them. An entry is recorded by hand, so the toolbar carries
- * the create action the other lists do. The `filters` slot
- * renders on the left side.
+ * them. An entry is recorded by hand, so the toolbar carries the
+ * create action the other lists do. The `filters` slot renders
+ * on the left side.
  *
  * @param props - The shared table instance.
- * @param props.table - The shared table instance.
- * @param props.onAddItem - Opens the record dialog.
- * @param props.filters - The left-side filter group.
  *
  * @returns The benchmark history datatable toolbar.
- *
- * @author Moisés Reis
- *
- * @date 2026-10-01
  */
 function BenchmarkHistoryDatatableToolbar<
   TData extends RowData,

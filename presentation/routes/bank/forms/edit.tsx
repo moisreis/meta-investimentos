@@ -1,3 +1,12 @@
+/**
+ * @summary
+ * Renders the Edit UI component.
+ *
+ * @author Moisés Reis
+ *
+ * @date 2026-11-26
+ */
+
 "use client"
 
 import { FieldGroup } from "@/presentation/ui/field"
@@ -14,9 +23,6 @@ import { BANK_FORM } from "@/presentation/routes/bank/settings/labels.settings"
 
 import type { BankRow } from "@/presentation/types/bank-row.types"
 
-/**
- * Props for the edit bank form.
- */
 export interface EditBankFormProps {
   bank: BankRow
   onStatusChange?: (
@@ -30,28 +36,16 @@ export interface EditBankFormProps {
  * Renders the edit bank form.
  *
  * @remarks
- * Seeds the fields from the provided bank.
- * Validates fields with **Zod** and shows
- * human-readable error messages.
- * Submits the bank to the update server action.
- * Shows loading state while submitting and reports the
- * submit status through `onStatusChange` so the parent
- * dialog can react to the outcome.
- *
- * @explanation
- * Use as the edit component of the bank dialog flow.
- * The parent renders the result toast and closes on
- * success based on the reported status.
+ * Seeds the fields from the provided bank. Validates fields with
+ * **Zod** and shows human-readable error messages. Submits the
+ * bank to the update server action. Shows loading state while
+ * submitting and reports the submit status through
+ * `onStatusChange` so the parent dialog can react to the
+ * outcome.
  *
  * @param props - Props of the edit bank form.
- * @param props.bank - Bank being edited.
- * @param props.onStatusChange - Reports submit outcomes.
  *
  * @returns The edit bank form.
- *
- * @author Moisés Reis
- *
- * @date 2026-09-25
  */
 function EditBankForm({
   bank,
